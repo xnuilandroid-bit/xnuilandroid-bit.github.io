@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>100均買い物リスト（シンプル版）</title>
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --surface-2: #efeadf;
+        --ink: #2b2620;
+        --ink-soft: #6f675c;
+        --line: #ddd5c6;
+        --accent: #c8501e;
+        --accent-ink: #ffffff;
+        --danger: #b3372a;
+        --daiso: #d6336c;
+        --seria: #3d8b5f;
+        --cando: #d97b16;
+        --watts: #3a6ea5;
+        --any: #7a7264;
+        --shadow: 0 1px 3px rgba(60, 48, 32, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1a17;
+          --surface: #282420;
+          --surface-2: #332e28;
+          --ink: #efe9df;
+          --ink-soft: #a89d8d;
+          --line: #453e34;
+          --accent: #e0682f;
+          --accent-ink: #ffffff;
+          --danger: #e07a6a;
+          --daiso: #e87ba0;
+          --seria: #6cb98c;
+          --cando: #eda54e;
+          --watts: #7ba7d4;
+          --any: #a89d8d;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+        line-height: 1.55;
+      }
+      button, select, input { font: inherit; color: inherit; }
+      button, [role="button"], select, input:not([type="checkbox"]) { min-height: 2.75rem; }
+      button { cursor: pointer; }
+
+      .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      h1 {
+        font-size: 1.45rem;
+        margin: 4px 0 2px;
+        letter-spacing: .02em;
+      }
+      .sub { color: var(--ink-soft); font-size: .9rem; margin: 0 0 18px; }
+
+      /* 追加フォーム */
+      .add-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 14px;
+        margin-bottom: 18px;
+      }
+      .add-row { display: flex; gap: 8px; }
+      .add-row input[type="text"] {
+        flex: 1 1 auto;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 10px 12px;
+        font-size: 1rem;
+      }
+      .add-row input[type="text"]:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+      .btn-add {
+        flex: 0 0 auto;
+        border: none;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+        padding: 10px 18px;
+      }
+      .chain-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .chain-pick {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 999px;
+        padding: 6px 14px;
+        min-height: 2.5rem;
+        font-size: .92rem;
+      }
+      .chain-pick[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+        font-weight: 700;
+      }
+      .chain-label { font-size: .82rem; color: var(--ink-soft); margin: 12px 0 0; }
+
+      /* 絞り込み */
+      .filter-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        margin: 4px 2px 10px;
+      }
+      .filter-head h2 { font-size: 1.05rem; margin: 0; }
+      .count { color: var(--ink-soft); font-size: .88rem; }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .filter-chip {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 999px;
+        padding: 6px 14px;
+        min-height: 2.5rem;
+        font-size: .92rem;
+      }
+      .filter-chip[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+      }
+
+      /* 選択中（反転）は店ごとのイメージカラーにする */
+      .chain-pick[data-chain="daiso"][aria-pressed="true"],
+      .filter-chip[data-filter="daiso"][aria-pressed="true"] {
+        background: var(--daiso); border-color: var(--daiso); color: #ffffff;
+      }
+      .chain-pick[data-chain="seria"][aria-pressed="true"],
+      .filter-chip[data-filter="seria"][aria-pressed="true"] {
+        background: var(--seria); border-color: var(--seria); color: #ffffff;
+      }
+      .chain-pick[data-chain="cando"][aria-pressed="true"],
+      .filter-chip[data-filter="cando"][aria-pressed="true"] {
+        background: var(--cando); border-color: var(--cando); color: var(--ink);
+      }
+      .chain-pick[data-chain="watts"][aria-pressed="true"],
+      .filter-chip[data-filter="watts"][aria-pressed="true"] {
+        background: var(--watts); border-color: var(--watts); color: #ffffff;
+      }
+      .chain-pick[data-chain="any"][aria-pressed="true"],
+      .filter-chip[data-filter="any"][aria-pressed="true"] {
+        background: var(--any); border-color: var(--any); color: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        /* ダークモードでは店カラーが明るいので、反転時の文字は濃色にする */
+        .chain-pick[data-chain][aria-pressed="true"],
+        .filter-chip[data-filter="daiso"][aria-pressed="true"],
+        .filter-chip[data-filter="seria"][aria-pressed="true"],
+        .filter-chip[data-filter="cando"][aria-pressed="true"],
+        .filter-chip[data-filter="watts"][aria-pressed="true"],
+        .filter-chip[data-filter="any"][aria-pressed="true"] {
+          color: #221d18;
+        }
+      }
+
+      /* リスト */
+      ul.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .item {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 8px 10px 8px 6px;
+      }
+      .item label {
+        display: flex; align-items: center; gap: 10px;
+        flex: 1 1 auto; min-width: 0;
+        padding: 6px 4px;
+        cursor: pointer;
+      }
+      .item input[type="checkbox"] {
+        width: 26px; height: 26px; flex: 0 0 auto;
+        accent-color: var(--accent);
+        margin: 0;
+      }
+      .item .name { font-size: 1.02rem; overflow-wrap: anywhere; }
+      .item.done .name { color: var(--ink-soft); text-decoration: line-through; }
+      .badge {
+        flex: 0 0 auto;
+        font-size: .74rem; font-weight: 700;
+        border-radius: 999px;
+        padding: 3px 9px;
+        border: 1.5px solid currentColor;
+        white-space: nowrap;
+      }
+      .badge.daiso { color: var(--daiso); }
+      .badge.seria { color: var(--seria); }
+      .badge.cando { color: var(--cando); }
+      .badge.watts { color: var(--watts); }
+      .badge.any   { color: var(--any); }
+      .btn-del {
+        flex: 0 0 auto;
+        border: none; background: transparent;
+        color: var(--ink-soft);
+        font-size: 1.25rem; line-height: 1;
+        width: 44px; height: 44px;
+        border-radius: 10px;
+      }
+      .btn-del:active { background: var(--surface-2); color: var(--danger); }
+
+      .empty {
+        text-align: center;
+        color: var(--ink-soft);
+        background: var(--surface);
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        padding: 28px 16px;
+        font-size: .95rem;
+      }
+
+      /* 近くの100均を探す */
+      .nearby { margin-top: 26px; }
+      .nearby h2 { font-size: 1.05rem; margin: 0 2px 2px; }
+      .nearby .nearby-sub { color: var(--ink-soft); font-size: .88rem; margin: 0 2px 12px; }
+      .nearby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .nearby-btn {
+        display: flex; align-items: center; justify-content: center;
+        min-height: 3.4rem;
+        border-radius: 12px;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        padding: 10px 8px;
+        text-align: center;
+      }
+      .nearby-btn.daiso { background: var(--daiso); }
+      .nearby-btn.seria { background: var(--seria); }
+      .nearby-btn.cando { background: var(--cando); }
+      .nearby-btn.watts { background: var(--watts); }
+      @media (prefers-color-scheme: dark) {
+        /* ダークモードでは店カラーが明るいので文字は濃色にする */
+        .nearby-btn { color: #221d18; }
+      }
+
+      /* 下部操作 */
+      .tools {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        margin-top: 22px;
+      }
+      .tools button, .tools label.file-btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 10px;
+        padding: 8px 14px;
+        min-height: 2.75rem;
+        display: inline-flex; align-items: center;
+        font-size: .92rem;
+        cursor: pointer;
+      }
+      .tools button:disabled { opacity: .45; cursor: default; }
+      .tools .spacer { flex: 1 1 auto; }
+      #importFile {
+        position: absolute; width: 1px; height: 1px; min-height: 0;
+        padding: 0; margin: -1px; border: 0;
+        overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px);
+        background: var(--ink); color: var(--bg);
+        padding: 10px 18px; border-radius: 999px;
+        font-size: .92rem;
+        opacity: 0; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        .toast { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>100均 買い物リスト</h1>
+      <p class="sub">買いたい物を入れて、お店で買えたらチェックするだけのシンプル版です。リストはこのブラウザに自動保存され、閉じても残ります。</p>
+
+      <section class="add-card" aria-label="物を追加">
+        <form id="addForm">
+          <div class="add-row">
+            <input type="text" id="itemName" placeholder="買いたい物（例：収納ボックス）" autocomplete="off" aria-label="買いたい物" />
+            <button type="submit" class="btn-add">追加</button>
+          </div>
+          <p class="chain-label">買うお店の目印</p>
+          <div class="chain-row" id="chainPick" role="group" aria-label="買うお店の目印">
+            <button type="button" class="chain-pick" data-chain="any" aria-pressed="true">どこでも</button>
+            <button type="button" class="chain-pick" data-chain="daiso" aria-pressed="false">ダイソー</button>
+            <button type="button" class="chain-pick" data-chain="seria" aria-pressed="false">セリア</button>
+            <button type="button" class="chain-pick" data-chain="cando" aria-pressed="false">キャンドゥ</button>
+            <button type="button" class="chain-pick" data-chain="watts" aria-pressed="false">ワッツ</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="filter-head">
+        <h2>リスト</h2>
+        <span class="count" id="countText"></span>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="お店で絞り込む">
+        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" class="filter-chip" data-filter="daiso" aria-pressed="false">ダイソー</button>
+        <button type="button" class="filter-chip" data-filter="seria" aria-pressed="false">セリア</button>
+        <button type="button" class="filter-chip" data-filter="cando" aria-pressed="false">キャンドゥ</button>
+        <button type="button" class="filter-chip" data-filter="watts" aria-pressed="false">ワッツ</button>
+        <button type="button" class="filter-chip" data-filter="any" aria-pressed="false">どこでも</button>
+      </div>
+
+      <ul class="items" id="itemList"></ul>
+      <div class="empty" id="emptyState">まだ何もありません。<br />上の欄から買いたい物を追加してください。</div>
+
+      <section class="nearby" aria-label="近くの100均を探す">
+        <h2>近くの100均を探す</h2>
+        <p class="nearby-sub">Googleマップで現在地周辺のお店を検索します。</p>
+        <div class="nearby-grid">
+          <a class="nearby-btn daiso" href="https://www.google.com/maps/search/?api=1&query=ダイソー" target="_blank" rel="noopener">ダイソー を探す</a>
+          <a class="nearby-btn seria" href="https://www.google.com/maps/search/?api=1&query=セリア" target="_blank" rel="noopener">セリア を探す</a>
+          <a class="nearby-btn cando" href="https://www.google.com/maps/search/?api=1&query=キャンドゥ" target="_blank" rel="noopener">キャンドゥ を探す</a>
+          <a class="nearby-btn watts" href="https://www.google.com/maps/search/?api=1&query=ワッツ" target="_blank" rel="noopener">ワッツ を探す</a>
+        </div>
+      </section>
+
+      <div class="tools">
+        <button type="button" id="clearDone" disabled>買えたものを消す</button>
+        <span class="spacer"></span>
+        <button type="button" id="exportBtn">書き出し</button>
+        <label class="file-btn" for="importFile">読み込み</label>
+        <input type="file" id="importFile" accept="application/json,.json" />
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var CHAINS = {
+          daiso: "ダイソー",
+          seria: "セリア",
+          cando: "キャンドゥ",
+          watts: "ワッツ",
+          any: "どこでも"
+        };
+
+        var STORAGE_KEY = "100jun-shopping-list-simple-v1";
+
+        var items = []; // {id, name, chain, done}
+        var nextId = 1;
+        var pickChain = "any";
+        var filter = "all";
+
+        function saveItems() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              version: 1,
+              nextId: nextId,
+              items: items.map(function (it) {
+                return { id: it.id, name: it.name, chain: it.chain, done: it.done };
+              })
+            }));
+          } catch (e) { /* 保存できない環境では開いている間だけ保持 */ }
+        }
+
+        function loadItems() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            var arr = Array.isArray(data) ? data : data.items;
+            if (!Array.isArray(arr)) return;
+            var loaded = [];
+            var maxId = 0;
+            arr.forEach(function (entry) {
+              if (!entry || typeof entry.name !== "string" || !entry.name.trim()) return;
+              var id = typeof entry.id === "number" && entry.id > 0 ? entry.id : maxId + 1;
+              if (loaded.some(function (x) { return x.id === id; })) id = maxId + 1;
+              if (id > maxId) maxId = id;
+              var chain = CHAINS.hasOwnProperty(entry.chain) ? entry.chain : "any";
+              loaded.push({ id: id, name: entry.name.trim(), chain: chain, done: !!entry.done });
+            });
+            items = loaded;
+            var storedNext = data && typeof data.nextId === "number" ? data.nextId : 0;
+            nextId = Math.max(storedNext, maxId + 1, 1);
+          } catch (e) {
+            items = [];
+            nextId = 1;
+          }
+        }
+
+        var form = document.getElementById("addForm");
+        var nameInput = document.getElementById("itemName");
+        var chainPick = document.getElementById("chainPick");
+        var filtersEl = document.getElementById("filters");
+        var listEl = document.getElementById("itemList");
+        var emptyEl = document.getElementById("emptyState");
+        var countEl = document.getElementById("countText");
+        var clearDoneBtn = document.getElementById("clearDone");
+        var exportBtn = document.getElementById("exportBtn");
+        var importFile = document.getElementById("importFile");
+        var toastEl = document.getElementById("toast");
+        var toastTimer = null;
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+        }
+
+        function setPressed(container, attr, value) {
+          var btns = container.querySelectorAll("button");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].setAttribute("aria-pressed", btns[i].getAttribute(attr) === value ? "true" : "false");
+          }
+        }
+
+        function visibleItems() {
+          if (filter === "all") return items;
+          // 「どこでも」の物は、どの店の絞り込みでも一緒に表示する
+          if (filter === "any") return items.filter(function (it) { return it.chain === "any"; });
+          return items.filter(function (it) { return it.chain === filter || it.chain === "any"; });
+        }
+
+        function render() {
+          var vis = visibleItems();
+          listEl.innerHTML = "";
+          vis.forEach(function (it) {
+            var li = document.createElement("li");
+            li.className = "item" + (it.done ? " done" : "");
+
+            var label = document.createElement("label");
+            var cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = it.done;
+            cb.setAttribute("aria-label", it.name + "を買えたことにする");
+            cb.addEventListener("change", function () {
+              it.done = cb.checked;
+              saveItems();
+              render();
+            });
+            var name = document.createElement("span");
+            name.className = "name";
+            name.textContent = it.name;
+            label.appendChild(cb);
+            label.appendChild(name);
+
+            var badge = document.createElement("span");
+            badge.className = "badge " + it.chain;
+            badge.textContent = CHAINS[it.chain] || CHAINS.any;
+
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn-del";
+            del.textContent = "×";
+            del.setAttribute("aria-label", it.name + "を削除");
+            del.addEventListener("click", function () {
+              items = items.filter(function (x) { return x.id !== it.id; });
+              saveItems();
+              render();
+            });
+
+            li.appendChild(label);
+            li.appendChild(badge);
+            li.appendChild(del);
+            listEl.appendChild(li);
+          });
+
+          if (items.length === 0) {
+            emptyEl.style.display = "";
+            emptyEl.innerHTML = "まだ何もありません。<br />上の欄から買いたい物を追加してください。";
+          } else if (vis.length === 0) {
+            emptyEl.style.display = "";
+            emptyEl.textContent = "この絞り込みでは表示する物がありません。";
+          } else {
+            emptyEl.style.display = "none";
+          }
+
+          var remaining = items.filter(function (it) { return !it.done; }).length;
+          countEl.textContent = items.length === 0 ? "" : "残り " + remaining + " 件 / 全 " + items.length + " 件";
+          clearDoneBtn.disabled = !items.some(function (it) { return it.done; });
+        }
+
+        chainPick.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-chain]");
+          if (!btn) return;
+          pickChain = btn.getAttribute("data-chain");
+          setPressed(chainPick, "data-chain", pickChain);
+        });
+
+        filtersEl.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-filter]");
+          if (!btn) return;
+          filter = btn.getAttribute("data-filter");
+          setPressed(filtersEl, "data-filter", filter);
+          render();
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = nameInput.value.trim();
+          if (!name) { nameInput.focus(); return; }
+          items.unshift({ id: nextId++, name: name, chain: pickChain, done: false });
+          saveItems();
+          nameInput.value = "";
+          nameInput.focus();
+          render();
+        });
+
+        clearDoneBtn.addEventListener("click", function () {
+          var n = items.filter(function (it) { return it.done; }).length;
+          items = items.filter(function (it) { return !it.done; });
+          saveItems();
+          render();
+          showToast("買えたもの " + n + " 件を消しました");
+        });
+
+        exportBtn.addEventListener("click", function () {
+          var data = {
+            app: "100jun-shopping-list-simple",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            items: items.map(function (it) {
+              return { name: it.name, chain: it.chain, done: it.done };
+            })
+          };
+          var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "100jun-list.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast("JSONファイルを書き出しました");
+        });
+
+        importFile.addEventListener("change", function () {
+          var file = importFile.files && importFile.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var data = JSON.parse(String(reader.result));
+              var arr = Array.isArray(data) ? data : data.items;
+              if (!Array.isArray(arr)) throw new Error("bad format");
+              var loaded = [];
+              arr.forEach(function (raw) {
+                if (!raw || typeof raw.name !== "string" || !raw.name.trim()) return;
+                var chain = CHAINS.hasOwnProperty(raw.chain) ? raw.chain : "any";
+                loaded.push({ id: nextId++, name: raw.name.trim(), chain: chain, done: !!raw.done });
+              });
+              items = loaded;
+              saveItems();
+              render();
+              showToast(loaded.length + " 件を読み込みました（いまのリストと置き換え）");
+            } catch (err) {
+              showToast("読み込めませんでした。JSONファイルを選んでください");
+            }
+            importFile.value = "";
+          };
+          reader.readAsText(file);
+        });
+
+        loadItems();
+
+        // MacroDroidなどから ?chain=daiso のように開かれたら、その店で絞り込んで表示
+        var params = new URLSearchParams(location.search);
+        var qChain = params.get("chain");
+        if (qChain && CHAINS.hasOwnProperty(qChain)) {
+          filter = qChain;
+          setPressed(filtersEl, "data-filter", filter);
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

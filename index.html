@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="渡辺さんのアプリ置き場。野菜のタネ・苗ずかん、100均買い物リスト。">
+<title>アプリ置き場</title>
+<style>
+  :root{
+    --bg:#f6f5f0; --card:#ffffff; --text:#22261f; --sub:#6b7267;
+    --line:#e3e1d8; --green:#22401f; --green2:#4f7a3f; --amber:#b4622a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding:clamp(20px,5vw,56px) clamp(16px,4vw,32px) 48px;
+    min-height:100vh;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  header{margin-bottom:clamp(24px,5vw,40px)}
+  .mark{font-size:clamp(26px,7vw,34px);font-weight:800;letter-spacing:.02em;margin:0 0 6px}
+  .mark span{color:var(--green2)}
+  .lead{margin:0;color:var(--sub);font-size:15px}
+  .apps{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+  .app{display:block;text-decoration:none;color:inherit}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px 20px 18px;display:flex;gap:16px;align-items:flex-start;
+    box-shadow:0 1px 2px rgba(30,35,25,.04);
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .app:active .card{transform:scale(.985)}
+  @media (hover:hover){
+    .app:hover .card{border-color:#cfd6c8;box-shadow:0 6px 18px rgba(30,45,25,.09)}
+    .app:hover .go{transform:translateX(3px)}
+  }
+  .icon{
+    flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    font-size:26px;line-height:1;
+  }
+  .icon.v{background:#e8efdf}
+  .icon.y{background:#f8ece1}
+  .body{flex:1;min-width:0}
+  h2{margin:0 0 4px;font-size:17px;font-weight:700;letter-spacing:.01em}
+  p{margin:0;color:var(--sub);font-size:13.5px}
+  .go{flex:0 0 auto;align-self:center;color:#9aa392;font-size:20px;transition:transform .12s ease}
+  footer{margin-top:clamp(28px,6vw,44px);color:#9aa392;font-size:12px;text-align:center}
+  footer p{margin:0;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="mark">アプリ置き場<span>。</span></h1>
+    <p class="lead">つくったアプリの置き場です。どちらもホーム画面に追加して、アプリのように使えます。</p>
+  </header>
+
+  <ul class="apps">
+    <li>
+      <a class="app" href="./vegetable-zukan/">
+        <span class="card">
+          <span class="icon v" aria-hidden="true">🌱</span>
+          <span class="body">
+            <h2>野菜のタネ・苗 図鑑</h2>
+            <p>野菜44種・品種331。品種名をタップでサカタのタネ・タキイ種苗・国華園・Amazonへ。季節ごとの育て方も。</p>
+          </span>
+          <span class="go" aria-hidden="true">›</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="app" href="./100yen-list/">
+        <span class="card">
+          <span class="icon y" aria-hidden="true">🛒</span>
+          <span class="body">
+            <h2>100均 買い物リスト</h2>
+            <p>ダイソー・セリア・キャンドゥ・ワッツ別に、買うものをチェック。入力した内容はこの端末にだけ保存されます。</p>
+          </span>
+          <span class="go" aria-hidden="true">›</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+
+  <footer>
+    <p>野菜の写真：Wikimedia Commons</p>
+  </footer>
+</div>
+</body>
+</html>

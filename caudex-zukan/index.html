@@ -94,9 +94,11 @@ a{color:var(--ink)}
 .vbtn .s{display:block;font-size:11px;font-style:italic;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vbtn .p{flex-shrink:0;font-size:11px;color:var(--muted)}
 .hit{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line-soft);background:none;border-left:0;border-right:0;border-top:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer}
-.hit .g{font-size:11px;color:var(--sage);letter-spacing:.06em}
-.hit .n{font-size:14px;font-weight:600}
-.hit .s{font-size:11px;font-style:italic;color:var(--muted)}
+.hit .cell{display:block;min-width:0}
+.hit .g{display:block;font-size:11px;color:var(--sage);letter-spacing:.06em}
+.hit .n{display:block;font-size:14px;font-weight:600}
+.hit .s{display:block;font-size:11px;font-style:italic;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hit .p{flex-shrink:0;font-size:11px;color:var(--muted)}
 .empty{padding:16px 0;font-size:13px;color:var(--muted)}
 
 /* ---- group page ---- */
@@ -282,7 +284,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
       if (!hits.length) return '<p class="empty">見つかりませんでした。</p>';
       return hits.map(function(p){
         return '<button type="button" class="hit" data-go="' + plantIndex[p.id] + '">' +
-          '<span><span class="g">' + esc(groupsById[p.groupId].nameJa) + '</span>' +
+          '<span class="cell"><span class="g">' + esc(groupsById[p.groupId].nameJa) + '</span>' +
           '<span class="n">' + esc(p.varietyJa) + '</span>' +
           '<span class="s">' + esc(p.scientificName) + '</span></span>' +
           '<span class="p">p.' + (plantIndex[p.id] + 1) + '</span>' +

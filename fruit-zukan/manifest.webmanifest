@@ -1,0 +1,41 @@
+{
+  "id": "/fruit-zukan/",
+  "name": "果樹図鑑",
+  "short_name": "果樹図鑑",
+  "description": "果樹30種・代表品種290の図鑑。季節ごとの育て方も。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/fruit-zukan/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/fruit-zukan/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fcf8ee",
+  "theme_color": "#22401f",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

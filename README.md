@@ -6,7 +6,7 @@
 - **塊根植物図鑑** — https://xnuilandroid-bit.github.io/caudex-zukan/
 - **果樹図鑑** — https://xnuilandroid-bit.github.io/fruit-zukan/
 - **100均 買い物リスト** — https://xnuilandroid-bit.github.io/100yen-list/
-- **塊根植物育成ゲーム（テスト中）** — https://xnuilandroid-bit.github.io/caudex-game/
+- **ぽってりプランツ（テスト中）** — https://xnuilandroid-bit.github.io/caudex-game/
 
 どれも単体の `index.html`（+ 図鑑の写真）だけで動きます（外部CSS・JSなし）。スマホはブラウザの「ホーム画面に追加」でアプリのように使えます。
 
@@ -17,7 +17,7 @@
 | 塊根植物図鑑 | `caudex-zukan/index.html` |
 | 果樹図鑑 | `fruit-zukan/index.html` + `fruit-zukan/assets/` |
 | 100均リスト | `100yen-list/index.html` |
-| 塊根植物育成ゲーム（テスト中） | `caudex-game/index.html` + `caudex-game/assets/` |
+| ぽってりプランツ（テスト中） | `caudex-game/index.html` + `caudex-game/assets/` |
 
 ## ホーム画面に追加したときの設定（PWA）
 
@@ -28,7 +28,7 @@
 
 入力した内容（追加した野菜、買い物リスト）はブラウザの localStorage に保存され、サーバーには送られません。写真は Wikimedia Commons のものを同梱しています。
 
-## 塊根植物育成ゲーム（静的版・テスト中）
+## ぽってりプランツ（塊根植物育成ゲーム・静的版・テスト中）
 
 元は Hatch の space（React + サーバーアクション + SQLite）で作ったゲームです。GitHub Pages ではサーバーが動かないため、ゲームの処理（成長・水やり・ライト・ファン・売却・図鑑）をすべてブラウザ側の localStorage に移植した静的版を `caudex-game/` に置いています。あそんだデータはお使いのブラウザにだけ保存されます。
 

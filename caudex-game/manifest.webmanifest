@@ -1,0 +1,41 @@
+{
+  "id": "./",
+  "name": "塊根植物育成ゲーム",
+  "short_name": "塊根ゲーム",
+  "description": "種を植えて水をやり、棚のライトとサーキュレーターで塊根植物を育てて売るゲーム。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./?utm_source=homescreen&utm_medium=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf9f1",
+  "theme_color": "#fdf9f1",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

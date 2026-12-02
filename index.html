@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="アプリ置き場。野菜のタネ・苗ずかん、塊根植物図鑑、果樹図鑑、100均買い物リスト。">
+<meta name="description" content="アプリ置き場。野菜のタネ・苗ずかん、塊根植物図鑑、果樹図鑑、100均買い物リスト、塊根植物育成ゲーム。">
 <title>アプリ置き場</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -50,6 +50,9 @@
   .icon.c{background:#efe6d6}
   .icon.f{background:#fbead8}
   .icon.y{background:#f8ece1}
+  .icon.g{background:#e4f0fb}
+  .badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fdf1d2;color:#8a6410;font-size:11px;font-weight:700;vertical-align:middle;letter-spacing:0}
+  .note{display:block;margin-top:5px;color:#a3947a;font-size:12px}
   .body{flex:1;min-width:0}
   h2{margin:0 0 4px;font-size:17px;font-weight:700;letter-spacing:.01em}
   p{margin:0;color:var(--sub);font-size:13.5px}
@@ -117,6 +120,19 @@
           <span class="body">
             <h2>100均 買い物リスト</h2>
             <p>ダイソー・セリア・キャンドゥ・ワッツ別に、買うものをチェック。入力した内容はこの端末にだけ保存されます。単体でも使用できますがMacroDroidのジオフェンスと組み合わせるとより便利になります。</p>
+          </span>
+          <span class="go" aria-hidden="true">›</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="app" href="./caudex-game/">
+        <span class="card">
+          <span class="icon g" aria-hidden="true">🌵</span>
+          <span class="body">
+            <h2>塊根植物育成ゲーム<span class="badge">（テスト中）</span></h2>
+            <p>ピクル風の塊根植物お世話ゲーム。ショップで種を買って鉢に植え、水やり・肥料・棚ごとのライト・サーキュレーターで育てて売ります。時間がたつと水が減り、株は少しずつ大きくなります。</p>
+            <span class="note">※テスト中のため、あそんだデータはお使いのブラウザに保存されます。</span>
           </span>
           <span class="go" aria-hidden="true">›</span>
         </span>

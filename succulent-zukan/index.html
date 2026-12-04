@@ -1,0 +1,2206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151f25" media="(prefers-color-scheme: dark)" />
+<meta name="description" content="多肉植物とサボテン260種を16グループで紹介する図鑑。品種ごとの写真と特徴、季節ごとの水やり・置き場所、苗を探せるショップリンク、お気に入り保存つき。" />
+<meta name="application-name" content="多肉・サボテン図鑑" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="多肉・サボテン図鑑" />
+<title>多肉・サボテン図鑑</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W3WQ7QD21B');
+</script>
+<style>
+/* ============================================================
+   多肉・サボテン図鑑  ―  ピクル風デザイン
+   やさしいクリーム×水色×ミント。まるいカードと丸ゴシック。
+   ============================================================ */
+:root{
+  --bg:#fdfaf3;
+  --bg-2:#f7f1e4;
+  --card:#ffffff;
+  --card-2:#fffdf8;
+  --ink:#4a3a30;
+  --ink-soft:#7f6d60;
+  --ink-faint:#a99a8d;
+  --brown:#5f4a3a;
+  --sky:#7ec8e3;
+  --sky-deep:#3d93b8;
+  --sky-fill:#5cb6d9;
+  --sky-soft:#e8f6fb;
+  --sky-line:#cdebf6;
+  --mint:#bfe6cf;
+  --mint-deep:#4f9c6e;
+  --mint-soft:#e9f8ee;
+  --coral:#f4a48f;
+  --coral-deep:#d97a63;
+  --coral-soft:#fdeeeb;
+  --sun:#f6c75f;
+  --sun-soft:#fff4d6;
+  --line:#efe5d5;
+  --line-2:#f7f0e4;
+  --shadow:0 8px 22px rgba(126,104,74,.08), 0 2px 6px rgba(126,104,74,.05);
+  --shadow-lift:0 16px 40px rgba(126,104,74,.14);
+  --radius:22px;
+  --radius-sm:14px;
+  --radius-lg:30px;
+  --header-h:64px;
+  --font:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic UI","Yu Gothic","Noto Sans JP",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.75;
+  background-image:
+    radial-gradient(circle at 10% -4%,rgba(126,200,227,.13),transparent 36%),
+    radial-gradient(circle at 94% 8%,rgba(191,230,207,.18),transparent 32%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit}
+a{color:var(--sky-deep)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- ヘッダー ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(253,250,243,.88);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(239,229,213,.75);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:7px 14px;min-height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.brand .mascot{width:47px;height:47px;flex:none;animation:bob 4.6s ease-in-out infinite;filter:drop-shadow(0 3px 6px rgba(80,150,180,.22))}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-title{font-size:19px;font-weight:800;letter-spacing:.04em;color:var(--brown);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:8.5px;letter-spacing:.17em;color:var(--ink-faint);font-weight:700;white-space:nowrap;line-height:1.4}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;border:none;flex:none;
+  background:var(--sky-soft);color:var(--sky-deep);
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--sky-line);
+  transition:transform .15s ease,background .15s ease;
+}
+.icon-btn:hover{background:var(--sky-line)}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn svg{width:21px;height:21px}
+
+/* ---------- 本体 ---------- */
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 132px}
+@media(min-width:620px){.wrap{padding:24px 20px 140px}}
+#page.page-enter{animation:pageIn .28s ease-out}
+@keyframes pageIn{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- 表紙 ---------- */
+.cover{display:flex;flex-direction:column}
+.cover-art{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lift);background:var(--sky-soft)}
+.cover-art img{display:block;width:100%;height:clamp(320px,46vh,520px);object-fit:cover;object-position:center 78%}
+.cover-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(253,250,243,0) 52%,rgba(253,250,243,.62) 100%);pointer-events:none}
+.cover-mascot{position:absolute;left:14px;top:12px;width:86px;height:86px;z-index:2;filter:drop-shadow(0 7px 14px rgba(70,120,140,.28));animation:bob 5.2s ease-in-out infinite}
+.cover-badge{
+  position:absolute;right:13px;top:15px;z-index:2;
+  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;color:var(--sky-deep);
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;
+}
+.cover-badge svg{width:16px;height:16px;color:var(--mint-deep)}
+.cover-card{
+  position:relative;z-index:3;margin:-46px auto 0;width:calc(100% - 20px);max-width:760px;
+  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.9);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lift);padding:22px 18px 18px;text-align:center;
+}
+.cover h1{font-size:clamp(25px,6.4vw,35px);margin:0 0 3px;color:var(--brown);letter-spacing:.05em;line-height:1.3}
+.cover-sub{margin:0 0 14px;color:var(--ink-soft);font-size:13.5px;line-height:1.7}
+.cover-stats{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.cover-stats span{background:var(--bg-2);border-radius:999px;padding:5px 12px;font-size:11.5px;color:var(--ink-soft);font-weight:700}
+.cover-stats b{font-size:15px;color:var(--ink);margin-right:2px;font-weight:800}
+.start{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;max-width:340px;margin:0 auto;border:none;border-radius:999px;
+  background:linear-gradient(180deg,#82cce6,#55b2d7);color:#fff;
+  font-size:17px;font-weight:800;letter-spacing:.05em;padding:14px 20px;min-height:54px;
+  cursor:pointer;box-shadow:0 10px 22px rgba(86,179,216,.32);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.start:hover{box-shadow:0 12px 26px rgba(86,179,216,.4)}
+.start:active{transform:translateY(1px) scale(.99)}
+.start svg{width:19px;height:19px}
+.cover-hint{margin:12px 0 0;font-size:11px;color:var(--ink-faint);line-height:1.6}
+.cover-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.cover-feat{
+  background:var(--card);border:1px solid var(--line-2);border-radius:16px;
+  padding:10px 5px;text-align:center;font-size:11px;font-weight:700;color:var(--ink-soft);
+  box-shadow:var(--shadow);line-height:1.5;
+}
+.cover-feat svg{width:22px;height:22px;margin:0 auto 4px}
+.cover-feat.f1 svg{color:var(--mint-deep)}
+.cover-feat.f2 svg{color:var(--sky-deep)}
+.cover-feat.f3 svg{color:var(--coral-deep)}
+.colophon{text-align:center;color:var(--ink-faint);font-size:11px;line-height:1.7;padding:22px 10px 0}
+.colophon b{color:var(--ink-soft)}
+
+/* ---------- 見出し・パンくず ---------- */
+.page-title{font-size:24px;margin:0;color:var(--brown);letter-spacing:.03em;line-height:1.35;display:flex;align-items:center;gap:8px}
+.page-title svg{width:26px;height:26px;color:var(--mint-deep);flex:none}
+.toc-sub{margin:3px 0 14px;color:var(--ink-soft);font-size:12.5px;line-height:1.7}
+.crumb{display:flex;align-items:center;flex-wrap:wrap;gap:1px;font-size:12px;color:var(--ink-faint);margin:0 0 12px;line-height:1.4}
+.crumb button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;color:var(--sky-deep);cursor:pointer;min-height:30px}
+.crumb button:hover{background:var(--sky-soft)}
+.crumb .sep{padding:0 5px;opacity:.65}
+.crumb .here{padding:4px 2px;color:var(--ink-soft)}
+
+/* ---------- 目次 ---------- */
+.search-box{position:sticky;top:calc(var(--header-h) + env(safe-area-inset-top));z-index:12;padding:7px 0 10px;background:linear-gradient(var(--bg) 72%,rgba(253,250,243,0))}
+.search-inner{display:flex;align-items:center;gap:9px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:0 15px;height:52px;box-shadow:var(--shadow);transition:border-color .18s ease}
+.search-inner:focus-within{border-color:var(--sky)}
+.search-inner svg{width:20px;height:20px;color:var(--ink-faint);flex:none}
+.search-inner input{flex:1;min-width:0;height:100%;border:none;background:transparent;outline:none;font:inherit;font-size:16px;color:var(--ink)}
+.search-inner input::placeholder{color:var(--ink-faint)}
+.hit-line{font-size:12px;color:var(--ink-soft);margin:0 0 10px}
+.hit-line b{color:var(--sky-deep);font-size:14px}
+.no-hit{text-align:center;color:var(--ink-soft);font-size:13.5px;padding:24px 10px;background:var(--card);border-radius:var(--radius);border:1px dashed var(--line)}
+.jump-wrap{margin:2px 0 16px}
+.jump-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-faint);margin:0 0 7px;display:flex;align-items:center;gap:5px}
+.jump-label svg{width:14px;height:14px;color:var(--mint-deep)}
+.jump-row{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.jump-row::-webkit-scrollbar{display:none}
+@media(min-width:700px){.jump-row{flex-wrap:wrap;overflow:visible}}
+.jump-chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(126,104,74,.05);min-height:36px}
+.jump-chip:hover{background:var(--sky-soft);color:var(--sky-deep);border-color:var(--sky-line)}
+
+/* ---------- お気に入りカード ---------- */
+.fav-card{background:linear-gradient(140deg,#fff5f2,#fffdf8 72%);border:1px solid #fbe3db;border-radius:var(--radius);padding:13px 15px;margin:2px 0 16px;box-shadow:var(--shadow)}
+.fav-card.empty{background:var(--card);border-color:var(--line-2)}
+.fav-head{display:flex;align-items:center;gap:7px}
+.fav-head svg{width:19px;height:19px;color:var(--coral-deep);flex:none}
+.fav-head h2{font-size:14px;margin:0;color:var(--coral-deep);letter-spacing:.04em}
+.fav-count{margin-left:auto;background:#fff;border:1px solid #fbe3db;border-radius:999px;padding:1px 9px;font-size:10.5px;font-weight:800;color:var(--coral-deep)}
+.fav-empty{margin:5px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.65}
+.fav-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.fav-list button{border:1px solid #f7d7cd;background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:#a35a48;cursor:pointer;min-height:32px}
+.fav-list button:hover{background:#fff0ec}
+
+/* ---------- 目次グループ ---------- */
+.toc-group{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow);margin:10px 0;overflow:hidden}
+.toc-head{display:flex;align-items:center;gap:11px;width:100%;background:none;border:none;padding:11px 13px;text-align:left;cursor:pointer;min-height:64px}
+.rosette-tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--tile-bg,#e9f8ee);color:var(--tile-fg,#4f9c6e)}
+.rosette-tile svg{width:29px;height:29px}
+.toc-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.toc-name b{font-size:16px;letter-spacing:.02em;line-height:1.4}
+.toc-name small{font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5;font-style:italic}
+.gcount{flex:none;font-size:10.5px;font-weight:800;color:var(--sky-deep);background:var(--sky-soft);border-radius:999px;padding:2px 9px}
+.chev{width:20px;height:20px;color:var(--ink-faint);transition:transform .22s ease;flex:none}
+.toc-group.open .chev{transform:rotate(180deg)}
+.toc-items{display:none; padding:2px 11px 11px; border-top:1px dashed var(--line)}
+.toc-group.open .toc-items{display:block}
+.toc-intro{display:flex;align-items:center;gap:6px;width:100%;background:var(--mint-soft);border:none;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:12px;font-weight:800;color:var(--mint-deep);cursor:pointer;text-align:left;min-height:38px}
+.toc-intro svg{width:15px;height:15px;flex:none}
+.toc-grid{display:grid;grid-template-columns:1fr;gap:5px}
+@media(min-width:560px){.toc-grid{grid-template-columns:1fr 1fr}}
+.toc-item{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:var(--card-2);border:1px solid var(--line-2);border-radius:11px;padding:8px 11px;font-size:13px;color:var(--ink);cursor:pointer;min-height:40px}
+.toc-item:hover{background:var(--sky-soft);border-color:var(--sky-line)}
+.toc-item .fmark{color:var(--coral-deep);font-size:11px;margin-left:auto;flex:none}
+
+/* ---------- グループ紹介 ---------- */
+.group-hero{background:linear-gradient(150deg,var(--mint-soft),var(--card) 58%);border:1px solid var(--line-2);border-radius:var(--radius);padding:19px 18px;box-shadow:var(--shadow);margin-bottom:12px}
+.group-kicker{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--mint-deep);background:var(--card);border-radius:999px;padding:3px 11px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.group-kicker svg{width:13px;height:13px}
+.group-hero h1{font-size:26px;margin:0 0 1px;color:var(--brown);line-height:1.3}
+.group-hero .latin{font-style:italic;font-size:12.5px;color:var(--ink-faint);margin:0 0 10px}
+.group-hero p.intro{margin:0;font-size:14px;line-height:1.9;color:var(--ink-soft);max-width:820px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.info-cell{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:9px 12px;box-shadow:0 2px 8px rgba(126,104,74,.04)}
+.info-cell span{display:block;font-size:10px;letter-spacing:.09em;color:var(--ink-faint);font-weight:800;line-height:1.6}
+.info-cell b{font-size:13px;font-weight:800;color:var(--ink);line-height:1.6;word-break:break-word}
+.tips{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:15px 17px;box-shadow:var(--shadow);margin:12px 0}
+.tips h2{font-size:14px;margin:0 0 7px;color:var(--mint-deep);display:flex;align-items:center;gap:6px}
+.tips h2 svg{width:17px;height:17px}
+.tips ul{margin:0;padding-left:1.15em}
+.tips li{font-size:13px;margin:3px 0;color:var(--ink-soft);line-height:1.8}
+.sec-title{display:flex;align-items:center;gap:7px;font-size:15.5px;margin:20px 0 10px;color:var(--brown);letter-spacing:.02em}
+.sec-title svg{width:19px;height:19px;color:var(--sky-deep)}
+.item-grid{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:560px){.item-grid{grid-template-columns:1fr 1fr}}
+.item-link{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:10px 13px;text-align:left;font-size:13.5px;color:var(--ink);box-shadow:var(--shadow);cursor:pointer;min-height:46px}
+.item-link:hover{background:var(--sky-soft);border-color:var(--sky-line)}
+.item-link .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);flex:none}
+.item-link .fmark{color:var(--coral-deep);font-size:11px;margin-left:auto}
+.item-link .arrow{color:var(--sky);font-size:16px;margin-left:auto;line-height:1}
+
+/* ---------- 品種ページ ---------- */
+.item-hero{display:grid;gap:14px;margin-bottom:12px}
+@media(min-width:820px){.item-hero{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;align-items:start}}
+.photo-card{position:relative;margin:0;background:var(--card);border-radius:var(--radius-lg);padding:10px;box-shadow:var(--shadow-lift);border:1px solid var(--line-2)}
+.photo-card>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;background:var(--bg-2)}
+.photo-card figcaption{font-size:10px;color:var(--ink-faint);padding:7px 5px 1px;word-break:break-all;line-height:1.5}
+.photo-card figcaption a{color:var(--sky-deep);text-decoration:none}
+.photo-card figcaption a:hover{text-decoration:underline}
+.fav-heart{position:absolute;right:20px;bottom:50px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.96);border:none;box-shadow:0 6px 16px rgba(90,70,50,.22);display:grid;place-items:center;color:#c9bdb1;cursor:pointer;transition:transform .15s ease,color .15s ease;z-index:2}
+.fav-heart svg{width:23px;height:23px}
+.fav-heart:hover{color:#ef8f76}
+.fav-heart.on{color:#ef8f76}
+.fav-heart.on svg{fill:currentColor}
+.fav-heart:active{transform:scale(.88)}
+.no-photo{position:relative;background:linear-gradient(150deg,var(--mint-soft),var(--sky-soft));border-radius:var(--radius-lg);min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--ink-faint);font-size:12.5px;font-weight:700;box-shadow:var(--shadow);border:1px dashed var(--sky-line)}
+.no-photo .fav-heart{right:14px;bottom:14px}
+.no-photo svg{width:62px;height:62px;color:#a9d8c0}
+.item-head{min-width:0}
+.item-head h1{font-size:clamp(26px,6.4vw,34px);margin:0;line-height:1.25;color:var(--brown);letter-spacing:.02em}
+.reading{font-size:12.5px;color:var(--ink-soft);letter-spacing:.13em;margin:4px 0 1px}
+.latin{font-size:13px;font-style:italic;color:var(--sky-deep);margin:0 0 10px;word-break:break-word}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 12px;line-height:1.6}
+.pill-sky{background:var(--sky-soft);color:var(--sky-deep)}
+.pill-mint{background:var(--mint-soft);color:var(--mint-deep)}
+.pill-coral{background:var(--coral-soft);color:var(--coral-deep)}
+.feature{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:15px 17px;box-shadow:var(--shadow);margin:0 0 12px}
+.feature h2{font-size:14px;margin:0 0 6px;color:var(--mint-deep);display:flex;align-items:center;gap:6px}
+.feature h2 svg{width:17px;height:17px}
+.feature p{margin:0;font-size:13.5px;line-height:1.95;color:var(--ink-soft)}
+.mini-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 12px}
+.mini-meta .info-cell{padding:8px 11px}
+.mini-meta .info-cell b{font-size:12.5px}
+
+/* ---------- 季節の育て方 ---------- */
+.care{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:15px 13px 13px;box-shadow:var(--shadow);margin:12px 0;position:relative;overflow:hidden;scroll-margin-top:calc(var(--header-h) + 24px)}
+.care-head{display:flex;align-items:center;gap:8px;margin-bottom:11px;min-height:54px;position:relative;padding-right:66px}
+.care h2{font-size:15.5px;margin:0;color:var(--brown);display:flex;align-items:center;gap:7px;letter-spacing:.02em}
+.care h2 svg{width:21px;height:21px;color:var(--mint-deep);flex:none}
+.care-mascot{position:absolute;right:0;top:-8px;width:60px;height:60px;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 3px 6px rgba(80,150,180,.2))}
+.care-bubble{position:absolute;right:52px;top:0;background:var(--sky-soft);color:var(--sky-deep);font-size:9.5px;font-weight:800;line-height:1.45;padding:4px 8px;border-radius:11px;white-space:nowrap;border:1px solid var(--sky-line)}
+.care-bubble::after{content:"";position:absolute;right:-5px;top:13px;border:5px solid transparent;border-left-color:var(--sky-line)}
+.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:820px}
+@media(min-width:900px){.care-grid{gap:10px}}
+.season{border-radius:16px;padding:10px 10px 11px;background:var(--season-bg);border:1px solid var(--season-line)}
+.s-spring{--season-bg:#fff1f5;--season-line:#fbdce6;--season-ink:#d4788f}
+.s-summer{--season-bg:#fff8e6;--season-line:#fbe9bd;--season-ink:#bd8f24}
+.s-autumn{--season-bg:#fdf2e7;--season-line:#f6ddc4;--season-ink:#bd7c45}
+.s-winter{--season-bg:#eef7fc;--season-line:#d3eaf6;--season-ink:#5a9cc0}
+.season-head{display:flex;align-items:center;gap:4px;margin-bottom:1px}
+.season-head svg{width:18px;height:18px;color:var(--season-ink);flex:none}
+.season-head b{font-size:15px;color:var(--season-ink);letter-spacing:.1em;line-height:1.4}
+.stage{margin-left:auto;font-size:9px;font-weight:800;background:rgba(255,255,255,.78);color:var(--season-ink);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.season p{margin:5px 0 0;font-size:12px;line-height:1.75;color:var(--ink-soft)}
+@media(min-width:900px){.season p{font-size:12.5px}}
+.season p b{display:block;font-size:9.5px;color:var(--season-ink);letter-spacing:.05em;margin-bottom:-1px;font-weight:800}
+.note{display:flex;gap:7px;background:var(--coral-soft);border:1px solid #fbe0d8;border-radius:13px;padding:9px 11px;margin:10px 0 0;font-size:11.5px;line-height:1.7;color:#a8614f}
+.note svg{width:15px;height:15px;flex:none;margin-top:2px}
+.note b{font-weight:800}
+
+/* ---------- ショップ ---------- */
+.shop{margin:18px 0 4px}
+.shop h2{font-size:15.5px;margin:0 0 3px;color:var(--brown);display:flex;align-items:center;gap:7px}
+.shop h2 svg{width:19px;height:19px;color:var(--coral-deep)}
+.shop-sub{font-size:11.5px;color:var(--ink-faint);margin:0 0 9px}
+.shop-links{display:grid;gap:8px}
+@media(min-width:700px){.shop-links{grid-template-columns:1fr 1fr}}
+.shop-links a{display:flex;align-items:center;gap:9px;text-decoration:none;border-radius:15px;padding:11px 13px;font-size:12.5px;font-weight:800;color:#fff;min-height:48px;box-shadow:var(--shadow);transition:transform .15s ease,filter .15s ease;line-height:1.5}
+.shop-links a:hover{filter:brightness(1.05)}
+.shop-links a:active{transform:scale(.99)}
+.shop-links a .ico{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none;font-size:13px}
+.shop-links a .go{margin-left:auto;opacity:.85;font-size:15px;line-height:1}
+.shop-links a.seedstock{background:#4a9e6b}
+.shop-links a.plantbrothers{background:#a8845a}
+.shop-links a.amazon{background:#e0a03f}
+.shop-links a.rakuten{background:#cf5a5a}
+
+/* ---------- 下ナビ ---------- */
+.bottom-nav{
+  position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;
+  max-width:700px;margin:0 auto;
+  background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid var(--line-2);border-radius:26px;
+  box-shadow:0 12px 32px rgba(110,90,60,.16),0 2px 8px rgba(110,90,60,.06);
+  padding:6px 8px;
+}
+.nav-in{display:flex;align-items:center;gap:2px}
+.nav-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border:none;background:none;border-radius:16px;padding:5px 7px;font-size:9.5px;font-weight:800;color:var(--ink-soft);cursor:pointer;min-width:52px;min-height:48px;line-height:1.25;letter-spacing:.02em;transition:background .15s ease,color .15s ease}
+.nav-btn .ic{font-size:16px;line-height:1.05}
+.nav-btn:hover{background:var(--bg-2)}
+.nav-btn:disabled{opacity:.3;cursor:default;background:none}
+.nav-main{background:var(--sky-soft);color:var(--sky-deep);box-shadow:inset 0 0 0 1px var(--sky-line)}
+.nav-main:hover{background:var(--sky-line)}
+.nav-fav.active{color:var(--coral-deep);background:var(--coral-soft);box-shadow:inset 0 0 0 1px #fbe3db}
+.page-ind{flex:1;text-align:center;font-size:10.5px;color:var(--ink-faint);font-weight:800;letter-spacing:.03em;white-space:nowrap;min-width:0;font-variant-numeric:tabular-nums}
+
+/* ---------- ダークモード（端末設定に合わせた夜版） ---------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151f25;--bg-2:#1c2830;--card:#1f2b33;--card-2:#243139;
+    --ink:#eaf3f7;--ink-soft:#b3c6cf;--ink-faint:#8ea4ae;--brown:#f2f7f9;
+    --sky-deep:#8fd4ee;--sky-fill:#4a9dc0;--sky-soft:#20343d;--sky-line:#2f4d5a;
+    --mint-deep:#8ed3a8;--mint-soft:#22362b;--coral-deep:#f2a08c;--coral-soft:#382925;
+    --sun-soft:#37321f;--line:#2b3a43;--line-2:#26333b;
+    --shadow:0 8px 22px rgba(0,0,0,.35);--shadow-lift:0 16px 40px rgba(0,0,0,.45);
+  }
+  body{background-image:radial-gradient(circle at 10% -4%,rgba(126,200,227,.08),transparent 36%),radial-gradient(circle at 94% 8%,rgba(191,230,207,.07),transparent 32%)}
+  .topbar{background:rgba(21,31,37,.9);border-bottom-color:#26333b}
+  .cover-card{background:rgba(31,43,51,.94);border-color:#2a3941}
+  .cover-art::after{background:linear-gradient(180deg,rgba(21,31,37,0) 52%,rgba(21,31,37,.66) 100%)}
+  .cover-badge{background:rgba(31,43,51,.92);color:var(--sky-deep)}
+  .cover-stats span{background:#22303a}
+  .start{background:linear-gradient(180deg,#5fb6d8,#3f93b8);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+  .fav-card{background:linear-gradient(140deg,#2b2422,#1f2b33 72%);border-color:#3c2f2b}
+  .fav-card.empty{background:var(--card);border-color:var(--line-2)}
+  .fav-head h2{color:#f2b7a6}
+  .fav-count{background:#1f2b33;border-color:#3c2f2b}
+  .fav-list button{background:#243139;border-color:#4a3831;color:#f2b7a6}
+  .fav-list button:hover{background:#2c2724}
+  .rosette-tile{opacity:.94}
+  .search-box{background:linear-gradient(var(--bg) 72%,rgba(21,31,37,0))}
+  .toc-item:hover,.item-link:hover,.jump-chip:hover{background:var(--sky-soft)}
+  .s-spring{--season-bg:#34262c;--season-line:#463239;--season-ink:#f0a6ba}
+  .s-summer{--season-bg:#332e1f;--season-line:#443d28;--season-ink:#f2cd72}
+  .s-autumn{--season-bg:#33291f;--season-line:#44372a;--season-ink:#f0b27c}
+  .s-winter{--season-bg:#1f2e38;--season-line:#2c4250;--season-ink:#9fd2ec}
+  .stage{background:rgba(255,255,255,.12)}
+  .note{background:var(--coral-soft);border-color:#4a3330;color:#f2b7a6}
+  .no-photo{background:linear-gradient(150deg,var(--mint-soft),var(--sky-soft));color:var(--ink-faint)}
+  .no-photo svg{color:#4f7a68}
+  .fav-heart{background:rgba(31,43,51,.96);box-shadow:0 6px 16px rgba(0,0,0,.4);color:#7d8f99}
+  .bottom-nav{background:rgba(31,43,51,.96);border-color:#2c3c46;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  .nav-main{background:var(--sky-soft)}
+  .nav-fav.active{background:var(--coral-soft);box-shadow:inset 0 0 0 1px #4a3831}
+  .shop-links a.seedstock{background:#3f8559}
+  .shop-links a.plantbrothers{background:#8d6f4b}
+  .shop-links a.amazon{background:#c08a36}
+  .shop-links a.rakuten{background:#b34f4f}
+  .photo-card>img{background:#18232a}
+}
+
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="mBody" gradientUnits="userSpaceOnUse" cx="44" cy="40" r="66">
+      <stop offset="0" stop-color="#e2f7ff" />
+      <stop offset=".45" stop-color="#aae0f4" />
+      <stop offset=".8" stop-color="#7ec8e3" />
+      <stop offset="1" stop-color="#63b3d2" />
+    </radialGradient>
+    <linearGradient id="mLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b7e8ae" />
+      <stop offset="1" stop-color="#5cb87a" />
+    </linearGradient>
+    <linearGradient id="mLeaf2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8e0a2" />
+      <stop offset="1" stop-color="#4fa96b" />
+    </linearGradient>
+  </defs>
+
+  <symbol id="m-mascot" viewBox="0 0 120 120">
+    <g fill="url(#mBody)">
+      <circle cx="60" cy="66" r="31" />
+      <circle cx="34" cy="62" r="16" />
+      <circle cx="86" cy="62" r="16" />
+      <circle cx="42" cy="45" r="14" />
+      <circle cx="78" cy="45" r="14" />
+      <circle cx="60" cy="39" r="15" />
+      <circle cx="30" cy="82" r="13" />
+      <circle cx="90" cy="82" r="13" />
+      <circle cx="46" cy="92" r="13" />
+      <circle cx="74" cy="92" r="13" />
+    </g>
+    <ellipse cx="46" cy="52" rx="11" ry="7" fill="#ffffff" opacity=".38" transform="rotate(-24 46 52)" />
+    <path d="M60 38 C58 27 51 20 41 18 C44 29 50 35 60 38" fill="url(#mLeaf)" />
+    <path d="M60 38 C62 25 70 18 80 17 C77 29 70 35 60 38" fill="url(#mLeaf2)" />
+    <path d="M60 39 L60 23" stroke="#4f9d63" stroke-width="2.6" stroke-linecap="round" fill="none" />
+    <ellipse cx="49" cy="67" rx="4.2" ry="5" fill="#2b5a6b" />
+    <ellipse cx="72" cy="67" rx="4.2" ry="5" fill="#2b5a6b" />
+    <circle cx="50.6" cy="65.2" r="1.5" fill="#ffffff" />
+    <circle cx="73.6" cy="65.2" r="1.5" fill="#ffffff" />
+    <ellipse cx="38" cy="78" rx="5" ry="3.1" fill="#ffb0c6" opacity=".8" />
+    <ellipse cx="83" cy="78" rx="5" ry="3.1" fill="#ffb0c6" opacity=".8" />
+    <path d="M55 77.5 q5 4.6 10 0" stroke="#2b5a6b" stroke-width="2.3" fill="none" stroke-linecap="round" />
+    <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#f7d36b" transform="translate(101 27) scale(.9)" />
+    <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#a8ddc3" transform="translate(21 38) scale(.62)" />
+  </symbol>
+
+  <symbol id="i-plant" viewBox="0 0 40 40">
+    <g fill="currentColor">
+      <path d="M20 15.4 C14.8 15.4 11.2 11.8 10.8 6 C16.6 6.4 19.8 10 20 15.4 Z" />
+      <path d="M20 15.4 C25.2 15.4 28.8 11.8 29.2 6 C23.4 6.4 20.2 10 20 15.4 Z" opacity=".78" />
+      <path d="M20 13 C17.2 10.2 17 6.2 20 3.2 C23 6.2 22.8 10.2 20 13 Z" opacity=".92" />
+    </g>
+    <path d="M12.4 23.4 H27.6 L25.4 33 H14.6 Z" fill="#dfa284" />
+    <rect x="10.4" y="20.8" width="19.2" height="3.8" rx="1.9" fill="#eab79b" />
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="10.8" cy="10.8" r="7" fill="none" stroke="currentColor" stroke-width="2.3" />
+    <path d="M16 16 L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+  </symbol>
+
+  <symbol id="i-heart" viewBox="0 0 24 24">
+    <path d="M12 20.2 C12 20.2 4.6 15.6 4.6 10.4 A4.3 4.3 0 0 1 12 7.1 A4.3 4.3 0 0 1 19.4 10.4 C19.4 15.6 12 20.2 12 20.2 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <path d="M4 5.5 C6.5 4.4 9.4 4.4 12 6 C14.6 4.4 17.5 4.4 20 5.5 V18.8 C17.5 17.7 14.6 17.7 12 19.3 C9.4 17.7 6.5 17.7 4 18.8 Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+    <path d="M12 6.4 V18.8" fill="none" stroke="currentColor" stroke-width="1.9" />
+  </symbol>
+
+  <symbol id="i-leaf" viewBox="0 0 24 24">
+    <path d="M20 4 C10.5 4 4.6 8.4 4.6 15.1 C4.6 17.4 5.4 19.2 6.6 20.4 C7.8 21.6 9.6 21.4 11.4 20.4 C17.6 16.9 19.8 10.8 20 4 Z" fill="currentColor" opacity=".92" />
+    <path d="M6.2 20 C8.4 13.6 12.6 9.4 18.4 6.2" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".7" />
+  </symbol>
+
+  <symbol id="i-sprout" viewBox="0 0 24 24">
+    <path d="M12 21 V11.5" fill="none" stroke="#5a9d6c" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M12 12.4 C12 7.6 9.2 4.4 4.4 4.2 C4.6 9 7.6 12 12 12.4 Z" fill="#7cc48d" />
+    <path d="M12 10.6 C12.4 6.8 15 4.2 19.4 4 C19 8 16.2 10.4 12 10.6 Z" fill="#a9d98f" />
+  </symbol>
+
+  <symbol id="i-rosette" viewBox="0 0 40 40">
+    <g fill="currentColor">
+      <g opacity=".42">
+        <path d="M20 20 C15.6 15 14.6 7.8 20 2.6 C25.4 7.8 24.4 15 20 20 Z" />
+        <path d="M20 20 C15.6 15 14.6 7.8 20 2.6 C25.4 7.8 24.4 15 20 20 Z" transform="rotate(45 20 20)" />
+        <path d="M20 20 C15.6 15 14.6 7.8 20 2.6 C25.4 7.8 24.4 15 20 20 Z" transform="rotate(90 20 20)" />
+        <path d="M20 20 C15.6 15 14.6 7.8 20 2.6 C25.4 7.8 24.4 15 20 20 Z" transform="rotate(135 20 20)" />
+        <path d="M20 20 C15.6 15 14.6 7.8 20 2.6 C25.4 7.8 24.4 15 20 20 Z" transform="rotate(180 20 20)" />
+        <path d="M20 20 C15.6 15 14.6 7.8 20 2.6 C25.4 7.8 24.4 15 20 20 Z" transform="rotate(225 20 20)" />
+        <path d="M20 20 C15.6 15 14.6 7.8 20 2.6 C25.4 7.8 24.4 15 20 20 Z" transform="rotate(270 20 20)" />
+        <path d="M20 20 C15.6 15 14.6 7.8 20 2.6 C25.4 7.8 24.4 15 20 20 Z" transform="rotate(315 20 20)" />
+      </g>
+      <g opacity=".9" transform="rotate(22.5 20 20)">
+        <path d="M20 20 C16.8 16 16.2 10.8 20 6.8 C23.8 10.8 23.2 16 20 20 Z" />
+        <path d="M20 20 C16.8 16 16.2 10.8 20 6.8 C23.8 10.8 23.2 16 20 20 Z" transform="rotate(45 20 20)" />
+        <path d="M20 20 C16.8 16 16.2 10.8 20 6.8 C23.8 10.8 23.2 16 20 20 Z" transform="rotate(90 20 20)" />
+        <path d="M20 20 C16.8 16 16.2 10.8 20 6.8 C23.8 10.8 23.2 16 20 20 Z" transform="rotate(135 20 20)" />
+        <path d="M20 20 C16.8 16 16.2 10.8 20 6.8 C23.8 10.8 23.2 16 20 20 Z" transform="rotate(180 20 20)" />
+        <path d="M20 20 C16.8 16 16.2 10.8 20 6.8 C23.8 10.8 23.2 16 20 20 Z" transform="rotate(225 20 20)" />
+        <path d="M20 20 C16.8 16 16.2 10.8 20 6.8 C23.8 10.8 23.2 16 20 20 Z" transform="rotate(270 20 20)" />
+        <path d="M20 20 C16.8 16 16.2 10.8 20 6.8 C23.8 10.8 23.2 16 20 20 Z" transform="rotate(315 20 20)" />
+      </g>
+    </g>
+    <circle cx="20" cy="20" r="3.6" fill="#ffffff" opacity=".8" />
+  </symbol>
+
+  <symbol id="i-photo" viewBox="0 0 24 24">
+    <rect x="3.2" y="5" width="17.6" height="14" rx="3.2" fill="none" stroke="currentColor" stroke-width="2" />
+    <circle cx="8.6" cy="9.6" r="1.7" fill="currentColor" />
+    <path d="M4.6 17.4 L9.8 12.2 L13.4 15.8 L16.2 13.2 L20 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="i-cart" viewBox="0 0 24 24">
+    <path d="M3.5 4.5 H6 L8.4 15.2 H18.4 L20.5 7.4 H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="9.4" cy="19" r="1.6" fill="currentColor" />
+    <circle cx="17.4" cy="19" r="1.6" fill="currentColor" />
+  </symbol>
+
+  <symbol id="i-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M12 10.6 V16.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="12" cy="7.6" r="1.35" fill="currentColor" />
+  </symbol>
+
+  <symbol id="i-spring" viewBox="0 0 24 24">
+    <g fill="#f6a2be">
+      <ellipse cx="12" cy="6.6" rx="3.1" ry="4.3" />
+      <ellipse cx="12" cy="6.6" rx="3.1" ry="4.3" transform="rotate(72 12 12)" />
+      <ellipse cx="12" cy="6.6" rx="3.1" ry="4.3" transform="rotate(144 12 12)" />
+      <ellipse cx="12" cy="6.6" rx="3.1" ry="4.3" transform="rotate(216 12 12)" />
+      <ellipse cx="12" cy="6.6" rx="3.1" ry="4.3" transform="rotate(288 12 12)" />
+    </g>
+    <circle cx="12" cy="12" r="2.7" fill="#f9d45f" />
+  </symbol>
+
+  <symbol id="i-summer" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.6" fill="#f6c34f" />
+    <g stroke="#f6c34f" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2.6 V5.2" /><path d="M12 18.8 V21.4" />
+      <path d="M2.6 12 H5.2" /><path d="M18.8 12 H21.4" />
+      <path d="M5.4 5.4 L7.2 7.2" /><path d="M16.8 16.8 L18.6 18.6" />
+      <path d="M18.6 5.4 L16.8 7.2" /><path d="M7.2 16.8 L5.4 18.6" />
+    </g>
+  </symbol>
+
+  <symbol id="i-autumn" viewBox="0 0 24 24">
+    <path d="M5 19.2 C4.4 12 8.6 5.4 19.2 4.4 C19.8 13 14.6 18.6 5 19.2 Z" fill="#eda45c" />
+    <path d="M5.6 19 C8.4 14 12.4 9.8 17.6 6.6" fill="none" stroke="#fff3e2" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M5 19.2 L3 21.4" fill="none" stroke="#c98a4a" stroke-width="2" stroke-linecap="round" />
+  </symbol>
+
+  <symbol id="i-winter" viewBox="0 0 24 24">
+    <g stroke="#8ec9e8" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2.8 V21.2" /><path d="M4 7.4 L20 16.6" /><path d="M20 7.4 L4 16.6" />
+      <path d="M12 6 L9.8 3.8" /><path d="M12 6 L14.2 3.8" />
+      <path d="M12 18 L9.8 20.2" /><path d="M12 18 L14.2 20.2" />
+    </g>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg class="mascot" role="img" aria-label="ピクル風マスコット"><use href="#m-mascot"/></svg>
+      <span class="brand-text">
+        <span class="brand-title">多肉・サボテン図鑑</span>
+        <span class="brand-sub">SUCCULENT &amp; CACTUS</span>
+      </span>
+    </div>
+    <button type="button" class="icon-btn" id="btn-search" aria-label="品種をさがす">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="page" aria-live="polite"></main>
+
+<nav class="bottom-nav" aria-label="ページ移動">
+  <div class="nav-in">
+    <button type="button" class="nav-btn" id="btn-prev"><span class="ic">‹</span>前へ</button>
+    <button type="button" class="nav-btn nav-main" id="btn-toc"><span class="ic">☰</span>目次</button>
+    <span class="page-ind" id="page-ind"></span>
+    <button type="button" class="nav-btn nav-fav" id="btn-fav" aria-pressed="false" aria-label="お気に入りを見る"><span class="ic">♥</span>お気に入り</button>
+    <button type="button" class="nav-btn" id="btn-next">次へ<span class="ic">›</span></button>
+  </div>
+</nav>
+
+<script>
+
+      "use strict";
+      /* ===== 季節ごとの育て方テンプレート（生育型ごと） =====
+         各季節: [水やり, 置き場所] */
+      const CARE = {
+        summer: {
+          label: "夏型（春・秋に生育）",
+          spring: ["生育期。土がしっかり乾いてから、鉢底から流れ出るまでたっぷりと。目安は1〜2週間に1回。", "日当たりと風通しの良い屋外やベランダ。冬の室内から出すときは、急な直射日光で葉焼けしないよう徐々に慣らす。"],
+          summer: ["高温多湿で根腐れしやすい時期。土が乾いてからさらに数日置き、涼しい夕方に控えめに与える。目安は月に2回程度。", "明るい日陰か遮光の下で、とにかく風通しを確保する。雨ざらしは避ける。"],
+          autumn: ["生育期。土が乾いてからたっぷりと。冷え込みが増してきたら間隔をあけていく。", "日当たりの良い屋外。よく日に当てると株が締まり、紅葉も進む。"],
+          winter: ["休眠気味。月に1回程度、暖かい日の昼に軽く与えるだけで十分。", "霜の当たらない明るい窓辺。最低5℃以上を保つ。"]
+        },
+        springAutumn: {
+          label: "春秋型（夏・冬は休みがち）",
+          spring: ["生育期。土が乾いたら、鉢底から流れ出るまでたっぷりと与える。", "明るい半日陰。直射日光は避け、レースのカーテン越し程度の光が適する。"],
+          summer: ["休眠期。水やりは月に1〜2回、夕方に軽く与えるだけにする。", "風通しの良い明るい日陰。蒸れに弱いので、空気の動く場所に置く。"],
+          autumn: ["生育期。土が乾いたらたっぷりと与える。", "明るい半日陰。秋の柔らかい日差しはよく当てる。"],
+          winter: ["緩やかに生育する。月に2回程度、土が乾いてから暖かい日の昼に与える。", "明るい窓辺。最低5℃以上を保ち、窓際の冷気には直接当てない。"]
+        },
+        winterGrow: {
+          label: "冬型（秋〜春に生育、夏は休眠）",
+          spring: ["生育期の終盤。土が乾いたらたっぷりと。気温が上がってきたら徐々に水を減らす。", "日当たりと風通しの良い屋外。"],
+          summer: ["休眠期。月に1回程度の軽い水やりか、ほぼ断水で過ごす。", "明るい日陰で風通しよく。雨と蒸れは厳禁。"],
+          autumn: ["生育期の始まり。目覚めに合わせて、土が乾いたらたっぷりと与え始める。", "日当たりの良い屋外。夏越しした株は半日陰から徐々に日に慣らす。"],
+          winter: ["生育期。土が乾いてから与える。目安は1〜2週間に1回。", "日当たりの良い窓辺や屋外。寒さには弱いので最低5℃以上を保ち、霜は絶対に避ける。"]
+        },
+        warm: {
+          label: "夏型（寒さに弱い）",
+          spring: ["生育期。土が乾いてからたっぷりと。目安は1〜2週間に1回。", "日当たりと風通しの良い屋外やベランダ。室内から出すときは徐々に日に慣らす。"],
+          summer: ["生育旺盛な時期。土が乾いたらたっぷりと与える。真夏の蒸れには注意。", "日当たりの良い屋外。強すぎる直射で葉焼けする品種は軽く遮光する。"],
+          autumn: ["生育が緩やかになる。水やりの間隔を徐々にあけていく。", "日当たりの良い屋外。最低気温が15℃を下回る前に室内へ取り込む準備をする。"],
+          winter: ["休眠気味で寒さに弱い。月に1回程度、暖かい日の昼に軽く与える。", "室内の明るい窓辺。最低10℃以上を保ち、霜や冷気は厳禁。"]
+        },
+        hardy: {
+          label: "夏型（丈夫で寒さにも強い）",
+          spring: ["生育期。土が乾いてからたっぷりと。目安は1〜2週間に1回。", "日当たりの良い屋外。よく日に当てるほど色づきが良くなる。"],
+          summer: ["生育期。土が乾いたら夕方にたっぷりと。長雨の時期は根腐れに注意。", "日当たりと風通しの良い屋外。雨が続くときは軒下へ。"],
+          autumn: ["生育期。土が乾いてからたっぷりと。冷え込むにつれて間隔をあける。", "日当たりの良い屋外。寒さに当たると紅葉が深まる品種も多い。"],
+          winter: ["休眠期。水やりは月に1回程度でよい。", "戸外の日当たりで越冬できる品種が多いが、鉢植えは強い凍結に注意し、寒波のときは軒下や室内へ。"]
+        },
+        cactus: {
+          label: "夏型（春〜秋に生育、冬は休眠）",
+          spring: ["生育と開花の季節。土が完全に乾いてからたっぷりと与える。", "日当たりの良い屋外。冬の室内から出すときは徐々に日に慣らす。"],
+          summer: ["生育期だが、猛暑では動きが鈍ることもある。土が乾いてから、涼しい夕方にたっぷりと。", "日当たりの良い屋外。長雨に当てないよう軒下が安心。"],
+          autumn: ["生育が緩やかになる。水やりの間隔を徐々にあけていく。", "日当たりの良い屋外。よく日に当てて株を充実させると冬越ししやすい。"],
+          winter: ["休眠期。ほぼ断水し、月に1回軽く湿らせる程度か、完全に断って過ごす。", "明るい窓辺。断水すれば耐寒性が上がるが、最低5℃以上が目安。"]
+        }
+      };
+      const SEASONS = [
+        ["spring", "春"], ["summer", "夏"], ["autumn", "秋"], ["winter", "冬"]
+      ];
+
+      /* ===== 図鑑データ =====
+         n:和名 r:読み s:学名 a:別名 f:特徴 note:補足（任意） */
+      const GROUPS = [
+        {
+          id: "echeveria", name: "エケベリア", latin: "Echeveria", fam: "ベンケイソウ科エケベリア属",
+          origin: "メキシコを中心とする中南米の高地", care: "summer",
+          intro: "バラの花のように葉が重なるロゼット姿が魅力の、多肉植物の顔ともいえるグループです。メキシコの高地原産の原種をもとに無数の交配種が生まれ、白粉を帯びた葉、赤く染まる爪、秋冬の紅葉など、品種ごとの個性が豊かです。春秋に生育し、夏の蒸れと冬の霜を避けるのが上手に育てるコツです。",
+          tips: ["日当たりと風通しが最優先。徒長すると姿が崩れる", "水やりは土が乾いてから。夏と冬は控えめに", "葉挿しや子株で増やしやすい品種が多い"],
+          items: [
+            { n: "七福神", r: "しちふくじん", s: "Echeveria imbricata", a: "インブリカータ", f: "青緑の葉が整ったロゼットを作る古典的な品種。子株をたくさん吹いて群生し、縁起の良い名前でも人気があります。" },
+            { n: "ラウイ", r: "らうい", s: "Echeveria laui", a: "", f: "白粉をまとい、淡いピンクがかった大ぶりのロゼットになる高級感のある原種。粉が落ちやすいので、葉にはなるべく触れずに扱います。" },
+            { n: "チワワエンシス", r: "ちわわえんしす", s: "Echeveria chihuahuaensis", a: "", f: "爪の赤みと白粉のコントラストが美しい小型の原種。桃太郎など多くの人気交配種の親にもなっています。" },
+            { n: "リラシナ", r: "りらすな", s: "Echeveria lilacina", a: "銀明色（ぎんめいしょく）", f: "ライラック色を帯びた幅広の葉が優雅に開く原種。成長はゆっくりで、端正な姿を長く保ちます。" },
+            { n: "紅司", r: "べにづかさ", s: "Echeveria agavoides", a: "アガボイデス", f: "アガベのような鋭い葉と赤い爪が特徴の原種。日によく当てると葉先が鮮やかに染まります。" },
+            { n: "女雛", r: "めびな", s: "Echeveria derenbergii", a: "", f: "小ぶりのロゼットが群生する愛らしい原種。春に釣鐘状の黄橙色の花を咲かせます。" },
+            { n: "桃太郎", r: "ももたろう", s: "Echeveria 'Momotaro'", a: "", f: "チワワエンシス系の交配種で、ぷっくりした葉と赤い爪が人気。丈夫で育てやすく、入門にも向きます。" },
+            { n: "黒王子", r: "くろおうじ", s: "Echeveria 'Black Prince'", a: "ブラックプリンス", f: "チョコレート色に染まる葉が個性的な交配種。中心の緑との対比が美しく、秋には赤い花を咲かせます。" },
+            { n: "カンテ", r: "かんて", s: "Echeveria cante", a: "", f: "「エケベリアの女王」とも呼ばれる大型の原種。白粉を帯びた淡いラベンダー色の葉が大きく広がります。" },
+            { n: "トップシータービー", r: "とっぷしーたーびー", s: "Echeveria runyonii 'Topsy Turvy'", a: "", f: "葉が反り返るようにカールするユニークな交配種。子株が出やすく、群生に向きます。" },
+            { n: "ピーコッキー", r: "ぴーこっきー", s: "Echeveria peacockii", a: "デスメチアーナ", f: "粉白い青緑の葉に赤い縁取りが入る原種。夏の暑さにやや弱く、風通しの確保が大切です。" },
+            { n: "月影", r: "つきかげ", s: "Echeveria elegans", a: "エレガンス", f: "白粉を帯びた淡い水色の葉が整う定番の原種。群生しやすく、寄せ植えの主役になります。" },
+            { n: "シャビアナ", r: "しゃびあな", s: "Echeveria shaviana", a: "", f: "葉の縁がフリルのように波打つ優雅な原種。縁がピンクに染まる姿が美しく、多くのフリル系交配種の親になっています。" },
+            { n: "コロラータ", r: "ころらーた", s: "Echeveria colorata", a: "", f: "白粉を帯びた肉厚の葉が大きく広がる原種。秋冬に葉先と爪が赤く染まります。" },
+            { n: "プルビナータ", r: "ぷるびなーた", s: "Echeveria pulvinata", a: "ビロードエケベリア", f: "葉全体が細かい毛に覆われ、ビロードのような質感の原種。冬に葉先が赤く染まり、オレンジ色の花を咲かせます。" },
+            { n: "セクンダ", r: "せくんだ", s: "Echeveria secunda", a: "", f: "青緑の葉が整ったロゼットを作る、古くから栽培される原種。子株をよく出して群生します。" },
+            { n: "プロリフェラ", r: "ぷろりふぇら", s: "Echeveria prolifica", a: "", f: "名前の通り子株をたくさん吹いて増える原種。小型のロゼットが群生する姿が可愛らしい品種です。" },
+            { n: "アフターグロー", r: "あふたーぐろー", s: "Echeveria 'Afterglow'", a: "", f: "シャビアナ系の大輪交配種。青みがかった葉にピンクの縁取りが入り、夕焼けのような色合いが名前の由来です。" },
+            { n: "パリダ", r: "ぱりだ", s: "Echeveria pallida", a: "", f: "淡い黄緑色の大きな葉が広がる大型の原種。丈夫で成長が早く、茎立ちして育ちます。" },
+            { n: "ルンヨニー", r: "るんよにー", s: "Echeveria runyonii", a: "", f: "へら状の葉が上向きにカーブする原種。トップシータービーはこの種の園芸品種です。" }
+          ]
+        },
+        {
+          id: "haworthia", name: "ハオルチア", latin: "Haworthia", fam: "ワスレグサ科（旧ユリ科）ハオルチア属",
+          origin: "南アフリカ（ケープ地方）", care: "springAutumn",
+          intro: "葉の先端にある透明な「窓」から光を取り込んで育つ、南アフリカ原産のグループです。窓模様が美しい軟葉系と、白い縞模様の硬葉系があり、直射日光を嫌うので室内の明るい窓辺でも育てられます。春秋に生育し、夏と冬は休みがちになるのが特徴です。",
+          tips: ["直射日光は苦手。明るい半日陰が定位置", "夏は休眠期。水やりを控えて蒸れを防ぐ", "根腐れしやすいので、水はけの良い用土に"],
+          items: [
+            { n: "オブツーサ", r: "おぶつーさ", s: "Haworthia obtusa", a: "雫石（しずくいし）", f: "葉先の透明な窓から光を取り込む軟葉系の代表格。ぷっくりした葉がドーム状に集まります。" },
+            { n: "十二の巻", r: "じゅうにのまき", s: "Haworthiopsis fasciata", a: "", f: "白い横縞模様が入る硬葉系の定番。丈夫で室内でも育てやすく、ゆっくりと群生します。" },
+            { n: "万象", r: "まんぞう", s: "Haworthia maughanii", a: "", f: "切り取ったような平らな葉面に、網目模様の窓を持つ高級品種。成長はとても遅いです。" },
+            { n: "玉扇", r: "ぎょくせん", s: "Haworthia truncata", a: "", f: "扇を広げたように葉が二列に並ぶ独特の姿。葉の断面に見える窓模様が魅力です。" },
+            { n: "寿", r: "ことぶき", s: "Haworthia retusa", a: "レツーサ", f: "三角形の葉先に透明な窓があり、星形のロゼットになる軟葉系。群生しやすい品種です。" },
+            { n: "宝草", r: "たからぐさ", s: "Haworthia cuspidata", a: "", f: "明るい緑の葉に細かな窓が入る丈夫な品種。子株をよく出し、寄せ植えにも向きます。" },
+            { n: "青雲の舞", r: "せいうんのまい", s: "Haworthia viscosa", a: "", f: "三角形の葉が三方向に重なって伸びる硬葉系。日に当てると茶色く染まります。" },
+            { n: "ピグマエア", r: "ぴぐまえあ", s: "Haworthia pygmaea", a: "", f: "ざらついた葉肌と小さな窓が特徴の小型種。ゆっくり育ち、コレクション向きです。" },
+            { n: "クーペリー", r: "くーぺりー", s: "Haworthia cooperi", a: "", f: "水滴のような透明感のある葉が密に集まる軟葉系。光にかざすと窓が透けて見えます。" },
+            { n: "十二の誉", r: "じゅうにのほまれ", s: "Haworthiopsis attenuata", a: "アテヌアータ", f: "十二の巻に似ますが、白い点模様が葉の裏にも入る硬葉系。とても丈夫で増えやすい品種です。" },
+            { n: "コンプトニアーナ", r: "こんぷとにあーな", s: "Haworthia comptoniana", a: "", f: "大きな三角形の窓に網目模様が入る名品。成長は遅く、コレクターに人気が高い品種です。" },
+            { n: "阿房宮", r: "あぼうきゅう", s: "Haworthia mirabilis", a: "ミラビリス", f: "葉先が内側に反り、窓に毛のような突起がある個性派。群生して育ちます。" },
+            { n: "竜の爪", r: "りゅうのつめ", s: "Haworthiopsis tessellata", a: "", f: "葉の表面に網目模様が入る硬葉系。日に当てると赤茶色に染まります。" },
+            { n: "瑠璃殿", r: "るりでん", s: "Haworthiopsis limifolia", a: "", f: "葉の両面に横縞の隆起が入る硬葉系の名品。締まったロゼットがゆっくりと育ちます。" },
+            { n: "鷹の爪", r: "たかのつめ", s: "Haworthiopsis coarctata", a: "", f: "白い点模様のある葉が茎に沿って立ち上がる硬葉系。群生して塔のように育ちます。" },
+            { n: "バディア", r: "ばでぃあ", s: "Haworthia badia", a: "", f: "葉先の窓に白い点が散る軟葉系。光にかざすと窓が透けて見えます。" },
+            { n: "スプレンデンス", r: "すぷれんでんす", s: "Haworthia splendens", a: "", f: "窓に細かな模様が入る軟葉系の人気種。個体差が大きく、コレクション性が高い品種です。" },
+            { n: "ムチカ", r: "むちか", s: "Haworthia mutica", a: "", f: "丸みのある葉先に、曇りガラスのような窓を持つ軟葉系。寿の近縁種です。" }
+          ]
+        },
+        {
+          id: "agave", name: "アガベ", latin: "Agave", fam: "キジカクシ科リュウゼツラン属",
+          origin: "メキシコを中心とする南北アメリカの乾燥地", care: "summer",
+          intro: "鋭い棘と幾何学的なロゼットが迫力ある、メキシコ原産のグループです。小型の鉢植え向きから、地植えで数メートルになる大型種まで幅広く、よく日に当てると締まった美しい姿になります。多くの種は一生に一度だけ大きな花を咲かせて枯れる一稔性ですが、子株で更新していくことができます。",
+          tips: ["とにかく日当たりの良い場所で。日不足だと間延びする", "棘が鋭いので、植え替えは革手袋で", "耐寒性は品種差が大きい。寒さに弱い種は冬に室内へ"],
+          items: [
+            { n: "笹の雪", r: "ささのゆき", s: "Agave victoriae-reginae", a: "", f: "白い稜線が入る三角形の葉が密に重なる名品。成長は遅く、端正な姿を長く楽しめます。寒さにはやや弱い品種です。" },
+            { n: "雷神", r: "らいじん", s: "Agave potatorum", a: "", f: "青白い幅広の葉と赤茶色の鋭い棘が迫力ある中型種。よく日に当てると締まって美しくなります。" },
+            { n: "チタノタ", r: "ちたのた", s: "Agave titanota", a: "", f: "白く太い鋸歯が連なる葉が人気の品種。個体差が大きく、コレクション性が高いです。" },
+            { n: "青の竜舌蘭", r: "あおのりゅうぜつらん", s: "Agave americana", a: "アメリカーナ", f: "大型になる代表種。青灰色の葉が放射状に広がり、地植えでは数メートルになることもあります。" },
+            { n: "五色万代", r: "ごしきまんだい", s: "Agave lophantha 'Quadricolor'", a: "", f: "緑・黄・白・赤の色が入る斑入り品種。小型で鉢植え向き、子株でよく増えます。" },
+            { n: "乱れ雪", r: "みだれゆき", s: "Agave filifera", a: "", f: "葉の縁から白い糸がほつれるように出る品種。コンパクトで端正な姿になります。" },
+            { n: "ホリダ", r: "ほりだ", s: "Agave horrida", a: "", f: "太く鋭い棘が連なる荒々しい姿が魅力。強健で、よく日に当てると棘が際立ちます。" },
+            { n: "吉祥天", r: "きっしょうてん", s: "Agave parryi var. truncata", a: "", f: "青白い葉が整って重なる美しい品種。耐寒性があり、地植えにも向きます。" },
+            { n: "王妃雷神", r: "おうひらいじん", s: "Agave potatorum 'Ouhi Raijin'", a: "", f: "雷神の矮性タイプとされる園芸品種で、コンパクトにまとまります。白っぽい葉と赤い棘のコントラストが美しい品種です。" },
+            { n: "ブルーグロー", r: "ぶるーぐろー", s: "Agave 'Blue Glow'", a: "", f: "青い葉に赤い縁取りが入る交配種。棘が少なく扱いやすく、鉢植えで人気があります。" },
+            { n: "ベネズエラ", r: "べねずえら", s: "Agave desmettiana", a: "デスメチアーナ", f: "滑らかな青緑の葉が優雅に反る品種。棘が少なく育てやすいですが、寒さには弱いです。" },
+            { n: "姫乱れ雪", r: "ひめみだれゆき", s: "Agave schidigera", a: "", f: "乱れ雪を小型にしたような姿で、白いフィラメント（糸）が際立ちます。締めて育てると美しくなります。" },
+            { n: "アッテヌアータ", r: "あってぬあーた", s: "Agave attenuata", a: "初緑（はつみどり）", f: "棘のない滑らかな葉が特徴で、茎が伸びると狐の尾のような花穂を垂らします。扱いやすい一方、寒さには弱い品種です。", note: "棘がなく扱いやすい品種ですが、寒さに弱いので冬は室内で最低5℃以上を保ちます。" },
+            { n: "ユタエンシス", r: "ゆたえんしす", s: "Agave utahensis", a: "", f: "青灰色の葉と長い終刺が特徴の小型種。アメリカ・ユタ州周辺の原産で、耐寒性があります。" },
+            { n: "マクロアカンサ", r: "まくろあかんさ", s: "Agave macroacantha", a: "", f: "細身の青灰色の葉に黒い棘が映える小型種。締めて育てると美しくなります。" },
+            { n: "ストリクタ", r: "すとりくた", s: "Agave stricta", a: "吹上（ふきあげ）", f: "細く硬い葉が放射状に広がり、ハリネズミのような姿になる種。子株でよく増えます。" },
+            { n: "ゲミニフローラ", r: "げみにふろーら", s: "Agave geminiflora", a: "", f: "糸のように細い葉が噴水状に広がる優雅な種。葉数が多く、独特の質感があります。" },
+            { n: "サルミアナ", r: "さるみあな", s: "Agave salmiana", a: "", f: "大型になる強健種で、原産地では酒（プルケ）の原料にもなります。地植えでは数メートルに育ちます。" }
+          ]
+        },
+        {
+          id: "crassula", name: "クラッスラ", latin: "Crassula", fam: "ベンケイソウ科クラッスラ属",
+          origin: "南アフリカを中心に世界各地", care: "summer",
+          intro: "金のなる木をはじめ、姿かたちの変化に富んだ南アフリカ原産のグループです。木のように育つもの、葉が連なって伸びるもの、真っ赤に染まるものなど多彩で、丈夫で育てやすい品種が多くそろいます。秋冬の冷え込みと日差しで紅葉する品種が多いのも楽しみです。",
+          tips: ["日当たりで紅葉が決まる。夏は強すぎる直射を避ける", "金のなる木など大型種は寒さに弱いので冬は室内へ", "挿し木で簡単に増やせる品種が多い"],
+          items: [
+            { n: "金のなる木", r: "かねのなるき", s: "Crassula ovata", a: "花月（かげつ）", f: "丸く肉厚な葉と太い幹が木のように育つ定番種。丈夫で長寿、大きくなると冬に星形の小花を咲かせることもあります。", note: "寒さに弱いので、冬は室内の明るい窓辺で最低5℃以上を保ちます。" },
+            { n: "宇宙の木", r: "うちゅうのき", s: "Crassula ovata 'Gollum'", a: "ゴーラム", f: "耳のような筒状の葉がユニークな、金のなる木の園芸品種。日に当てると葉先が赤く染まります。" },
+            { n: "火祭り", r: "ひまつり", s: "Crassula capitella", a: "", f: "冷涼な季節に葉全体が真っ赤に染まる品種。日当たりが悪いと色がさめてしまいます。" },
+            { n: "星の王子", r: "ほしのおうじ", s: "Crassula perforata", a: "", f: "四角い葉が茎に連なって伸びる姿が特徴。秋冬に葉の縁がピンクに染まります。" },
+            { n: "天狗の舞", r: "てんぐのまい", s: "Crassula perfoliata var. falcata", a: "", f: "鎌のような灰緑色の葉が重なる品種。夏に真っ赤な小花を房状に咲かせます。" },
+            { n: "神童", r: "しんどう", s: "Crassula mesembryanthemoides", a: "", f: "細い葉に白毛が生え、霜が降りたように見える品種。枝分かれしてこんもりと育ちます。" },
+            { n: "若緑", r: "わかみどり", s: "Crassula muscosa", a: "青鎖竜（あおさりゅう）", f: "細かな鱗状の葉が鎖のように連なる品種。明るい緑で寄せ植えのアクセントになります。" },
+            { n: "紅稚児", r: "べにちご", s: "Crassula radicans", a: "", f: "小さな丸葉が秋冬に赤く染まる品種。茎が伸びて垂れるので、ハンギングにも向きます。" },
+            { n: "南十字星", r: "みなみじゅうじせい", s: "Crassula rupestris", a: "", f: "対生の葉が十字に重なって伸びる品種。葉の縁の赤みが可愛らしいです。" },
+            { n: "テトラゴナ", r: "てとらごな", s: "Crassula tetragona", a: "桃源郷（とうげんきょう）", f: "松葉のように細い葉と直立する茎が特徴。成長が早く、盆栽風に仕立てることもできます。" },
+            { n: "ブッダズテンプル", r: "ぶっだずてんぷる", s: "Crassula 'Buddha's Temple'", a: "", f: "四角い葉が塔のように積み重なる交配種。寺院の屋根を思わせる幾何学的な姿が人気です。" },
+            { n: "スプリングタイム", r: "すぷりんぐたいむ", s: "Crassula 'Springtime'", a: "", f: "春にピンクの小花を房状にたくさん咲かせる交配種。花を楽しむクラッスラとして人気があります。" },
+            { n: "マルチカバ", r: "まるちかば", s: "Crassula multicava", a: "", f: "光沢のある丸葉が茂る丈夫な種。冬から春にピンクの小花を咲かせます。" },
+            { n: "ピラミダリス", r: "ぴらみだりす", s: "Crassula pyramidalis", a: "", f: "葉が密に重なって四角い柱になる小型種。パゴダ（仏塔）のような姿が特徴です。" },
+            { n: "デセプター", r: "でせぷたー", s: "Crassula deceptor", a: "", f: "角ばった灰白色の葉が石のように見える小型種。乾燥地の砂礫に紛れる姿が魅力です。" },
+            { n: "ペルシダ", r: "ぺるしだ", s: "Crassula pellucida", a: "", f: "ハート形の小さな葉が連なるつる性種。葉の縁が赤く染まり、ハンギングにも向きます。" }
+          ]
+        },
+        {
+          id: "sedum", name: "セダム", latin: "Sedum", fam: "ベンケイソウ科セダム属（マンネングサ属）",
+          origin: "北半球の温帯を中心に広く分布", care: "hardy",
+          intro: "虹の玉や万年草で知られる、丈夫で増やしやすいグループです。ぷっくりした葉が色づくもの、地面を這って広がるものなど姿はさまざまで、寄せ植えの脇役から主役までこなします。寒さに強い品種が多く、戸外で一年中育てられるのも魅力です。",
+          tips: ["日当たりが悪いと徒長して色もさめる", "葉挿し・挿し木でどんどん増える", "多湿に弱いので、用土は水はけよく"],
+          items: [
+            { n: "虹の玉", r: "にじのたま", s: "Sedum rubrotinctum", a: "", f: "ぷっくりした葉が赤く染まる定番種。日当たりの良し悪しで色づきが決まる、丈夫な品種です。" },
+            { n: "オーロラ", r: "おーろら", s: "Sedum rubrotinctum 'Aurora'", a: "虹の玉錦", f: "虹の玉の斑入りで、ピンクと白のグラデーションが美しい品種。成長はゆっくりです。" },
+            { n: "乙女心", r: "おとめごころ", s: "Sedum pachyphyllum", a: "", f: "粉を帯びた棒状の葉の先がほんのり赤く染まります。群生させると見応えがあります。" },
+            { n: "銘月", r: "めいげつ", s: "Sedum adolphii", a: "", f: "黄色みを帯びた葉が月明かりのように輝く品種。よく日に当てるとオレンジ色に染まります。" },
+            { n: "森村万年草", r: "もりむらまんねんぐさ", s: "Sedum mexicanum", a: "", f: "細葉が密生してマット状に広がる品種。春に黄色い花を咲かせ、グランドカバーにもなります。" },
+            { n: "ダシフィルム", r: "だしふぃるむ", s: "Sedum dasyphyllum", a: "", f: "小さな粒状の葉が密に付く小型種。白粉を帯びた青緑色で、寄せ植えに重宝します。" },
+            { n: "ミセバヤ", r: "みせばや", s: "Hylotelephium sieboldii", a: "白雪のミセバヤ", f: "丸葉が三枚輪生し、秋にピンクの花を咲かせる日本の山野草。冬は地上部が枯れて休眠します。", note: "冬は地上部が枯れますが根は生きています。春の芽吹きまで水やりは控えめに。" },
+            { n: "万年草", r: "まんねんぐさ", s: "Sedum lineare", a: "", f: "細長い葉が地面を這うように広がる丈夫な品種。乾燥に強く、手間がかかりません。" },
+            { n: "つる万年草", r: "つるまんねんぐさ", s: "Sedum sarmentosum", a: "", f: "茎が長く伸びて垂れる品種。初夏に黄色い星形の花を咲かせます。" },
+            { n: "ヒメレンゲ", r: "ひめれんげ", s: "Sedum subtile", a: "", f: "小さなへら状の葉がロゼットになる日本原産の小型種。春に黄色い花を咲かせます。" },
+            { n: "レフレクサム", r: "れふれくさむ", s: "Sedum rupestre", a: "", f: "青緑の細葉が松葉のように付く欧州原産種。寒さに強く、地植えにも向きます。" },
+            { n: "ドラゴンズブラッド", r: "どらごんずぶらっど", s: "Phedimus spurius 'Dragon's Blood'", a: "", f: "秋冬に葉が赤銅色に染まる園芸品種。丈夫でグランドカバーにも使われます。" },
+            { n: "玉つづり", r: "たまつづり", s: "Sedum morganianum", a: "", f: "青緑の涙形の葉が長い茎に連なるつる性種。ハンギングで垂らして育てるのが定番です。", note: "葉が取れやすいので、植え替えや移動の際は優しく扱います。" },
+            { n: "新玉つづり", r: "しんたまつづり", s: "Sedum burrito", a: "ブリトー", f: "玉つづりに似ますが、葉が小さく丸く、密に付きます。垂らして育てると見応えがあります。" },
+            { n: "黄麗", r: "おうれい", s: "Sedum nussbaumerianum", a: "ヌスバウメリアヌム", f: "黄色みを帯びた肉厚の葉が特徴。よく日に当てるとオレンジ色に染まります。" },
+            { n: "緑亀の卵", r: "りょくきのたまご", s: "Sedum hernandezii", a: "", f: "亀の甲羅のような割れ目が入る、ぷっくりした葉が特徴の小型種。成長はゆっくりです。" },
+            { n: "アクレ", r: "あくれ", s: "Sedum acre", a: "", f: "小さな葉が密生してマット状に広がる欧州原産種。初夏に黄色い花を一面に咲かせます。" },
+            { n: "クラバツム", r: "くらばつむ", s: "Sedum clavatum", a: "", f: "白粉を帯びた肉厚の葉がロゼットになる種。秋冬に葉先がほんのりピンクに染まります。" }
+          ]
+        },
+        {
+          id: "kalanchoe", name: "カランコエ", latin: "Kalanchoe", fam: "ベンケイソウ科カランコエ属",
+          origin: "マダガスカル、アフリカ、アジアの乾燥地", care: "warm",
+          intro: "月兎耳のふわふわしたうぶ毛の葉や、葉の縁に子株を付ける不死鳥など、個性豊かなグループです。花を楽しむカランコエ（ベニベンケイ）もこの仲間。マダガスカル原産のものが多く、寒さに弱いので冬は室内管理が基本です。",
+          tips: ["寒さに弱い。冬は室内で最低10℃以上を保つ", "うぶ毛のある品種は葉に水をかけない", "子株で増える品種は、増えすぎに注意"],
+          items: [
+            { n: "月兎耳", r: "つきとじ", s: "Kalanchoe tomentosa", a: "", f: "白いうぶ毛に覆われた葉が兎の耳のような定番種。葉の縁の茶色い斑点が特徴です。" },
+            { n: "チョコレートソルジャー", r: "ちょこれーとそるじゃー", s: "Kalanchoe tomentosa 'Chocolate Soldier'", a: "", f: "葉全体がチョコレート色に染まる、月兎耳の園芸品種。うぶ毛の質感も楽しめます。" },
+            { n: "福兎耳", r: "ふくとじ", s: "Kalanchoe eriophylla", a: "", f: "白い綿毛に包まれた葉が特徴の兎耳系。水切れに弱く、やや気難しい品種です。" },
+            { n: "唐印", r: "とういん", s: "Kalanchoe thyrsiflora", a: "", f: "大きな丸葉が重なり、冬に赤く染まります。白粉を帯びた姿が立派な品種です。" },
+            { n: "仙女の舞", r: "せんにょのまい", s: "Kalanchoe synsepala", a: "", f: "葉の縁が波打ち、ランナーを伸ばして子株を広げる品種。ピンクの縁取りが入ることもあります。" },
+            { n: "不死鳥", r: "ふしちょう", s: "Kalanchoe daigremontiana", a: "", f: "葉の縁に子株をびっしり付け、落ちては増える繁殖力の強い品種。冬にピンクの花も咲かせます。" },
+            { n: "胡蝶の舞", r: "こちょうのまい", s: "Kalanchoe laxiflora", a: "", f: "紫がかった葉の縁に子株を付ける品種。不死鳥より小型で扱いやすいです。" },
+            { n: "ミロッティー", r: "みろってぃー", s: "Kalanchoe millotii", a: "", f: "ビロードのような白毛と波状の葉が美しい小型種。寄せ植えにも向きます。" },
+            { n: "カランコエ", r: "からんこえ", s: "Kalanchoe blossfeldiana", a: "ベニベンケイ", f: "赤・ピンク・黄などの花を長く咲かせる、花ものカランコエの代表。花後は切り戻して管理します。", note: "花芽は短日で付きます。秋に夜の光が当たらない場所に置くと花付きが良くなります。" },
+            { n: "エンゼルランプ", r: "えんぜるらんぷ", s: "Kalanchoe manginii", a: "", f: "釣鐘状の赤い花を下向きに咲かせる品種。茎が垂れるので吊り鉢に向きます。" },
+            { n: "セイロンベンケイ", r: "せいろんべんけい", s: "Kalanchoe pinnata", a: "", f: "葉の縁の切れ込みから子株が育つ不思議な生態で知られる種。大きく育ち、冬に釣鐘状の花を咲かせます。" },
+            { n: "子宝草", r: "こだからそう", s: "Kalanchoe gastonis-bonnieri", a: "", f: "大きな葉の縁に子株を付ける種。子株が落ちては増える、繁殖力の強い品種です。" },
+            { n: "雀の舞扇", r: "すずめのまいおうぎ", s: "Kalanchoe rhombopilosa", a: "", f: "扇形の小さな葉に茶色の斑点が入る小型種。ゆらゆらと茎が伸びる姿が個性的です。" },
+            { n: "ベハレンシス", r: "べはれんしす", s: "Kalanchoe beharensis", a: "", f: "ビロードのような大きな葉を持つ大型種。マダガスカル原産で、成長すると木のように育ちます。" },
+            { n: "プミラ", r: "ぷみら", s: "Kalanchoe pumila", a: "", f: "白粉を帯びた銀灰色の葉が美しい小型種。春にピンクの花を咲かせます。" },
+            { n: "ウニフローラ", r: "うにふろーら", s: "Kalanchoe uniflora", a: "", f: "つる状に伸びる小型種で、珊瑚色の釣鐘状の花を下向きに咲かせます。吊り鉢に向きます。" }
+          ]
+        },
+        {
+          id: "aloe", name: "アロエ", latin: "Aloe", fam: "ワスレグサ科アロエ属",
+          origin: "アフリカ、アラビア半島、マダガスカル", care: "warm",
+          intro: "薬用で知られるアロエ・ベラやキダチアロエから、コレクション性の高い小型種まで幅広いグループです。アフリカ原産のものが中心で、放射状に広がる肉厚の葉が特徴。夏によく育ち、寒さに弱い品種が多いので、冬は室内に取り込むのが基本です。",
+          tips: ["夏は屋外でよく日に当てると締まる", "寒さに弱い品種が多い。冬は室内で最低5〜10℃", "水のやりすぎは根腐れのもと。乾かし気味に"],
+          items: [
+            { n: "アロエ・ベラ", r: "あろえべら", s: "Aloe vera", a: "", f: "薬用・食用で知られる代表種。肉厚の葉の中のゼリー状の葉肉が特徴です。寒さに弱い品種です。" },
+            { n: "キダチアロエ", r: "きだちあろえ", s: "Aloe arborescens", a: "医者いらず", f: "幹立ちして大きく育つ丈夫な種。冬に赤い花を咲かせ、寒さにも比較的強いです。" },
+            { n: "不夜城", r: "ふやじょう", s: "Aloe nobilis", a: "", f: "三角形の葉が密に重なる小型種。葉の縁の白い棘と斑点が特徴で、群生します。" },
+            { n: "千代田錦", r: "ちよだにしき", s: "Gonialoe variegata", a: "アロエ・バリエガータ", f: "扇状に広がる葉に白い斑紋が入る美しい種。成長はゆっくりです。" },
+            { n: "翡翠殿", r: "ひすいでん", s: "Aloe juvenna", a: "", f: "小さな三角形の葉が茎に密生する小型種。白い斑点が入り、群生してこんもり育ちます。" },
+            { n: "鬼切丸", r: "おにきりまる", s: "Aloe marlothii", a: "", f: "大きなロゼットに太い棘を持つ南アフリカ原産種。迫力のある姿に育ちます。" },
+            { n: "ディコトマ", r: "でぃことま", s: "Aloidendron dichotomum", a: "アロエ・ディコトマ", f: "樹木状に育つ大型種で、原産地では矢筒として使われた歴史があります。成長は遅いです。" },
+            { n: "ペグレラエ", r: "ぺぐれらえ", s: "Aloe peglerae", a: "", f: "青灰色の葉が球状にまとまる美しい種。葉先の棘が赤く色づきます。" },
+            { n: "ラモシッシマ", r: "らもしっしま", s: "Aloidendron ramosissimum", a: "アロエ・ラモシシマ", f: "枝分かれして樹木状になる種。滑らかな樹皮と細い葉が特徴です。" },
+            { n: "カスティロニアエ", r: "かすてぃろにあえ", s: "Aloe castilloniae", a: "", f: "赤みを帯びた葉が這うように伸びる、マダガスカル原産の小型種。個性的な姿で人気があります。" },
+            { n: "ストリアータ", r: "すとりあーた", s: "Aloe striata", a: "珊瑚アロエ", f: "棘のない滑らかな青緑の葉が特徴。冬から春に珊瑚色の花を咲かせます。" },
+            { n: "綾錦", r: "あやにしき", s: "Aristaloe aristata", a: "アロエ・アリスタータ", f: "白い斑点と細かい棘のある葉がロゼットになる小型種。ハオルチアに似た姿で、群生します。" },
+            { n: "フェロックス", r: "ふぇろっくす", s: "Aloe ferox", a: "", f: "葉の両面に赤茶色の棘を持つ大型種。原産地では樹木状に育ち、冬にオレンジ色の花を咲かせます。" },
+            { n: "ハオルチオイデス", r: "はおるちおいです", s: "Aloe haworthioides", a: "", f: "細い葉に白い毛状の棘が密生する小型種。ハオルチアのような姿で、群生します。" },
+            { n: "ブレビフォリア", r: "ぶれびふぉりあ", s: "Aloe brevifolia", a: "", f: "短く幅広い青灰色の葉がロゼットになる小型種。子株を出して群生します。" },
+            { n: "プリカティリス", r: "ぷりかてぃりす", s: "Kumara plicatilis", a: "扇アロエ", f: "扇のように二列に広がる平たい葉が特徴。枝分かれして、ゆっくり樹木状に育ちます。" }
+          ]
+        },
+        {
+          id: "euphorbia", name: "ユーフォルビア", latin: "Euphorbia", fam: "トウダイグサ科ユーフォルビア属",
+          origin: "アフリカ、マダガスカルを中心に世界各地", care: "warm",
+          intro: "サボテンにそっくりな姿のものから、ポインセチアや花キリンまで、驚くほど姿の幅が広いグループです。多くは傷つけると白い乳液を出すのが特徴で、この乳液は肌に付くとかぶれることがあるため、植え替えや剪定では手袋を使います。夏型のものが多く、寒さには弱いです。",
+          tips: ["白い乳液は肌に付けない。作業は手袋で", "寒さに弱い。冬は室内で最低10℃前後を保つ", "サボテンに似るが別科。水やりは多肉植物に準じる"],
+          items: [
+            { n: "オベサ", r: "おべさ", s: "Euphorbia obesa", a: "", f: "球状の体に縞模様が入る人気種。雌雄異株で、若いうちは球形、年数がたつとやや縦に伸びます。" },
+            { n: "ホリダ", r: "ほりだ", s: "Euphorbia horrida", a: "", f: "波打つ稜と太い棘が荒々しい柱状種。子株を出して群生します。" },
+            { n: "バリダ", r: "ばりだ", s: "Euphorbia meloformis", a: "貴青玉（きせいぎょく）", f: "メロンのような球体に縞模様が入る種。オベサに似ますが、稜がはっきりしています。" },
+            { n: "蘇鉄麒麟", r: "そてつきりん", s: "Euphorbia bupleurifolia", a: "パイナップルコーン", f: "松かさのような幹に細葉を付ける種。休眠期には葉を落とします。" },
+            { n: "峨眉山", r: "がびざん", s: "Euphorbia 'Gabisan'", a: "", f: "蘇鉄麒麟と怪魔玉の交配種とされ、子株をたくさん吹いて群生します。" },
+            { n: "ミルクブッシュ", r: "みるくぶっしゅ", s: "Euphorbia tirucalli", a: "緑珊瑚（みどりさんご）", f: "棒状の枝が密生する種。傷つけると白い乳液が出るので、取り扱いに注意します。" },
+            { n: "花キリン", r: "はなきりん", s: "Euphorbia milii", a: "", f: "棘のある茎に、赤やピンクの花（苞）を長期間咲かせる種。明るい場所でよく咲きます。" },
+            { n: "ポインセチア", r: "ぽいんせちあ", s: "Euphorbia pulcherrima", a: "", f: "クリスマスの鉢花として定番。赤く色づくのは花ではなく苞で、短日処理で色づきます。", note: "色づいた苞を長く楽しむには、暖房の風が直接当たらない明るい場所に置きます。" },
+            { n: "怪魔玉", r: "かいまぎょく", s: "Euphorbia susannae", a: "", f: "いぼ状の突起がある球体が群生する種。峨眉山の親の一つとされています。" },
+            { n: "飛竜", r: "ひりゅう", s: "Euphorbia stellata", a: "", f: "地中に太い塊根を持ち、星形に広がる枝が特徴。塊根を少し上げて植えると見応えがあります。" },
+            { n: "白樺麒麟", r: "しらかばきりん", s: "Euphorbia mammillaris", a: "", f: "いぼ状の稜が連なる柱状種で、白っぽい肌が特徴。子株でよく増えます。" },
+            { n: "カナリエンシス", r: "かなりえんしす", s: "Euphorbia canariensis", a: "", f: "四角い柱が林立するカナリア諸島原産種。大きく育ち、迫力のある姿になります。" },
+            { n: "彩雲閣", r: "さいうんかく", s: "Euphorbia trigona", a: "", f: "三角形の柱状の茎に小さな葉を付ける種。成長が早く、観葉植物としても人気があります。" },
+            { n: "紅彩閣", r: "べにさいかく", s: "Euphorbia enopla", a: "", f: "赤い棘が密生する柱状種。棘の色が際立ち、子株を出して群生します。" },
+            { n: "孔雀丸", r: "くじゃくまる", s: "Euphorbia flanaganii", a: "", f: "中心の塊根状の幹から、蛇のような枝を放射状に広げる種。クジャクが羽を広げたような姿です。" },
+            { n: "ラクテア", r: "らくてあ", s: "Euphorbia lactea", a: "", f: "白い斑紋の入る扇状の茎が特徴。綴化（帯化）した姿でもよく流通します。" },
+            { n: "グロボーサ", r: "ぐろぼーさ", s: "Euphorbia globosa", a: "", f: "球状の節が連なる茎が這うように広がる小型種。独特の姿でコレクション向きです。" },
+            { n: "プセウドカクタス", r: "ぷせうどかくたす", s: "Euphorbia pseudocactus", a: "", f: "黄緑の斑紋が入る四角い柱状種。サボテンそっくりの姿で、丈夫に育ちます。" }
+          ]
+        },
+        {
+          id: "mesemb", name: "メセン類（リトープスなど）", latin: "Mesembryanthemum group", fam: "ハマミズナ科（ツルナ科）",
+          origin: "南アフリカ、ナミビアの乾燥地", care: "winterGrow",
+          intro: "石や砂礫に紛れる姿で知られる「生きる宝石」たちです。リトープスやコノフィツムをはじめ、脱皮して新しい葉に入れ替わる独特の生態を持ちます。多くは秋から春に育つ冬型で、夏は休眠します。脱皮の最中は水をやらないなど、他の多肉植物とは違う管理がポイントです。",
+          tips: ["脱皮中は完全に断水する", "夏は休眠期。蒸れさせないことが最優先", "秋の開花と脱皮が最大の見どころ"],
+          items: [
+            { n: "日輪玉", r: "にちりんぎょく", s: "Lithops julii", a: "リトープス", f: "石そっくりの姿で知られるリトープスの代表種。秋に白い花を咲かせ、脱皮して新しい葉に入れ替わります。" },
+            { n: "朱唇玉", r: "しゅしんぎょく", s: "Lithops karasmontana", a: "", f: "赤みを帯びた、唇のような割れ目が特徴のリトープス。白い花を咲かせます。" },
+            { n: "麗虹玉", r: "れいこうぎょく", s: "Lithops gracilidelineata", a: "", f: "表面に細かな線模様が入るリトープス。白い花を咲かせ、脱皮で更新していきます。" },
+            { n: "紫帝玉", r: "していぎょく", s: "Pleiospilos nelii", a: "", f: "紫がかった厚い葉が石のように見える大型のメセン。冬から春に黄色い大輪の花を咲かせます。" },
+            { n: "五十鈴玉", r: "いすずぎょく", s: "Fenestraria rhopalophylla", a: "", f: "棍棒状の葉の先に透明な窓があり、群生します。冬に黄色い花を咲かせます。" },
+            { n: "天女", r: "てんにょ", s: "Titanopsis calcarea", a: "チタノプシス", f: "葉の表面に白いいぼ状の突起が散る小型のメセン。冬に黄色い花を咲かせます。" },
+            { n: "四海波", r: "しかいなみ", s: "Faucaria tuberculosa", a: "フォーカリア", f: "いぼのある葉が、口を開けたように対生する種。秋に黄色い花を咲かせます。" },
+            { n: "少将", r: "しょうしょう", s: "Conophytum bilobum", a: "コノフィツム", f: "ハート形の葉が特徴のコノフィツム。秋に黄色い花を咲かせ、夏は皮をかぶって休眠します。" },
+            { n: "ペルシダム", r: "ぺるしだむ", s: "Conophytum pellucidum", a: "", f: "半透明の窓が美しいコノフィツム。秋に白からピンクの花を咲かせます。" },
+            { n: "金鈴玉", r: "きんれいぎょく", s: "Argyroderma pearsonii", a: "アルギロデルマ", f: "銀白色の丸い葉が石そっくりなメセン。冬にピンクの花を咲かせます。" },
+            { n: "レスリー", r: "れすりー", s: "Lithops lesliei", a: "", f: "茶色地に網目模様が入る、最も一般的なリトープスの一つ。秋に黄色い花を咲かせます。" },
+            { n: "ブルゲリ", r: "ぶるげり", s: "Conophytum burgeri", a: "", f: "つやのある半透明の丸い体が特徴のコノフィツム。日に当てると赤みを帯び、秋に紫ピンクの花を咲かせます。" },
+            { n: "オブコルデルム", r: "おぶこるでるむ", s: "Conophytum obcordellum", a: "", f: "ハート形の体に点模様が入るコノフィツム。夜に香りのある白い花を咲かせます。" },
+            { n: "ティグリナ", r: "てぃぐりな", s: "Faucaria tigrina", a: "", f: "葉の縁に牙のような突起が並び、虎の顎を思わせる種。秋に黄色い花を咲かせます。" }
+          ]
+        },
+        {
+          id: "gasteria", name: "ガステリア", latin: "Gasteria", fam: "ワスレグサ科ガステリア属",
+          origin: "南アフリカ（ケープ地方）", care: "springAutumn",
+          intro: "牛の舌のような厚い葉で知られる、南アフリカ原産のグループです。ハオルチアの近縁で、直射日光に弱く半日陰を好むため、室内でも育てやすいのが特徴。成長はゆっくりで、臥牛のように何年も姿を楽しめる品種が多くそろいます。春には胃袋形の可愛らしい花を咲かせます。",
+          tips: ["半日陰向き。強い直射日光では葉が焼ける", "成長はゆっくり。植え替えは数年に一度でよい", "ハオルチアと同様、夏と冬は水を控えめに"],
+          items: [
+            { n: "臥牛", r: "がぎゅう", s: "Gasteria armstrongii", a: "", f: "牛の舌のような厚くざらついた葉が二列に広がる代表種。成長はとても遅いです。" },
+            { n: "子宝", r: "こだから", s: "Gasteria obliqua", a: "", f: "葉の縁などに子株をたくさん付けて増える品種。斑入りの子宝錦も人気があります。" },
+            { n: "虎の巻", r: "とらのまき", s: "Gasteria carinata var. verrucosa", a: "", f: "白いいぼ状の斑点が密生する葉が特徴。丈夫で育てやすい品種です。" },
+            { n: "グロメラータ", r: "ぐろめらーた", s: "Gasteria glomerata", a: "", f: "青灰色の丸い葉が密に重なる小型種。オレンジ色の花を咲かせます。" },
+            { n: "ローリンソニー", r: "ろーりんそにー", s: "Gasteria rawlinsonii", a: "", f: "茎が伸びて葉が垂れ下がる珍しいガステリア。吊り鉢にも向きます。" },
+            { n: "ピランシー", r: "ぴらんしー", s: "Gasteria pillansii", a: "", f: "短い舌状の葉が二列に並ぶ小型種。葉の斑点模様が美しい品種です。" },
+            { n: "バテシアーナ", r: "ばてしあーな", s: "Gasteria batesiana", a: "", f: "三角形の葉に白い斑点が入る種。若いうちは斑点が際立ちます。" },
+            { n: "グラキリス", r: "ぐらきりす", s: "Gasteria gracilis", a: "", f: "細長い葉に白い斑点が散る小型種。子株でよく増えます。" },
+            { n: "エクセルサ", r: "えくせるさ", s: "Gasteria excelsa", a: "", f: "大型になるガステリアで、幅広の葉が放射状に広がります。成長はゆっくりです。" },
+            { n: "ニテンス", r: "にてんす", s: "Gasteria nitida", a: "", f: "光沢のある滑らかな葉が特徴。日に当てると葉が赤みを帯びます。" },
+            { n: "ディスティカ", r: "でぃすてぃか", s: "Gasteria disticha", a: "", f: "粗い質感の葉が扇状に二列に広がる原種。臥牛の近縁で、ゆっくり育ちます。" },
+            { n: "クロウケリ", r: "くろうけり", s: "Gasteria croucheri", a: "", f: "滑らかな舌状の葉が放射状に広がる種。白い斑点がまばらに入ります。" }
+          ]
+        },
+        {
+          id: "aeonium", name: "アエオニウム", latin: "Aeonium", fam: "ベンケイソウ科アエオニウム属",
+          origin: "カナリア諸島、マデイラ諸島、北アフリカ", care: "winterGrow",
+          intro: "黒法師で知られる、冬に育ち夏に休む「冬型」の代表グループです。カナリア諸島原産のものが中心で、茎の先にバラのようなロゼットを付けます。夏の休眠期にはロゼットが固く閉じて小さくなりますが、秋に涼しくなると再び開いて生育を始めます。",
+          tips: ["夏は休眠期。ロゼットが閉じても枯れたわけではない", "秋から春が生育期。水やりはこの時期を中心に", "寒さに弱い。冬でも霜には当てない"],
+          items: [
+            { n: "黒法師", r: "くろほうし", s: "Aeonium arboreum 'Zwartkop'", a: "", f: "黒紫色のロゼットが印象的な代表品種。夏は休眠してロゼットが閉じます。" },
+            { n: "カナリエンス", r: "かなりえんす", s: "Aeonium canariense", a: "", f: "大きな緑のロゼットを作る原種。ビロードのような葉の質感があります。" },
+            { n: "小人の祭り", r: "こびとのまつり", s: "Aeonium sedifolium", a: "", f: "小さな葉が密に付く小型種。夏に葉が少し粘つく性質があります。" },
+            { n: "明鏡", r: "めいきょう", s: "Aeonium tabuliforme", a: "", f: "葉が平らに広がって鏡のような円盤になる珍しい種。一度花が咲くと枯れる一稔性です。" },
+            { n: "夕映え", r: "ゆうばえ", s: "Aeonium haworthii 'Kiwi'", a: "キウイ", f: "緑・黄・ピンクの三色に染まる小型品種。寄せ植えで人気が高いです。" },
+            { n: "愛染錦", r: "あいぜんにしき", s: "Aeonium decorum f. variegata", a: "", f: "白い斑入りの葉が美しい品種。夏の暑さで斑が消えやすいです。" },
+            { n: "サンバースト", r: "さんばーすと", s: "Aeonium arboreum 'Sunburst'", a: "", f: "クリーム色の大きな斑が入る華やかな品種。明るい場所で色が際立ちます。" },
+            { n: "ハロウィン", r: "はろうぃん", s: "Aeonium 'Halloween'", a: "", f: "季節によって緑から赤黒く染まる交配種。大きなロゼットが見応えあります。" },
+            { n: "ウルビクム", r: "うるびくむ", s: "Aeonium urbicum", a: "", f: "大型の緑のロゼットを作る原種。丈夫で地植えにも向きます。" },
+            { n: "山のバラ", r: "やまのばら", s: "Aeonium dodrantale", a: "ドドランタレ", f: "バラの花のようなロゼットが、夏に固く閉じる小型種。秋に開く姿との変化が楽しい品種です。" },
+            { n: "カステロパイバエ", r: "かすてろぱいばえ", s: "Aeonium castello-paivae", a: "", f: "青緑の小ぶりなロゼットが群生する原種。白い斑入りの園芸品種も人気があります。" },
+            { n: "ペルカルネウム", r: "ぺるかるねうむ", s: "Aeonium percarneum", a: "", f: "葉の縁が赤く染まる大型の原種。カナリア諸島の岩場に自生します。" },
+            { n: "レウコブレファルム", r: "れうこぶれふぁるむ", s: "Aeonium leucoblepharum", a: "", f: "葉の中央に赤い筋が入る原種。アラビア半島から東アフリカにかけて分布する珍しい種です。" },
+            { n: "シムシー", r: "しむしー", s: "Aeonium simsii", a: "", f: "細い葉のロゼットがマット状に群生する原種。葉の縁に細かい毛が生えます。" }
+          ]
+        },
+        {
+          id: "senecio", name: "セネキオ", latin: "Senecio / Curio", fam: "キク科セネキオ属ほか",
+          origin: "南アフリカを中心に世界各地", care: "springAutumn",
+          intro: "グリーンネックレスをはじめ、つる性で垂らして楽しむ品種が多いグループです。近年の分類ではクリオ属（Curio）に移された種も多くあります。春秋によく伸び、夏の蒸れに弱いのが共通点。ハンギング仕立てで長く垂らす姿が魅力です。",
+          tips: ["つる性種はハンギングで風通しよく", "夏の蒸れに弱い。水やりは控えめに", "伸びすぎたら切り戻して挿し木で更新できる"],
+          items: [
+            { n: "グリーンネックレス", r: "ぐりーんねっくれす", s: "Curio rowleyanus", a: "緑の鈴（みどりのすず）", f: "丸い玉状の葉が連なるつる性種。ハンギングで垂らして育てるのが定番です。" },
+            { n: "ドルフィンネックレス", r: "どるふぃんねっくれす", s: "Curio × peregrinus", a: "", f: "イルカの形をした葉が連なる人気の交配種。グリーンネックレスより葉が大きいです。" },
+            { n: "七宝樹", r: "しっぽうじゅ", s: "Senecio articulatus", a: "", f: "節のある棒状の茎が特徴で、冬に小さな葉を付けます。夏は葉を落として休眠します。" },
+            { n: "銀月", r: "ぎんげつ", s: "Curio haworthii", a: "セネキオ・ハオルチー", f: "白いうぶ毛に覆われた三日月形の葉が美しい種。乾燥に強いです。" },
+            { n: "クレイニア", r: "くれいにあ", s: "Senecio kleinia", a: "", f: "青みを帯びた茎と細い葉が特徴。大きく育つと樹木状になります。" },
+            { n: "万宝", r: "まんぽう", s: "Senecio scaposus", a: "", f: "銀白色の棒状の葉がロゼットになる種。うぶ毛に覆われ、夏に黄色い花を咲かせます。" },
+            { n: "ルビーネックレス", r: "るびーねっくれす", s: "Othonna capensis", a: "紫月（しげつ）", f: "日に当てると茎と葉がルビー色に染まるつる性種。黄色い小花をよく咲かせます。" },
+            { n: "三日月ネックレス", r: "みかづきねっくれす", s: "Curio citriformis", a: "", f: "レモンのような形の葉に縦縞が入るつる性種。グリーンネックレスの近縁です。" },
+            { n: "ブルーチョークスティックス", r: "ぶるーちょーくすてぃっくす", s: "Curio mandraliscae", a: "", f: "粉白い青色の棒状の葉が密生する種。地植えのグランドカバーにも使われます。" },
+            { n: "美空の鉾", r: "みそらのほこ", s: "Senecio cylindricus", a: "", f: "細長い葉が空に向かって伸びる種。丈夫で、群生させると見応えがあります。" },
+            { n: "ラディカンス", r: "らでぃかんす", s: "Curio radicans", a: "弦月（げんげつ）", f: "バナナのような形の葉が連なるつる性種。グリーンネックレスの近縁で、丈夫に育ちます。" },
+            { n: "フィコイデス", r: "ふぃこいです", s: "Curio ficoides", a: "", f: "平たく粉白い葉が上向きに伸びる種。乾燥に強く、地植えにも使われます。" },
+            { n: "バーベルトニー", r: "ばーべるとにー", s: "Senecio barbertonicus", a: "", f: "細い棒状の葉が茂る低木状の種。冬に黄色い花を咲かせます。" },
+            { n: "マクログロッスス", r: "まくろぐろっすす", s: "Senecio macroglossus", a: "", f: "アイビーに似た光沢のある葉を持つつる性種。白から淡黄色の花を咲かせます。" }
+          ]
+        },
+        {
+          id: "sansevieria", name: "サンセベリア", latin: "Sansevieria (Dracaena)", fam: "キジカクシ科ドラセナ属",
+          origin: "アフリカ、マダガスカル、南アジア", care: "warm",
+          intro: "虎の尾の名で親しまれる、室内観葉の定番グループです。近年の分類ではドラセナ属に統合されました。乾燥に非常に強く、多少暗い場所でも耐える丈夫さが魅力ですが、寒さと水のやりすぎには弱いので、冬の水やりを控えることが長持ちのコツです。",
+          tips: ["水やりは控えめに。特に冬は月に1回程度", "寒さに弱い。冬は室内で最低10℃以上", "耐陰性はあるが、明るい場所の方が締まって育つ"],
+          items: [
+            { n: "虎の尾", r: "とらのお", s: "Dracaena trifasciata", a: "サンセベリア・トリファスキアータ", f: "剣状の葉に横縞模様が入る定番種。乾燥に強く、室内観葉の代表格です。" },
+            { n: "ムーンシャイン", r: "むーんしゃいん", s: "Dracaena trifasciata 'Moonshine'", a: "", f: "銀白色の幅広い葉が美しい園芸品種。明るい場所で色が際立ちます。" },
+            { n: "ハニー", r: "はにー", s: "Dracaena trifasciata 'Hahnii'", a: "鳥の巣サンセベリア", f: "ロゼット状に葉が広がる矮性品種。コンパクトで置き場所を選びません。" },
+            { n: "スタッキー", r: "すたっきー", s: "Dracaena stuckyi", a: "", f: "太い円柱状の葉が扇のように広がる種。成長はゆっくりです。" },
+            { n: "キリンドリカ", r: "きりんどりか", s: "Dracaena cylindrica", a: "", f: "丸い棒状の葉が特徴。三つ編みに仕立てた姿でも流通します。" },
+            { n: "ピンギキュラ", r: "ぴんぎきゅら", s: "Dracaena pinguicula", a: "歩くサンセベリア", f: "太い茎が地上を這い、肉厚の葉を付ける珍しい種。コレクション向きです。" },
+            { n: "ボンセル", r: "ぼんせる", s: "Dracaena cylindrica 'Boncel'", a: "", f: "短い棒状の葉が扇状に開く矮性品種。締まった姿が可愛らしいです。" },
+            { n: "フランシシー", r: "ふらんししー", s: "Dracaena francisii", a: "", f: "細い円柱の葉が輪生する種。茎が伸びて子株を出します。" },
+            { n: "サムライドワーフ", r: "さむらいどわーふ", s: "Dracaena 'Samurai Dwarf'", a: "", f: "V字に開く短い葉が重なる矮性品種。エレンベルギーの園芸品種とされます。" },
+            { n: "ローレンティー", r: "ろーれんてぃー", s: "Dracaena trifasciata 'Laurentii'", a: "", f: "葉の縁に黄色い斑が入る代表的な園芸品種。丈夫で大きく育ちます。" },
+            { n: "パテンス", r: "ぱてんす", s: "Dracaena patens", a: "", f: "太い円柱状の葉が放射状に広がる種。成長はゆっくりで、コレクション向きです。" },
+            { n: "エーレンベルギー", r: "えーれんべるぎー", s: "Dracaena ehrenbergii", a: "", f: "V字に開く硬い葉が特徴。サムライドワーフのもとになった原種です。" },
+            { n: "バリー", r: "ばりー", s: "Dracaena ballyi", a: "", f: "短い円柱状の葉がロゼットになる矮性種。コンパクトで場所を取りません。" },
+            { n: "パルバ", r: "ぱるば", s: "Dracaena parva", a: "ケニアヒヤシンス", f: "細い剣状の葉が茂る小型種。香りのよい白い花を咲かせることがあります。" }
+          ]
+        },
+        {
+          id: "mammillaria", name: "マミラリア", latin: "Mammillaria", fam: "サボテン科マミラリア属",
+          origin: "メキシコを中心とする南北アメリカ", care: "cactus",
+          intro: "小さな花を冠のように咲かせる、サボテンの中でも特に人気の高いグループです。いぼ状の突起（疣）がらせん状に並び、白い綿毛や美しい棘に覆われた品種が多くそろいます。小型で場所を取らず、子株で群生させる楽しみもあります。",
+          tips: ["日当たりの良い場所で。日不足だと徒長する", "冬は断水して休眠させると春に花が咲きやすい", "綿毛のある品種は、水やりの際に毛を濡らさない"],
+          items: [
+            { n: "金手毬", r: "きんてまり", s: "Mammillaria elongata", a: "", f: "黄金色の棘に覆われた細長い体が群生する人気種。春に白から黄色の小花を咲かせます。" },
+            { n: "玉翁", r: "ぎょくおう", s: "Mammillaria hahniana", a: "", f: "白い毛と棘に覆われた球体に、ピンクの花が冠のように咲く名品です。" },
+            { n: "高砂", r: "たかさご", s: "Mammillaria bocasana", a: "", f: "柔らかい白毛に覆われ、かぎ状の棘がある種。クリーム色の花を咲かせます。" },
+            { n: "明星", r: "みょうじょう", s: "Mammillaria schiedeana", a: "", f: "羽毛のような白い棘が美しい小型種。冬から春に白い花を咲かせます。" },
+            { n: "希望丸", r: "きぼうまる", s: "Mammillaria zeilmanniana", a: "", f: "紫ピンクの花をたくさん咲かせる人気種。子株を出して群生します。" },
+            { n: "白鳥", r: "はくちょう", s: "Mammillaria herrerae", a: "", f: "白い棘が密生して真っ白に見える美しい種。成長は遅く、ピンクの花を咲かせます。" },
+            { n: "豊明丸", r: "ほうめいまる", s: "Mammillaria bombycina", a: "", f: "絹糸のような白毛と赤いかぎ棘が特徴。ピンクの花が輪になって咲きます。" },
+            { n: "猩々丸", r: "しょうじょうまる", s: "Mammillaria spinosissima", a: "", f: "赤茶色の棘が密生し、柱状に育つ種。春にピンクの花を冠状に咲かせます。" },
+            { n: "金星", r: "きんぼし", s: "Mammillaria longimamma", a: "", f: "長い突起（疣）が特徴で、大きな黄色い花を咲かせる種です。" },
+            { n: "松霞", r: "まつかすみ", s: "Mammillaria gracilis", a: "銀手毬（ぎんてまり）", f: "白い棘の小型種で、子株をたくさん出して群生します。とても丈夫な品種です。" },
+            { n: "白珠丸", r: "はくじゅまる", s: "Mammillaria geminispina", a: "", f: "白い棘が密生し、赤い花を咲かせる群生種。大きく育つと見応えがあります。" },
+            { n: "カルメナエ", r: "かるめなえ", s: "Mammillaria carmenae", a: "", f: "金色の柔らかい棘に覆われた小型種。白からピンクの花を咲かせます。" },
+            { n: "白星", r: "はくせい", s: "Mammillaria plumosa", a: "プルモーサ", f: "羽毛のような白い棘に全体が覆われる美しい種。冬に白からピンクの花を咲かせます。" },
+            { n: "日の出丸", r: "ひのでまる", s: "Mammillaria perezdelarosae", a: "", f: "白い棘と黒いかぎ状の中央棘のコントラストが美しい小型種。コレクターに人気があります。" },
+            { n: "プロリフェラ", r: "ぷろりふぇら", s: "Mammillaria prolifera", a: "", f: "子株をたくさん出して群生する丈夫な種。クリーム色の花のあと、赤い実を付けます。" },
+            { n: "セニリス", r: "せにりす", s: "Mammillaria senilis", a: "", f: "白い毛に覆われた体に、朱赤の大輪の花を咲かせる種。高地原産で、冬の寒さに当てると咲きやすくなります。" },
+            { n: "テレサエ", r: "てれさえ", s: "Mammillaria theresae", a: "", f: "羽毛状の白い棘と大きなピンクの花が魅力の小型種。成長はとても遅いです。" },
+            { n: "ルエッティ", r: "るえってぃ", s: "Mammillaria luethyi", a: "", f: "小さな白い棘が密生し、マゼンタ色の大輪の花を咲かせる希少種。比較的新しく発見された名品です。" }
+          ]
+        },
+        {
+          id: "gymnocalycium", name: "ギムノカリキウム", latin: "Gymnocalycium", fam: "サボテン科ギムノカリキウム属",
+          origin: "南アメリカ（アルゼンチン、ボリビア、パラグアイなど）", care: "cactus",
+          intro: "南米原産の玉サボテンのグループで、緋花玉や海王丸など花の美しい品種が多くそろいます。あばら状の稜と個性的な棘を持ち、比較的丈夫で開花しやすいのが魅力。赤い緋牡丹は接ぎ木サボテンの代表として広く知られています。",
+          tips: ["夏の強い直射はやや苦手。真夏は軽く遮光すると安心", "冬は断水して休眠させる", "花芽は春先に付く。冬の寒さに当てることが開花の鍵"],
+          items: [
+            { n: "緋花玉", r: "ひかだま", s: "Gymnocalycium baldianum", a: "", f: "赤い花を咲かせる小型種。丈夫でよく咲く、ギムノカリキウムの入門種です。" },
+            { n: "海王丸", r: "かいおうまる", s: "Gymnocalycium denudatum", a: "", f: "光沢のある緑の体にクモのような棘が付く種。白からピンクの大輪の花を咲かせます。" },
+            { n: "牡丹玉", r: "ぼたんぎょく", s: "Gymnocalycium mihanovichii", a: "", f: "あばら状の稜に縞模様が入る種。緋牡丹のもとになった原種です。" },
+            { n: "緋牡丹", r: "ひぼたん", s: "Gymnocalycium mihanovichii 'Hibotan'", a: "", f: "赤や黄色の色素を持ち、葉緑素のない園芸品種。台木に接ぎ木して育てます。", note: "自根では育ちません。台木のサボテンに準じた管理で、日当たりの良い場所に置きます。" },
+            { n: "翠晃冠", r: "すいこうかん", s: "Gymnocalycium anisitsii", a: "", f: "丈夫で子株をよく出す種。白からピンクの花を咲かせます。" },
+            { n: "天平丸", r: "てんぴょうまる", s: "Gymnocalycium saglionis", a: "", f: "大きく育つ強健種で、太く曲がった棘が迫力あります。成長はゆっくりです。" },
+            { n: "新天地", r: "しんてんち", s: "Gymnocalycium horstii", a: "", f: "稜の少ない光沢のある体が特徴。白い大輪の花を咲かせます。" },
+            { n: "龍頭", r: "りゅうとう", s: "Gymnocalycium gibbosum", a: "", f: "あご状の突起がある稜と、黒っぽい棘が特徴。白い花を咲かせます。" },
+            { n: "バッテリー", r: "ばってりー", s: "Gymnocalycium bruchii", a: "", f: "小さな体が群生する種。ピンクの可愛らしい花をたくさん咲かせます。" },
+            { n: "怪竜丸", r: "かいりゅうまる", s: "Gymnocalycium castellanosii", a: "", f: "太く長い棘が荒々しい大型種。丈夫な品種です。" },
+            { n: "光琳玉", r: "こうりんぎょく", s: "Gymnocalycium mazanense", a: "", f: "縞模様の入る稜と太い棘が特徴。ピンクの花を咲かせます。" },
+            { n: "瑞昌玉", r: "ずいしょうぎょく", s: "Gymnocalycium quehlianum", a: "", f: "扁平な体に白い棘が付く小型種。白い花を咲かせ、成長は遅いです。" },
+            { n: "魔天竜", r: "まてんりゅう", s: "Gymnocalycium hossei", a: "", f: "太く長い棘とあばら状の稜が荒々しい大型種。白からピンクの花を咲かせます。" },
+            { n: "麗蛇丸", r: "れいだまる", s: "Gymnocalycium spegazzinii", a: "", f: "体に沿うように曲がる棘が特徴の種。扁平な体に白い花を咲かせます。" },
+            { n: "快天丸", r: "かいてんまる", s: "Gymnocalycium damsii", a: "", f: "丈夫で育てやすい小型種。白からピンクの花をよく咲かせます。" },
+            { n: "アンドレアエ", r: "あんどれあえ", s: "Gymnocalycium andreae", a: "", f: "鮮やかな黄色い花を咲かせる小型種。子株を出して群生します。" }
+          ]
+        },
+        {
+          id: "cactus", name: "その他サボテン", latin: "Cactaceae", fam: "サボテン科",
+          origin: "南北アメリカ大陸の乾燥地・森林地帯", care: "cactus",
+          intro: "金鯱やウチワサボテン、柱サボテンといった乾燥地のサボテンから、月下美人やシャコバサボテンのような森林性のサボテンまでを集めたグループです。姿も花も多彩で、サボテンの奥深さが感じられます。森林性のものは強い直射日光と完全な断水を嫌うなど、乾燥地のものとは管理が少し異なります。",
+          tips: ["乾燥地系は日当たりと冬の断水が基本", "森林性（月下美人など）は半日陰で、冬も軽く水を与える", "ウチワサボテンの細かい刺（芒刺）は皮膚に刺さりやすいので注意"],
+          items: [
+            { n: "金鯱", r: "きんしゃち", s: "Kroenleinia grusonii", a: "エキノカクタス・グルソニー", f: "黄金色の棘に覆われた大型の玉サボテン。「サボテンの王様」とも呼ばれます。" },
+            { n: "バニーカクタス", r: "ばにーかくたす", s: "Opuntia microdasys", a: "金烏帽子（きんえぼし）", f: "ウサギの耳のような団扇形の茎節に、黄色い刺座が点在する種。", note: "細かい刺（芒刺・グロキッド）が皮膚に刺さりやすいので、素手で触らないようにします。" },
+            { n: "鬼面角", r: "きめんかく", s: "Cereus repandus", a: "柱サボテン", f: "柱状に高く伸びる代表種。地植えでは数メートルになり、夜に白い大輪の花を咲かせます。" },
+            { n: "月下美人", r: "げっかびじん", s: "Epiphyllum oxypetalum", a: "", f: "夜にだけ香りのよい白い大輪の花を咲かせる森林性サボテン。平たい葉状茎が特徴です。", note: "森林性のため半日陰を好み、冬も土が乾いたら軽く水を与えます。最低8℃以上で管理します。" },
+            { n: "シャコバサボテン", r: "しゃこばさぼてん", s: "Schlumbergera truncata", a: "デンマークカクタス", f: "冬に赤やピンクの花を咲かせる森林性サボテン。短日条件で花芽が付きます。", note: "秋に夜の光が当たらない場所に置くと花芽が付きやすくなります。冬も控えめに水を与えます。" },
+            { n: "カニバサボテン", r: "かにばさぼてん", s: "Hatiora gaertneri", a: "イースターカクタス", f: "春に赤い花を咲かせる森林性サボテン。シャコバサボテンに似ますが花期が違います。" },
+            { n: "白檀", r: "びゃくだん", s: "Echinopsis chamaecereus", a: "", f: "指のように細い茎が這って群生する種。春に朱赤の花をたくさん咲かせます。" },
+            { n: "短毛丸", r: "たんげまる", s: "Echinopsis eyriesii", a: "", f: "丸い体に短い棘を持つ丈夫な種。夜に香りのある白い大輪の花を咲かせます。" },
+            { n: "兜", r: "かぶと", s: "Astrophytum asterias", a: "", f: "棘のない丸い体に、白い綿毛の点が散る名品。黄色い花を咲かせます。" },
+            { n: "鸞鳳玉", r: "らんぽうぎょく", s: "Astrophytum myriostigma", a: "", f: "稜のある柱状の体に白い斑点が入る種。棘がなく、黄色い花を咲かせます。" },
+            { n: "リプサリス", r: "りぷさりす", s: "Rhipsalis baccifera", a: "", f: "細い棒状の茎が垂れ下がる森林性サボテン。白い小花のあと、半透明の実を付けます。", note: "森林性のため半日陰を好み、乾燥させすぎないよう管理します。" },
+            { n: "クジャクサボテン", r: "くじゃくさぼてん", s: "Epiphyllum ×hybrida", a: "", f: "赤やピンクの大輪の花を咲かせる園芸品種群。月下美人の仲間で、昼に花が開きます。", note: "森林性のため半日陰で育て、冬も軽く水を与えます。" },
+            { n: "大豪丸", r: "だいごうまる", s: "Echinopsis subdenudata", a: "", f: "棘がほとんどなく、夜に大きな白い花を咲かせる丈夫な種。短毛丸の近縁です。" },
+            { n: "青王球", r: "せいおうきゅう", s: "Parodia magnifica", a: "", f: "青緑の体に黄金色の棘が映える玉サボテン。群生して大きな株になります。" },
+            { n: "英冠玉", r: "えいかんぎょく", s: "Parodia ottonis", a: "", f: "光沢のある緑の体に、黄色い大輪の花を咲かせる種。子株でよく増えます。" },
+            { n: "金晃丸", r: "きんこうまる", s: "Parodia leninghausii", a: "", f: "金色の柔らかい棘に覆われ、柱状に育つ種。群生させると見応えがあります。" },
+            { n: "象牙丸", r: "ぞうげまる", s: "Coryphantha elephantidens", a: "", f: "大きな突起（疣）と太い棘が特徴。夏にピンクの大輪の花を咲かせます。" },
+            { n: "雪晃", r: "せっこう", s: "Parodia scopa", a: "", f: "白い棘と赤い中央棘が密生する美しい種。春に黄色い花を冠のように咲かせます。" }
+          ]
+        }
+      ];
+
+      /* ===== 写真（Wikipedia/Wikimedia Commonsで本人確認できた品種のみ） ===== */
+      const PHOTOS = {
+  "echeveria-laui": {
+    "img": "assets/photos/echeveria-laui.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_laui"
+  },
+  "echeveria-chihuahuaensis": {
+    "img": "assets/photos/echeveria-chihuahuaensis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_chihuahuaensis"
+  },
+  "echeveria-lilacina": {
+    "img": "assets/photos/echeveria-lilacina.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_lilacina"
+  },
+  "echeveria-agavoides": {
+    "img": "assets/photos/echeveria-agavoides.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_agavoides"
+  },
+  "echeveria-derenbergii": {
+    "img": "assets/photos/echeveria-derenbergii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_derenbergii"
+  },
+  "echeveria-cante": {
+    "img": "assets/photos/echeveria-cante.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_cante"
+  },
+  "echeveria-elegans": {
+    "img": "assets/photos/echeveria-elegans.png",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_elegans"
+  },
+  "haworthiopsis-fasciata": {
+    "img": "assets/photos/haworthiopsis-fasciata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthiopsis_fasciata"
+  },
+  "haworthia-truncata": {
+    "img": "assets/photos/haworthia-truncata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthia_truncata"
+  },
+  "haworthia-retusa": {
+    "img": "assets/photos/haworthia-retusa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthia_retusa"
+  },
+  "haworthia-viscosa": {
+    "img": "assets/photos/haworthia-viscosa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthiopsis_viscosa"
+  },
+  "haworthia-pygmaea": {
+    "img": "assets/photos/haworthia-pygmaea.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthia_pygmaea"
+  },
+  "haworthia-cooperi": {
+    "img": "assets/photos/haworthia-cooperi.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthia_cooperi"
+  },
+  "haworthiopsis-attenuata": {
+    "img": "assets/photos/haworthiopsis-attenuata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthiopsis_attenuata"
+  },
+  "haworthia-mirabilis": {
+    "img": "assets/photos/haworthia-mirabilis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthia_mirabilis"
+  },
+  "agave-victoriae-reginae": {
+    "img": "assets/photos/agave-victoriae-reginae.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_victoriae-reginae"
+  },
+  "agave-potatorum": {
+    "img": "assets/photos/agave-potatorum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_potatorum"
+  },
+  "agave-titanota": {
+    "img": "assets/photos/agave-titanota.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_titanota"
+  },
+  "agave-americana": {
+    "img": "assets/photos/agave-americana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_americana"
+  },
+  "agave-filifera": {
+    "img": "assets/photos/agave-filifera.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_filifera"
+  },
+  "agave-parryi-var-truncata": {
+    "img": "assets/photos/agave-parryi-var-truncata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_parryi"
+  },
+  "crassula-ovata": {
+    "img": "assets/photos/crassula-ovata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_ovata"
+  },
+  "crassula-capitella": {
+    "img": "assets/photos/crassula-capitella.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_capitella"
+  },
+  "crassula-perforata": {
+    "img": "assets/photos/crassula-perforata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_perforata"
+  },
+  "crassula-perfoliata-var-falcata": {
+    "img": "assets/photos/crassula-perfoliata-var-falcata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_perfoliata"
+  },
+  "crassula-muscosa": {
+    "img": "assets/photos/crassula-muscosa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_muscosa"
+  },
+  "crassula-rupestris": {
+    "img": "assets/photos/crassula-rupestris.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_rupestris"
+  },
+  "crassula-tetragona": {
+    "img": "assets/photos/crassula-tetragona.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_tetragona"
+  },
+  "sedum-rubrotinctum": {
+    "img": "assets/photos/sedum-rubrotinctum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_rubrotinctum"
+  },
+  "sedum-pachyphyllum": {
+    "img": "assets/photos/sedum-pachyphyllum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_pachyphyllum"
+  },
+  "sedum-adolphii": {
+    "img": "assets/photos/sedum-adolphii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_adolphi"
+  },
+  "sedum-mexicanum": {
+    "img": "assets/photos/sedum-mexicanum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_mexicanum"
+  },
+  "sedum-dasyphyllum": {
+    "img": "assets/photos/sedum-dasyphyllum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_dasyphyllum"
+  },
+  "hylotelephium-sieboldii": {
+    "img": "assets/photos/hylotelephium-sieboldii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Hylotelephium_sieboldii"
+  },
+  "sedum-lineare": {
+    "img": "assets/photos/sedum-lineare.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_lineare"
+  },
+  "sedum-sarmentosum": {
+    "img": "assets/photos/sedum-sarmentosum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_sarmentosum"
+  },
+  "sedum-rupestre": {
+    "img": "assets/photos/sedum-rupestre.jpg",
+    "src": "https://en.wikipedia.org/wiki/Petrosedum_rupestre"
+  },
+  "kalanchoe-tomentosa": {
+    "img": "assets/photos/kalanchoe-tomentosa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_tomentosa"
+  },
+  "kalanchoe-eriophylla": {
+    "img": "assets/photos/kalanchoe-eriophylla.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_eriophylla"
+  },
+  "kalanchoe-thyrsiflora": {
+    "img": "assets/photos/kalanchoe-thyrsiflora.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_thyrsiflora"
+  },
+  "kalanchoe-daigremontiana": {
+    "img": "assets/photos/kalanchoe-daigremontiana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_daigremontiana"
+  },
+  "kalanchoe-laxiflora": {
+    "img": "assets/photos/kalanchoe-laxiflora.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_laxiflora"
+  },
+  "kalanchoe-millotii": {
+    "img": "assets/photos/kalanchoe-millotii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_millotii"
+  },
+  "kalanchoe-blossfeldiana": {
+    "img": "assets/photos/kalanchoe-blossfeldiana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_blossfeldiana"
+  },
+  "kalanchoe-manginii": {
+    "img": "assets/photos/kalanchoe-manginii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_manginii"
+  },
+  "aloe-vera": {
+    "img": "assets/photos/aloe-vera.png",
+    "src": "https://en.wikipedia.org/wiki/Aloe_vera"
+  },
+  "aloe-arborescens": {
+    "img": "assets/photos/aloe-arborescens.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_arborescens"
+  },
+  "aloe-nobilis": {
+    "img": "assets/photos/aloe-nobilis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_%C3%97_nobilis"
+  },
+  "gonialoe-variegata": {
+    "img": "assets/photos/gonialoe-variegata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gonialoe_variegata"
+  },
+  "aloe-juvenna": {
+    "img": "assets/photos/aloe-juvenna.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_juvenna"
+  },
+  "aloe-marlothii": {
+    "img": "assets/photos/aloe-marlothii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_marlothii"
+  },
+  "aloidendron-dichotomum": {
+    "img": "assets/photos/aloidendron-dichotomum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloidendron_dichotomum"
+  },
+  "aloe-peglerae": {
+    "img": "assets/photos/aloe-peglerae.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_peglerae"
+  },
+  "aloidendron-ramosissimum": {
+    "img": "assets/photos/aloidendron-ramosissimum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloidendron_ramosissimum"
+  },
+  "aloe-castilloniae": {
+    "img": "assets/photos/aloe-castilloniae.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_castilloniae"
+  },
+  "aloe-striata": {
+    "img": "assets/photos/aloe-striata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_striata"
+  },
+  "euphorbia-obesa": {
+    "img": "assets/photos/euphorbia-obesa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_obesa"
+  },
+  "euphorbia-horrida": {
+    "img": "assets/photos/euphorbia-horrida.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_polygona"
+  },
+  "euphorbia-meloformis": {
+    "img": "assets/photos/euphorbia-meloformis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_meloformis"
+  },
+  "euphorbia-bupleurifolia": {
+    "img": "assets/photos/euphorbia-bupleurifolia.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_bupleurifolia"
+  },
+  "euphorbia-tirucalli": {
+    "img": "assets/photos/euphorbia-tirucalli.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_tirucalli"
+  },
+  "euphorbia-milii": {
+    "img": "assets/photos/euphorbia-milii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_milii"
+  },
+  "euphorbia-pulcherrima": {
+    "img": "assets/photos/euphorbia-pulcherrima.jpg",
+    "src": "https://en.wikipedia.org/wiki/Poinsettia"
+  },
+  "euphorbia-stellata": {
+    "img": "assets/photos/euphorbia-stellata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_stellata"
+  },
+  "euphorbia-mammillaris": {
+    "img": "assets/photos/euphorbia-mammillaris.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_mammillaris"
+  },
+  "euphorbia-canariensis": {
+    "img": "assets/photos/euphorbia-canariensis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_canariensis"
+  },
+  "lithops-julii": {
+    "img": "assets/photos/lithops-julii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Lithops_julii"
+  },
+  "lithops-karasmontana": {
+    "img": "assets/photos/lithops-karasmontana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Lithops_karasmontana"
+  },
+  "lithops-gracilidelineata": {
+    "img": "assets/photos/lithops-gracilidelineata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Lithops_gracilidelineata"
+  },
+  "pleiospilos-nelii": {
+    "img": "assets/photos/pleiospilos-nelii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Pleiospilos_nelii"
+  },
+  "fenestraria-rhopalophylla": {
+    "img": "assets/photos/fenestraria-rhopalophylla.jpg",
+    "src": "https://en.wikipedia.org/wiki/Fenestraria"
+  },
+  "titanopsis-calcarea": {
+    "img": "assets/photos/titanopsis-calcarea.jpg",
+    "src": "https://en.wikipedia.org/wiki/Titanopsis_calcarea"
+  },
+  "faucaria-tuberculosa": {
+    "img": "assets/photos/faucaria-tuberculosa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Faucaria_tuberculosa"
+  },
+  "conophytum-bilobum": {
+    "img": "assets/photos/conophytum-bilobum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Conophytum_bilobum"
+  },
+  "conophytum-pellucidum": {
+    "img": "assets/photos/conophytum-pellucidum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Conophytum_pellucidum"
+  },
+  "gasteria-armstrongii": {
+    "img": "assets/photos/gasteria-armstrongii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_armstrongii"
+  },
+  "gasteria-obliqua": {
+    "img": "assets/photos/gasteria-obliqua.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_bicolor"
+  },
+  "gasteria-carinata-var-verrucosa": {
+    "img": "assets/photos/gasteria-carinata-var-verrucosa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_carinata"
+  },
+  "gasteria-glomerata": {
+    "img": "assets/photos/gasteria-glomerata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_glomerata"
+  },
+  "gasteria-rawlinsonii": {
+    "img": "assets/photos/gasteria-rawlinsonii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_rawlinsonii"
+  },
+  "gasteria-pillansii": {
+    "img": "assets/photos/gasteria-pillansii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_pillansii"
+  },
+  "gasteria-batesiana": {
+    "img": "assets/photos/gasteria-batesiana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_batesiana"
+  },
+  "gasteria-gracilis": {
+    "img": "assets/photos/gasteria-gracilis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_bicolor"
+  },
+  "gasteria-excelsa": {
+    "img": "assets/photos/gasteria-excelsa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_excelsa"
+  },
+  "gasteria-nitida": {
+    "img": "assets/photos/gasteria-nitida.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_nitida"
+  },
+  "aeonium-canariense": {
+    "img": "assets/photos/aeonium-canariense.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aeonium_canariense"
+  },
+  "aeonium-sedifolium": {
+    "img": "assets/photos/aeonium-sedifolium.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aeonium_sedifolium"
+  },
+  "aeonium-tabuliforme": {
+    "img": "assets/photos/aeonium-tabuliforme.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aeonium_tabuliforme"
+  },
+  "aeonium-urbicum": {
+    "img": "assets/photos/aeonium-urbicum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aeonium_urbicum"
+  },
+  "aeonium-dodrantale": {
+    "img": "assets/photos/aeonium-dodrantale.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aeonium_dodrantale"
+  },
+  "curio-rowleyanus": {
+    "img": "assets/photos/curio-rowleyanus.jpg",
+    "src": "https://en.wikipedia.org/wiki/Curio_rowleyanus"
+  },
+  "senecio-articulatus": {
+    "img": "assets/photos/senecio-articulatus.jpg",
+    "src": "https://en.wikipedia.org/wiki/Curio_articulatus"
+  },
+  "senecio-kleinia": {
+    "img": "assets/photos/senecio-kleinia.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kleinia_neriifolia"
+  },
+  "othonna-capensis": {
+    "img": "assets/photos/othonna-capensis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassothonna_capensis"
+  },
+  "curio-citriformis": {
+    "img": "assets/photos/curio-citriformis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Curio_citriformis"
+  },
+  "dracaena-trifasciata": {
+    "img": "assets/photos/dracaena-trifasciata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Dracaena_trifasciata"
+  },
+  "dracaena-stuckyi": {
+    "img": "assets/photos/dracaena-stuckyi.jpg",
+    "src": "https://en.wikipedia.org/wiki/Dracaena_stuckyi"
+  },
+  "dracaena-pinguicula": {
+    "img": "assets/photos/dracaena-pinguicula.jpg",
+    "src": "https://en.wikipedia.org/wiki/Dracaena_pinguicula"
+  },
+  "mammillaria-elongata": {
+    "img": "assets/photos/mammillaria-elongata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_elongata"
+  },
+  "mammillaria-hahniana": {
+    "img": "assets/photos/mammillaria-hahniana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_hahniana"
+  },
+  "mammillaria-bocasana": {
+    "img": "assets/photos/mammillaria-bocasana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_bocasana"
+  },
+  "mammillaria-schiedeana": {
+    "img": "assets/photos/mammillaria-schiedeana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_schiedeana"
+  },
+  "mammillaria-zeilmanniana": {
+    "img": "assets/photos/mammillaria-zeilmanniana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_zeilmanniana"
+  },
+  "mammillaria-herrerae": {
+    "img": "assets/photos/mammillaria-herrerae.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_herrerae"
+  },
+  "mammillaria-bombycina": {
+    "img": "assets/photos/mammillaria-bombycina.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_bombycina"
+  },
+  "mammillaria-spinosissima": {
+    "img": "assets/photos/mammillaria-spinosissima.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_spinosissima"
+  },
+  "mammillaria-longimamma": {
+    "img": "assets/photos/mammillaria-longimamma.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_longimamma"
+  },
+  "mammillaria-gracilis": {
+    "img": "assets/photos/mammillaria-gracilis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_vetula"
+  },
+  "mammillaria-geminispina": {
+    "img": "assets/photos/mammillaria-geminispina.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_geminispina"
+  },
+  "mammillaria-carmenae": {
+    "img": "assets/photos/mammillaria-carmenae.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_carmenae"
+  },
+  "gymnocalycium-baldianum": {
+    "img": "assets/photos/gymnocalycium-baldianum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_baldianum"
+  },
+  "gymnocalycium-denudatum": {
+    "img": "assets/photos/gymnocalycium-denudatum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_denudatum"
+  },
+  "gymnocalycium-mihanovichii": {
+    "img": "assets/photos/gymnocalycium-mihanovichii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_mihanovichii"
+  },
+  "gymnocalycium-anisitsii": {
+    "img": "assets/photos/gymnocalycium-anisitsii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_anisitsii"
+  },
+  "gymnocalycium-saglionis": {
+    "img": "assets/photos/gymnocalycium-saglionis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_saglionis"
+  },
+  "gymnocalycium-horstii": {
+    "img": "assets/photos/gymnocalycium-horstii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_horstii"
+  },
+  "gymnocalycium-gibbosum": {
+    "img": "assets/photos/gymnocalycium-gibbosum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_gibbosum"
+  },
+  "gymnocalycium-bruchii": {
+    "img": "assets/photos/gymnocalycium-bruchii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_bruchii"
+  },
+  "gymnocalycium-castellanosii": {
+    "img": "assets/photos/gymnocalycium-castellanosii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_castellanosii"
+  },
+  "gymnocalycium-quehlianum": {
+    "img": "assets/photos/gymnocalycium-quehlianum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_quehlianum"
+  },
+  "kroenleinia-grusonii": {
+    "img": "assets/photos/kroenleinia-grusonii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+  },
+  "opuntia-microdasys": {
+    "img": "assets/photos/opuntia-microdasys.jpg",
+    "src": "https://en.wikipedia.org/wiki/Opuntia_microdasys"
+  },
+  "cereus-repandus": {
+    "img": "assets/photos/cereus-repandus.jpg",
+    "src": "https://en.wikipedia.org/wiki/Cereus_repandus"
+  },
+  "epiphyllum-oxypetalum": {
+    "img": "assets/photos/epiphyllum-oxypetalum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Epiphyllum_oxypetalum"
+  },
+  "schlumbergera-truncata": {
+    "img": "assets/photos/schlumbergera-truncata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Schlumbergera_truncata"
+  },
+  "hatiora-gaertneri": {
+    "img": "assets/photos/hatiora-gaertneri.jpg",
+    "src": "https://en.wikipedia.org/wiki/Rhipsalidopsis_gaertneri"
+  },
+  "echinopsis-chamaecereus": {
+    "img": "assets/photos/echinopsis-chamaecereus.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echinopsis_chamaecereus"
+  },
+  "echinopsis-eyriesii": {
+    "img": "assets/photos/echinopsis-eyriesii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echinopsis_oxygona"
+  },
+  "astrophytum-asterias": {
+    "img": "assets/photos/astrophytum-asterias.jpg",
+    "src": "https://en.wikipedia.org/wiki/Astrophytum_asterias"
+  },
+  "astrophytum-myriostigma": {
+    "img": "assets/photos/astrophytum-myriostigma.png",
+    "src": "https://en.wikipedia.org/wiki/Astrophytum_myriostigma"
+  },
+  "rhipsalis-baccifera": {
+    "img": "assets/photos/rhipsalis-baccifera.jpg",
+    "src": "https://en.wikipedia.org/wiki/Rhipsalis_baccifera"
+  },
+  "echeveria-shaviana": {
+    "img": "assets/photos/echeveria-shaviana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_shaviana"
+  },
+  "echeveria-colorata": {
+    "img": "assets/photos/echeveria-colorata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_colorata"
+  },
+  "echeveria-pulvinata": {
+    "img": "assets/photos/echeveria-pulvinata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_pulvinata"
+  },
+  "echeveria-secunda": {
+    "img": "assets/photos/echeveria-secunda.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_secunda"
+  },
+  "echeveria-runyonii": {
+    "img": "assets/photos/echeveria-runyonii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Echeveria_runyonii"
+  },
+  "haworthiopsis-tessellata": {
+    "img": "assets/photos/haworthiopsis-tessellata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthiopsis_tessellata"
+  },
+  "haworthiopsis-limifolia": {
+    "img": "assets/photos/haworthiopsis-limifolia.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthiopsis_limifolia"
+  },
+  "haworthiopsis-coarctata": {
+    "img": "assets/photos/haworthiopsis-coarctata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthiopsis_coarctata"
+  },
+  "haworthia-mutica": {
+    "img": "assets/photos/haworthia-mutica.jpg",
+    "src": "https://en.wikipedia.org/wiki/Haworthia_mutica"
+  },
+  "agave-attenuata": {
+    "img": "assets/photos/agave-attenuata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_attenuata"
+  },
+  "agave-utahensis": {
+    "img": "assets/photos/agave-utahensis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_utahensis"
+  },
+  "agave-macroacantha": {
+    "img": "assets/photos/agave-macroacantha.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_macroacantha"
+  },
+  "agave-stricta": {
+    "img": "assets/photos/agave-stricta.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_stricta"
+  },
+  "agave-geminiflora": {
+    "img": "assets/photos/agave-geminiflora.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_geminiflora"
+  },
+  "agave-salmiana": {
+    "img": "assets/photos/agave-salmiana.jpg",
+    "src": "https://en.wikipedia.org/wiki/Agave_salmiana"
+  },
+  "crassula-multicava": {
+    "img": "assets/photos/crassula-multicava.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_multicava"
+  },
+  "crassula-deceptor": {
+    "img": "assets/photos/crassula-deceptor.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_deceptor"
+  },
+  "crassula-pellucida": {
+    "img": "assets/photos/crassula-pellucida.jpg",
+    "src": "https://en.wikipedia.org/wiki/Crassula_pellucida"
+  },
+  "sedum-morganianum": {
+    "img": "assets/photos/sedum-morganianum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_morganianum"
+  },
+  "sedum-acre": {
+    "img": "assets/photos/sedum-acre.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_acre"
+  },
+  "sedum-clavatum": {
+    "img": "assets/photos/sedum-clavatum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Sedum_clavatum"
+  },
+  "kalanchoe-pinnata": {
+    "img": "assets/photos/kalanchoe-pinnata.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_pinnata"
+  },
+  "kalanchoe-gastonis-bonnieri": {
+    "img": "assets/photos/kalanchoe-gastonis-bonnieri.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_gastonis-bonnieri"
+  },
+  "kalanchoe-rhombopilosa": {
+    "img": "assets/photos/kalanchoe-rhombopilosa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_rhombopilosa"
+  },
+  "kalanchoe-beharensis": {
+    "img": "assets/photos/kalanchoe-beharensis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_beharensis"
+  },
+  "kalanchoe-pumila": {
+    "img": "assets/photos/kalanchoe-pumila.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_pumila"
+  },
+  "kalanchoe-uniflora": {
+    "img": "assets/photos/kalanchoe-uniflora.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kalanchoe_uniflora"
+  },
+  "aloe-ferox": {
+    "img": "assets/photos/aloe-ferox.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_ferox"
+  },
+  "aloe-haworthioides": {
+    "img": "assets/photos/aloe-haworthioides.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_haworthioides"
+  },
+  "aloe-brevifolia": {
+    "img": "assets/photos/aloe-brevifolia.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aloe_brevifolia"
+  },
+  "kumara-plicatilis": {
+    "img": "assets/photos/kumara-plicatilis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Kumara_plicatilis"
+  },
+  "euphorbia-trigona": {
+    "img": "assets/photos/euphorbia-trigona.png",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_trigona"
+  },
+  "euphorbia-flanaganii": {
+    "img": "assets/photos/euphorbia-flanaganii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_flanaganii"
+  },
+  "euphorbia-lactea": {
+    "img": "assets/photos/euphorbia-lactea.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_lactea"
+  },
+  "euphorbia-globosa": {
+    "img": "assets/photos/euphorbia-globosa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Euphorbia_globosa"
+  },
+  "lithops-lesliei": {
+    "img": "assets/photos/lithops-lesliei.jpg",
+    "src": "https://en.wikipedia.org/wiki/Lithops_lesliei"
+  },
+  "conophytum-burgeri": {
+    "img": "assets/photos/conophytum-burgeri.jpg",
+    "src": "https://en.wikipedia.org/wiki/Conophytum_burgeri"
+  },
+  "conophytum-obcordellum": {
+    "img": "assets/photos/conophytum-obcordellum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Conophytum_obcordellum"
+  },
+  "faucaria-tigrina": {
+    "img": "assets/photos/faucaria-tigrina.png",
+    "src": "https://en.wikipedia.org/wiki/Faucaria_tigrina"
+  },
+  "gasteria-disticha": {
+    "img": "assets/photos/gasteria-disticha.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_disticha"
+  },
+  "gasteria-croucheri": {
+    "img": "assets/photos/gasteria-croucheri.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gasteria_croucheri"
+  },
+  "aeonium-leucoblepharum": {
+    "img": "assets/photos/aeonium-leucoblepharum.jpg",
+    "src": "https://en.wikipedia.org/wiki/Aeonium_leucoblepharum"
+  },
+  "curio-radicans": {
+    "img": "assets/photos/curio-radicans.jpg",
+    "src": "https://en.wikipedia.org/wiki/Curio_radicans"
+  },
+  "curio-ficoides": {
+    "img": "assets/photos/curio-ficoides.jpg",
+    "src": "https://en.wikipedia.org/wiki/Curio_ficoides"
+  },
+  "senecio-barbertonicus": {
+    "img": "assets/photos/senecio-barbertonicus.jpg",
+    "src": "https://en.wikipedia.org/wiki/Senecio_barbertonicus"
+  },
+  "senecio-macroglossus": {
+    "img": "assets/photos/senecio-macroglossus.jpg",
+    "src": "https://en.wikipedia.org/wiki/Senecio_macroglossus"
+  },
+  "dracaena-ballyi": {
+    "img": "assets/photos/dracaena-ballyi.jpg",
+    "src": "https://en.wikipedia.org/wiki/Dracaena_ballyi"
+  },
+  "mammillaria-plumosa": {
+    "img": "assets/photos/mammillaria-plumosa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_plumosa"
+  },
+  "mammillaria-perezdelarosae": {
+    "img": "assets/photos/mammillaria-perezdelarosae.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_perezdelarosae"
+  },
+  "mammillaria-prolifera": {
+    "img": "assets/photos/mammillaria-prolifera.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_prolifera"
+  },
+  "mammillaria-senilis": {
+    "img": "assets/photos/mammillaria-senilis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_senilis"
+  },
+  "mammillaria-luethyi": {
+    "img": "assets/photos/mammillaria-luethyi.jpg",
+    "src": "https://en.wikipedia.org/wiki/Mammillaria_luethyi"
+  },
+  "gymnocalycium-hossei": {
+    "img": "assets/photos/gymnocalycium-hossei.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_hossei"
+  },
+  "gymnocalycium-spegazzinii": {
+    "img": "assets/photos/gymnocalycium-spegazzinii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_spegazzinii"
+  },
+  "gymnocalycium-andreae": {
+    "img": "assets/photos/gymnocalycium-andreae.jpg",
+    "src": "https://en.wikipedia.org/wiki/Gymnocalycium_andreae"
+  },
+  "parodia-magnifica": {
+    "img": "assets/photos/parodia-magnifica.jpg",
+    "src": "https://en.wikipedia.org/wiki/Parodia_magnifica"
+  },
+  "parodia-ottonis": {
+    "img": "assets/photos/parodia-ottonis.jpg",
+    "src": "https://en.wikipedia.org/wiki/Parodia_ottonis"
+  },
+  "parodia-leninghausii": {
+    "img": "assets/photos/parodia-leninghausii.jpg",
+    "src": "https://en.wikipedia.org/wiki/Parodia_leninghausii"
+  },
+  "coryphantha-elephantidens": {
+    "img": "assets/photos/coryphantha-elephantidens.jpg",
+    "src": "https://en.wikipedia.org/wiki/Coryphantha_elephantidens"
+  },
+  "parodia-scopa": {
+    "img": "assets/photos/parodia-scopa.jpg",
+    "src": "https://en.wikipedia.org/wiki/Parodia_scopa"
+  }
+};
+
+/* ===== ページ構築 ===== */
+      const PAGES = [{ type: "cover" }, { type: "toc" }];
+      const ITEM_PAGE = {}; // "gi:ii" -> page index
+      GROUPS.forEach(function (g, gi) {
+        PAGES.push({ type: "group", gi: gi });
+        g.items.forEach(function (it, ii) {
+          ITEM_PAGE[gi + ":" + ii] = PAGES.length;
+          PAGES.push({ type: "item", gi: gi, ii: ii });
+        });
+      });
+      const TOTAL_ITEMS = GROUPS.reduce(function (s, g) { return s + g.items.length; }, 0);
+      const TOTAL_PHOTOS = Object.keys(PHOTOS).length;
+
+      /* ===== 小さな道具 ===== */
+      function slugify(s) {
+        return s.toLowerCase().replace(/['×]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function icon(name, cls) {
+        return '<svg class="' + (cls || "") + '" aria-hidden="true" focusable="false"><use href="#i-' + name + '"/></svg>';
+      }
+      function mascot(cls) {
+        return '<svg class="' + (cls || "mascot") + '" role="img" aria-label="ピクル風マスコット"><use href="#m-mascot"/></svg>';
+      }
+      function familyShort(fam) {
+        const i = String(fam).indexOf("科");
+        return i >= 0 ? String(fam).slice(0, i + 1) : String(fam);
+      }
+      function careShort(key) {
+        return CARE[key].label.split("（")[0];
+      }
+
+      /* グループごとの淡いタイル色（8色をくり返し） */
+      const GROUP_TINTS = [
+        ["#e9f8ee", "#4f9c6e"], ["#e8f6fb", "#3d93b8"], ["#fff4d6", "#b98f26"], ["#fdeeeb", "#c96a52"],
+        ["#f1f0fb", "#7a72c4"], ["#fdf2e7", "#bd7c45"], ["#e9f7f4", "#3f9a86"], ["#fdeff6", "#c26891"]
+      ];
+      const SEASON_STAGE = {
+        summer:       { spring: "生育期", summer: "休眠気味", autumn: "生育期", winter: "休眠期" },
+        springAutumn: { spring: "生育期", summer: "休眠期", autumn: "生育期", winter: "ゆるやか" },
+        winterGrow:   { spring: "生育期", summer: "休眠期", autumn: "生育期", winter: "生育期" },
+        warm:         { spring: "生育期", summer: "生育期", autumn: "ゆるやか", winter: "休眠期" },
+        hardy:        { spring: "生育期", summer: "生育期", autumn: "生育期", winter: "休眠期" },
+        cactus:       { spring: "生育期", summer: "生育期", autumn: "ゆるやか", winter: "休眠期" }
+      };
+
+      /* ===== お気に入り（この端末に保存） ===== */
+      const FAV_KEY = "succulent-zukan-favorites-v1";
+      function loadFavs() {
+        try {
+          const v = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+          if (!Array.isArray(v)) return [];
+          return v.filter(function (k) { return typeof k === "string" && ITEM_PAGE[k] !== undefined; });
+        } catch (e) { return []; }
+      }
+      let favs = loadFavs();
+      function isFav(gi, ii) { return favs.indexOf(gi + ":" + ii) >= 0; }
+      function saveFavs() {
+        try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {}
+      }
+      function favCardHtml() {
+        let h = '<section class="fav-card' + (favs.length ? "" : " empty") + '" id="fav-card">'
+          + '<div class="fav-head">' + icon("heart") + '<h2>お気に入り</h2><span class="fav-count">' + favs.length + '</span></div>';
+        if (!favs.length) {
+          h += '<p class="fav-empty">品種ページのハートを押すと、気になる子がここに集まります。</p>';
+        } else {
+          h += '<div class="fav-list">';
+          favs.forEach(function (k) {
+            const p = k.split(":");
+            const gi = parseInt(p[0], 10), ii = parseInt(p[1], 10);
+            h += '<button type="button" data-go="' + ITEM_PAGE[k] + '">' + esc(GROUPS[gi].items[ii].n) + '</button>';
+          });
+          h += '</div>';
+        }
+        return h + '</section>';
+      }
+      function toggleFav(gi, ii) {
+        const k = gi + ":" + ii;
+        const i = favs.indexOf(k);
+        if (i >= 0) favs.splice(i, 1); else favs.push(k);
+        saveFavs();
+        document.querySelectorAll('[data-fav="' + k + '"]').forEach(function (b) {
+          const on = isFav(gi, ii);
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.setAttribute("aria-label", on ? "お気に入りから外す" : "お気に入りに追加");
+        });
+        syncFavButton();
+        const fc = document.getElementById("fav-card");
+        if (fc) {
+          const tmp = document.createElement("div");
+          tmp.innerHTML = favCardHtml();
+          fc.replaceWith(tmp.firstElementChild);
+        }
+      }
+
+      /* ===== 各ページの描画 ===== */
+      const openGroups = new Set();
+      let tocQuery = "";
+
+      function renderCover() {
+        return '<div class="cover">'
+          + '<div class="cover-art">'
+          + '<img src="assets/cover.webp" alt="窓辺に並んだ多肉植物とサボテンの水彩イラスト" />'
+          + mascot("cover-mascot")
+          + '<span class="cover-badge">' + icon("sprout") + '多肉とサボテンの図鑑</span>'
+          + '</div>'
+          + '<div class="cover-card">'
+          + '<h1>多肉・サボテン図鑑</h1>'
+          + '<p class="cover-sub">ぷっくりした葉と、個性ゆたかな姿を楽しむ</p>'
+          + '<div class="cover-stats"><span><b>' + TOTAL_ITEMS + '</b>種</span><span><b>' + GROUPS.length + '</b>グループ</span><span><b>' + TOTAL_PHOTOS + '</b>枚の写真</span></div>'
+          + '<button type="button" class="start" data-go="1">図鑑をひらく' + icon("arrow") + '</button>'
+          + '<p class="cover-hint">ボタン・左右スワイプ・矢印キーでもめくれます</p>'
+          + '</div>'
+          + '<div class="cover-feats">'
+          + '<div class="cover-feat f1">' + icon("leaf") + '季節ごとの育て方</div>'
+          + '<div class="cover-feat f2">' + icon("photo") + '写真と出典つき</div>'
+          + '<div class="cover-feat f3">' + icon("heart") + 'お気に入り保存</div>'
+          + '</div>'
+          + '<p class="colophon">写真は Wikipedia / Wikimedia Commons でその品種本人と確認できたものだけを掲載し、出典を付けています。確認できなかった品種は「写真なし」と表示しています。</p>'
+          + '</div>';
+      }
+
+      function renderToc() {
+        const q = tocQuery.trim().toLowerCase();
+        let h = '<h1 class="page-title">' + icon("book") + 'さがす・えらぶ</h1>'
+          + '<p class="toc-sub">品種名・読み・学名・グループ名で検索できます。タップで詳しいページへ。</p>'
+          + '<div class="search-box"><div class="search-inner">' + icon("search")
+          + '<input type="search" id="toc-search" placeholder="品種名・読み・学名で検索" value="' + esc(tocQuery) + '" aria-label="品種を検索" autocomplete="off" />'
+          + '</div></div>';
+
+        h += favCardHtml();
+
+        if (q) {
+          let hits = 0;
+          GROUPS.forEach(function (g) {
+            g.items.forEach(function (it) {
+              const hay = (it.n + " " + it.r + " " + it.s + " " + it.a + " " + g.name + " " + g.latin).toLowerCase();
+              if (hay.indexOf(q) >= 0) hits++;
+            });
+          });
+          h += '<p class="hit-line">「' + esc(tocQuery) + '」の検索結果 <b>' + hits + '</b>種</p>';
+        } else {
+          h += '<div class="jump-wrap"><p class="jump-label">' + icon("plant") + 'グループから探す</p><div class="jump-row">';
+          GROUPS.forEach(function (g, gi) {
+            h += '<button type="button" class="jump-chip" data-go="' + (ITEM_PAGE[gi + ":0"] - 1) + '">' + esc(g.name) + '</button>';
+          });
+          h += '</div></div>';
+        }
+
+        let anyHit = false;
+        GROUPS.forEach(function (g, gi) {
+          const matched = g.items.map(function (it, ii) {
+            if (!q) return ii;
+            const hay = (it.n + " " + it.r + " " + it.s + " " + it.a + " " + g.name + " " + g.latin).toLowerCase();
+            return hay.indexOf(q) >= 0 ? ii : -1;
+          }).filter(function (x) { return x >= 0; });
+          if (q && matched.length === 0) return;
+          anyHit = true;
+          const isOpen = q ? true : openGroups.has(gi);
+          const tint = GROUP_TINTS[gi % GROUP_TINTS.length];
+          h += '<div class="toc-group' + (isOpen ? " open" : "") + '" data-gi="' + gi + '">'
+            + '<button type="button" class="toc-head" data-toggle="' + gi + '" aria-expanded="' + (isOpen ? "true" : "false") + '">'
+            + '<span class="rosette-tile" style="--tile-bg:' + tint[0] + ';--tile-fg:' + tint[1] + '">' + icon("plant") + '</span>'
+            + '<span class="toc-name"><b>' + esc(g.name) + '</b><small>' + esc(g.latin) + '</small></span>'
+            + '<span class="gcount">' + g.items.length + '種</span>'
+            + '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            + '</button>'
+            + '<div class="toc-items">'
+            + '<button type="button" class="toc-intro" data-go="' + (ITEM_PAGE[gi + ":0"] - 1) + '">' + icon("leaf") + esc(g.name) + 'について（グループ紹介）</button>'
+            + '<div class="toc-grid">';
+          matched.forEach(function (ii) {
+            const fav = isFav(gi, ii);
+            h += '<button type="button" class="toc-item" data-go="' + ITEM_PAGE[gi + ":" + ii] + '">' + esc(g.items[ii].n)
+              + (fav ? '<span class="fmark" aria-label="お気に入り">♥</span>' : "") + '</button>';
+          });
+          h += '</div></div></div>';
+        });
+        if (!anyHit) h += '<p class="no-hit">「' + esc(tocQuery) + '」に一致する品種は見つかりませんでした。<br>別の名前や学名でも試してみてください。</p>';
+        h += '<p class="colophon"><b>全' + PAGES.length + 'ページ</b> ／ ' + GROUPS.length + 'グループ・' + TOTAL_ITEMS + '種収録</p>';
+        return h;
+      }
+
+      function renderGroup(gi) {
+        const g = GROUPS[gi];
+        const c = CARE[g.care];
+        const tint = GROUP_TINTS[gi % GROUP_TINTS.length];
+        let h = '<p class="crumb"><button type="button" data-go="1">目次</button><span class="sep">›</span><span class="here">' + esc(g.name) + '</span></p>'
+          + '<div class="group-hero">'
+          + '<span class="group-kicker">' + icon("plant") + 'グループ紹介</span>'
+          + '<h1>' + esc(g.name) + '</h1><p class="latin">' + esc(g.latin) + '</p><p class="intro">' + esc(g.intro) + '</p>'
+          + '</div>'
+          + '<div class="info-grid">'
+          + '<div class="info-cell"><span>科・属</span><b>' + esc(g.fam) + '</b></div>'
+          + '<div class="info-cell"><span>主な原産地</span><b>' + esc(g.origin) + '</b></div>'
+          + '<div class="info-cell"><span>生育型</span><b>' + esc(c.label) + '</b></div>'
+          + '<div class="info-cell"><span>収録品種</span><b>' + g.items.length + '種</b></div>'
+          + '</div>'
+          + '<div class="tips"><h2>' + icon("sprout") + '育て方の要点</h2><ul>'
+          + g.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("")
+          + '</ul></div>'
+          + '<h2 class="sec-title">' + icon("leaf") + '収録品種（タップで各品種のページへ）</h2>'
+          + '<div class="item-grid">';
+        g.items.forEach(function (it, ii) {
+          const fav = isFav(gi, ii);
+          h += '<button type="button" class="item-link" data-go="' + ITEM_PAGE[gi + ":" + ii] + '"><span class="dot" style="background:' + tint[1] + '"></span>' + esc(it.n)
+            + (fav ? '<span class="fmark" aria-label="お気に入り">♥</span>' : '<span class="arrow">›</span>') + '</button>';
+        });
+        return h + '</div>';
+      }
+
+      function careHtml(careKey, note) {
+        const c = CARE[careKey];
+        const stage = SEASON_STAGE[careKey] || {};
+        let h = '<section class="care"><div class="care-head"><h2>' + icon("leaf") + '季節ごとの育て方</h2>'
+          + '<span class="care-bubble">季節に合わせて<br>元気に育てよう！</span>' + mascot("care-mascot") + '</div>'
+          + '<div class="care-grid">';
+        SEASONS.forEach(function (s) {
+          const v = c[s[0]];
+          h += '<article class="season s-' + s[0] + '"><div class="season-head">' + icon(s[0])
+            + '<b>' + s[1] + '</b><span class="stage">' + esc(stage[s[0]] || "生育期") + '</span></div>'
+            + '<p><b>水やり</b>' + esc(v[0]) + '</p>'
+            + '<p><b>置き場所</b>' + esc(v[1]) + '</p></article>';
+        });
+        h += '</div>';
+        if (note) h += '<p class="note">' + icon("info") + '<span><b>メモ：</b>' + esc(note) + '</span></p>';
+        return h + '</section>';
+      }
+
+      function shopLinks(name) {
+        const q = encodeURIComponent(name);
+        return '<div class="shop"><h2>' + icon("cart") + '苗・商品をさがす</h2>'
+          + '<p class="shop-sub">「' + esc(name) + '」を各ショップで検索します（新しいタブで開きます）</p>'
+          + '<div class="shop-links">'
+          + '<a class="seedstock" href="https://seedstock.jp/?s=' + q + '" target="_blank" rel="noopener"><span class="ico">🌱</span>seedstockで探す<span class="go">›</span></a>'
+          + '<a class="plantbrothers" href="https://plant-brothers.jp/?s=' + q + '" target="_blank" rel="noopener"><span class="ico">🪴</span>プラントブラザーズで探す<span class="go">›</span></a>'
+          + '<a class="amazon" href="https://www.amazon.co.jp/s?k=' + q + '" target="_blank" rel="noopener"><span class="ico">📦</span>Amazonで探す<span class="go">›</span></a>'
+          + '<a class="rakuten" href="https://search.rakuten.co.jp/search/mall/' + q + '/" target="_blank" rel="noopener"><span class="ico">🛍️</span>楽天市場で探す<span class="go">›</span></a>'
+          + '</div></div>';
+      }
+
+      function renderItem(gi, ii) {
+        const g = GROUPS[gi];
+        const it = g.items[ii];
+        const photo = PHOTOS[slugify(it.s)];
+        const fav = isFav(gi, ii);
+        let h = '<p class="crumb"><button type="button" data-go="1">目次</button><span class="sep">›</span>'
+          + '<button type="button" data-go="' + (ITEM_PAGE[gi + ":0"] - 1) + '">' + esc(g.name) + '</button>'
+          + '<span class="sep">›</span><span class="here">' + esc(it.n) + '</span></p>'
+          + '<div class="item-hero">';
+        if (photo) {
+          h += '<figure class="photo-card"><img src="' + esc(photo.img) + '" alt="' + esc(it.n) + '（' + esc(it.s) + '）の写真" />'
+            + '<button type="button" class="fav-heart' + (fav ? " on" : "") + '" data-fav="' + gi + ':' + ii + '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + (fav ? "お気に入りから外す" : "お気に入りに追加") + '">'
+            + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>'
+            + '<figcaption>写真出典：<a href="' + esc(photo.src) + '" target="_blank" rel="noopener">' + esc(photo.src) + '</a>（Wikipedia / Wikimedia Commons）</figcaption></figure>';
+        } else {
+          h += '<div class="no-photo">' + icon("plant") + '写真なし'
+            + '<button type="button" class="fav-heart' + (fav ? " on" : "") + '" data-fav="' + gi + ':' + ii + '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + (fav ? "お気に入りから外す" : "お気に入りに追加") + '">'
+            + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>'
+            + '</div>';
+        }
+        h += '<div class="item-head">'
+          + '<h1>' + esc(it.n) + '</h1>'
+          + '<p class="reading">' + esc(it.r) + '</p>'
+          + '<p class="latin">' + esc(it.s) + '</p>'
+          + '<div class="pills"><span class="pill pill-sky">' + esc(familyShort(g.fam)) + '</span>'
+          + '<span class="pill pill-mint">' + esc(careShort(g.care)) + '</span>'
+          + '<span class="pill pill-coral">' + esc(g.name) + '</span></div>'
+          + '<div class="feature"><h2>' + icon("sprout") + '特徴</h2><p>' + esc(it.f) + '</p></div>'
+          + '<div class="mini-meta">'
+          + '<div class="info-cell"><span>学名</span><b><i>' + esc(it.s) + '</i></b></div>'
+          + '<div class="info-cell"><span>別名</span><b>' + (it.a ? esc(it.a) : "—") + '</b></div>'
+          + '<div class="info-cell"><span>グループ</span><b>' + esc(g.name) + '</b></div>'
+          + '<div class="info-cell"><span>生育型</span><b>' + esc(CARE[g.care].label) + '</b></div>'
+          + '</div>'
+          + '</div></div>';
+        h += careHtml(g.care, it.note);
+        h += shopLinks(it.n);
+        return h;
+      }
+
+      /* ===== 描画と移動 ===== */
+      const pageEl = document.getElementById("page");
+      const indEl = document.getElementById("page-ind");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnToc = document.getElementById("btn-toc");
+      const btnFav = document.getElementById("btn-fav");
+      const btnSearch = document.getElementById("btn-search");
+      let current = 0;
+
+      function pageFromHash() {
+        const m = /^#p(\d+)$/.exec(location.hash || "");
+        if (!m) return 0;
+        const n = parseInt(m[1], 10) - 1;
+        return (n >= 0 && n < PAGES.length) ? n : 0;
+      }
+      function syncFavButton() {
+        const p = PAGES[current];
+        const on = !!p && p.type === "item" && isFav(p.gi, p.ii);
+        btnFav.classList.toggle("active", on);
+        btnFav.setAttribute("aria-pressed", on ? "true" : "false");
+        btnFav.setAttribute("aria-label", p && p.type === "item" ? (on ? "お気に入りから外す" : "お気に入りに追加") : "お気に入りを見る");
+      }
+      function render(i, keepScroll) {
+        current = i;
+        const p = PAGES[i];
+        let html;
+        let title = "多肉・サボテン図鑑";
+        if (p.type === "cover") html = renderCover();
+        else if (p.type === "toc") html = renderToc();
+        else if (p.type === "group") { html = renderGroup(p.gi); title = GROUPS[p.gi].name + "｜多肉・サボテン図鑑"; }
+        else { html = renderItem(p.gi, p.ii); title = GROUPS[p.gi].items[p.ii].n + "｜多肉・サボテン図鑑"; }
+        pageEl.innerHTML = html;
+        document.title = title;
+        indEl.textContent = (i + 1) + " / " + PAGES.length;
+        btnPrev.disabled = i <= 0;
+        btnNext.disabled = i >= PAGES.length - 1;
+        btnToc.disabled = i === 1;
+        syncFavButton();
+        if (!keepScroll) window.scrollTo(0, 0);
+        pageEl.classList.remove("page-enter");
+        void pageEl.offsetWidth;
+        pageEl.classList.add("page-enter");
+        const si = document.getElementById("toc-search");
+        if (si) {
+          si.addEventListener("input", function () {
+            tocQuery = si.value;
+            const pos = si.selectionStart;
+            render(current, true);
+            const ni = document.getElementById("toc-search");
+            if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (e) {} }
+          });
+        }
+      }
+      function go(i, push) {
+        if (i < 0 || i >= PAGES.length) return;
+        if (push === false) { render(i); return; }
+        const target = "#p" + (i + 1);
+        if (location.hash === target) render(i);
+        else location.hash = target;
+      }
+      window.addEventListener("hashchange", function () { render(pageFromHash()); });
+
+      pageEl.addEventListener("click", function (ev) {
+        const favBtn = ev.target && ev.target.closest ? ev.target.closest("[data-fav]") : null;
+        if (favBtn) {
+          const parts = favBtn.getAttribute("data-fav").split(":");
+          toggleFav(parseInt(parts[0], 10), parseInt(parts[1], 10));
+          return;
+        }
+        const tgl = ev.target && ev.target.closest ? ev.target.closest("[data-toggle]") : null;
+        if (tgl) {
+          const gi = parseInt(tgl.getAttribute("data-toggle"), 10);
+          if (openGroups.has(gi)) openGroups.delete(gi); else openGroups.add(gi);
+          render(current, true);
+          return;
+        }
+        const btn = ev.target && ev.target.closest ? ev.target.closest("[data-go]") : null;
+        if (btn) go(parseInt(btn.getAttribute("data-go"), 10));
+      });
+      btnPrev.addEventListener("click", function () { go(current - 1); });
+      btnNext.addEventListener("click", function () { go(current + 1); });
+      btnToc.addEventListener("click", function () { go(1); });
+      btnFav.addEventListener("click", function () {
+        const p = PAGES[current];
+        if (p && p.type === "item") { toggleFav(p.gi, p.ii); return; }
+        go(1);
+        setTimeout(function () {
+          const fc = document.getElementById("fav-card");
+          if (fc) fc.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      });
+      if (btnSearch) btnSearch.addEventListener("click", function () {
+        go(1);
+        setTimeout(function () {
+          const si = document.getElementById("toc-search");
+          if (si) { si.focus(); si.select(); }
+        }, 140);
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
+        if (ev.key === "ArrowRight") go(current + 1);
+        else if (ev.key === "ArrowLeft") go(current - 1);
+      });
+      let touchX = null, touchY = null;
+      document.addEventListener("touchstart", function (ev) {
+        if (ev.touches.length === 1 && !(ev.target && ev.target.closest && ev.target.closest(".jump-row"))) {
+          touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
+        } else { touchX = null; touchY = null; }
+      }, { passive: true });
+      document.addEventListener("touchend", function (ev) {
+        if (touchX === null) return;
+        const dx = ev.changedTouches[0].clientX - touchX;
+        const dy = ev.changedTouches[0].clientY - touchY;
+        touchX = null; touchY = null;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          if (dx < 0) go(current + 1); else go(current - 1);
+        }
+      }, { passive: true });
+
+      render(pageFromHash());
+
+</script>
+</body>
+</html>

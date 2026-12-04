@@ -1,0 +1,41 @@
+{
+  "id": "/succulent-zukan/",
+  "name": "多肉・サボテン図鑑",
+  "short_name": "多肉図鑑",
+  "description": "多肉植物とサボテン260種を16グループで紹介する図鑑。品種ごとの写真と特徴、季節ごとの育て方、ショップ検索つき。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/succulent-zukan/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/succulent-zukan/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdfaf3",
+  "theme_color": "#fdfaf3",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

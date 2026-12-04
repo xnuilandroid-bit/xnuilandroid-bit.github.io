@@ -1,0 +1,41 @@
+{
+  "id": "/wildflower-zukan/",
+  "name": "日本の山野草図鑑",
+  "short_name": "山野草図鑑",
+  "description": "日本の山野草36種の花期・自生環境・季節ごとの育て方・品種を、写真と見開きで楽しむ図鑑。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/wildflower-zukan/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/wildflower-zukan/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4ecd9",
+  "theme_color": "#22401f",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

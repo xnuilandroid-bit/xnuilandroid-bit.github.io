@@ -5,6 +5,7 @@
 - **野菜のタネ・苗 図鑑** — https://xnuilandroid-bit.github.io/vegetable-zukan/
 - **塊根植物図鑑** — https://xnuilandroid-bit.github.io/caudex-zukan/
 - **果樹図鑑** — https://xnuilandroid-bit.github.io/fruit-zukan/
+- **日本の山野草図鑑** — https://xnuilandroid-bit.github.io/wildflower-zukan/
 - **100均 買い物リスト** — https://xnuilandroid-bit.github.io/100yen-list/
 - **ぽってりプランツ（テスト中）** — https://xnuilandroid-bit.github.io/caudex-game/
 
@@ -16,6 +17,7 @@
 | 野菜図鑑 | `vegetable-zukan/index.html` |
 | 塊根植物図鑑 | `caudex-zukan/index.html` |
 | 果樹図鑑 | `fruit-zukan/index.html` + `fruit-zukan/assets/` |
+| 日本の山野草図鑑 | `wildflower-zukan/index.html` + `wildflower-zukan/assets/` |
 | 100均リスト | `100yen-list/index.html` |
 | ぽってりプランツ（テスト中） | `caudex-game/index.html` + `caudex-game/assets/` |
 

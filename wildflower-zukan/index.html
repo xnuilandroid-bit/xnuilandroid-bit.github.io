@@ -265,7 +265,7 @@ h2.sec .en{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(
   border-bottom:1px dotted var(--line-soft);padding:4px 0;min-width:0}
 .hvlist .hn{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hvlist .hh{color:#8a6a2c;white-space:nowrap;font-size:10px}
-.shops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px}
+.shops{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:2px}
 .shop{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;
   border:1px solid var(--line);border-radius:9px;padding:7px 3px;background:#fffdf7;color:var(--ink);
@@ -429,7 +429,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
   .season li{font-size:11.3px;line-height:1.62;margin-bottom:3px}
   .care div{padding:5px 8px;font-size:11px}
   .shop{padding:9px 3px}
-  .shops{grid-template-columns:repeat(3,1fr)}
+  .shops{grid-template-columns:repeat(2,1fr)}
   .vbtn{padding:3px 8px;line-height:1.3}
   .vbtn b{font-size:12.4px}
   .vbtn span{font-size:10px;line-height:1.3}
@@ -699,8 +699,6 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
   ];
 
   var SHOPS = [
-    { id: "kokkaen", name: "国華園", sub: "オンラインショップ", ico: "🍃",
-      url: function (k) { return "https://www.kokkaen-ec.jp/products/list?name=" + encodeURIComponent(k); } },
     { id: "rakuten", name: "楽天市場", sub: "楽天グループ", ico: "🛍️",
       url: function (k) { return "https://search.rakuten.co.jp/search/mall/" + encodeURIComponent(k) + "/"; } },
     { id: "amazon", name: "Amazon", sub: "Amazon.co.jp", ico: "🛒",
@@ -1087,7 +1085,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       (bloomList ? '<h2 class="sec">品種と花期 <span class="en">BLOOM</span></h2><ul class="hvlist">' + bloomList + '</ul>' : "") +
       '<h2 class="sec">苗を探す <span class="en">SHOP</span></h2>' +
       '<div class="shops">' + shopHTML(e) + '</div>' +
-      '<div class="note">「' + esc(groupShopKeyword(e)) + '」で各社の通販を検索します（Amazonは「' + esc(groupShopKeyword(e)) + ' 山野草」）。品種名をタップすると、その名前で3社を検索できます。' +
+      '<div class="note">「' + esc(groupShopKeyword(e)) + '」で各社の通販を検索します（Amazonは「' + esc(groupShopKeyword(e)) + ' 山野草」）。品種名をタップすると、その名前で2社を検索できます。' +
       (isC ? ' <a href="#" class="wiki-link" id="editEntry">このページを編集</a> ・ <a href="#" class="wiki-link" id="delEntry">削除</a>' : "") +
       '</div>' +
       '</div>';
@@ -1144,7 +1142,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       (metaRows.length ? '<div class="vpop-meta">' + metaRows.join("") + '</div>' : "") +
       (v.d ? '<p class="vpop-note">' + esc(v.d) + '</p>' : '') +
       '<div class="vpop-list">' + rows + '</div>' +
-      '<div class="vpop-foot">3社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(e, v, "amazon")) + '」）を検索します。</div>';
+      '<div class="vpop-foot">2社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(e, v, "amazon")) + '」）を検索します。</div>';
 
     inner.classList.remove("anchor");
     inner.style.left = "";

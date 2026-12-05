@@ -1,0 +1,22 @@
+{
+ "name": "花図鑑",
+ "short_name": "花図鑑",
+ "description": "花12グループ・144品種・写真148枚。品種ごとの写真・特徴・季節ごとの育て方を紹介。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f3ea",
+ "theme_color": "#3f6b4f",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

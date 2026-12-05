@@ -507,6 +507,17 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 .verhist .d{display:block;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
 .verfoot{margin:10px 0 4px;font-size:10.5px;line-height:1.6;color:var(--ink-faint)}
 @media (max-width:359px){.nbtn.ver{padding:0 7px;font-size:10px;letter-spacing:0}}
+  /* ---- 追加した品種の削除ボタン ---- */
+  .vars li{position:relative}
+  .vars li.has-del .vbtn{padding-right:26px}
+  .vars li.has-del .vh{padding-right:22px}
+  .vdel{position:absolute;top:3px;right:3px;z-index:2;width:19px;height:19px;padding:0;margin:0;
+    border:1px solid #e3cdc7;border-radius:50%;background:#fffdf9;color:#b4645a;
+    font-family:inherit;font-size:10px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+  .vdel:hover{background:#fbe9e6;border-color:#d9a79e;color:#9c463c}
+  .vdel:active{transform:scale(.94)}
+  .vdel:focus-visible{outline:2px solid #c9a227;outline-offset:1px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
@@ -539,7 +550,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.11</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.12</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -696,12 +707,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.11</span>
+        <span class="verNum">Ver.1.12</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
+        <li class="now"><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
+        <li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">44種・331品種・4社リンクへ拡充、目次スクロール修正、GA4・ホーム画面追加対応</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">野菜図鑑 初回公開</span></li>
       </ol>
@@ -871,9 +883,10 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       if (patches[b.id] && patches[b.id].vars) {
         // 以前に足した品種は残しつつ、図鑑側で増えた品種も消さない
         var known = {};
+        e._added = {};
         e.vars.forEach(function (v) { known[v[0]] = 1; });
         patches[b.id].vars.forEach(function (v) {
-          if (v && v[0] && !known[v[0]]) e.vars.push([v[0], v[1] || ""]);
+          if (v && v[0] && !known[v[0]]) { e._added[v[0]] = 1; e.vars.push([v[0], v[1] || ""]); }
         });
       }
       return e;
@@ -1003,15 +1016,50 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     return false;
   }
 
+  /* ---- 後から追加した品種の削除 ---- */
+  function delBtn(e, name, vi) {
+    if (!(e.custom || (e._added && e._added[name]))) return "";
+    return '<button type="button" class="vdel" data-del-vi="' + vi +
+      '" aria-label="' + esc(name + " を削除") + '" title="' + esc(name + " を削除") + '">✕</button>';
+  }
+  function stripAddedItem(c, name) {
+    ["items", "varieties", "vars", "品種"].forEach(function (k) {
+      if (!Array.isArray(c[k])) return;
+      c[k] = c[k].filter(function (x) {
+        if (!x) return false;
+        var n = Array.isArray(x) ? x[0] : (x.n || x.name || x["品種名"] || "");
+        return String(n) !== name;
+      });
+    });
+  }
+  function deleteVariety(e, vi) {
+    var v = (e.vars || [])[vi];
+    if (!v) return;
+    var name = Array.isArray(v) ? v[0] : v.n;
+    if (!name) return;
+    if (!(e.custom || (e._added && e._added[name]))) return;
+    if (!confirm("「" + name + "」を" + e.n + "から削除しますか？")) return;
+    if (e.custom) {
+      var c = custom.find(function (x) { return x.id === e.id; });
+      if (c) { stripAddedItem(c, name); writeJSON(LS_CUSTOM, custom); }
+    } else if (patches[e.id] && Array.isArray(patches[e.id].vars)) {
+      patches[e.id].vars = patches[e.id].vars.filter(function (x) { return !(x && String(x[0]) === name); });
+      if (!writeJSON(LS_PATCH, patches)) return;
+    }
+    reload(e.id);
+    toast("「" + name + "」を" + e.n + "から削除しました");
+  }
+
   function spreadHTML(e) {
     var isC = !!e.custom;
     var kw = e.kw || e.n;
     var img = e.img || svgPh(e.n);
     var vars = (e.vars || []).length
       ? e.vars.map(function (v, vi) {
-          return '<li><button type="button" class="vbtn' + (hasProductLink(e, v[0]) ? " has" : "") + '" ' +
+          var dl = delBtn(e, v[0], vi);
+          return '<li' + (dl ? ' class="has-del"' : '') + '><button type="button" class="vbtn' + (hasProductLink(e, v[0]) ? " has" : "") + '" ' +
             'data-vi="' + vi + '" aria-label="' + esc(v[0] + " を種苗店でさがす") + '" title="' + esc(v[0] + " をさがす") + '">' +
-            '<b>' + esc(v[0]) + '</b><span>' + esc(v[1] || "") + '</span></button></li>';
+            '<b>' + esc(v[0]) + '</b><span>' + esc(v[1] || "") + '</span></button>' + dl + '</li>';
         }).join("")
       : '<li><b>—</b><span>品種情報はまだありません</span></li>';
     var spec = [
@@ -1205,6 +1253,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
           if (ev.preventDefault) ev.preventDefault();
           if (ev.stopPropagation) ev.stopPropagation();
           openVarPop(ENTRIES[state.i], parseInt(b.getAttribute("data-vi"), 10), b);
+        });
+      });
+      qa(".vdel[data-del-vi]").forEach(function (b) {
+        b.addEventListener("click", function (ev) {
+          if (ev.preventDefault) ev.preventDefault();
+          if (ev.stopPropagation) ev.stopPropagation();
+          deleteVariety(ENTRIES[state.i], parseInt(b.getAttribute("data-del-vi"), 10));
         });
       });
       var book = q("#book");
@@ -1683,7 +1738,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.11）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.12）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

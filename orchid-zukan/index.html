@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
 <meta name="theme-color" content="#22401f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="蘭12グループ・144品種を「見開き1ページ＝1グループ」でめくれる図鑑。耐陰性・日照・水やり・耐寒温度と四季の育て方を写真とともに。品種をタップすると園芸店4社の検索結果へ。">
+<meta name="description" content="蘭12グループ・144品種を「見開き1ページ＝1グループ」でめくれる図鑑。耐陰性・日照・水やり・耐寒温度と四季の育て方を写真とともに。品種をタップすると園芸店2社の検索結果へ。">
 <title>蘭図鑑</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.webp" type="image/webp">
@@ -596,7 +596,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.00</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.01</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -731,12 +731,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.00</span>
+        <span class="verNum">Ver.1.01</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
-      <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
+      <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.01 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.00</span><span class="d">蘭12グループ・144品種で初回公開</span></li>
+        <li class="now"><span class="v">Ver.1.01</span><span class="d">商品リンクをAmazon・楽天市場の2社に変更</span></li>
+        <li><span class="v">Ver.1.00</span><span class="d">蘭12グループ・144品種で初回公開</span></li>
       </ol>
       <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
     </div>
@@ -765,10 +766,6 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
   ];
 
   var SHOPS = [
-    { id: "seedstock", name: "SEEDSTOCK", sub: "種苗・園芸の通販", ico: "🌱",
-      url: function (k) { return "https://seedstock.jp/?s=" + encodeURIComponent(k); } },
-    { id: "plantbros", name: "プラントブラザーズ", sub: "蘭の専門店", ico: "🌿",
-      url: function (k) { return "https://plant-brothers.jp/?s=" + encodeURIComponent(k); } },
     { id: "amazon", name: "Amazon", sub: "Amazon.co.jp", ico: "🛒",
       url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k); } },
     { id: "rakuten", name: "楽天市場", sub: "楽天グループ", ico: "🛍️",
@@ -1084,7 +1081,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       ? items.map(function (v, vi) {
           var note = v.d || "";
           return '<li><button type="button" class="vbtn" ' +
-            'data-vi="' + vi + '" aria-label="' + esc(v.n + " を4社の通販でさがす") + '" title="' + esc(v.n + " をさがす") + '">' +
+            'data-vi="' + vi + '" aria-label="' + esc(v.n + " を2社の通販でさがす") + '" title="' + esc(v.n + " をさがす") + '">' +
             '<b>' + esc(v.n) + '</b><span' + (note ? ' class="hv"' : '') + '>' + esc(note) + '</span></button></li>';
         }).join("")
       : '<li><b>—</b><span>品種情報はまだありません</span></li>';
@@ -1130,7 +1127,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
                : '<p class="note">季節ごとの育て方はまだ登録されていません。</p>') +
       '<h2 class="sec">苗を探す <span class="en">SHOP</span></h2>' +
       '<div class="shops">' + shopHTML(e) + '</div>' +
-      '<div class="note">「' + esc(groupKeyword(e)) + '」で4社の通販を検索します（Amazonは「' + esc(groupKeyword(e)) + ' 蘭」）。品種名をタップすると、その名前で4社を検索できます。' +
+      '<div class="note">「' + esc(groupKeyword(e)) + '」で2社の通販を検索します（Amazonは「' + esc(groupKeyword(e)) + ' 蘭」）。品種名をタップすると、その名前で2社を検索できます。' +
       (isC ? ' <a href="#" class="wiki-link" id="editEntry">このページを編集</a> ・ <a href="#" class="wiki-link" id="delEntry">削除</a>' : "") +
       '</div>' +
       '</div>';
@@ -1184,7 +1181,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<button class="xbtn" id="vpopClose" type="button" aria-label="閉じる">✕</button></div>' +
       (v.d ? '<p class="vpop-note">' + esc(v.d) + '</p>' : '') +
       '<div class="vpop-list">' + rows + '</div>' +
-      '<div class="vpop-foot">4社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
+      '<div class="vpop-foot">2社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
 
     inner.classList.remove("anchor");
     inner.style.left = "";
@@ -1749,7 +1746,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.00）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.01）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

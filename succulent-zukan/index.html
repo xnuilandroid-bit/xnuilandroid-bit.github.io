@@ -387,6 +387,44 @@ svg{display:block}
   .photo-card>img{background:#18232a}
 }
 
+/* ---------- バージョン表示・更新履歴 ---------- */
+.ver-pill{flex:none;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-soft);border-radius:999px;padding:6px 9px;font-family:inherit;font-size:10.5px;font-weight:800;
+  letter-spacing:.02em;cursor:pointer;box-shadow:var(--shadow)}
+.ver-pill:hover{background:var(--sky-soft);color:var(--sky-deep);border-color:var(--sky-line)}
+.ver-pill:active{transform:scale(.95)}
+.vmodal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(74,58,48,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.vmodal.open{display:flex}
+.vsheet{width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;background:var(--card);color:var(--ink);
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:var(--shadow-lift);
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 18px);animation:vsheetUp .28s ease-out}
+@keyframes vsheetUp{from{transform:translateY(26px);opacity:.5}to{transform:none;opacity:1}}
+@media (min-width:640px){.vmodal{align-items:center;padding:20px}.vsheet{border-radius:var(--radius-lg)}}
+@media (prefers-reduced-motion:reduce){.vsheet{animation:none}}
+.vsheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:16px 18px 12px;
+  background:var(--card);border-bottom:1px solid var(--line-2)}
+.vsheet-head h2{margin:0;flex:1;font-size:16px;font-weight:700;letter-spacing:.04em}
+.vx{border:0;background:var(--bg-2);color:var(--ink-soft);width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}
+.vsheet-body{padding:14px 18px 4px}
+.vnow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:12px 14px;margin-bottom:12px;
+  border:1px solid var(--sky-line);border-radius:var(--radius-sm);background:var(--sky-soft)}
+.vnow .n{font-size:17px;font-weight:800;letter-spacing:.04em;color:var(--sky-deep)}
+.vnow .l{font-size:11px;color:var(--ink-soft)}
+.vabout{margin:0 0 12px;font-size:11.5px;line-height:1.7;color:var(--ink-faint)}
+.vhist{list-style:none;margin:0;padding:0}
+.vhist li{position:relative;padding:0 0 15px 18px;border-left:2px solid var(--line-2)}
+.vhist li:last-child{padding-bottom:2px;border-left-color:transparent}
+.vhist li::before{content:"";position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;
+  background:var(--sun);box-shadow:0 0 0 3px var(--card)}
+.vhist li.now::before{background:var(--mint-deep)}
+.vhist .v{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--sky-deep)}
+.vhist .d{display:block;font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.vfoot{margin:10px 0 4px;font-size:11px;line-height:1.6;color:var(--ink-faint)}
+.vsheet-foot{padding:14px 18px 0}
+.vsheet-foot button{width:100%;min-height:46px;border:0;border-radius:var(--radius-sm);background:var(--sky-fill);
+  color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -564,6 +602,7 @@ svg{display:block}
         <span class="brand-sub">SUCCULENT &amp; CACTUS</span>
       </span>
     </div>
+    <button type="button" class="ver-pill" id="btn-ver" data-ver-open aria-label="バージョン情報を開く">Ver.1.11</button>
     <button type="button" class="icon-btn" id="btn-search" aria-label="品種をさがす">
       <svg aria-hidden="true"><use href="#i-search"/></svg>
     </button>
@@ -581,6 +620,32 @@ svg{display:block}
     <button type="button" class="nav-btn" id="btn-next">次へ<span class="ic">›</span></button>
   </div>
 </nav>
+
+<!-- ============ バージョン情報モーダル ============ -->
+<div class="vmodal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verTitle">
+  <div class="vsheet">
+    <div class="vsheet-head">
+      <h2 id="verTitle">バージョン情報</h2>
+      <button class="vx" id="verClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="vsheet-body">
+      <div class="vnow">
+        <span class="n">Ver.1.11</span>
+        <span class="l">いま公開しているバージョン</span>
+      </div>
+      <p class="vabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
+      <ol class="vhist">
+        <li class="now"><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
+        <li><span class="v">Ver.1.10</span><span class="d">写真191枚・表紙イラストのWebP軽量化</span></li>
+        <li><span class="v">Ver.1.00</span><span class="d">ピクル風デザイン（16グループ・260種・写真191枚）初回公開</span></li>
+      </ol>
+      <p class="vfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+    </div>
+    <div class="vsheet-foot">
+      <button id="verOk" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
 
 <script>
 
@@ -2201,6 +2266,40 @@ svg{display:block}
 
       render(pageFromHash());
 
+</script>
+
+<script>
+/* バージョン情報（Ver.1.11）  ─  バッジ押下で更新履歴を開く */
+(function () {
+  "use strict";
+  var modal = document.getElementById("verModal");
+  if (!modal) return;
+  var triggeredBy = null;
+  function open(e) {
+    if (e) { e.preventDefault(); triggeredBy = e.currentTarget; }
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var c = document.getElementById("verOk");
+    if (c) setTimeout(function () { c.focus(); }, 30);
+  }
+  function close() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (triggeredBy && triggeredBy.focus) triggeredBy.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ver-open]"), function (b) {
+    b.addEventListener("click", open);
+  });
+  var cb = document.getElementById("verClose"); if (cb) cb.addEventListener("click", close);
+  var ob = document.getElementById("verOk"); if (ob) ob.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") e.stopPropagation();
+  }, true);
+})();
 </script>
 </body>
 </html>

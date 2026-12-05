@@ -291,6 +291,72 @@
       @media (prefers-reduced-motion: reduce) {
         .toast { transition: none; }
       }
+      /* ---------- バージョン表示・更新履歴 ---------- */
+      .ver-row { margin: -6px 0 18px; }
+      .ver-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); border-radius: 999px; padding: 7px 14px;
+        height: 2.5rem; min-height: 2.5rem; line-height: 1;
+        font-size: .85rem; font-weight: 700; letter-spacing: .04em;
+        box-shadow: var(--shadow);
+      }
+      .ver-chip .sub { margin: 0; font-weight: 400; color: var(--ink-soft); font-size: .78rem; letter-spacing: 0; }
+      .ver-chip[aria-expanded="true"] { border-color: var(--accent); }
+      .vmodal {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        align-items: flex-end; justify-content: center;
+        background: rgba(30, 25, 18, .5);
+      }
+      .vmodal.open { display: flex; }
+      .vsheet {
+        width: 100%; max-width: 520px; max-height: 88dvh; overflow-y: auto;
+        background: var(--surface); color: var(--ink);
+        border-radius: 18px 18px 0 0;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, .28);
+        padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 16px);
+      }
+      @media (min-width: 560px) {
+        .vmodal { align-items: center; padding: 20px; }
+        .vsheet { border-radius: 16px; }
+      }
+      .vhead {
+        position: sticky; top: 0; background: var(--surface);
+        display: flex; align-items: center; gap: 10px;
+        padding: 16px 18px 12px; border-bottom: 1px solid var(--line);
+      }
+      .vhead h2 { margin: 0; flex: 1; font-size: 1.05rem; }
+      .vx {
+        border: 0; background: var(--surface-2); color: var(--ink-soft);
+        width: 36px; height: 36px; min-height: 0; border-radius: 50%;
+        font-size: 1rem; cursor: pointer;
+      }
+      .vbody { padding: 14px 18px 0; }
+      .vnow {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px;
+        padding: 12px 14px; margin-bottom: 12px; border-radius: 12px;
+        background: var(--surface-2);
+      }
+      .vnow .n { font-size: 1.15rem; font-weight: 800; letter-spacing: .04em; color: var(--accent); }
+      .vnow .l { font-size: .8rem; color: var(--ink-soft); }
+      .vabout { margin: 0 0 12px; font-size: .8rem; line-height: 1.7; color: var(--ink-soft); }
+      .vhist { list-style: none; margin: 0; padding: 0; }
+      .vhist li { position: relative; padding: 0 0 14px 18px; border-left: 2px solid var(--line); }
+      .vhist li:last-child { padding-bottom: 2px; border-left-color: transparent; }
+      .vhist li::before {
+        content: ""; position: absolute; left: -6px; top: 5px; width: 9px; height: 9px;
+        border-radius: 50%; background: var(--ink-soft); box-shadow: 0 0 0 3px var(--surface);
+      }
+      .vhist li.now::before { background: var(--accent); }
+      .vhist .v { display: block; font-size: .82rem; font-weight: 800; letter-spacing: .06em; color: var(--accent); }
+      .vhist .d { display: block; font-size: .88rem; line-height: 1.7; }
+      .vfoot { margin: 10px 0 0; font-size: .75rem; line-height: 1.7; color: var(--ink-soft); }
+      .vfootbtn { padding: 14px 18px 0; }
+      .vfootbtn button {
+        width: 100%; min-height: 3rem; border: 0; border-radius: 12px;
+        background: var(--ink); color: var(--bg); font-weight: 700; cursor: pointer;
+      }
+
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
@@ -305,6 +371,7 @@
     <main class="wrap">
       <h1>100均 買い物リスト</h1>
       <p class="sub">買いたい物を入れて、お店で買えたらチェックするだけのシンプル版です。リストはこのブラウザに自動保存され、閉じても残ります。</p>
+      <div class="ver-row"><button type="button" class="ver-chip" id="btnVer" aria-expanded="false" aria-haspopup="dialog" aria-label="バージョン情報と更新履歴を開く">Ver.1.11<span class="sub">更新履歴を見る</span></button></div>
 
       <section class="add-card" aria-label="物を追加">
         <form id="addForm">
@@ -358,7 +425,34 @@
         <input type="file" id="importFile" accept="application/json,.json" />
       </div>
 
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+    <!-- ============ バージョン情報モーダル ============ -->
+    <div class="vmodal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verTitle">
+      <div class="vsheet">
+        <div class="vhead">
+          <h2 id="verTitle">バージョン情報</h2>
+          <button class="vx" id="verClose" type="button" aria-label="閉じる">✕</button>
+        </div>
+        <div class="vbody">
+          <div class="vnow">
+            <span class="n">Ver.1.11</span>
+            <span class="l">いま公開しているバージョン</span>
+          </div>
+          <p class="vabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
+          <ol class="vhist">
+          <li class="now"><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
+          <li><span class="v">Ver.1.10</span><span class="d">GA4・ホーム画面追加対応</span></li>
+          <li><span class="v">Ver.1.00</span><span class="d">シンプル版 初回公開</span></li>
+          </ol>
+          <p class="vfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+        </div>
+        <div class="vfootbtn">
+          <button id="verOk" type="button">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
 
     <script>
@@ -604,6 +698,35 @@
         }
 
         render();
+      })();
+    </script>
+
+    <script>
+      /* バージョン情報（Ver.1.11）  ─  バッジ押下で更新履歴を開く */
+      (function () {
+        "use strict";
+        var modal = document.getElementById("verModal");
+        if (!modal) return;
+        var trigger = document.getElementById("btnVer");
+        function open() {
+          modal.classList.add("open");
+          if (trigger) trigger.setAttribute("aria-expanded", "true");
+          var c = document.getElementById("verOk");
+          if (c) setTimeout(function () { c.focus(); }, 30);
+        }
+        function close() {
+          if (!modal.classList.contains("open")) return;
+          modal.classList.remove("open");
+          if (trigger) { trigger.setAttribute("aria-expanded", "false"); trigger.focus(); }
+        }
+        if (trigger) trigger.addEventListener("click", open);
+        var cb = document.getElementById("verClose"); if (cb) cb.addEventListener("click", close);
+        var ob = document.getElementById("verOk"); if (ob) ob.addEventListener("click", close);
+        modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+        document.addEventListener("keydown", function (e) {
+          if (!modal.classList.contains("open")) return;
+          if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+        }, true);
       })();
     </script>
   </body>

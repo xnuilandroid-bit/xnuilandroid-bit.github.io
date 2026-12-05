@@ -187,6 +187,42 @@ nav button:disabled{opacity:.35;cursor:default}
 nav .meter{flex:1.5;min-width:0;text-align:center}
 nav .meter .label{font-size:12px;color:#cfd6c2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav .meter .num{font-size:11px;color:#93a184}
+/* ---------- バージョン表示・更新履歴 ---------- */
+.verline{margin-top:16px}
+.ver-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper-2);
+  color:var(--deep);border-radius:2px;padding:8px 12px;font-family:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
+.ver-chip:hover{border-color:var(--deep);background:#fff}
+.ver-chip:active{transform:translateY(1px)}
+.ver-chip .k{font-weight:700;letter-spacing:.1em}
+.ver-chip .t{color:var(--muted);font-size:11px}
+.vmodal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;background:rgba(15,24,12,.62)}
+.vmodal.open{display:flex}
+.vsheet{width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;background:var(--paper);color:var(--ink);
+  border-radius:3px 3px 0 0;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 16px);box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+@media(min-width:640px){.vmodal{align-items:center;padding:20px}.vsheet{border-radius:3px}}
+.vhead{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;gap:10px;
+  padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.vhead h2{margin:0;flex:1;font-family:var(--mincho);font-size:17px;letter-spacing:.08em}
+.vx{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;width:36px;height:36px}
+.vbody{padding:14px 18px 0}
+.vnow{border:1px solid var(--line);background:var(--paper-2);padding:10px 12px;margin-bottom:12px;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.vnow .n{font-family:var(--mincho);font-size:18px;font-weight:700;letter-spacing:.08em;color:var(--deep)}
+.vnow .l{font-size:11px;color:var(--muted)}
+.vabout{margin:0 0 12px;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.vhist{list-style:none;margin:0;padding:0}
+.vhist li{position:relative;padding:0 0 14px 18px;border-left:1px solid var(--line-soft)}
+.vhist li:last-child{padding-bottom:2px;border-left-color:transparent}
+.vhist li::before{content:"";position:absolute;left:-4px;top:5px;width:7px;height:7px;border-radius:50%;
+  background:var(--sage);box-shadow:0 0 0 3px var(--paper)}
+.vhist li.now::before{background:var(--accent)}
+.vhist .v{display:block;font-family:var(--mincho);font-size:12.5px;font-weight:700;letter-spacing:.1em}
+.vhist .d{display:block;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.vfoot{margin:10px 0 0;font-size:11px;line-height:1.7;color:var(--muted)}
+.vfootbtn{padding:16px 18px 0}
+.vfootbtn button{width:100%;min-height:44px;border:0;background:var(--deep);color:var(--paper);
+  font-family:inherit;font-size:13px;cursor:pointer}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
@@ -274,6 +310,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
         '<p class="lead">塊根植物（コーデックス）は、乾燥地で生き抜くために根や幹に水を蓄えた植物たちです。この図鑑では、品種ごとに姿の特徴と季節ごとの育て方を、1ページにまとめました。</p>' +
         '<p class="lead">名前・産地・写真に続けて、特徴・育て方と、種苗や株を探せるショップへのリンクを縦に並べています。ページはスワイプか下のボタンでめくれます。</p>' +
         '<button type="button" class="bigbtn" data-go="' + TOC + '">目次を開く</button>' +
+        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.11</span><span class="t">更新履歴を見る</span></button></div>' +
         (skipped.length ? '<p class="note">情報が見つからず収録を見送った品種：' + esc(skipped.join('、')) + '</p>' : '') +
         '<p class="note">表紙イラスト：温室で育つ塊根植物。各品種の写真と出典は各ページに記載しています。</p>' +
       '</div>' +
@@ -405,7 +442,8 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
       '</div>' +
       '<div class="block"><h2 style="font-size:15px">この公開版について</h2>' +
         '<p class="small">図鑑の内容をそのまま静的ページにして公開しています。ページはスワイプ、キーボードの左右キー、下のボタンでめくれます。品種の追加（Webで調べて自動で書き足す機能）はアプリ版のみです。</p>' +
-        '<a class="back" href="../">← アプリ置き場へ</a>' +
+        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.11</span><span class="t">更新履歴を見る</span></button></div>' +
+      '<a class="back" href="../">← アプリ置き場へ</a>' +
       '</div>' +
       '<div class="block"><p class="mincho" style="font-size:14px;color:#262a20">塊根植物図鑑</p>' +
         '<p class="small">写真：Wikimedia Commons / Wikipedia（各ページに出典）　表紙イラスト：温室で育つ塊根植物</p>' +
@@ -518,6 +556,62 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
   index = indexFromHash();
   render();
   replaceHash();
+})();
+</script>
+
+<div class="vmodal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verTitle">
+  <div class="vsheet">
+    <div class="vhead">
+      <h2 id="verTitle">バージョン情報</h2>
+      <button class="vx" id="verClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="vbody">
+      <div class="vnow">
+        <span class="n">Ver.1.11</span>
+        <span class="l">いま公開しているバージョン</span>
+      </div>
+      <p class="vabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
+      <ol class="vhist">
+        <li class="now"><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
+        <li><span class="v">Ver.1.10</span><span class="d">GA4・ホーム画面追加対応</span></li>
+        <li><span class="v">Ver.1.00</span><span class="d">20グループ・71種 初回公開</span></li>
+      </ol>
+      <p class="vfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+    </div>
+    <div class="vfootbtn">
+      <button id="verOk" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+<script>
+/* バージョン情報（Ver.1.11）  ─  バッジ押下で更新履歴を開く */
+(function(){
+  var modal = document.getElementById('verModal');
+  if (!modal) return;
+  var triggeredBy = null;
+  function open(e){
+    if (e) { e.preventDefault(); triggeredBy = e.currentTarget; }
+    modal.classList.add('open');
+    var c = document.getElementById('verOk');
+    if (c) setTimeout(function(){ c.focus(); }, 30);
+  }
+  function close(){
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    if (triggeredBy && triggeredBy.focus) triggeredBy.focus();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-ver-open]') : null;
+    if (t) { open({ preventDefault: function(){}, currentTarget: t }); return; }
+    if (e.target === modal) close();
+  });
+  var cb = document.getElementById('verClose'); if (cb) cb.addEventListener('click', close);
+  var ob = document.getElementById('verOk'); if (ob) ob.addEventListener('click', close);
+  window.addEventListener('keydown', function(e){
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') e.stopPropagation();
+  }, true);
 })();
 </script>
 </body>

@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#22401f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="道端・空き地・庭・川原で出会う日本の野草36種を「見開き1ページ＝1種」でめくれる野草図鑑。見かける場所・利用と注意点・似た野草との見分けを、写真とともに五十音の目次からひらけます。">
+<title>日本の野草図鑑</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>/* ============ 日本の野草図鑑 ============ */
+:root{
+  --paper:#fcf8ee;
+  --paper-2:#f4ecd9;
+  --paper-3:#efe5cd;
+  --ink:#2e2a22;
+  --ink-soft:#6a6151;
+  --ink-faint:#9a907c;
+  --green:#3d6b3a;
+  --green-deep:#26472a;
+  --green-soft:#e6efe0;
+  --earth:#a4562a;
+  --gold:#b28a44;
+  --line:#ded2b7;
+  --line-soft:#eee3cd;
+  --shadow:0 10px 30px rgba(60,48,30,.14);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--sans);color:var(--ink);background:#ded7c4;
+  background-image:radial-gradient(circle at 20% 10%,#e9e3d1,#d9d2be 60%,#cec6b0);
+  display:flex;justify-content:center;line-height:1.6;
+}
+button{font-family:inherit;color:inherit}
+#app{
+  position:relative;width:100%;max-width:1220px;height:100dvh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper-2);
+  box-shadow:0 0 60px rgba(0,0,0,.18);
+}
+
+/* ---------- 上部バー ---------- */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+  background:linear-gradient(#2b4a2c,#203a22);
+  color:#f6efdc;border-bottom:1px solid #16301a;
+}
+.brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;overflow:hidden}
+.brand .mark{font-size:16px;line-height:1}
+.brand .t{
+  font-family:var(--serif);font-size:14.5px;letter-spacing:.06em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.brand .sub{font-size:10px;color:#c8d6b6;letter-spacing:.12em;white-space:nowrap}
+.tbtn{
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  border:1px solid rgba(246,239,220,.35);background:rgba(255,255,255,.08);
+  color:#f6efdc;border-radius:999px;padding:6px 11px;font-size:12px;white-space:nowrap;
+  transition:background .15s;
+}
+.tbtn:hover{background:rgba(255,255,255,.18)}
+.tbtn.primary{background:#e8dcb6;color:#22401f;border-color:#e8dcb6;font-weight:600}
+.tbtn:active{transform:translateY(1px)}
+
+/* ---------- ステージ ---------- */
+#stage{position:relative;flex:1 1 auto;overflow:hidden;background:var(--paper-3)}
+.screen{position:absolute;inset:0;overflow:hidden}
+.screen.toc,.screen.cover{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#stage.anim-f .screen{animation:turnF .42s cubic-bezier(.22,.7,.28,1)}
+#stage.anim-b .screen{animation:turnB .42s cubic-bezier(.22,.7,.28,1)}
+@keyframes turnF{
+  0%{opacity:.15;transform:perspective(1500px) rotateY(-11deg) translateX(3.5%) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+@keyframes turnB{
+  0%{opacity:.15;transform:perspective(1500px) rotateY(11deg) translateX(-3.5%) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 表紙 ---------- */
+.cover{
+  min-height:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;background:linear-gradient(160deg,#2c4b2d,#1d3721 55%,#16291a);
+  cursor:pointer;
+}
+.cover-inner{
+  position:relative;width:min(520px,calc(100vw - 34px));max-width:100%;flex:none;
+  aspect-ratio:3/4.05;max-height:94%;
+  border:1px solid rgba(226,206,158,.5);border-radius:6px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(226,206,158,.12);
+  display:flex;align-items:center;justify-content:center;
+  background:#efe6cf;
+}
+.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.cover-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(252,248,238,.82) 0%,rgba(252,248,238,.55) 34%,rgba(252,248,238,.42) 62%,rgba(252,248,238,.78) 100%);
+}
+.cover-inner:after{
+  content:"";position:absolute;inset:13px;border:1px solid rgba(96,74,38,.28);border-radius:3px;pointer-events:none;
+}
+.cover-text{
+  position:relative;padding:8% 6%;text-align:center;width:100%;
+  background:radial-gradient(ellipse 78% 62% at 50% 50%,rgba(253,250,242,.86) 0%,rgba(253,250,242,.55) 52%,rgba(253,250,242,0) 76%);
+}
+.cover-kicker{font-size:10.5px;letter-spacing:.36em;color:#5c6f45;margin-bottom:10px}
+.cover-title{
+  font-family:var(--serif);font-weight:700;color:#26402a;
+  font-size:clamp(34px,9vw,50px);line-height:1.22;letter-spacing:.14em;margin:0;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.cover-title small{display:block;font-size:.3em;letter-spacing:.22em;margin-top:12px;color:#5d6b48;font-weight:500}
+.cover-rule{width:54px;height:1px;background:#9b8a5e;margin:16px auto 14px}
+.cover-count{
+  display:inline-block;background:rgba(255,253,244,.85);border:1px solid rgba(96,74,38,.3);
+  color:#3d4f2c;padding:.4em 1.1em;border-radius:999px;font-weight:600;font-size:12.5px;
+  letter-spacing:.04em;
+}
+.cover-btn{
+  display:block;margin:20px auto 0;border:1.5px solid #2f5230;background:#2f5230;color:#f7f0dd;
+  font-size:14px;font-weight:600;letter-spacing:.08em;padding:.6em 1.6em;border-radius:999px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(20,40,20,.28);
+}
+.cover-btn:active{transform:scale(.98)}
+.cover-hint{margin-top:16px;font-size:11px;letter-spacing:.24em;color:#3f5632;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.cover-credit{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:9px;color:#4c5c3a;letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ---------- 目次 ---------- */
+.toc{min-height:100%;background:var(--paper);padding:0 0 84px}
+.toc-head{
+  position:sticky;top:0;z-index:3;background:linear-gradient(var(--paper) 70%,rgba(252,248,238,.86));
+  padding:14px 16px 10px;border-bottom:1px solid var(--line-soft);
+}
+.toc-title{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.toc-title h1{font-family:var(--serif);font-size:22px;letter-spacing:.24em;margin:0;font-weight:600}
+.toc-title span{font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
+.toc-search{position:relative}
+.toc-search input{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:9px 12px 9px 32px;font-size:14px;outline:none;color:var(--ink);
+}
+.toc-search input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,107,58,.12)}
+.toc-search .ic{position:absolute;left:10px;top:9px;opacity:.45;font-size:14px}
+.toc-body{padding:8px 14px 0}
+.row-block{display:flex;gap:10px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.row-block:last-child{border-bottom:0}
+.row-key{
+  flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:15px;color:#f7f0dd;background:var(--green);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
+}
+.row-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  gap:6px;flex:1;min-width:0;
+}
+.chip{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;
+  column-gap:7px;align-items:center;cursor:pointer;text-align:left;
+  border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:6px 9px;font-size:13px;line-height:1.3;color:var(--ink);min-width:0;
+  transition:border-color .12s,background .12s,transform .12s;
+}
+.chip:hover{border-color:var(--green);background:var(--green-soft)}
+.chip:active{transform:scale(.97)}
+.chip .no{grid-row:1/3;font-size:9px;color:var(--ink-faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.chip .nm{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .kn{font-size:9.5px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.chip .new{grid-row:1/3;font-size:9px;background:var(--earth);color:#fff;border-radius:4px;padding:2px 4px;align-self:center}
+.chip.empty{display:flex;align-items:center;justify-content:center;opacity:.42;cursor:default;font-size:12px}
+.toc-empty{padding:40px 10px;text-align:center;color:var(--ink-faint);font-size:13px}
+.toc-foot{padding:18px 6px 6px;font-size:11px;color:var(--ink-faint);line-height:1.9}
+
+/* ---------- 見開き ---------- */
+.spread{background:var(--paper-3)}
+.screen>.spread{height:100%;min-height:0}
+.book{
+  display:flex;flex-direction:column;height:100%;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+}
+.page{
+  position:relative;background:var(--paper);
+  padding:16px 16px 20px;
+}
+.page.left{border-bottom:1px solid var(--line)}
+.page.right{background:linear-gradient(#fffdf7,var(--paper))}
+.pgno{
+  position:absolute;top:6px;left:16px;z-index:2;font-size:10px;letter-spacing:.14em;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+.photo{
+  position:relative;margin:2px 0 8px;border-radius:12px;overflow:hidden;background:#e9e2cf;
+  box-shadow:0 4px 16px rgba(60,48,30,.16);aspect-ratio:4/3;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .src{
+  position:absolute;right:6px;bottom:6px;font-size:8.5px;color:#fff;background:rgba(30,28,20,.5);
+  padding:2px 6px;border-radius:999px;text-decoration:none;backdrop-filter:blur(2px);
+}
+.photo .cap{
+  position:absolute;left:0;bottom:0;max-width:70%;font-size:10px;color:#fff;
+  background:linear-gradient(90deg,rgba(28,26,18,.62),rgba(28,26,18,0));
+  padding:6px 22px 5px 9px;letter-spacing:.04em;
+}
+.thumbs{display:flex;gap:5px;overflow-x:auto;padding:0 0 6px;scrollbar-width:thin}
+.thumb{
+  flex:0 0 auto;width:52px;height:42px;border-radius:7px;overflow:hidden;padding:0;cursor:pointer;
+  border:2px solid transparent;background:#e9e2cf;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.on{border-color:var(--earth);box-shadow:0 0 0 2px rgba(164,86,42,.18)}
+.vegname{margin:0;font-family:var(--serif);font-size:clamp(24px,6.4vw,34px);letter-spacing:.06em;line-height:1.25;font-weight:600}
+.vegname .kana{font-family:var(--sans);font-size:11px;color:var(--ink-faint);letter-spacing:.16em;margin-left:8px;vertical-align:middle;font-weight:400}
+.subnames{font-size:11px;color:var(--ink-soft);letter-spacing:.03em;margin:3px 0 0;line-height:1.5;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.pill{
+  font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink-soft);
+  background:#fffdf6;
+}
+.pill.fam{background:var(--green-soft);border-color:#cfe0c4;color:#335c2f}
+.pill.bloom{background:#faf1dc;border-color:#e8d6b0;color:#7d6329}
+.facts{display:grid;grid-template-columns:1fr;gap:3px;margin:0 0 4px;padding:8px 10px;
+  border:1px solid var(--line-soft);border-radius:9px;background:#fffdf7}
+.facts div{display:flex;gap:8px;font-size:11.2px;line-height:1.55;min-width:0}
+.facts dt{flex:0 0 72px;white-space:nowrap;color:var(--green-deep);font-weight:600;letter-spacing:.06em}
+.facts dd{margin:0;color:var(--ink-soft);min-width:0}
+.photo-credit{font-size:9px;color:var(--ink-faint);margin:-2px 0 8px;line-height:1.45;word-break:break-word}
+.photo-credit a{color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green)}
+.tbtn .narrow{display:none}
+h2.sec{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:13.5px;letter-spacing:.14em;margin:14px 0 7px;color:var(--green-deep);font-weight:600;
+}
+h2.sec:before{content:"";width:3px;height:13px;background:var(--green);border-radius:2px}
+h2.sec .en{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(--ink-faint);font-weight:400}
+.vars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:5px}
+.vars li{background:#fffdf7;border:1px solid var(--line-soft);border-radius:9px;padding:6px 10px;overflow:hidden}
+.vars li:hover{border-color:#cfe0c4}
+.vars .vh{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 2px}
+.vars .vh b{font-size:12.8px;color:var(--earth);letter-spacing:0;font-weight:700;overflow-wrap:anywhere}
+.vars .vh .vb{font-size:10px;color:#8a6a2c;background:#faf1dc;border:1px solid #e8d6b0;border-radius:999px;padding:0 7px;white-space:nowrap}
+.vars .vd{font-size:11px;color:var(--ink-soft);line-height:1.55;margin:0;display:block}
+.vars .vd:before{content:"見分け：";color:var(--gold);font-size:9.5px}
+/* 区分（食用・薬草・観賞・有毒） */
+.pill.use{background:#eef3e6;border-color:#cdddbf;color:#33562c;font-weight:600}
+.pill.use.med{background:#f7efdc;border-color:#e6d3ad;color:#7d5f24}
+.pill.use.orn{background:#eef0e9;border-color:#d6d9cc;color:#5c6552}
+.pill.use.toxic{background:#fbe9e3;border-color:#e2b4a5;color:#9c3520}
+.habitat{margin:0 0 9px;font-size:12px;line-height:1.8;color:var(--ink)}
+.habitat:before{content:"⌖ ";color:var(--gold);font-size:11px}
+.usebox{border:1px solid var(--line-soft);border-left:3px solid var(--green);border-radius:4px 9px 9px 4px;
+  background:#fbfdf8;padding:8px 11px 9px;margin:0 0 4px}
+.usebox .uh{display:flex;align-items:center;gap:6px;margin:0 0 5px;flex-wrap:wrap}
+.usebox .uh b{font-size:10.5px;letter-spacing:.1em;color:var(--green-deep)}
+.usebox .uh .tag{font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 9px;
+  background:#e6efe0;border:1px solid #cfe0c4;color:#335c2f}
+.usebox p{margin:0;font-size:11.6px;line-height:1.8;color:#4d4a3f}
+.usebox.med{border-left-color:var(--gold);background:#fdfaf1}
+.usebox.med .uh .tag{background:#f7efdc;border-color:#e6d3ad;color:#7d5f24}
+.usebox.orn{border-left-color:#8d9a7c;background:#f9faf6}
+.usebox.orn .uh .tag{background:#eef0e9;border-color:#d6d9cc;color:#5c6552}
+.usebox.toxic{border-left-color:#b4462b;background:#fdf3ef;border-color:#ecd3c9}
+.usebox.toxic .uh .tag{background:#b4462b;border-color:#b4462b;color:#fff}
+.usebox.toxic .uh b{color:#9c3520}
+.usebox.toxic p{color:#6d3a2c}
+.wikibtn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  border:1px solid var(--line);border-radius:10px;background:#fffdf7;color:var(--ink);
+  padding:10px 8px;font-size:12px;font-weight:600;transition:border-color .12s,background .12s}
+.wikibtn:hover{border-color:var(--green);background:var(--green-soft)}
+.wikibtn .ico{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--green-deep)}
+.wikibtn .nm{flex:0 1 auto;min-width:0;text-align:center}
+.wikibtn small{display:block;font-weight:400;font-size:9px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wikibtn:after{content:"↗";color:var(--gold);font-size:11px}
+.feature{font-size:13px;line-height:1.9;margin:0 0 4px}
+.photo-credit{font-size:9.5px;color:var(--ink-faint);margin:2px 0 6px;line-height:1.5}
+.photo-credit a{color:inherit}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.season{border:1px solid var(--line-soft);border-radius:9px;padding:6px 8px;background:#fffdf7}
+.season h3{margin:0 0 3px;font-size:11.5px;letter-spacing:.1em;color:var(--green-deep);display:flex;align-items:center;gap:5px;font-weight:600}
+.season h3 i{font-style:normal;font-size:12px}
+.season ul{margin:0;padding:0 0 0 12px;list-style:none}
+.season li{position:relative;font-size:11px;line-height:1.55;color:var(--ink-soft);margin:0 0 2px;padding-left:8px}
+.season li:before{content:"・";position:absolute;left:-2px;color:var(--gold)}
+.hvlist{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:0;padding:0;list-style:none}
+.hvlist li{display:flex;gap:6px;justify-content:space-between;align-items:baseline;font-size:11.2px;
+  border-bottom:1px dotted var(--line-soft);padding:4px 0;min-width:0}
+.hvlist .hn{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hvlist .hh{color:#8a6a2c;white-space:nowrap;font-size:10px}
+.note{font-size:10px;color:var(--ink-faint);margin-top:7px;line-height:1.65}
+.caution{font-size:10px;color:#7a5a34;background:#fdf8ea;border:1px dashed #e3d3ac;border-radius:8px;
+  padding:7px 9px;line-height:1.65;margin-top:8px}
+.caution b{color:#8a5a1f}
+.wiki-link{font-size:10px;color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green)}
+
+.bloomcal{margin:0 0 12px;border:1px solid var(--line-soft);border-radius:10px;background:#fffdf7;padding:8px 10px 9px}
+.bc-head{display:flex;align-items:baseline;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.bc-head span{font-family:var(--serif);font-size:12px;letter-spacing:.12em;color:var(--green-deep);font-weight:600}
+.bc-head small{font-size:8.5px;letter-spacing:.14em;color:var(--ink-faint)}
+.bc-head em{margin-left:auto;font-style:normal;font-size:10px;color:#8a6a2c;background:#faf1dc;border:1px solid #e8d6b0;border-radius:999px;padding:1px 8px}
+.bc-months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.bc-m{display:flex;align-items:center;justify-content:center;height:22px;border-radius:5px;background:#f1ead9;color:var(--ink-faint);font-size:9.5px;font-variant-numeric:tabular-nums}
+.bc-m.on{background:var(--green);color:#f7f0dd;font-weight:600}
+@media (min-width:1180px){.bc-m{height:24px;font-size:10px}}
+
+/* ---------- 下部バー ---------- */
+.navbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);
+  background:linear-gradient(#f6efdc,#efe4cb);border-top:1px solid var(--line);
+}
+.nbtn{
+  flex:0 0 auto;width:44px;height:40px;border-radius:10px;border:1px solid var(--line);
+  background:#fffdf7;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;
+  color:var(--green-deep);
+}
+.nbtn:disabled{opacity:.35;cursor:default}
+.nbtn:active:not(:disabled){background:var(--green-soft)}
+.pos{flex:1;text-align:center;font-size:11px;color:var(--ink-soft);letter-spacing:.08em}
+.pos b{font-family:var(--serif);font-size:13px;color:var(--ink)}
+.pos .bar{height:2px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+.pos .bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+
+/* ---------- 追加モーダル ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(28,24,18,.55);backdrop-filter:blur(2px)}
+.modal.open{display:flex}
+.sheet{
+  width:100%;max-width:620px;max-height:94dvh;overflow-y:auto;background:var(--paper);
+  border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.3);
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 14px);
+  animation:sheetUp .3s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:12px 16px;background:linear-gradient(var(--paper),rgba(252,248,238,.92));border-bottom:1px solid var(--line-soft)}
+.sheet-head h2{margin:0;flex:1;font-family:var(--serif);font-size:16px;letter-spacing:.1em;font-weight:600}
+.xbtn{border:0;background:#eee3cd;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;color:var(--ink-soft)}
+.sheet-body{padding:12px 16px 0}
+.seg{display:flex;gap:6px;margin-bottom:14px;background:#efe5cd;padding:3px;border-radius:10px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-size:12.5px;cursor:pointer;color:var(--ink-soft)}
+.seg button.on{background:#fffdf7;color:var(--green-deep);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:4px;letter-spacing:.04em}
+.fld input[type=text],.fld input[type=url],.fld textarea,.fld select{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;
+  font-size:13.5px;font-family:inherit;color:var(--ink);outline:none;
+}
+.fld textarea{resize:vertical;line-height:1.6}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,107,58,.1)}
+.fld .hint{font-size:10px;color:var(--ink-faint);margin-top:3px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.abtn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:9px;
+  padding:8px 12px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.abtn.ghost{background:#fffdf7;color:var(--green-deep)}
+.abtn.earth{background:var(--earth);border-color:var(--earth)}
+.abtn:disabled{opacity:.5}
+details.box{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#fffdf7;overflow:hidden}
+details.box>summary{cursor:pointer;padding:9px 12px;font-size:12.5px;color:var(--green-deep);font-weight:600;letter-spacing:.04em;list-style:none}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:before{content:"＋ ";color:var(--gold)}
+details.box[open]>summary:before{content:"－ "}
+details.box .inner{padding:2px 12px 12px;border-top:1px dashed var(--line-soft)}
+.sheet-foot{position:sticky;bottom:0;background:linear-gradient(rgba(252,248,238,.7),var(--paper));padding:10px 16px;display:flex;gap:8px}
+.sheet-foot .abtn{flex:1;justify-content:center;padding:11px}
+.msg{font-size:11px;color:var(--earth);min-height:16px;margin:4px 0 0}
+.msg.ok{color:var(--green)}
+textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;min-height:90px}
+.dropzone{border:1px dashed var(--line);border-radius:9px;padding:10px;text-align:center;font-size:11px;color:var(--ink-faint)}
+
+/* ---------- デスクトップ／横画面：左右見開き ---------- */
+@media (min-width:820px) and (min-height:560px){
+  .spread{overflow:hidden}
+  .book{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);
+    overflow:hidden;height:100%;
+    padding:16px 16px 10px;gap:0;background:var(--paper-3);
+  }
+  .book>.page{
+    height:100%;overflow-y:auto;padding:18px 28px 16px;
+    border:1px solid var(--line);border-radius:4px 0 0 4px;box-shadow:var(--shadow);
+    background:linear-gradient(90deg,#fffdf7,#fcf8ee 22%,#faf5e8);
+  }
+  .book>.page.right{
+    border-radius:0 4px 4px 0;border-left:0;
+    background:linear-gradient(270deg,#fffdf7,#fcf8ee 22%,#f7f1e2);
+    box-shadow:var(--shadow);
+  }
+  .book>.page.left{padding-right:32px;padding-top:28px}
+  .book>.page.right{padding-left:32px;padding-right:28px;padding-top:18px;display:flex;flex-direction:column}
+  .book>.page.right>.caution{margin-top:auto}
+  .book>.page.left:after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:26px;
+    background:linear-gradient(90deg,rgba(90,70,40,.10),rgba(90,70,40,0));pointer-events:none;
+  }
+  .book>.page.right:after{
+    content:"";display:block;position:sticky;bottom:-16px;height:16px;margin:0 -28px -16px;
+    background:linear-gradient(rgba(252,248,238,0),rgba(252,248,238,.85));pointer-events:none;
+  }
+  .book>.page.right:before{
+    content:"";position:absolute;top:0;left:0;bottom:0;width:22px;
+    background:linear-gradient(270deg,rgba(90,70,40,.10),rgba(90,70,40,0));pointer-events:none;
+  }
+  .photo{aspect-ratio:auto;height:206px;max-height:none;width:100%}
+  .thumb{width:46px;height:36px}
+  .vegname{font-size:28px}
+  .seasons{grid-template-columns:1fr 1fr}
+  .feature{font-size:12px;line-height:1.7}
+  h2.sec{margin:8px 0 5px}
+  .season{padding:8px 10px}
+  .season li{font-size:10.8px;line-height:1.5;margin-bottom:2px}
+  .care div{padding:5px 8px;font-size:11px}
+  .vars .vh b{font-size:12.4px}
+  .vars .vd{font-size:10.5px;line-height:1.5}
+  .modal{align-items:center;padding:20px}
+  .sheet{border-radius:16px;max-height:88dvh}
+  .toc{padding-left:0;padding-right:0}
+  .toc-body{padding:10px 28px 0;column-gap:20px}
+  .toc-head{padding:18px 28px 12px}
+}
+@media (min-width:1180px){
+  .book{padding:22px 26px 12px}
+  .photo{height:212px}
+  .book>.page{padding:34px 44px 40px}
+}
+/* 横長スマホは左右見開き・コンパクト */
+@media (orientation:landscape) and (max-height:540px){
+  .book{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:100%}
+  .book>.page{overflow-y:auto;height:100%;border-radius:0;padding:10px 14px 18px}
+  .book>.page.left{padding-top:22px}
+  .photo{aspect-ratio:auto;height:92px;max-height:none;width:100%;margin-bottom:4px}
+  .thumb{width:38px;height:30px}
+  .vegname{font-size:18px}
+  .meta{margin:3px 0 4px;gap:3px}
+  .meta .pill{font-size:9px;padding:1px 7px}
+  .vars{gap:3px}
+  .vars li{padding:4px 7px}
+  .vars .vh b{font-size:11px}
+  .vars .vd{font-size:9px;line-height:1.4}
+  h2.sec{margin:6px 0 3px;font-size:12px}
+  .feature{font-size:10.5px;line-height:1.55}
+  .seasons{grid-template-columns:1fr 1fr;gap:5px}
+  .season{padding:5px 7px}
+  .season li{font-size:9.5px;line-height:1.45;margin-bottom:2px}
+  .hvlist li{font-size:9.5px;padding:2px 0}
+  .cover-inner{aspect-ratio:16/10;max-height:96%;width:auto;height:100%}
+  .cover-title{font-size:clamp(22px,4.2vw,34px)}
+  .cover-kicker{font-size:9px;margin-bottom:4px}
+  .cover-btn{margin-top:10px;font-size:12px}
+  .cover-hint{margin-top:8px}
+  .cover-count{font-size:10.5px}
+}
+@media (max-width:819px) and (orientation:landscape) and (min-height:541px){
+  .book{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:100%}
+  .book>.page{overflow-y:auto;height:100%;border-radius:0;padding:14px 16px 24px}
+  .photo{aspect-ratio:16/9;max-height:180px}
+  .vegname{font-size:22px}
+  .cover-inner{aspect-ratio:16/10;max-height:96%}
+}
+@media (max-width:819px){
+  .book>.page{padding-top:26px;padding-bottom:26px}
+  .photo{aspect-ratio:16/11}
+  .hvlist{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .brand .t{font-size:13px}
+  .brand .sub{display:none}
+  #btnHome{display:none}
+  .tbtn{padding:6px 10px;font-size:11.5px}
+  .tbtn .wide{display:none}
+  .tbtn .narrow{display:inline}
+  .cover-inner{aspect-ratio:3/4.2;max-height:96%}
+}
+@media (max-width:359px){
+  .brand .t{font-size:12px;letter-spacing:0}
+  .tbtn{padding:6px 8px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  #stage.anim-f .screen,#stage.anim-b .screen,.cover-hint,.sheet{animation:none!important}
+}
+/* 印刷 */
+@media print{
+  .topbar,.navbar,.modal{display:none!important}
+  .book{display:block;overflow:visible}
+  .page{page-break-inside:avoid;border:0;box-shadow:none}
+  body{background:#fff}
+}
+
+/* ---------- トースト ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);
+  transform:translate(-50%,14px);background:#2f3a2b;color:#f6efdc;
+  padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.02em;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:90;
+  max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#8a3b26}
+/* ---------- バージョン表示・更新履歴 ---------- */
+.nbtn.ver{width:auto;height:34px;border-radius:999px;padding:0 10px;font-size:10.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--green-deep);background:#fffdf7}
+.nbtn.ver:hover{background:var(--green-soft)}
+.nbtn.ver:active{background:var(--green-soft)}
+.vernow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:2px 0 12px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf7}
+.vernow .verNum{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--green-deep)}
+.vernow .verLabel{font-size:11px;color:var(--ink-soft);line-height:1.6}
+.verabout{margin:0 0 12px;font-size:11px;line-height:1.7;color:var(--ink-faint)}
+.verhist{list-style:none;margin:0 0 4px;padding:0}
+.verhist li{position:relative;padding:0 0 14px 18px;border-left:2px solid var(--line-soft)}
+.verhist li:last-child{padding-bottom:2px;border-left-color:transparent}
+.verhist li::before{content:"";position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px var(--paper)}
+.verhist li.now::before{background:var(--green)}
+.verhist .v{display:block;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--green-deep)}
+.verhist .d{display:block;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+.verfoot{margin:10px 0 4px;font-size:10.5px;line-height:1.6;color:var(--ink-faint)}
+@media (max-width:359px){.nbtn.ver{padding:0 7px;font-size:10px;letter-spacing:0}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W3WQ7QD21B');
+</script>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">🍀</span>
+      <span class="t">日本の野草図鑑</span>
+      <span class="sub">FIELD PLANTS GUIDE</span>
+    </div>
+    <button class="tbtn" id="btnHome" type="button" aria-label="表紙へ">表紙</button>
+    <button class="tbtn" id="btnToc" type="button">目次</button>
+    <button class="tbtn primary" id="btnAdd" type="button"><span class="wide">＋ 野草を追加</span><span class="narrow">＋ 追加</span></button>
+  </header>
+
+  <main id="stage" aria-live="polite"><noscript><p style="padding:24px;font-family:sans-serif">この図鑑はJavaScriptを使ってページをめくります。ブラウザのJavaScriptを有効にしてください。</p></noscript></main>
+
+  <footer class="navbar">
+    <button class="nbtn" id="btnPrev" type="button" aria-label="前のページ">‹</button>
+    <div class="pos">
+      <div id="posText">表紙</div>
+      <div class="bar"><i id="posBar" style="width:0%"></i></div>
+    </div>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.00</button>
+    <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ 追加モーダル ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="modalTitle">野草を追加</h2>
+      <button class="xbtn" id="modalClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+
+    <div class="sheet-body">
+
+      <div class="seg">
+        <button type="button" data-mode="group" class="on">野草を追加</button>
+        <button type="button" data-mode="variety">似た野草を追加</button>
+      </div>
+
+      <!-- 依頼文 -->
+      <div class="act">
+        <button class="abtn earth" id="btnCopyReq" type="button">📋 ピクルに自動取得を頼む用テキストをコピー</button>
+      </div>
+      <div class="fld">
+        <div class="hint">ボタンを押すと、チャットにそのまま貼れる依頼文（JSON形式の指定つき）をコピーします。ピクルが返したJSONは、下の「JSONを取り込む」に貼れば即反映されます。</div>
+      </div>
+      <div class="fld" id="reqBox" style="display:none">
+        <label for="reqPreview">依頼文（コピーできないときは長押しで選択）</label>
+        <textarea id="reqPreview" readonly rows="4" style="font-size:11px;background:#fbf7ec"></textarea>
+      </div>
+
+      <!-- 似た野草モード -->
+      <div id="varietyFields" style="display:none">
+        <div class="fld">
+          <label for="vGroup">追加先の野草</label>
+          <select id="vGroup"></select>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="vName">似た野草・仲間の名前</label><input type="text" id="vName" placeholder="例：セイヨウタンポポ"></div>
+          <div class="fld"><label for="vBloom">花期</label><input type="text" id="vBloom" placeholder="例：3〜10月"></div>
+        </div>
+        <div class="fld"><label for="vNote">見分けのポイント</label><input type="text" id="vNote" placeholder="例：総苞片が反り返る。花期が長い"></div>
+      </div>
+
+      <!-- 野草モード -->
+      <div id="groupFields">
+        <div class="grid2">
+          <div class="fld"><label for="fName">野草名<span style="color:#b4462b">*</span></label><input type="text" id="fName" placeholder="例：タンポポ"></div>
+          <div class="fld"><label for="fKana">よみがな</label><input type="text" id="fKana" placeholder="例：たんぽぽ"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fFam">科名</label><input type="text" id="fFam" placeholder="例：キク科"></div>
+          <div class="fld"><label for="fLatin">学名</label><input type="text" id="fLatin" placeholder="例：Taraxacum officinale"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fBloom">主な開花期</label><input type="text" id="fBloom" placeholder="例：3〜5月（春）"></div>
+          <div class="fld"><label for="fUse">区分</label>
+            <select id="fUse">
+              <option>食用・野草茶</option>
+              <option>薬草・民間利用</option>
+              <option>観賞・身近な草</option>
+              <option>⚠️ 有毒（要注意）</option>
+            </select>
+          </div>
+        </div>
+        <div class="fld"><label for="fHabitat">見かける場所</label><input type="text" id="fHabitat" placeholder="例：道端・空き地・公園の芝生"></div>
+        <div class="fld"><label for="fUseNote">利用と注意点</label>
+          <textarea id="fUseNote" rows="3" placeholder="例：若葉は天ぷらに。根は焙煎してタンポポコーヒーに。摘む場所に注意。"></textarea>
+        </div>
+        <div class="fld"><label for="fFeature">特徴・見分け方</label>
+          <textarea id="fFeature" rows="3" placeholder="例：春の道端を黄色く染める多年草。茎を切ると白い乳液が出る。"></textarea>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fImg">画像URL</label>
+            <input type="url" id="fImg" placeholder="https://upload.wikimedia.org/…">
+          </div>
+          <div class="fld"><label for="fWiki">出典ページ（Wikipediaなど）</label><input type="url" id="fWiki" placeholder="https://ja.wikipedia.org/wiki/…"></div>
+        </div>
+        <div class="fld"><div class="hint">画像URLは空のままでも、きれいな挿絵（SVG）で表示されます。</div></div>
+        <div class="act">
+          <button class="abtn" id="btnWiki" type="button">🔎 Wikipediaから下書きを取得</button>
+        </div>
+
+        <details class="box">
+          <summary>四季の姿・似た野草（くわしく入力）</summary>
+          <div class="inner">
+            <div class="fld"><label for="fVars">似た野草・仲間（1行に「名前：花期：見分けのポイント」）</label>
+              <textarea id="fVars" rows="4" placeholder="セイヨウタンポポ：3〜10月：総苞片が反り返る&#10;カンサイタンポポ：3〜5月：総苞片が閉じている"></textarea>
+            </div>
+            <div class="fld"><label for="fS1">春の姿（1行に1つ）</label><textarea id="fS1" rows="2"></textarea></div>
+            <div class="fld"><label for="fS2">夏の姿（1行に1つ）</label><textarea id="fS2" rows="2"></textarea></div>
+            <div class="fld"><label for="fS3">秋の姿（1行に1つ）</label><textarea id="fS3" rows="2"></textarea></div>
+            <div class="fld"><label for="fS4">冬の姿（1行に1つ）</label><textarea id="fS4" rows="2"></textarea></div>
+          </div>
+        </details>
+
+        <details class="box">
+          <summary>JSONを取り込む／書き出す</summary>
+          <div class="inner">
+            <div class="fld"><label for="jsonText">ピクルが返したJSONを貼り付け</label>
+              <textarea id="jsonText" class="json" rows="5" placeholder='{"name":"タンポポ","kana":"たんぽぽ","family":"キク科", …}'></textarea>
+            </div>
+            <div class="act">
+              <button class="abtn" id="btnImportJson" type="button">📥 このJSONを取り込む</button>
+              <button class="abtn ghost" id="btnImport" type="button">ファイルを選ぶ</button>
+              <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+            </div>
+            <div class="dropzone">複数件は配列 [ ] でも、{"items":[ … ]} でも取り込めます。</div>
+            <div class="act" style="margin-top:10px">
+              <button class="abtn ghost" id="btnExportCustom" type="button">⬇ 追加分を書き出す</button>
+              <button class="abtn ghost" id="btnExportAll" type="button">⬇ 全件を書き出す</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="abtn ghost" id="btnCancel" type="button" onclick="document.getElementById('modalClose').click()">キャンセル</button>
+      <button class="abtn" id="btnSave" type="button">保存する</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ バージョン情報モーダル ============ -->
+<div class="modal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="verTitle">バージョン情報</h2>
+      <button class="xbtn" id="verClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="vernow">
+        <span class="verNum">Ver.1.00</span>
+        <span class="verLabel">いま公開しているバージョン</span>
+      </div>
+      <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
+      <ol class="verhist">
+        <li class="now"><span class="v">Ver.1.00</span><span class="d">道ばたの野草36種・似た野草108・写真36枚で初回公開</span></li>
+      </ol>
+      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="abtn" id="verOk" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>window.__YASOU_DATA__ = [{"id":"tanpopo","name":"タンポポ","kana":"たんぽぽ","latin":"Taraxacum japonicum / T. officinale","family":"キク科","seasonBloom":"3〜5月（春）","habitat":"道端・空き地・公園の芝生・土手。日当たりのよい、踏みつけられるような場所にも強い。","edibility":{"type":"食用・野草茶","note":"若葉と花は天ぷら・サラダに、根は乾燥して焙煎すると「タンポポコーヒー」になる。白い乳液は苦味のもと。摘むときは農薬・排気ガスの少ない場所を選び、根ごと抜かずに葉を摘む。"},"feature":"春の道端を黄色く染める多年草。地面に葉を広げるロゼット状で、茎を切ると白い乳液が出る。花が終わると綿毛のついた種を飛ばす。日本には古くからある在来種（カンサイタンポポなど）と、明治以降に入った外来種（セイヨウタンポポ）が混在し、総苞（花の下の緑の部分）の反り返り方で見分けられる。","season":{"spring":["ロゼットの中心から花茎を伸ばし、黄色い花を次々に咲かせる","花は朝に開き、夕方や雨の日は閉じる","若葉がいちばん柔らかい"],"summer":["綿毛の種を風に乗せて飛ばす","葉は大きくなり、ロゼットが厚みを増す","暑さで花は少なくなる"],"autumn":["再び花をつけることがある","根に養分をためて越冬の準備に入る"],"winter":["葉を地面に張りつけたロゼットで越冬する","根は地中で生き続け、春に芽を出す"]},"varieties":[{"name":"セイヨウタンポポ","bloom":"3〜10月","note":"外来種。総苞片が反り返る。花期が長く、都市部で多い"},{"name":"カンサイタンポポ","bloom":"3〜5月","note":"在来種。総苞片が閉じたまま。西日本の道端でよく見る"},{"name":"シロバナタンポポ","bloom":"3〜5月","note":"白い花をつける在来種。西日本に多い"}],"photos":[{"vi":null,"file":"assets/photos/tanpopo.jpg","label":"タンポポの花","src":"https://commons.wikimedia.org/wiki/File:L%C3%B6wenzahn_uhf.JPG","credit":"Wikimedia Commons","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/タンポポ"},{"id":"yomogi","name":"ヨモギ","kana":"よもぎ","latin":"Artemisia princeps","family":"キク科","seasonBloom":"8〜10月（秋）","habitat":"道端・土手・空き地・畑の縁・林縁。日当たりのよい草地に群落をつくる。","edibility":{"type":"食用・野草茶","note":"春の若葉は草餅・天ぷら・おひたしに。乾燥葉はヨモギ茶や入浴剤に、もぐさ（灸）の原料でもある。摘むのは開花前の柔らかい葉。よく洗い、農薬や犬の散歩道を避ける。"},"feature":"春の若葉で草餅をつくることでおなじみの多年草。葉の裏には白い綿毛が密生し、表は深い切れ込みのある緑。もむと独特の強い香りがある。地下茎で広がり、一度生えると群落になりやすい。秋には地味な花穂をつける。","season":{"spring":["地下茎から若い芽が一斉に出る","葉の裏の白い毛が目立ち、香りが強い","草餅や天ぷらに使うのはこの時期"],"summer":["茎が1m近くまで伸びる","葉は固くなり、裏の白さがよく目立つ"],"autumn":["淡い黄褐色の小さな花穂をつける","風で花粉を飛ばす"],"winter":["地上部は枯れる","地下茎と根で越冬し、春にまた芽吹く"]},"varieties":[{"name":"オトコヨモギ","bloom":"8〜10月","note":"葉が細く、香りは控えめ。日当たりのよい草地に生える"},{"name":"カワラヨモギ","bloom":"8〜10月","note":"河原の砂地に多い。葉は細かく裂ける"},{"name":"ニシヨモギ","bloom":"8〜10月","note":"西日本の道端でよく見るヨモギの仲間"}],"photos":[{"vi":null,"file":"assets/photos/yomogi.jpg","label":"ヨモギの葉と茎","src":"https://commons.wikimedia.org/wiki/File:Artemisia_princeps_2.JPG","credit":"Qwert1234","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/ヨモギ"},{"id":"sugina","name":"スギナ","kana":"すぎな","latin":"Equisetum arvense","family":"トクサ科","seasonBloom":"3〜4月（ツクシ）","habitat":"畑・道端・土手・宅地の隅。酸性土壌や締まった地面にも強く、どこでも群落をつくる。","edibility":{"type":"食用・野草茶","note":"胞子茎のツクシは、はかま（茶色の部分）を取って下茹でし、炒め物・佃煮・卵とじに。栄養茎のスギナは乾燥してスギナ茶に。スギナにはチアミナーゼが含まれるため生食・大量摂取は避ける。"},"feature":"春に土から顔を出すツクシと、そのあとに伸びるスギナは同じ植物の別の茎。ツクシは胞子を飛ばすための胞子茎で、スギナは光合成をする栄養茎。節のある茎と、節から輪生する細い枝が特徴で、地下茎は深く広がり除草しにくい。","season":{"spring":["土を割ってツクシが顔を出し、胞子を飛ばす","ツクシが枯れると、緑のスギナが伸びはじめる"],"summer":["スギナが30〜40cmに伸び、群落になる","節から輪状に枝を広げる"],"autumn":["緑のまま勢力を保つ","地下茎に養分をためる"],"winter":["地上部は枯れて茶色になる","地下茎は地中で生き続ける"]},"varieties":[{"name":"ツクシ","bloom":"3〜4月","note":"スギナの胞子茎。頭に胞子のうをつける"},{"name":"イヌスギナ","bloom":"―（花なし）","note":"湿地に生える。ツクシにあたる胞子茎がない"},{"name":"トクサ","bloom":"―（花なし）","note":"園芸や研磨材に使われる近縁種。茎が太い"}],"photos":[{"vi":null,"file":"assets/photos/sugina.jpg","label":"スギナの群落","src":"https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%82%AE%E3%83%8A.JPG","credit":"Σ64","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/スギナ"},{"id":"nazuna","name":"ナズナ","kana":"なずな","latin":"Capsella bursa-pastoris","family":"アブラナ科","seasonBloom":"3〜6月（春）","habitat":"道端・畑・空き地・公園。人や車が行き交うような場所にも平気で生える。","edibility":{"type":"食用・野草茶","note":"春の七草の「なずな」。若葉は七草粥・おひたし・天ぷらに。三日月形の実も食べられる。花が咲く前の柔らかい株を選ぶ。"},"feature":"春の七草のひとつで「ぺんぺん草」の愛称でも親しまれる越年草。根もとから葉を広げ、細い茎の先に白い小さな花を次々につける。花のあとにつく実は三日月形で、茎にびっしり並ぶ。実の中の種は、湿ると粘液でぬるぬるになる。","season":{"spring":["白い小花が咲き、三日月形の実が並ぶ","ロゼットの若葉がいちばん柔らかい"],"summer":["実が熟して種をこぼす","株は枯れはじめる"],"autumn":["秋に芽を出し、ロゼットで冬を越す準備をする","畑のふちでロゼットが広がり、春の開花に備える"],"winter":["ロゼットのまま地面に張りついて越冬する","寒さで葉が赤みを帯びることがある"]},"varieties":[{"name":"タネツケバナ","bloom":"3〜5月","note":"湿地や水田のあぜに生える。実は細長い棒状"},{"name":"マメグンバイナズナ","bloom":"5〜7月","note":"外来種。実が丸く、軍配形のナズナと区別できる"},{"name":"グンバイナズナ","bloom":"4〜6月","note":"実が軍配形で平たい。ナズナより実が大きい"}],"photos":[{"vi":null,"file":"assets/photos/nazuna.jpg","label":"ナズナの花と実","src":"https://commons.wikimedia.org/wiki/File:Capsella_bursa-pastoris_03.jpg","credit":"Σ64","license":"CC BY 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/ナズナ"},{"id":"hakobe","name":"ハコベ","kana":"はこべ","latin":"Stellaria media","family":"ナデシコ科","seasonBloom":"2〜5月（春）","habitat":"道端・畑・庭・石垣のすき間。柔らかい土と日陰を好み、春先から一面に広がる。","edibility":{"type":"食用・野草茶","note":"春の七草の「はこべら」。若葉と柔らかい茎をおひたし・汁物・天ぷらに。下茹でしてから使う。小さな花も食べられる。"},"feature":"春の七草のひとつ。地面を這うように広がる越年草で、小さな白い花をつける。花びらは5枚だが、深く裂けているために10枚に見える。茎の片側だけに毛が生えているのが見分けの手がかり。柔らかく、ちぎると節から水を含みやすい。","season":{"spring":["白い小花が次々に咲く","柔らかい茎葉が地面を覆う"],"summer":["花は小さくなり、株はばらける","日陰では夏も生き続ける"],"autumn":["秋に芽を出してロゼットをつくる","畑や庭の隅に、小さな株が点在する"],"winter":["ロゼットのまま越冬する","霜や乾燥には弱い"]},"varieties":[{"name":"コハコベ","bloom":"3〜5月","note":"ハコベとよく似る。雄しべが3〜5本と少ない"},{"name":"ミドリハコベ","bloom":"3〜5月","note":"雄しべが5〜10本。花の中心が緑がかる"},{"name":"ウシハコベ","bloom":"5〜10月","note":"花が大きく、めしべの柱が5本。夏まで咲く"}],"photos":[{"vi":null,"file":"assets/photos/hakobe.jpg","label":"ハコベの花","src":"https://commons.wikimedia.org/wiki/File:Chickweed_(aka).jpg","credit":"André Karwath aka Aka","license":"CC BY-SA 2.5"}],"wiki":"https://ja.wikipedia.org/wiki/ハコベ"},{"id":"hotokeza","name":"ホトケノザ","kana":"ほとけのざ","latin":"Lamium amplexicaule","family":"シソ科","seasonBloom":"3〜5月（春）","habitat":"道端・畑・空き地・公園の草地。春先の畑や花壇のふちに群生する。","edibility":{"type":"食用・野草茶","note":"若い葉と花を天ぷら・おひたしに。ただし春の七草の「ホトケノザ」はキク科のコオニタビラコで、この植物とは別物。食用にするのは開花前の柔らかい葉だけにする。"},"feature":"春の畑や道端に、赤紫色の唇形の花を輪状につける越年草。名前は、丸い葉が茎を抱くようすを仏の台（蓮台）に見立てたもの。葉のふちには浅い鋸歯がある。花の根もとに閉じたまま結実する「閉鎖花」をつくるのも特徴。","season":{"spring":["茎を伸ばし、赤紫の唇形の花を輪状に咲かせる","茎の上部で葉が茎を抱く"],"summer":["花は終わり、株は枯れて種を残す","閉鎖花で結実し、こぼれ種で増える"],"autumn":["秋に芽を出し、小さなロゼットで冬を越す準備をする","畑のふちに小さなロゼットが並ぶ"],"winter":["ロゼットのまま地面近くで越冬する","寒さで葉が紫色を帯びる"]},"varieties":[{"name":"コオニタビラコ","bloom":"3〜5月","note":"春の七草の「ホトケノザ」。キク科で黄色い花"},{"name":"ヒメオドリコソウ","bloom":"3〜5月","note":"外来種。茎の上の葉が紅紫色になる"},{"name":"キランソウ","bloom":"3〜5月","note":"地面に張りつくように育つ。紫の花"}],"photos":[{"vi":null,"file":"assets/photos/hotokeza.jpg","label":"ホトケノザの花","src":"https://commons.wikimedia.org/wiki/File:Lamium_amplexicaule_0904.jpg","credit":"池田正樹 (talk)masaki ikeda","license":"Public domain"}],"wiki":"https://ja.wikipedia.org/wiki/ホトケノザ"},{"id":"ooinunofuguri","name":"オオイヌノフグリ","kana":"おおいぬのふぐり","latin":"Veronica persica","family":"オオバコ科","seasonBloom":"3〜5月（春）","habitat":"道端・畑・土手・公園。踏み固められた地面や芝生のふちにもよく生える。","edibility":{"type":"観賞・身近な草","note":"食用にはしない。青い花を観賞する身近な野草。名前は実の形を犬の陰嚢に見立てたもので、実は食用に向かない。"},"feature":"春の道端で、空色の小さな花を一面に咲かせる越年草。花びらにはすじが入り、中心は白い。花のあとにつく実はハート形で、これが名前の由来。明治時代に渡来した外来種だが、すっかり日本の春の風景になじんでいる。","season":{"spring":["青い小花が地面を覆うように咲く","花のあとにハート形の実をつける"],"summer":["株は枯れて、種を地面に落とす","ほかの草に埋もれて見えなくなる"],"autumn":["秋に芽を出し、小さなロゼットをつくる","道端に小さな丸い葉の株が現れる"],"winter":["ロゼットで越冬し、寒さに耐える","霜の下でもロゼットは緑のまま"]},"varieties":[{"name":"イヌノフグリ","bloom":"3〜4月","note":"在来種。花は淡い桃色で小さく、絶滅が心配されている"},{"name":"タチイヌノフグリ","bloom":"4〜6月","note":"花は青く極小。茎が立ち上がる"},{"name":"フラサバソウ","bloom":"3〜5月","note":"全体に白い毛が多い。花は淡い青"}],"photos":[{"vi":null,"file":"assets/photos/ooinunofuguri.jpg","label":"オオイヌノフグリの花","src":"https://commons.wikimedia.org/wiki/File:Veronica_persica_114894864.jpg","credit":"Zinogre","license":"CC BY 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/オオイヌノフグリ"},{"id":"shirotsumekusa","name":"シロツメクサ","kana":"しろつめくさ","latin":"Trifolium repens","family":"マメ科","seasonBloom":"4〜7月（春〜夏）","habitat":"公園の芝生・道端・土手・空き地。踏まれる場所でも這うように広がる。","edibility":{"type":"食用・野草茶","note":"花と若葉をサラダ・天ぷら・花茶に。マメ科なので加熱して食べる。芝生や公園は除草剤がまかれることが多いので、摘む場所は必ず確認する。四つ葉を探す遊びでもおなじみ。"},"feature":"三枚の小葉と白い花球が特徴の、ヨーロッパ原産の多年草。名前は、江戸時代にガラス製品の箱の詰め物（詰め草）として使われたことに由来する。茎は地面を這って節から根を出し、芝生のような場所で一面に広がる。四つ葉のクローバーは突然変異。","season":{"spring":["白い花球を次々に咲かせる","這う茎が地面を覆う"],"summer":["花は続き、葉が密になる","乾燥すると葉をたたむ"],"autumn":["花は少なくなり、葉が残る","根に養分をためる"],"winter":["地上部は傷むが、根と地面近くの芽で越冬する","葉は小さく縮むが、枯れずに残る"]},"varieties":[{"name":"アカツメクサ","bloom":"4〜7月","note":"花球が紫紅色。背が高く、葉に白いV字斑"},{"name":"コメツブツメクサ","bloom":"4〜6月","note":"小さな黄色い花球。道端や空き地に多い"},{"name":"ムラサキツメクサ","bloom":"5〜8月","note":"アカツメクサの別名。牧草としても使われる"}],"photos":[{"vi":null,"file":"assets/photos/shirotsumekusa.jpg","label":"シロツメクサの花","src":"https://commons.wikimedia.org/wiki/File:%E3%82%B7%E3%83%AD%E3%83%84%E3%83%A1%E3%82%AF%E3%82%B5.jpg","credit":"なかと","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/シロツメクサ"},{"id":"akatsumekusa","name":"アカツメクサ","kana":"あかつめくさ","latin":"Trifolium pratense","family":"マメ科","seasonBloom":"4〜7月（春〜夏）","habitat":"土手・草地・道端・畑の縁。牧草としてまかれた場所から広がる。","edibility":{"type":"食用・野草茶","note":"花をハーブティーに、若葉を天ぷら・おひたしに。加熱して食べる。花は甘い香りがあり、乾燥させて保存できる。"},"feature":"紫紅色の花球が印象的な多年草。シロツメクサより背が高く、葉には白いV字の斑が入る。花は小さな蝶形花の集まりで、根もとに近いところから順に咲く。ヨーロッパ原産で、牧草として日本に入った。","season":{"spring":["紫紅色の花球を咲かせる","葉のV字斑がいちばんきれい"],"summer":["花が続き、草丈が伸びる","乾燥に弱く、水のある場所を好む"],"autumn":["花は少なくなる","根に養分をためる"],"winter":["地上部は枯れ、根で越冬する","根もとの芽が生き残り、春に伸びる"]},"varieties":[{"name":"シロツメクサ","bloom":"4〜7月","note":"白い花球。茎が地面を這う"},{"name":"コメツブツメクサ","bloom":"4〜6月","note":"黄色い小さな花球。背が低い"},{"name":"ベニバナツメクサ","bloom":"5〜8月","note":"深い紅色の花。観賞用にもされる"}],"photos":[{"vi":null,"file":"assets/photos/akatsumekusa.jpg","label":"アカツメクサの花","src":"https://commons.wikimedia.org/wiki/File:Rotklee_Trifolium_pratense.jpg","credit":"Darkone (talk · contribs)","license":"CC BY-SA 2.5"}],"wiki":"https://ja.wikipedia.org/wiki/アカツメクサ"},{"id":"katabami","name":"カタバミ","kana":"かたばみ","latin":"Oxalis corniculata","family":"カタバミ科","seasonBloom":"5〜9月（春〜秋）","habitat":"道端・庭・植え込み・石垣のすき間。どこにでも生え、抜いてもすぐに芽を出す。","edibility":{"type":"食用・野草茶","note":"若葉は酸味があり、おひたし・天ぷら・サラダの彩りに。シュウ酸を含むため、腎臓の弱い人や大量摂取は避ける。庭の雑草として抜くときも、食用にするなら農薬のかかっていない場所で。"},"feature":"三枚のハート形の葉が特徴の多年草。黄色い小さな花を咲かせ、花のあとには細長い実ができ、熟すと弾けて種を遠くへ飛ばす。葉は夜や雨の日に閉じる「睡眠運動」をする。茎は地面を這い、節から根を出して広がる。","season":{"spring":["新しい葉が出て、黄色い花が咲きはじめる","葉のハート形がよく目立つ"],"summer":["花と実が次々につく","実が弾けて種を飛ばす"],"autumn":["花は続き、株が大きくなる","葉は寒さにあうと赤みを帯びることがある"],"winter":["地上部は傷むが、根と茎で越冬する","葉は紅葉して地面に張りつく"]},"varieties":[{"name":"アカカタバミ","bloom":"5〜9月","note":"葉が紫紅色。庭や道端で見かける"},{"name":"オオカタバミ","bloom":"5〜9月","note":"外来種。花も葉もカタバミより大きい"},{"name":"ミヤマカタバミ","bloom":"4〜5月","note":"山地に生える。花は白く、葉はやや大きい"}],"photos":[{"vi":null,"file":"assets/photos/katabami.jpg","label":"カタバミの花と葉","src":"https://commons.wikimedia.org/wiki/File:Oxalis_corniculata_9840.jpg","credit":"Vengolis","license":"CC BY-SA 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/カタバミ"},{"id":"oobako","name":"オオバコ","kana":"おおばこ","latin":"Plantago asiatica","family":"オオバコ科","seasonBloom":"5〜9月（夏）","habitat":"道端・踏み固められた地面・公園の通路・校庭。人が歩く場所ほどよく育つ。","edibility":{"type":"薬草・民間利用","note":"葉を乾燥させてオオバコ茶に。漢方では「車前草（しゃぜんそう）」として知られ、種子は「車前子」。食用にするなら若葉を下茹でして。人通りの多い場所や犬の散歩道の葉は使わない。"},"feature":"踏まれるほど強くなることで知られる多年草。根もとから葉を放射状に広げ、中央から細い花穂を何本も伸ばす。葉はしなやかで、踏まれてもすぐに元に戻る。花は小さく地味だが、種は水を含むと粘液を出して靴や動物について運ばれる。","season":{"spring":["ロゼットの中心から花穂が伸びはじめる","新しい葉が柔らかい"],"summer":["花穂が次々に立ち、小さな花が咲く","葉が大きくなり、ロゼットが厚くなる"],"autumn":["種が熟して地面に落ちる","葉は地面に張りついたまま残る"],"winter":["ロゼットのまま越冬する","踏まれても枯れない強さがある"]},"varieties":[{"name":"ヘラオオバコ","bloom":"5〜8月","note":"外来種。細長いへら形の葉と、長い花穂"},{"name":"セイヨウオオバコ","bloom":"5〜8月","note":"外来種。葉がやや幅広く、花穂が短い"},{"name":"トウオオバコ","bloom":"5〜9月","note":"葉が細く、花穂が長い。道端で見かける"}],"photos":[{"vi":null,"file":"assets/photos/oobako.jpg","label":"オオバコの葉と花穂","src":"https://commons.wikimedia.org/wiki/File:Plantago_asiatica-IMG_20180411_123151.jpg","credit":"Sun Jiao (Interaccoonale)","license":"CC BY 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/オオバコ"},{"id":"dokudami","name":"ドクダミ","kana":"どくだみ","latin":"Houttuynia cordata","family":"ドクダミ科","seasonBloom":"6〜7月（初夏）","habitat":"庭の日陰・空き地・林縁・湿った隅。日陰でもよく育ち、地下茎でどんどん増える。","edibility":{"type":"薬草・民間利用","note":"乾燥した葉をドクダミ茶に。漢方では「十薬」と呼ばれる。生葉は匂いと刺激が強く、食用にはしない。飲みすぎず、妊娠中や薬を飲んでいる人は医師に相談する。"},"feature":"独特の強い匂いで知られる多年草。初夏に、白い花びらのように見える総苞の中心へ、黄色い花穂をつける（白い部分は花びらではなく苞）。葉はハート形で、もむと匂いが強くなる。地下茎で広がり、一度庭に生えると完全に抜くのは難しい。","season":{"spring":["地下茎から新しい葉が伸びる","日陰の地面を葉で覆う"],"summer":["白い総苞と黄色い花穂をつける","匂いがいちばん強くなる"],"autumn":["葉が黄ばみはじめる","地下茎に養分をためる"],"winter":["地上部は枯れる","地下茎で越冬し、春にまた芽を出す"]},"varieties":[{"name":"ヤエドクダミ","bloom":"6〜7月","note":"八重咲きの園芸品種。観賞用に庭に植える"},{"name":"フイリドクダミ","bloom":"6〜7月","note":"葉に白い斑が入る園芸品種"},{"name":"ハンゲショウ","bloom":"6〜7月","note":"同じ仲間。夏に葉の一部が白くなる"}],"photos":[{"vi":null,"file":"assets/photos/dokudami.jpg","label":"ドクダミの花","src":"https://commons.wikimedia.org/wiki/File:Houttuynia_cordata_Pstrolistka_sercowata_2009-07-11_01.jpg","credit":"Agnieszka Kwiecień, Nova","license":"CC BY-SA 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/ドクダミ"},{"id":"karasunoendou","name":"カラスノエンドウ","kana":"からすのえんどう","latin":"Vicia sativa subsp. nigra","family":"マメ科","seasonBloom":"3〜6月（春）","habitat":"畑・道端・土手・空き地。春の草地で、巻きひげでほかの草に絡みながら伸びる。","edibility":{"type":"食用・野草茶","note":"若いさやを塩ゆでにして食べる（「空豆」のような味）。豆ご飯や天ぷらにも。熟して黒くなったさやは硬いので、柔らかい若さやだけを摘む。"},"feature":"春の畑や土手で、紫紅色の蝶形の花をつける一年草。葉は羽状複葉で、先端に巻きひげがあり、ほかの植物に絡みついて伸びる。花のあとにつくさやは、熟すと黒くなる。名前は「烏の豌豆」で、黒いさやをカラスの色に見立てたもの。","season":{"spring":["紫紅色の花を次々に咲かせる","巻きひげで周りの草に絡みつく"],"summer":["黒いさやが熟し、種をはじく","株は枯れて種を残す"],"autumn":["秋に芽を出し、小さいうちに冬を越す","畑のふちに小さな株が並ぶ"],"winter":["ロゼット状の小さな株で越冬する","寒さで葉が赤みを帯びる"]},"varieties":[{"name":"スズメノエンドウ","bloom":"4〜6月","note":"花が極小で淡紫色。カラスノエンドウより細い"},{"name":"カスマグサ","bloom":"4〜6月","note":"花は淡紫色で小さく、さやは短い"},{"name":"ヤハズエンドウ","bloom":"3〜6月","note":"カラスノエンドウの別名。葉の先が矢筈形"}],"photos":[{"vi":null,"file":"assets/photos/karasunoendou.jpg","label":"カラスノエンドウの花","src":"https://commons.wikimedia.org/wiki/File:(MHNT)_Vicia_angustifolia_-_Flowers_and_leaves.jpg","credit":"Didier Descouens","license":"CC BY-SA 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/カラスノエンドウ"},{"id":"sumire","name":"スミレ","kana":"すみれ","latin":"Viola mandshurica","family":"スミレ科","seasonBloom":"3〜5月（春）","habitat":"道端・土手・公園の草地・畑の縁。日当たりのよい草地に群落をつくる。","edibility":{"type":"観賞・身近な草","note":"花を砂糖漬けやサラダの彩りにすることはできるが、基本的には観賞用。株を掘らずに花を楽しむ。スミレの仲間は種類が多く、見分けを楽しむ対象として親しまれる。"},"feature":"春の草地に濃い紫色の花を咲かせる多年草。花の後ろには「距（きょ）」と呼ばれる突起があり、奥に蜜をためる。葉は根もとから束生し、細長いへら形。花のあとには、花びらを開かずに結実する「閉鎖花」をつくる。種は熟すと弾けて飛ぶ。","season":{"spring":["濃紫色の花を咲かせる","花のあとに閉鎖花をつけ、確実に種を残す"],"summer":["葉だけが残り、暑さをやり過ごす","日陰では元気に育つ"],"autumn":["新しい葉を出して株を大きくする","来春の花芽を株の中心につくる"],"winter":["地面近くの葉で越冬する","常緑の葉を地面に広げて寒さをしのぐ"]},"varieties":[{"name":"アリアケスミレ","bloom":"4〜5月","note":"淡い紫と白のまだら模様の花"},{"name":"ノジスミレ","bloom":"3〜5月","note":"淡い紫色の花。道端や土手に多い"},{"name":"ツボスミレ","bloom":"4〜5月","note":"白い花。別名ニョイスミレ。湿った場所を好む"}],"photos":[{"vi":null,"file":"assets/photos/sumire.jpg","label":"スミレの花","src":"https://commons.wikimedia.org/wiki/File:Viola_mandshurica_1-1.jpg","credit":"柑橘類 (talk)","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/スミレ"},{"id":"himejoon","name":"ヒメジョオン","kana":"ひめじょおん","latin":"Erigeron annuus","family":"キク科","seasonBloom":"5〜10月（夏〜秋）","habitat":"空き地・道端・土手・畑の縁。痩せた土地でもよく育ち、夏から秋にかけて群落をつくる。","edibility":{"type":"観賞・身近な草","note":"食用にはしない。北米原産の外来種で、花を観賞したり花材にしたりする身近な野草。増えすぎるため、抜いてもすぐに生えてくる。"},"feature":"夏から秋に、白い細い花びらと黄色い中心の花を咲かせる北米原産の越年草。ハルジオンとよく似るが、ヒメジョオンのほうが花期が遅く、茎は中空ではなく、葉は茎を抱かない。道端の白い花の多くはこの植物。","season":{"spring":["ロゼットから茎を伸ばしはじめる","若い株は地面に張りつく"],"summer":["白い花を次々に咲かせる","草丈が1m近くになる"],"autumn":["花が続き、綿毛の種を飛ばす","株は枯れはじめる"],"winter":["ロゼットで越冬する","寒さで葉が赤紫になることがある"]},"varieties":[{"name":"ハルジオン","bloom":"4〜6月","note":"花期が早い。茎が中空で、葉が茎を抱く"},{"name":"ヘラバヒメジョオン","bloom":"6〜10月","note":"葉がへら形。花は小さめ"},{"name":"ユウゼンギク","bloom":"7〜10月","note":"園芸由来の外来種。紫がかった花をつける"}],"photos":[{"vi":null,"file":"assets/photos/himejoon.jpg","label":"ヒメジョオンの花","src":"https://commons.wikimedia.org/wiki/File:W_himejoon1061.jpg","credit":"‘Uncle Carl’ (カールおじさん).","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/ヒメジョオン"},{"id":"harujion","name":"ハルジオン","kana":"はるじおん","latin":"Erigeron philadelphicus","family":"キク科","seasonBloom":"4〜6月（春）","habitat":"道端・空き地・土手・畑の縁。春の草地で、淡いピンクの花を群れて咲かせる。","edibility":{"type":"観賞・身近な草","note":"食用にはしない。北米原産の外来種。花びらが糸のように細く、淡いピンク色で美しいので観賞の対象になる。"},"feature":"春に淡いピンクの花を咲かせる北米原産の多年草。花びらは非常に細く、糸状に見える。茎は中空で、葉は茎を抱くようにつく。ヒメジョオンより1〜2か月早く咲き、花の時期が終わると茎が倒れるように枯れる。","season":{"spring":["淡いピンクの花を群れて咲かせる","茎が中空で、葉が茎を抱く"],"summer":["花は終わり、綿毛の種を飛ばす","茎は倒れて枯れる"],"autumn":["ロゼットをつくって冬に備える","ロゼットの葉が大きくなり、地面を覆う"],"winter":["ロゼットのまま越冬する","常緑のロゼットで冬を越す"]},"varieties":[{"name":"ヒメジョオン","bloom":"5〜10月","note":"花期が遅い。茎が中空でない"},{"name":"ヘラバヒメジョオン","bloom":"6〜10月","note":"葉がへら形。ヒメジョオンの仲間"},{"name":"シロバナハルジオン","bloom":"4〜6月","note":"白い花をつける型。道端でまれに見る"}],"photos":[{"vi":null,"file":"assets/photos/harujion.jpg","label":"ハルジオンの花","src":"https://commons.wikimedia.org/wiki/File:Harujion.jpg","credit":"Sphl","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/ハルジオン"},{"id":"tsuyukusa","name":"ツユクサ","kana":"つゆくさ","latin":"Commelina communis","family":"ツユクサ科","seasonBloom":"6〜9月（夏）","habitat":"道端・庭・畑の縁・薮のふち。湿った日陰から日向まで、どこにでも生える。","edibility":{"type":"食用・野草茶","note":"若葉と花を天ぷらに、乾燥させてツユクサ茶に。花は朝しか開かないので、摘むなら午前中に。アクがあるため下茹でしてから使う。"},"feature":"夏の朝、鮮やかな青い花を咲かせる一年草。花びらは2枚が大きく青く、もう1枚は白く小さい。黄色い雄しべが目立つ。花は朝に開いて昼にはしぼむ「一日花」。葉は細長く、茎の節から根を出して地面を這う。","season":{"spring":["種から芽を出し、茎を伸ばす","葉が細長く育つ"],"summer":["朝に青い花を咲かせ、昼にはしぼむ","茎が地面を這って広がる"],"autumn":["花は少なくなり、種をつくる","株は枯れはじめる"],"winter":["種で越冬する（一年草）","枯れた茎に種が残り、こぼれ種で増える"]},"varieties":[{"name":"シロバナツユクサ","bloom":"6〜9月","note":"白い花をつける型。まれに見られる"},{"name":"オオツユクサ","bloom":"7〜9月","note":"花がやや大きく、茎が太い近縁種"},{"name":"ムラサキツユクサ","bloom":"5〜9月","note":"園芸種。別属で、紫の花を咲かせる"}],"photos":[{"vi":null,"file":"assets/photos/tsuyukusa.jpg","label":"ツユクサの花","src":"https://commons.wikimedia.org/wiki/File:W_tuyukusa1091.jpg","credit":"‘Uncle Carl’ (カールおじさん).","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/ツユクサ"},{"id":"enokorogusa","name":"エノコログサ","kana":"えのころぐさ","latin":"Setaria viridis","family":"イネ科","seasonBloom":"7〜10月（夏〜秋）","habitat":"道端・空き地・畑・公園。夏の終わりから秋にかけて、ふわふわの穂が一面に立つ。","edibility":{"type":"食用・野草茶","note":"熟した種子を集めて炒って食べられる（小粒で手間はかかる）。「猫じゃらし」として遊ぶほうがなじみ深い。穂が茶色く熟したものが食べごろ。"},"feature":"「猫じゃらし」の名で親しまれる一年草。夏から秋に、ふわふわした円柱形の穂をつける。名前は「犬の子の尻尾」に由来するといわれる。アワの原種に近いとされ、種子は小さな穀物として利用できる。","season":{"spring":["種から芽を出し、細い葉を伸ばす","日当たりのよい地面に、細い芽が点々と出る"],"summer":["緑の穂をつけはじめる","草丈が30〜80cmになる"],"autumn":["穂が茶色く熟し、種を落とす","株は枯れて種を残す"],"winter":["種で越冬する（一年草）","枯れた穂が雪の下に残る"]},"varieties":[{"name":"キンエノコロ","bloom":"7〜10月","note":"穂が黄金色で、剛毛が長い"},{"name":"アキノエノコログサ","bloom":"7〜10月","note":"穂が太く重く、垂れる。別名アワ"},{"name":"イヌエノコログサ","bloom":"7〜9月","note":"穂が細く、剛毛が短い"}],"photos":[{"vi":null,"file":"assets/photos/enokorogusa.jpg","label":"エノコログサの花穂","src":"https://commons.wikimedia.org/wiki/File:Setaria_viridis_15-p.bot-seta.viridi-09.jpg","credit":"Ayotte, Gilles, 1948-","license":"CC BY-SA 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/エノコログサ"},{"id":"yabugarashi","name":"ヤブガラシ","kana":"やぶがらし","latin":"Cayratia japonica","family":"ブドウ科","seasonBloom":"6〜9月（夏）","habitat":"藪・道端・フェンス・庭の生け垣。巻きひげで何にでも絡みつき、藪を覆いつくす。","edibility":{"type":"食用・野草茶","note":"若芽を茹でておひたし・和え物に。名前のとおり「藪を枯らす」ほど繁殖力が強く、庭では厄介者。摘むのは柔らかい新芽だけにする。"},"feature":"巻きひげでほかの植物やフェンスに絡みつく、つる性の多年草。夏に淡い緑色の小さな花を房状につけ、花の中心にある花盤がオレンジ色に目立つ。名前は「藪枯らし」で、繁茂して藪を覆いつくすことから。秋には黒紫色の実をつける。","season":{"spring":["地下茎から新しい芽を出し、巻きひげを伸ばす","柔らかい若芽は食用になる"],"summer":["淡緑色の花を房状に咲かせる","つるがフェンスや木に絡みつく"],"autumn":["黒紫色の実をつける","地上部は枯れはじめる"],"winter":["地上部は枯れる","太い地下茎で越冬する"]},"varieties":[{"name":"ノブドウ","bloom":"7〜9月","note":"実が紫・青・白などカラフル。同じブドウ科"},{"name":"エビヅル","bloom":"6〜8月","note":"葉の裏が白く、実は黒紫。つる性"},{"name":"ツタ","bloom":"5〜6月","note":"吸盤で壁に張りつく。紅葉が美しい"}],"photos":[{"vi":null,"file":"assets/photos/yabugarashi.jpg","label":"ヤブガラシの花","src":"https://commons.wikimedia.org/wiki/File:Cayratia_japonica1.jpg","credit":"KENPEI","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/ヤブガラシ"},{"id":"hekisokazura","name":"ヘクソカズラ","kana":"へくそかずら","latin":"Paederia scandens","family":"アカネ科","seasonBloom":"7〜9月（夏）","habitat":"藪・生け垣・道端・林縁。つるで何にでも絡みつき、夏に花を咲かせる。","edibility":{"type":"観賞・身近な草","note":"食用にはしない。葉や実をもむと強い匂いがある。乾燥した茎葉は漢方で「鶏屎藤（けいしとう）」として利用されるが、家庭での利用は避ける。花は「ヤイトバナ」の別名で観賞される。"},"feature":"夏に白い花を咲かせる、つる性の多年草。花の中心が紅紫色で、火をつけた灸（やいと）の跡に見えることから「ヤイトバナ」とも呼ばれる。葉や実をもむと独特の強い匂いがあり、名前の由来になっている。秋には光沢のある黄褐色の実をつける。","season":{"spring":["つるが伸びはじめ、ほかに絡みつく","柔らかい葉が出る"],"summer":["白い花の中心が紅紫色に色づく","つるが旺盛に伸びる"],"autumn":["黄褐色の実が熟す","葉は黄ばみはじめる"],"winter":["地上部は枯れる","根で越冬する"]},"varieties":[{"name":"アカネ","bloom":"8〜10月","note":"同じアカネ科。根が茜色で染料になる"},{"name":"ヤエムグラ","bloom":"4〜6月","note":"アカネ科の一年草。茎にとげ状の毛"},{"name":"ハクチョウゲ","bloom":"5〜7月","note":"生け垣に使われるアカネ科の低木"}],"photos":[{"vi":null,"file":"assets/photos/hekisokazura.jpg","label":"ヘクソカズラの花","src":"https://commons.wikimedia.org/wiki/File:Paederia_scandens1.jpg","credit":"KENPEI","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/ヘクソカズラ"},{"id":"suberihiyu","name":"スベリヒユ","kana":"すべりひゆ","latin":"Portulaca oleracea","family":"スベリヒユ科","seasonBloom":"7〜9月（夏）","habitat":"畑・道端・砂地・花壇。乾燥に強く、夏の畑で地面を這って広がる。","edibility":{"type":"食用・野草茶","note":"多肉質の茎葉を茹でておひたし・炒め物・スープに。軽い酸味とぬめりがある。農薬のかかっていない畑や庭のものを選ぶ。乾燥に強く、摘んでもしばらく生きている。"},"feature":"赤みを帯びた茎と、厚みのある丸い葉が特徴の一年草。夏に黄色い小さな花を咲かせる。地面を這うように広がり、乾燥に非常に強い。茎葉は食用になり、英語では「パースレーン」と呼ばれる。","season":{"spring":["種から芽を出し、地面を這いながら広がる","畑の隅に小さな多肉の芽が並ぶ"],"summer":["黄色い小花を咲かせる","多肉の茎葉が最も茂る"],"autumn":["種を落として株は枯れる","地面に張りついた茎が赤くなる"],"winter":["種で越冬する（一年草）","枯れた茎が地面に張りついて残る"]},"varieties":[{"name":"マツバボタン","bloom":"6〜9月","note":"園芸種。多肉の葉と色とりどりの花"},{"name":"ハナスベリヒユ","bloom":"6〜10月","note":"ポーチュラカとも呼ばれる園芸種"},{"name":"ゲジゲジシダ","bloom":"―（花なし）","note":"同じスベリヒユ科。湿った日陰に生える"}],"photos":[{"vi":null,"file":"assets/photos/suberihiyu.jpg","label":"スベリヒユの葉と茎","src":"https://commons.wikimedia.org/wiki/File:Portulaca_oleracea_stems.jpg","credit":"Júlio Reis (Tintazul)","license":"CC BY-SA 2.5"}],"wiki":"https://ja.wikipedia.org/wiki/スベリヒユ"},{"id":"nobiru","name":"ノビル","kana":"のびる","latin":"Allium macrostemon","family":"ヒガンバナ科","seasonBloom":"5〜6月（春〜初夏）","habitat":"土手・道端・畑の縁・河川敷。日当たりのよい草地に、細い葉を群れて出す。","edibility":{"type":"食用・野草茶","note":"地下の小さな鱗茎を生食・酢味噌・ぬたに、葉は薬味に。ネギの仲間で、ちぎるとネギの匂いがある。⚠️ スイセンやヒガンバナの葉はよく似ているが有毒。必ず匂いを確かめ、迷ったら食べない。"},"feature":"細長い葉と、花火のような白い花が特徴の多年草。地下には小さな鱗茎があり、ネギのように食べられる。名前は「野蒜（のびる）」で、野にある蒜（にんにく）の意。花は茎の先に球状に集まり、むかご（小さな球芽）をつけることもある。","season":{"spring":["細長い葉を出し、柔らかい葉は食用になる","鱗茎がふくらむ"],"summer":["花火のような白い花を咲かせる","むかごをつけることがある"],"autumn":["葉は枯れ、鱗茎で休眠に入る","花のあとにむかごが地面に落ちる"],"winter":["地下の鱗茎で越冬する","地上部は見えず、鱗茎だけが残る"]},"varieties":[{"name":"ヤマラッキョウ","bloom":"9〜10月","note":"秋に紫の花。山地の草地に生える"},{"name":"アサツキ","bloom":"6月","note":"細い葉のネギの仲間。食用にされる"},{"name":"ヒメニラ","bloom":"4〜5月","note":"花が小さく、白く咲く。山地に生える"}],"photos":[{"vi":null,"file":"assets/photos/nobiru.jpg","label":"ノビルの花","src":"https://commons.wikimedia.org/wiki/File:Allium_macrostemon_1.JPG","credit":"Qwert1234","license":"CC BY-SA 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/ノビル"},{"id":"fuki","name":"フキ","kana":"ふき","latin":"Petasites japonicus","family":"キク科","seasonBloom":"2〜4月（早春・フキノトウ）","habitat":"湿った土手・川沿い・林縁・畑のあぜ。湿り気のある半日陰に群落をつくる。","edibility":{"type":"食用・野草茶","note":"フキノトウ（花の蕾）は天ぷら・味噌和えに、葉柄は煮物・きゃらぶきに。アクが強いので下茹でして水にさらす。葉（葉身）は食用にせず、葉柄とフキノトウを使う。"},"feature":"大きな円い葉と、早春のフキノトウでおなじみの多年草。フキノトウは花の蕾で、葉が出る前に顔を出す。葉は直径30cm以上になり、地下茎で広がって群落をつくる。葉柄は「ふき」として食用にされる。","season":{"spring":["フキノトウが土から顔を出し、花を咲かせる","花のあとに大きな葉が出る"],"summer":["葉が地面を覆うほど大きくなる","地下茎で広がる"],"autumn":["葉は枯れはじめ、地下茎に養分をためる","葉柄が短くなり、株が縮む"],"winter":["地上部は枯れる","地下茎で越冬し、春にフキノトウを出す"]},"varieties":[{"name":"アキタブキ","bloom":"3〜4月","note":"北海道・東北の巨大なフキ。葉柄が太い"},{"name":"ミズブキ","bloom":"3〜4月","note":"水辺に生える。葉柄が長く、細い"},{"name":"ツワブキ","bloom":"10〜12月","note":"海岸近くに生える。秋に黄色い花"}],"photos":[{"vi":null,"file":"assets/photos/fuki.jpg","label":"フキの葉","src":"https://commons.wikimedia.org/wiki/File:Fuki.jpg","credit":"Sphl","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/フキ"},{"id":"seri","name":"セリ","kana":"せり","latin":"Oenanthe javanica","family":"セリ科","seasonBloom":"7〜8月（夏）","habitat":"水田のあぜ・小川の縁・湿地・用水路のふち。水のある場所を好む。","edibility":{"type":"食用・野草茶","note":"春の七草の「せり」。若い葉と茎をおひたし・鍋・セリご飯に。⚠️ セリ科には有毒なドクゼリがあり、湿地に生えてセリと間違えやすい。セリは特有の香りがあり、ドクゼリは香りがなく地下茎が太い。迷ったら食べない。"},"feature":"水辺に生える多年草で、春の七草のひとつ。白い小さな花が傘のように集まって咲く。茎は中空で、節から根を出して広がる。特有のさわやかな香りがあり、香りを確かめるのが見分けの第一歩。","season":{"spring":["新しい葉と茎が柔らかく、食用に最適","水辺で若い株が伸びる"],"summer":["白い小花を傘状に咲かせる","茎が太く伸びる"],"autumn":["花は終わり、株が落ち着く","根で越冬の準備をする"],"winter":["地上部は枯れ、根で越冬する","水辺の根もとに、小さな芽が残る"]},"varieties":[{"name":"ドクゼリ","bloom":"6〜7月","note":"有毒。湿地に生え、セリに似るが香りがない"},{"name":"ミツバ","bloom":"6〜8月","note":"三枚の葉。日陰の湿った場所に生える"},{"name":"オオバセンキュウ","bloom":"7〜9月","note":"セリ科の多年草。山地の湿った場所に生える"}],"photos":[{"vi":null,"file":"assets/photos/seri.jpg","label":"セリの葉","src":"https://commons.wikimedia.org/wiki/File:Oenanthe_javanica_iNat-153293280-4.jpg","credit":"Yung-Lun Lin","license":"CC BY 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/セリ"},{"id":"mitsuba","name":"ミツバ","kana":"みつば","latin":"Cryptotaenia japonica","family":"セリ科","seasonBloom":"6〜8月（夏）","habitat":"林縁・川沿い・湿った日陰・庭の隅。半日陰の湿った場所を好む。","edibility":{"type":"食用・野草茶","note":"三枚の葉を薬味・おひたし・天ぷらに。独特のさわやかな香りがある。⚠️ セリ科には有毒なドクゼリ・ドクニンジンがあり、葉の形が似る。香りを確かめ、確実なものだけを摘む。"},"feature":"三枚の葉を出す多年草で、和名も「三つ葉」。葉は明るい緑で、縁にぎざぎざがある。夏に白い小さな花を傘状につける。日陰と湿り気を好み、庭の木陰でも育つ。香りがよく、日本料理の薬味として欠かせない。","season":{"spring":["柔らかい三枚の葉を出し、食用に最適","日陰で株が広がる"],"summer":["白い小花を咲かせる","葉はやや固くなる"],"autumn":["新しい葉を出して株を整える","日陰で葉の色が濃くなる"],"winter":["地上部は枯れ、根で越冬する","日陰の株は常緑で残ることもある"]},"varieties":[{"name":"セリ","bloom":"7〜8月","note":"水辺に生える。香りが強く、七草のひとつ"},{"name":"ドクゼリ","bloom":"6〜7月","note":"有毒。湿地に生え、ミツバに似た葉をつける"},{"name":"ヤブニンジン","bloom":"4〜6月","note":"セリ科。林のふちに生え、白い小花をつける"}],"photos":[{"vi":null,"file":"assets/photos/mitsuba.jpg","label":"ミツバの葉","src":"https://commons.wikimedia.org/wiki/File:Cryptotaenia_japonica_0zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/ミツバ"},{"id":"kuzu","name":"クズ","kana":"くず","latin":"Pueraria lobata","family":"マメ科","seasonBloom":"7〜9月（夏）","habitat":"土手・林縁・空き地・河川敷。つるを伸ばしてほかの植物を覆いつくす。","edibility":{"type":"食用・野草茶","note":"根から「葛粉（本葛）」をとる。花は乾燥させて葛花茶に。つるや葉は食用にしない。本葛は手間がかかるため、家庭では花茶や観賞程度が現実的。"},"feature":"夏に紅紫色の花を房状に咲かせる、つる性の多年草。大きな三枚の葉を持ち、つるは何十メートルにも伸びてほかの植物を覆う。地下にはデンプンをためた大きな根があり、これが葛粉の原料になる。秋の七草のひとつ。","season":{"spring":["地下の根から芽を出し、つるを伸ばす","柔らかい葉が広がる"],"summer":["紅紫色の花を房状に咲かせる","つるがほかの植物を覆う"],"autumn":["実をつけ、つるは枯れはじめる","根にデンプンをためる"],"winter":["地上部は枯れる","大きな根で越冬する"]},"varieties":[{"name":"ヤブマメ","bloom":"8〜10月","note":"マメ科のつる草。閉鎖花で地下に豆をつくる"},{"name":"ツルマメ","bloom":"8〜9月","note":"大豆の原種。細いつるに小さな豆"},{"name":"アレチヌスビトハギ","bloom":"8〜9月","note":"外来種。実が衣服にくっつく"}],"photos":[{"vi":null,"file":"assets/photos/kuzu.jpg","label":"クズの花","src":"https://commons.wikimedia.org/wiki/File:Pueraria_lobata_ja02.jpg","credit":"Miya","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/クズ"},{"id":"yaemugura","name":"ヤエムグラ","kana":"やえむぐら","latin":"Galium spurium","family":"アカネ科","seasonBloom":"4〜6月（春〜初夏）","habitat":"道端・畑・空き地・土手。春から初夏にかけて、ほかの草に寄りかかるように伸びる。","edibility":{"type":"観賞・身近な草","note":"食用にはしない。茎にとげ状の毛があり、触るとざらつく。薬草としての利用の記録もあるが、家庭での利用は避ける。名前は「八重葎」で、幾重にも重なって生えるようすから。"},"feature":"茎にとげ状の細かい毛があり、ほかの草に引っかかるように伸びる越年草。葉は6〜8枚が輪生し、小さな白い花をつける。花のあとには小さな実ができ、衣服や動物について運ばれる。春の草地でよく見かける。","season":{"spring":["輪生する葉を広げ、白い小花を咲かせる","茎がほかの草に絡みつく"],"summer":["実が熟して衣服につく","株は枯れて種を残す"],"autumn":["秋に芽を出してロゼットをつくる","畑のふちに小さなロゼットが並ぶ"],"winter":["ロゼットのまま越冬する","茎が這ったまま、春まで生き延びる"]},"varieties":[{"name":"クルマムグラ","bloom":"6〜7月","note":"山地の林床に生える。葉が6枚の輪生"},{"name":"オククルマムグラ","bloom":"6〜7月","note":"深山の林床。クルマムグラに似る"},{"name":"キヌタソウ","bloom":"5〜7月","note":"山地に生える。白い小花と輪生葉"}],"photos":[{"vi":null,"file":"assets/photos/yaemugura.jpg","label":"ヤエムグラの葉と実","src":"https://commons.wikimedia.org/wiki/File:Galium_spurium_var._echinospermon_plant_(01).jpeg","credit":"Yoshimasa Uchiyama","license":"CC BY 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/ヤエムグラ"},{"id":"nejibana","name":"ネジバナ","kana":"ねじばな","latin":"Spiranthes sinensis","family":"ラン科","seasonBloom":"5〜8月（初夏〜夏）","habitat":"芝生・公園の草地・空き地・土手。背の低い草が生える場所に、ひっそりと咲く。","edibility":{"type":"観賞・身近な草","note":"観賞するだけの野草。掘り取らずに、その場所で花を楽しむ。園芸店で苗を買うこともできる。"},"feature":"花がらせん状にねじれて並ぶ、小型のラン。名前のとおり「ねじ花」。右巻きと左巻きの両方があり、株によって向きが違う。芝生の中に生えることが多く、草刈りに耐えながら初夏に花を咲かせる。","season":{"spring":["葉を出して、花茎を伸ばしはじめる","芝生の中でロゼット状の葉を広げる"],"summer":["らせん状の花穂に小さな花が並ぶ","芝生の中でひっそりと咲く"],"autumn":["花は終わり、種をつくる","花のあとに細い種をつける"],"winter":["根で越冬する","小さな球根で地中に残る"]},"varieties":[{"name":"ナンゴクネジバナ","bloom":"5〜7月","note":"花穂が短く、花が密につく"},{"name":"シロバナネジバナ","bloom":"5〜8月","note":"白い花をつける型"},{"name":"アキネジバナ","bloom":"8〜10月","note":"秋に咲く型。花期が遅い"}],"photos":[{"vi":null,"file":"assets/photos/nejibana.jpg","label":"ネジバナの花","src":"https://commons.wikimedia.org/wiki/File:Spiranthes_sinensis_4.jpg","credit":"Sphl","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/ネジバナ"},{"id":"gennoshouko","name":"ゲンノショウコ","kana":"げんのしょうこ","latin":"Geranium thunbergii","family":"フウロソウ科","seasonBloom":"7〜9月（夏〜秋）","habitat":"道端・土手・山野の草地・畑の縁。日当たりのよい草地に生える。","edibility":{"type":"薬草・民間利用","note":"乾燥した茎葉をゲンノショウコ茶に。名前は「現の証拠」で、下痢止めの民間薬として知られる。飲みすぎず、薬を飲んでいる人や妊娠中の人は医師に相談する。"},"feature":"夏から秋に、白または淡い紅色の小さな花を咲かせる多年草。花のあとにつく実は、熟すと弾けて種を遠くへ飛ばす。葉にはしばしば暗紫色の斑が入る。民間薬として有名で、乾燥した茎葉は「現の証拠」と呼ばれる。","season":{"spring":["新しい葉を広げ、株を大きくする","株もとに新しい芽が並ぶ"],"summer":["白や淡紅の花を咲かせる","葉の斑が目立つ"],"autumn":["実が熟して弾け、種を飛ばす","茎葉が赤みを帯びる"],"winter":["地上部は枯れ、根で越冬する","地面近くに小さな芽を残す"]},"varieties":[{"name":"ミツバフウロ","bloom":"7〜9月","note":"葉が深く三裂する。白い花"},{"name":"アメリカフウロ","bloom":"5〜9月","note":"外来種。道端に多く、花は淡い紅"},{"name":"イチゲフウロ","bloom":"6〜8月","note":"山地の草地に生える。淡い紅の花"}],"photos":[{"vi":null,"file":"assets/photos/gennoshouko.jpg","label":"ゲンノショウコの花","src":"https://commons.wikimedia.org/wiki/File:Geranium_thunbergii_(flower_s2).JPG","credit":"Alpsdake","license":"CC BY-SA 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/ゲンノショウコ"},{"id":"kosendangusa","name":"コセンダングサ","kana":"こせんだんぐさ","latin":"Bidens pilosa var. pilosa","family":"キク科","seasonBloom":"8〜10月（秋）","habitat":"空き地・道端・畑・河川敷。秋の空き地で、白い花とひっつき虫の実をつける。","edibility":{"type":"観賞・身近な草","note":"食用にはしない。秋に衣服や動物の毛につく「ひっつき虫」として有名。北米原産の外来種で、空き地や畑でよく見かける。"},"feature":"秋に白い花びらと黄色い筒状花の花を咲かせる一年草。花のあとにつく実には逆さ向きのとげがあり、衣服や動物の毛にびっしりつく。名前の「栴檀草」は、葉が栴檀（せんだん）に似ることから。","season":{"spring":["種から芽を出し、葉を広げる","畑のふちに小さな芽が点在する"],"summer":["草丈が伸び、枝分かれする","葉が対生し、茎が太くなる"],"autumn":["白い花を咲かせ、実をつける","実が衣服につく「ひっつき虫」になる"],"winter":["種で越冬する（一年草）","枯れた茎に実が残り、衣服につく"]},"varieties":[{"name":"センダングサ","bloom":"9〜10月","note":"花びらがなく、筒状花だけの地味な花"},{"name":"コシロノセンダングサ","bloom":"8〜10月","note":"白い花びらが5枚。園芸由来の外来種"},{"name":"オオバナセンダングサ","bloom":"9〜11月","note":"花が大きい外来種。道端で見かける"}],"photos":[{"vi":null,"file":"assets/photos/kosendangusa.jpg","label":"コセンダングサの花","src":"https://commons.wikimedia.org/wiki/File:Bidens_pilosa_02.JPG","credit":"Prenn","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/コセンダングサ"},{"id":"seitakaawadachisou","name":"セイタカアワダチソウ","kana":"せいたかあわだちそう","latin":"Solidago altissima","family":"キク科","seasonBloom":"9〜11月（秋）","habitat":"空き地・土手・河原・畑の縁。秋に2m近くまで伸びて、黄色い花穂を一面に立てる。","edibility":{"type":"薬草・民間利用","note":"乾燥した葉を「泡立草茶」として飲む利用がある。ただし空き地や土手のものは排気ガスや農薬の心配があるため避ける。北米原産の外来種で、花粉症の原因と誤解されることも多い（実際はブタクサなどの風媒花が主因）。"},"feature":"秋に黄色い花穂を咲かせる北米原産の多年草。草丈は2mを超え、群落をつくって一面を黄色に染める。地下茎でどんどん広がり、一度生えると除去が難しい。名前は「背高泡立草」で、花穂が泡立つように見えることから。","season":{"spring":["地下茎から新しい芽を出し、茎を伸ばす","群落の外側から芽が広がる"],"summer":["草丈が1mを超え、葉が茂る","葉は細長く、茎は硬くなる"],"autumn":["黄色い花穂を咲かせる","綿毛の種を飛ばす"],"winter":["地上部は枯れる","地下茎で越冬する"]},"varieties":[{"name":"アキノキリンソウ","bloom":"8〜10月","note":"在来種。黄色い花だが草丈は低い"},{"name":"オオアワダチソウ","bloom":"7〜9月","note":"外来種。花期が早く、花穂が枝分かれする"},{"name":"セイタカアワダチソウ","bloom":"9〜11月","note":"本種。空き地の黄色い群落をつくる"}],"photos":[{"vi":null,"file":"assets/photos/seitakaawadachisou.jpg","label":"セイタカアワダチソウの花","src":"https://commons.wikimedia.org/wiki/File:W_seitakaawadatisou4111.jpg","credit":"‘Uncle Carl’ (カールおじさん).","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/セイタカアワダチソウ"},{"id":"mehishiba","name":"メヒシバ","kana":"めひしば","latin":"Digitaria ciliaris","family":"イネ科","seasonBloom":"7〜10月（夏〜秋）","habitat":"道端・空き地・畑・公園。夏の地面を這うように広がる、ごく普通の雑草。","edibility":{"type":"観賞・身近な草","note":"食用にはしない。夏の雑草の代表で、ほかの草と見分けるのが難しい。名前は「雌日芝」で、オヒシバに対して付けられた。"},"feature":"夏から秋に、指を広げたような形の穂をつける一年草。茎は地面を這い、節から根を出して広がる。オヒシバとよく似るが、メヒシバのほうが細く、穂が2〜4本に分かれる。畑や道端で最もよく見る雑草のひとつ。","season":{"spring":["種から芽を出し、地面を這いながら広がる","畑の畝の間に芽が並ぶ"],"summer":["指状の穂を出して花を咲かせる","草地を覆うように茂る"],"autumn":["穂が熟して種を落とす","株は枯れて種を残す"],"winter":["種で越冬する（一年草）","枯れた穂が地面に倒れて残る"]},"varieties":[{"name":"オヒシバ","bloom":"7〜10月","note":"茎が太く、穂が太い。踏まれても強い"},{"name":"アキメヒシバ","bloom":"8〜10月","note":"秋に咲く。穂が細く、小さい"},{"name":"イヌビエ","bloom":"7〜10月","note":"湿った畑や道端に生える。穂が太い"}],"photos":[{"vi":null,"file":"assets/photos/mehishiba.jpg","label":"メヒシバの穂","src":"https://commons.wikimedia.org/wiki/File:Starr_050404-5432_Digitaria_ciliaris.jpg","credit":"Forest & Kim Starr","license":"CC BY 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/メヒシバ"},{"id":"higambana","name":"ヒガンバナ","kana":"ひがんばな","latin":"Lycoris radiata","family":"ヒガンバナ科","seasonBloom":"9〜10月（秋）","habitat":"田畑のあぜ・土手・墓地・川岸。秋の彼岸のころ、突然花だけを咲かせる。","edibility":{"type":"⚠️ 有毒（要注意）","note":"全草にリコリンなどのアルカロイドがあり、食べると嘔吐・けいれん・下痢を起こし、死亡例もある。鱗茎は水にさらせば食用にできるとされるが、誤食事故が多いので家庭では絶対に食べない。子どもやペットが口にしないよう注意する。"},"feature":"秋の彼岸のころ、赤い花だけを咲かせる多年草。花が咲くときには葉がなく、葉が出るのは花が終わったあと。この「花と葉が同時にない」姿が特徴で、別名「曼珠沙華」。田畑のあぜや墓地に群生し、モグラやネズミ除けに植えられたともいわれる。","season":{"spring":["葉が青々と伸び、光合成で養分をためる","葉は初夏に枯れるまで光を集める"],"summer":["葉は枯れて、地下の鱗茎が休眠する","地表には何も見えず、球根だけが眠る"],"autumn":["花茎だけを伸ばし、赤い花を咲かせる","花が終わると葉が出はじめる"],"winter":["葉を広げて冬を越す","葉が伸びて、翌秋の花の準備をする"]},"varieties":[{"name":"シロバナヒガンバナ","bloom":"9〜10月","note":"白い花をつける型。めったに見られない"},{"name":"ショウキズイセン","bloom":"8〜9月","note":"黄〜橙色の花。園芸種としても流通する"},{"name":"スイセン","bloom":"12〜3月","note":"同じ仲間で有毒。葉が似るので注意"}],"photos":[{"vi":null,"file":"assets/photos/higambana.jpg","label":"ヒガンバナの花","src":"https://commons.wikimedia.org/wiki/File:Lycoris_radiata_-_Kinchakuda_2018_-_1.jpg","credit":"Kakidai","license":"CC BY-SA 4.0"}],"wiki":"https://ja.wikipedia.org/wiki/ヒガンバナ"},{"id":"suisen","name":"スイセン","kana":"すいせん","latin":"Narcissus tazetta","family":"ヒガンバナ科","seasonBloom":"12〜3月（冬〜春）","habitat":"庭・道端・海岸近くの土手。冬から春にかけて、白と黄色の花を咲かせる。","edibility":{"type":"⚠️ 有毒（要注意）","note":"全草、とくに鱗茎にリコリンを含み有毒。ニラ・ギボウシ・タマネギの葉と間違えて食べる事故が毎年報告されている。ニラはちぎるとニラ臭、スイセンは青臭い。迷ったら食べない。切り花の水も飲まない。"},"feature":"冬から春に、白い花びらと黄色い副花冠の花を咲かせる多年草。日本水仙は海岸近くに多く、甘い香りがある。葉は細長く、ニラやノビルによく似ているため、誤食事故が多いことで知られる。球根で増える。","season":{"spring":["花が終わり、葉が伸びて養分をためる","葉は初夏まで残る"],"summer":["葉が枯れて休眠する","球根は地中で休眠する"],"autumn":["球根から根が出て、芽の準備をする","葉が伸びはじめ、冬の開花に備える"],"winter":["花茎を伸ばし、白と黄色の花を咲かせる","甘い香りを漂わせて咲く"]},"varieties":[{"name":"ニホンズイセン","bloom":"12〜2月","note":"白い花びらに黄色い副花冠。海岸近くに多い"},{"name":"キズイセン","bloom":"2〜3月","note":"花全体が黄色。園芸種としても流通する"},{"name":"ラッパズイセン","bloom":"3〜4月","note":"副花冠が長いラッパ形。園芸種"}],"photos":[{"vi":null,"file":"assets/photos/suisen.jpg","label":"スイセンの花","src":"https://commons.wikimedia.org/wiki/File:Narcissus-tazetta-0006a.jpg","credit":"Zachi Evenor","license":"CC BY 2.0"}],"wiki":"https://ja.wikipedia.org/wiki/スイセン"},{"id":"youshuyamagobou","name":"ヨウシュヤマゴボウ","kana":"ようしゅやまごぼう","latin":"Phytolacca americana","family":"ヤマゴボウ科","seasonBloom":"6〜9月（夏）","habitat":"空き地・道端・公園・住宅地の庭。北米原産で、都会の空き地にもよく生える。","edibility":{"type":"⚠️ 有毒（要注意）","note":"全草にサポニンとフィトラッカトキシンを含み有毒。とくに根と、ブドウのような黒い実は危険。実を子どもが食べる事故があるので注意する。「ヤマゴボウ漬け」は別種（モリアザミの根）で、この植物とは無関係。触ったら手を洗う。"},"feature":"夏に赤紫の茎を伸ばし、秋にブドウのような黒い実を房状につける多年草。北米原産の外来種で、公園や空き地でよく目立つ。茎も根も赤紫色。実は甘く見えるが有毒で、食べると吐き気・下痢を起こす。","season":{"spring":["赤みを帯びた芽を出し、大きな葉を広げる","勢いよく茎を伸ばし、葉を広げる"],"summer":["白い小さな花を総状につける","茎が赤紫色に太くなる"],"autumn":["黒紫色の実が房状に熟す","葉は黄ばむ"],"winter":["地上部は枯れ、根で越冬する","太い根が地中に残る"]},"varieties":[{"name":"マルミノヤマゴボウ","bloom":"7〜9月","note":"外来種。実が扁円で、同じく有毒"},{"name":"ヤマゴボウ","bloom":"7〜9月","note":"ヤマゴボウ漬けはモリアザミの根。本種とは別"},{"name":"イヌホオズキ","bloom":"7〜10月","note":"ナス科の有毒草。黒い実をつける"}],"photos":[{"vi":null,"file":"assets/photos/youshuyamagobou.jpg","label":"ヨウシュヤマゴボウの実","src":"https://commons.wikimedia.org/wiki/File:Pokeberries.png","credit":"Huw Williams (Huwmanbeing)","license":"Public domain"}],"wiki":"https://ja.wikipedia.org/wiki/ヨウシュヤマゴボウ"},{"id":"inuhouzuki","name":"イヌホオズキ","kana":"いぬほおずき","latin":"Solanum nigrum","family":"ナス科","seasonBloom":"7〜10月（夏〜秋）","habitat":"畑・道端・空き地・公園。夏から秋に、小さな白い花と黒い実をつける。","edibility":{"type":"⚠️ 有毒（要注意）","note":"全草にソラニンなどのアルカロイドを含み有毒。とくに未熟な青い実は危険。食用にされる「黒千両」などは品種改良された別物で、野にあるイヌホオズキは食べない。子どもが実を口にしないよう注意する。"},"feature":"ナスに似た葉を持ち、夏から秋に小さな白い花と黒い実をつける一年草。名前は「犬のホオズキ」で、ホオズキに似ているが役に立たないという意味。実は黒く熟し、鳥が食べて種を運ぶ。よく似た種が多く、見分けは花の数や実の大きさで行う。","season":{"spring":["種から芽を出し、ナスに似た葉を広げる","畑の隅に小さな株が並ぶ"],"summer":["白い小さな花を咲かせる","青い実がなりはじめる"],"autumn":["実が黒く熟す","株は枯れて種を残す"],"winter":["種で越冬する（一年草）","枯れた茎に黒い実が残ることがある"]},"varieties":[{"name":"オオイヌホオズキ","bloom":"8〜10月","note":"実が大きく、房状につく。外来種"},{"name":"アメリカイヌホオズキ","bloom":"7〜10月","note":"外来種。花が青紫色を帯びる"},{"name":"ヒヨドリジョウゴ","bloom":"8〜9月","note":"赤い実をつける有毒草。つる性"}],"photos":[{"vi":null,"file":"assets/photos/inuhouzuki.jpg","label":"イヌホオズキの実","src":"https://commons.wikimedia.org/wiki/File:Solanum_nigrum_leafs_flowers_fruits.jpg","credit":"Harald Hubich","license":"CC BY-SA 3.0"}],"wiki":"https://ja.wikipedia.org/wiki/イヌホオズキ"}];</script>
+<script>/* ===========================================================
+   日本の野草図鑑  app.js
+   =========================================================== */
+(function () {
+  "use strict";
+
+  var BASE = window.__YASOU_DATA__ || [];
+  var LS_CUSTOM = "yasou-zukan-user-v1";
+  var LS_PATCH = "yasou-zukan-patch-v1";
+  var LS_POS = "yasou-zukan-pos-v1";
+
+  var ROWS = [
+    ["あ", "あいうえお"], ["か", "かきくけこがぎぐげご"], ["さ", "さしすせそざじずぜぞ"],
+    ["た", "たちつてとだぢづでど"], ["な", "なにぬねの"], ["は", "はひふへほばびぶべぼぱぴぷぺぽ"],
+    ["ま", "まみむめも"], ["や", "やゆよ"], ["ら", "らりるれろ"], ["わ", "わをん"], ["他", ""]
+  ];
+
+  var SEASON = [["spring", "春", "🌸"], ["summer", "夏", "☀️"], ["autumn", "秋", "🍂"], ["winter", "冬", "❄️"]];
+
+  var USE_TYPES = ["食用・野草茶", "薬草・民間利用", "観賞・身近な草", "⚠️ 有毒（要注意）"];
+  function useClass(t) {
+    if (t.indexOf("有毒") >= 0) return "toxic";
+    if (t.indexOf("薬草") >= 0) return "med";
+    if (t.indexOf("観賞") >= 0) return "orn";
+    return "edible";
+  }
+
+  /* ---------------- utils ---------------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function kataToHira(s) {
+    return String(s || "").replace(/[\u30a1-\u30f6]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0x60);
+    });
+  }
+  function rowOf(kana, name) {
+    var src = kataToHira(kana || "") || kataToHira(name || "");
+    var c = src.charAt(0);
+    for (var i = 0; i < ROWS.length; i++) {
+      if (ROWS[i][1] && ROWS[i][1].indexOf(c) >= 0) return ROWS[i][0];
+    }
+    return "他";
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function q(sel, root) { return (root || document).querySelector(sel); }
+  function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function pick(o) {
+    for (var i = 1; i < arguments.length; i++) {
+      var k = arguments[i];
+      if (o[k] != null && o[k] !== "") return o[k];
+    }
+    return "";
+  }
+  function toArr(v) {
+    if (v == null) return [];
+    if (Array.isArray(v)) return v.map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean);
+    return String(v).split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function isUrl(s) { return /^(https?:)?\/\//i.test(String(s || "")) || /^data:/i.test(String(s || "")); }
+
+  function svgPh(name) {
+    var t = String(name || "").replace(/[<>&"]/g, "");
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#f2ece0"/><stop offset="1" stop-color="#d9e0c9"/></linearGradient></defs>' +
+      '<rect width="480" height="360" fill="url(#g)"/>' +
+      '<g fill="none" stroke="#8a9d6f" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round">' +
+      '<path d="M240 322c0-64 0-116 1-178"/>' +
+      '<path d="M241 210c-46-8-70-40-74-82 44 4 70 30 74 82z"/>' +
+      '<path d="M241 246c46-10 70-44 72-86-44 6-68 34-72 86z"/>' +
+      '<circle cx="246" cy="196" r="24"/><circle cx="214" cy="238" r="18"/>' +
+      '</g><text x="240" y="346" text-anchor="middle" font-family="serif" font-size="22" fill="#6b7d55">' + t + "</text></svg>";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  /* ---------------- storage ---------------- */
+  function readJSON(key, def) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; }
+    catch (e) { return def; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { toast("保存できませんでした（容量不足の可能性）", true); return false; }
+  }
+  var custom = readJSON(LS_CUSTOM, []);
+  var patches = readJSON(LS_PATCH, {});
+
+  /* ---------------- normalize ---------------- */
+  var JP_SEASON = { spring: "春", summer: "夏", autumn: "秋", winter: "冬" };
+
+  function normalize(o, forceId) {
+    if (!o || typeof o !== "object") return null;
+    var name = pick(o, "name", "n", "名前", "野草名", "group");
+    if (!name) return null;
+    var ed = { type: "", note: "" };
+    var e0 = o.edibility || o.ed || o["利用"] || null;
+    if (e0 && typeof e0 === "object") {
+      ed.type = String(pick(e0, "type", "kind", "区分") || "");
+      ed.note = String(pick(e0, "note", "text", "desc", "説明", "注意") || "");
+    } else if (typeof e0 === "string" && e0) {
+      ed.type = e0; ed.note = "";
+    } else {
+      ed.type = String(pick(o, "useType", "区分", "利用区分") || "");
+      ed.note = String(pick(o, "useNote", "利用と注意点", "注意") || "");
+    }
+    if (ed.type && USE_TYPES.indexOf(ed.type) < 0) {
+      if (/有毒|毒/.test(ed.type)) ed.type = USE_TYPES[3];
+      else if (/薬/.test(ed.type)) ed.type = USE_TYPES[1];
+      else if (/観賞/.test(ed.type)) ed.type = USE_TYPES[2];
+      else ed.type = USE_TYPES[0];
+    }
+    if (!ed.type) ed.type = USE_TYPES[2];
+
+    var g = {
+      id: forceId || String(o.id || ("u" + Math.random().toString(36).slice(2, 8))),
+      n: String(name),
+      k: o.k ? String(o.k) : kataToHira(String(pick(o, "kana", "よみ", "読み", "ふりがな") || "")),
+      latin: String(pick(o, "latin", "学名") || ""),
+      fam: String(pick(o, "fam", "family", "科名", "科") || ""),
+      bloom: String(pick(o, "bloom", "seasonBloom", "花期", "開花期") || ""),
+      habitat: String(pick(o, "habitat", "見かける場所", "自生環境", "生育地") || ""),
+      ed: ed,
+      f: String(pick(o, "f", "feature", "intro", "特徴", "説明", "summary") || ""),
+      season: { spring: [], summer: [], autumn: [], winter: [] },
+      items: [],
+      photos: [],
+      wiki: String(pick(o, "wiki", "wikipedia", "wikiUrl", "出典") || ""),
+      imgPage: String(pick(o, "imgPage", "imagePage", "画像出典", "ページ") || ""),
+      credit: String(pick(o, "credit", "クレジット", "写真") || ""),
+      custom: !!forceId ? false : true
+    };
+    if (forceId && !o.custom) g.custom = false;
+
+    var season = o.season || o.s || o["四季"] || {};
+    SEASON.forEach(function (s) {
+      var v = season[s[0]] || season[JP_SEASON[s[0]]] || "";
+      g.season[s[0]] = toArr(v);
+    });
+
+    var items = o.items || o.varieties || o.vars || o["品種"] || o["似た野草"] || [];
+    if (Array.isArray(items)) {
+      items.forEach(function (it) {
+        if (!it) return;
+        if (Array.isArray(it)) {
+          g.items.push({ n: String(it[0] || ""), hv: String(it[1] || ""), d: String(it[2] || "") });
+          return;
+        }
+        if (typeof it === "string") {
+          g.items.push({ n: it, hv: "", d: "" });
+          return;
+        }
+        var vn = pick(it, "name", "n", "名前", "品種名");
+        if (!vn) return;
+        g.items.push({
+          n: String(vn),
+          hv: String(pick(it, "bloom", "hv", "花期", "開花期") || ""),
+          d: String(pick(it, "d", "note", "desc", "feature", "見分け", "特徴", "説明") || "")
+        });
+      });
+    }
+    g.items = g.items.filter(function (it) { return it.n; });
+
+    if (Array.isArray(o.photos) && o.photos.length) {
+      o.photos.forEach(function (ph) {
+        if (!ph) return;
+        if (typeof ph === "string") { g.photos.push({ vi: null, file: ph, label: "", src: "" }); return; }
+        var file = String(ph.file || ph.url || "");
+        if (!file) return;
+        g.photos.push({
+          vi: (ph.vi == null ? null : parseInt(ph.vi, 10)),
+          file: file,
+          label: String(ph.label || ""),
+          src: String(ph.src || ""),
+          credit: String(ph.credit || ""),
+          license: String(ph.license || "")
+        });
+      });
+    } else {
+      var img = String(pick(o, "image", "img", "画像", "画像URL") || "");
+      if (img) g.photos.push({ vi: null, file: img, label: "", src: g.imgPage, credit: g.credit, license: "" });
+    }
+    g.r = rowOf(g.k, g.n);
+    return g;
+  }
+
+  function loadAll() {
+    var base = BASE.map(function (b) {
+      var e = normalize(b, b.id);
+      if (patches[b.id] && patches[b.id].vars) {
+        var known = {};
+        e.items.forEach(function (v) { known[v.n] = 1; });
+        patches[b.id].vars.forEach(function (v) {
+          if (v && v[0] && !known[v[0]]) {
+            e.items.push({ n: v[0], hv: v[1] || "", d: v[2] || "" });
+          }
+        });
+      }
+      return e;
+    });
+    var extra = custom.map(function (c) { return normalize(c, c.id); }).filter(Boolean);
+    var all = base.concat(extra);
+    all.sort(function (a, b) {
+      var ra = ROWS.findIndex(function (r) { return r[0] === a.r; });
+      var rb = ROWS.findIndex(function (r) { return r[0] === b.r; });
+      if (ra !== rb) return ra - rb;
+      return (a.k || a.n).localeCompare(b.k || b.n, "ja");
+    });
+    all.forEach(function (e, i) { e._i = i; });
+    return all;
+  }
+
+  var ENTRIES = loadAll();
+  var state = { i: -2, filter: "" };
+
+  /* ---------------- image fallback ---------------- */
+  window.imgErr = function (img) {
+    if (img.dataset.fb === "2") return;
+    img.dataset.fb = "2";
+    img.src = svgPh(img.getAttribute("data-name") || "");
+  };
+
+  /* ---------------- rendering ---------------- */
+  var stage;
+
+  function counts() {
+    var vc = 0, pc = 0;
+    ENTRIES.forEach(function (e) { vc += (e.items || []).length; pc += (e.photos || []).length; });
+    return { v: vc, p: pc };
+  }
+
+  function coverHTML() {
+    var c = counts();
+    return '' +
+      '<div class="cover" id="coverTap">' +
+      '<div class="cover-inner">' +
+      '<img class="cover-art" src="assets/cover.webp" alt="野草図鑑の表紙絵" onerror="this.style.display=\'none\'">' +
+      '<div class="cover-veil"></div>' +
+      '<div class="cover-text">' +
+      '<div class="cover-kicker">FIELD PLANTS GUIDE</div>' +
+      '<h1 class="cover-title">野草図鑑<small>道ばたで出会う ' + ENTRIES.length + '種</small></h1>' +
+      '<div class="cover-rule"></div>' +
+      '<div class="cover-count">' + ENTRIES.length + '種 ・ 似た野草' + c.v + ' ・ 写真' + c.p + '枚</div>' +
+      '<button class="cover-btn" id="coverOpen" type="button">目次をひらく</button>' +
+      '<div class="cover-hint">タップして めくる</div>' +
+      '</div>' +
+      '<div class="cover-credit">表紙絵：オリジナル</div>' +
+      '</div></div>';
+  }
+
+  function tocHTML() {
+    var rows = ROWS.map(function (r) {
+      var list = ENTRIES.filter(function (e) { return e.r === r[0]; });
+      if (r[0] === "他" && !list.length) return "";
+      var chips = list.length
+        ? list.map(function (e) {
+            return '<button class="chip" data-jump="' + e._i + '" title="' + esc(e.n + (e.latin ? "（" + e.latin + "）" : "")) + '" data-s="' +
+              esc((e.n + " " + e.k + " " + (e.items || []).map(function (v) { return v.n; }).join(" ")).toLowerCase()) + '">' +
+              '<span class="no">' + pad2(e._i + 1) + '</span>' +
+              '<span class="nm">' + esc(e.n) + '</span>' +
+              (e.k ? '<span class="kn">' + esc(e.k) + (e.items.length ? '・似た野草' + e.items.length : "") + '</span>' : "") +
+              (e.custom ? '<span class="new">追加</span>' : "") +
+              '</button>';
+          }).join("")
+        : '<span class="chip empty">—</span>';
+      return '<div class="row-block" data-row="' + r[0] + '">' +
+        '<div class="row-key">' + r[0] + '</div><div class="row-list">' + chips + '</div></div>';
+    }).join("");
+
+    return '<div class="toc">' +
+      '<div class="toc-head">' +
+      '<div class="toc-title"><h1>もくじ</h1><span>五十音順 ・ 全' + ENTRIES.length + '種</span></div>' +
+      '<div class="toc-search"><span class="ic">🔍</span>' +
+      '<input id="tocSearch" type="search" placeholder="野草名・よみ・似た野草でしぼりこむ" value="' + esc(state.filter) + '"></div>' +
+      '</div>' +
+      '<div class="toc-body" id="tocBody">' + rows + '</div>' +
+      '<div class="toc-foot">' +
+      '・野草名をタップすると、その見開きページへ移ります。<br>' +
+      '・画面を左右にスワイプ（PCはドラッグ／←→キー）でページをめくれます。<br>' +
+      '・「＋ 野草を追加」から、ピクルに自動取得を頼んだり、JSONを取り込んで種類を増やせます。' +
+      '</div></div>';
+  }
+
+  function bloomMonths(txt) {
+    var out = [];
+    var m = String(txt || "").match(/(\d{1,2})\s*[〜~\-–]\s*(\d{1,2})/);
+    if (m) {
+      var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+      if (a <= b) { for (var i = a; i <= b; i++) out.push(i); }
+      else { for (var j = a; j <= 12; j++) out.push(j); for (var k = 1; k <= b; k++) out.push(k); }
+    } else {
+      var one = String(txt || "").match(/(\d{1,2})/);
+      if (one) out.push(parseInt(one[1], 10));
+    }
+    return out;
+  }
+  function bloomCalHTML(e) {
+    var mon = bloomMonths(e.bloom);
+    if (!mon.length) return "";
+    var cells = "";
+    for (var i = 1; i <= 12; i++) {
+      var on = mon.indexOf(i) >= 0;
+      cells += '<span class="bc-m' + (on ? " on" : "") + '">' + i + "</span>";
+    }
+    return '<div class="bloomcal">' +
+      '<div class="bc-head"><span>開花カレンダー</span><small>BLOOM CALENDAR</small>' +
+      (e.bloom ? '<em>' + esc(e.bloom) + '</em>' : "") + '</div>' +
+      '<div class="bc-months">' + cells + '</div></div>';
+  }
+
+  function photoHTML(e) {
+    var phs = e.photos || [];
+    var main = phs[0];
+    var file = main ? main.file : svgPh(e.n);
+    var cap = main && main.label ? main.label : "";
+    var src = main && main.src ? main.src : "";
+    var credit = main && main.credit ? main.credit : "";
+    var lic = main && main.license ? main.license : "";
+    var creditLine = "";
+    if (credit || src) {
+      creditLine = '<div class="photo-credit">写真：' +
+        (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(credit || "Wikimedia Commons") + '</a>'
+             : esc(credit)) +
+        (lic ? '（' + esc(lic) + '）' : '') + '</div>';
+    }
+    var host = "Wikimedia Commons";
+    try { if (src && src.indexOf("commons.wikimedia") >= 0) host = "Wikimedia"; } catch (er) {}
+    return '<div class="photo">' +
+      '<img id="mainPhoto" src="' + esc(file) + '" alt="' + esc(e.n + "の写真") + '" ' +
+      'data-name="' + esc(cap || e.n) + '" onerror="imgErr(this)">' +
+      (cap ? '<span class="cap" id="photoCap">' + esc(cap) + "</span>" : '<span class="cap" id="photoCap"></span>') +
+      (src ? '<a class="src" id="photoSrc" href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(host) + '</a>'
+           : '<a class="src" id="photoSrc" style="display:none"></a>') +
+      '</div>' + creditLine;
+  }
+
+  function wikiName(url) {
+    var t = String(url || "").split("#")[0].split("?")[0];
+    var seg = t.split("/").pop() || "";
+    try { seg = decodeURIComponent(seg); } catch (er) {}
+    return seg.replace(/_/g, " ");
+  }
+
+  function spreadHTML(e) {
+    var isC = !!e.custom;
+    var items = e.items || [];
+    var ucls = useClass(e.ed.type);
+
+    var vars = items.length
+      ? items.map(function (v) {
+          return '<li><div class="vh"><b>' + esc(v.n) + '</b>' +
+            (v.hv ? '<span class="vb">' + esc(v.hv) + '</span>' : "") + '</div>' +
+            (v.d ? '<span class="vd">' + esc(v.d) + '</span>' : "") + '</li>';
+        }).join("")
+      : '<li><span style="font-size:11px;color:#9a907c">似た野草の情報はまだありません</span></li>';
+
+    var seasons = SEASON.map(function (r) {
+      var arr = (e.season && e.season[r[0]]) || [];
+      if (!arr.length) return "";
+      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
+        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("");
+
+    var meta = [
+      (e.fam ? '<span class="pill fam">' + esc(e.fam) + '</span>' : ""),
+      (e.bloom ? '<span class="pill bloom">花期 ' + esc(e.bloom) + '</span>' : ""),
+      (e.ed.type ? '<span class="pill use ' + ucls + '">' + esc(e.ed.type) + '</span>' : "")
+    ].join("");
+
+    /* ---- 左ページ ---- */
+    var left = '<div class="page left">' +
+      '<div class="pgno">No.' + pad2(e._i + 1) + '</div>' +
+      photoHTML(e) +
+      '<h1 class="vegname">' + esc(e.n) + (e.k ? '<span class="kana">' + esc(e.k) + '</span>' : "") + '</h1>' +
+      (e.latin ? '<div class="subnames">' + esc(e.latin) + '</div>' : "") +
+      '<div class="meta">' + meta + '</div>' +
+      '<h2 class="sec">特徴・見分け方 <span class="en">PROFILE</span></h2>' +
+      '<p class="feature">' + (e.f ? esc(e.f) : "—（特徴はまだ登録されていません）") + '</p>' +
+      (seasons ? '<h2 class="sec">四季の姿 <span class="en">SEASON</span></h2><div class="seasons">' + seasons + '</div>' : "") +
+      '</div>';
+
+    /* ---- 右ページ ---- */
+    var right = '<div class="page right">' +
+      bloomCalHTML(e) +
+      '<h2 class="sec">見かける場所・利用と注意点 <span class="en">HABITAT &amp; USE</span></h2>' +
+      (e.habitat ? '<p class="habitat">' + esc(e.habitat) + '</p>' : "") +
+      '<div class="usebox ' + ucls + '">' +
+      '<div class="uh"><b>利用と注意点</b><span class="tag">' + esc(e.ed.type) + '</span></div>' +
+      '<p>' + (e.ed.note ? esc(e.ed.note) : "—（利用と注意点はまだ登録されていません）") + '</p>' +
+      '</div>' +
+      '<h2 class="sec">似た野草との見分け <span class="en">LOOK-ALIKE</span></h2>' +
+      '<ul class="vars">' + vars + '</ul>' +
+      '<h2 class="sec">くわしく知る <span class="en">WIKIPEDIA</span></h2>' +
+      (e.wiki
+        ? '<a class="wikibtn" id="wikiBtn" href="' + esc(e.wiki) + '" target="_blank" rel="noopener">' +
+          '<span class="ico">W</span><span class="nm">Wikipediaで詳しく見る<small>' + esc(wikiName(e.wiki)) + '</small></span></a>'
+        : '<div class="note">出典ページはまだ登録されていません。</div>') +
+      '<div class="caution"><b>野草の利用は自己判断で。</b>食べられるか少しでも迷ったら食べない。採取する場所の農薬・排気ガス・所有者にも気を配る。毒性のある植物は、子どもやペットの手の届かないところへ。</div>' +
+      (isC ? '<div class="note"><a href="#" class="wiki-link" id="editEntry">このページを編集</a> ・ <a href="#" class="wiki-link" id="delEntry">削除</a></div>' : "") +
+      '</div>';
+
+    return '<div class="spread"><div class="book" id="book">' + left + right + '</div></div>';
+  }
+
+  function render(anim) {
+    var html;
+    if (state.i === -2) html = coverHTML();
+    else if (state.i === -1) html = tocHTML();
+    else html = spreadHTML(ENTRIES[state.i]);
+
+    var mode = state.i === -2 ? "cover" : state.i === -1 ? "toc" : "spread";
+    stage.innerHTML = '<section class="screen ' + mode + '">' + html + '</section>';
+
+    if (anim) {
+      stage.classList.remove("anim-f", "anim-b");
+      void stage.offsetWidth;
+      stage.classList.add(anim > 0 ? "anim-f" : "anim-b");
+    }
+    updateNav();
+
+    if (state.i === -1) {
+      var inp = q("#tocSearch");
+      if (inp) {
+        inp.addEventListener("input", function () {
+          state.filter = inp.value;
+          applyFilter();
+        });
+        applyFilter();
+      }
+      qa(".chip[data-jump]").forEach(function (c) {
+        c.addEventListener("click", function () { go(parseInt(c.getAttribute("data-jump"), 10)); });
+      });
+    }
+    if (state.i === -2) {
+      var cv = q("#coverTap");
+      if (cv) cv.addEventListener("click", function () { go(-1); });
+    }
+    if (state.i >= 0) {
+      var e = ENTRIES[state.i];
+      var ed = q("#editEntry"), dl = q("#delEntry");
+      if (ed) ed.addEventListener("click", function (ev) { ev.preventDefault(); openModal("edit", e); });
+      if (dl) dl.addEventListener("click", function (ev) { ev.preventDefault(); deleteEntry(e); });
+      var book = q("#book");
+      if (book) book.scrollTop = 0;
+    }
+    try { localStorage.setItem(LS_POS, String(state.i)); } catch (e2) {}
+  }
+
+  function applyFilter() {
+    var f = kataToHira((state.filter || "").trim().toLowerCase());
+    qa(".row-block").forEach(function (blk) {
+      var any = false;
+      qa(".chip[data-jump]", blk).forEach(function (c) {
+        var hit = !f || kataToHira(c.getAttribute("data-s") || "").indexOf(f) >= 0;
+        c.style.display = hit ? "" : "none";
+        if (hit) any = true;
+      });
+      blk.style.display = (any || !f) ? "" : "none";
+    });
+    var body = q("#tocBody");
+    if (body) {
+      var empty = q("#tocEmpty");
+      var visible = qa(".chip[data-jump]").some(function (c) { return c.style.display !== "none"; });
+      if (!visible && f) {
+        if (!empty) {
+          empty = document.createElement("div");
+          empty.id = "tocEmpty";
+          empty.className = "toc-empty";
+          body.appendChild(empty);
+        }
+        empty.textContent = "「" + f + "」に一致する野草はありません。＋ 野草を追加 から登録できます。";
+      } else if (empty) { empty.remove(); }
+    }
+  }
+
+  function updateNav() {
+    var total = ENTRIES.length;
+    var pos = q("#posText"), bar = q("#posBar"), prev = q("#btnPrev"), next = q("#btnNext");
+    if (state.i === -2) {
+      if (pos) pos.innerHTML = "表紙";
+      if (bar) bar.style.width = "0%";
+    } else if (state.i === -1) {
+      if (pos) pos.innerHTML = "もくじ <b>" + total + "</b> 種";
+      if (bar) bar.style.width = "0%";
+    } else {
+      if (pos) pos.innerHTML = "<b>" + (state.i + 1) + "</b> / " + total + " ・ " + esc(ENTRIES[state.i].n);
+      if (bar) bar.style.width = ((state.i + 1) / total * 100).toFixed(1) + "%";
+    }
+    if (prev) prev.disabled = state.i === -2;
+    if (next) next.disabled = state.i >= total - 1;
+    if (next && state.i >= total - 1) next.textContent = "完";
+    else if (next) next.textContent = "›";
+  }
+
+  function go(idx, silent) {
+    if (idx < -2) idx = -2;
+    if (idx > ENTRIES.length - 1) idx = ENTRIES.length - 1;
+    if (idx === state.i) return;
+    var dir = idx > state.i ? 1 : -1;
+    state.i = idx;
+    render(dir);
+    if (!silent) setHash();
+  }
+
+  function setHash() {
+    var h = state.i === -2 ? "" : (state.i === -1 ? "mokuji" : ENTRIES[state.i].id);
+    try {
+      if (h) history.replaceState(null, "", "#" + h);
+      else history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {
+      try { location.hash = h ? h : "cover"; } catch (e2) {}
+    }
+  }
+
+  function fromHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (!h) return -2;
+    if (h === "mokuji" || h === "toc") return -1;
+    if (h === "cover") return -2;
+    var i = ENTRIES.findIndex(function (e) { return e.id === h; });
+    if (i >= 0) return i;
+    var d = decodeURIComponent(h);
+    i = ENTRIES.findIndex(function (e) { return e.id === d; });
+    return i >= 0 ? i : -2;
+  }
+  function next() { go(state.i === -2 ? -1 : state.i + 1); }
+  function prev() { go(state.i - 1); }
+
+  /* ---------------- gestures ---------------- */
+  var tx = 0, ty = 0, dx = 0, dy = 0, tracking = false, mouseX = null, mouseY = null;
+
+  function onTouchStart(e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; dx = 0; dy = 0; tracking = true;
+  }
+  function onTouchMove(e) {
+    if (!tracking || e.touches.length !== 1) return;
+    dx = e.touches[0].clientX - tx;
+    dy = e.touches[0].clientY - ty;
+  }
+  function onTouchEnd() {
+    if (!tracking) return;
+    tracking = false;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      if (dx < 0) next(); else prev();
+    }
+    dx = dy = 0;
+  }
+
+  function onMouseDown(e) {
+    if (e.button !== 0) return;
+    if (e.target.closest("a,button,input,textarea,select,summary,label")) { mouseX = null; return; }
+    mouseX = e.clientX; mouseY = e.clientY;
+  }
+  function onMouseUp(e) {
+    if (mouseX === null) return;
+    var d = e.clientX - mouseX, v = e.clientY - mouseY;
+    mouseX = null;
+    if (Math.abs(d) > 64 && Math.abs(d) > Math.abs(v) * 1.2) { if (d < 0) next(); else prev(); }
+  }
+
+  function onKey(e) {
+    if (q("#modal.open")) {
+      if (e.key === "Escape") closeModal();
+      return;
+    }
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { e.preventDefault(); go(-2); }
+    else if (e.key === "t" || e.key === "T") { e.preventDefault(); go(-1); }
+  }
+
+  /* ---------------- modal ---------------- */
+  var modalMode = "group", editingId = null;
+
+  function fillGroupSelect(sel) {
+    sel.innerHTML = ENTRIES.map(function (e) {
+      return '<option value="' + esc(e.id) + '">' + esc(e.n) + '</option>';
+    }).join("");
+  }
+  function openModal(mode, entry) {
+    var m = q("#modal");
+    m.classList.add("open");
+    document.body.style.overflow = "hidden";
+    editingId = entry && entry.custom ? entry.id : null;
+    setMode(entry && !entry.custom ? "variety" : (mode === "edit" ? "group" : mode));
+    clearMsg();
+    ["fName", "fKana", "fFam", "fLatin", "fBloom", "fHabitat", "fUseNote", "fFeature", "fImg", "fWiki",
+      "fVars", "fS1", "fS2", "fS3", "fS4", "vName", "vBloom", "vNote", "jsonText"].forEach(function (id) {
+        var el = q("#" + id); if (el) el.value = "";
+      });
+    q("#fUse").value = USE_TYPES[0];
+    var gs = q("#vGroup"); fillGroupSelect(gs);
+    if (entry) {
+      gs.value = entry.id;
+      if (mode === "edit" || entry.custom) fillForm(entry);
+    } else if (state.i >= 0) {
+      gs.value = ENTRIES[state.i].id;
+    }
+    q("#modalTitle").textContent = mode === "edit" ? "野草ページを編集" : "野草を追加";
+    setTimeout(function () { var n = q("#fName"); if (n && mode !== "variety") n.focus(); }, 120);
+  }
+  function closeModal() {
+    q("#modal").classList.remove("open");
+    document.body.style.overflow = "";
+    editingId = null;
+  }
+  function setMode(mode) {
+    modalMode = mode;
+    qa("#modal .seg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === mode); });
+    q("#groupFields").style.display = mode === "group" ? "" : "none";
+    q("#varietyFields").style.display = mode === "variety" ? "" : "none";
+  }
+  function fillForm(e) {
+    q("#fName").value = e.n || "";
+    q("#fKana").value = e.k || "";
+    q("#fFam").value = e.fam || "";
+    q("#fLatin").value = e.latin || "";
+    q("#fBloom").value = e.bloom || "";
+    q("#fHabitat").value = e.habitat || "";
+    q("#fUse").value = e.ed.type || USE_TYPES[0];
+    q("#fUseNote").value = e.ed.note || "";
+    q("#fFeature").value = e.f || "";
+    q("#fImg").value = (e.photos && e.photos[0] && isUrl(e.photos[0].file)) ? e.photos[0].file : "";
+    q("#fWiki").value = e.wiki || e.imgPage || "";
+    q("#fS1").value = (e.season && e.season.spring || []).join("\n");
+    q("#fS2").value = (e.season && e.season.summer || []).join("\n");
+    q("#fS3").value = (e.season && e.season.autumn || []).join("\n");
+    q("#fS4").value = (e.season && e.season.winter || []).join("\n");
+    q("#fVars").value = (e.items || []).map(function (v) {
+      return v.n + "：" + (v.hv || "") + (v.d ? "：" + v.d : "");
+    }).join("\n");
+  }
+
+  function msg(t, ok) {
+    var m = q("#msg");
+    if (!m) return;
+    m.textContent = t || "";
+    m.className = "msg" + (ok ? " ok" : "");
+  }
+  function clearMsg() { msg(""); }
+  function toast(t, bad) {
+    var el = q("#toast");
+    if (!el) return;
+    el.textContent = t;
+    el.className = "toast show" + (bad ? " bad" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.className = "toast"; }, 2600);
+  }
+
+  function collectForm() {
+    var vars = q("#fVars").value.split(/\n+/).map(function (line) {
+      line = line.trim(); if (!line) return null;
+      var m = line.split(/[:：]/);
+      if (m.length > 2) return [m[0].trim(), m[1].trim(), m.slice(2).join("：").trim()];
+      if (m.length === 2) return [m[0].trim(), m[1].trim(), ""];
+      return [line, "", ""];
+    }).filter(Boolean);
+    return normalize({
+      name: q("#fName").value.trim(),
+      kana: q("#fKana").value.trim(),
+      family: q("#fFam").value.trim(),
+      latin: q("#fLatin").value.trim(),
+      seasonBloom: q("#fBloom").value.trim(),
+      habitat: q("#fHabitat").value.trim(),
+      edibility: { type: q("#fUse").value, note: q("#fUseNote").value.trim() },
+      feature: q("#fFeature").value.trim(),
+      image: q("#fImg").value.trim(),
+      wiki: q("#fWiki").value.trim(),
+      imagePage: q("#fWiki").value.trim(),
+      season: {
+        spring: q("#fS1").value.trim(), summer: q("#fS2").value.trim(),
+        autumn: q("#fS3").value.trim(), winter: q("#fS4").value.trim()
+      },
+      varieties: vars.map(function (v) { return { name: v[0], bloom: v[1], note: v[2] }; }),
+      custom: true
+    });
+  }
+
+  function saveEntry() {
+    if (modalMode === "variety") {
+      var gid = q("#vGroup").value;
+      var vn = q("#vName").value.trim();
+      if (!vn) { msg("似た野草の名前を入力してください"); return; }
+      var target = ENTRIES.find(function (e) { return e.id === gid; });
+      if (!target) { msg("野草が見つかりません"); return; }
+      var bloom = q("#vBloom").value.trim();
+      var note = q("#vNote").value.trim();
+      if (target.custom) {
+        var c = custom.find(function (x) { return x.id === gid; });
+        if (c) {
+          c.items = (c.items || []).concat([{ n: vn, bloom: bloom, note: note }]);
+          writeJSON(LS_CUSTOM, custom);
+        }
+      } else {
+        patches[gid] = patches[gid] || {};
+        patches[gid].vars = (target.items || []).map(function (v) { return [v.n, v.hv || "", v.d || ""]; })
+          .concat([[vn, bloom, note]]);
+        if (!writeJSON(LS_PATCH, patches)) return;
+      }
+      reload(gid);
+      closeModal();
+      toast("「" + vn + "」を" + target.n + "に追加しました");
+      return;
+    }
+    var entry = collectForm();
+    if (!entry) { msg("野草名を入力してください"); return; }
+    if (editingId) {
+      entry.id = editingId;
+      entry.custom = true;
+      var idx = custom.findIndex(function (x) { return x.id === editingId; });
+      if (idx >= 0) custom[idx] = entry; else custom.push(entry);
+    } else {
+      entry.id = "u" + Date.now().toString(36);
+      custom.push(entry);
+    }
+    if (!writeJSON(LS_CUSTOM, custom)) return;
+    reload(entry.id);
+    closeModal();
+    toast("「" + entry.n + "」を図鑑に追加しました");
+  }
+
+  function deleteEntry(e) {
+    if (!e.custom) return;
+    if (!confirm("「" + e.n + "」を図鑑から削除しますか？")) return;
+    custom = custom.filter(function (x) { return x.id !== e.id; });
+    writeJSON(LS_CUSTOM, custom);
+    reload(null, -1);
+    toast("削除しました");
+  }
+
+  function reload(gotoId, goTo) {
+    ENTRIES = loadAll();
+    if (goTo != null) state.i = goTo;
+    else if (gotoId) {
+      var i = ENTRIES.findIndex(function (e) { return e.id === gotoId; });
+      state.i = i >= 0 ? i : state.i;
+    }
+    if (state.i >= ENTRIES.length) state.i = ENTRIES.length - 1;
+    render(0);
+  }
+
+  /* ---------------- wikipedia draft ---------------- */
+  function fetchWiki() {
+    var name = q("#fName").value.trim() || (modalMode === "variety" && q("#vName").value.trim());
+    if (!name) { msg("先に野草名（または似た野草の名前）を入力してください"); return; }
+    msg("Wikipediaから取得中…");
+    var api = "https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1" +
+      "&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1" +
+      "&titles=" + encodeURIComponent(name);
+    fetch(api).then(function (r) { return r.json(); }).then(function (j) {
+      var pages = (j.query && j.query.pages) || {};
+      var key = Object.keys(pages)[0];
+      var p = pages[key];
+      if (!p || p.missing != null) { msg("Wikipediaにページが見つかりませんでした。手入力してください。"); return; }
+      if (p.thumbnail && p.thumbnail.source) q("#fImg").value = p.thumbnail.source.split("?")[0];
+      q("#fWiki").value = "https://ja.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_"));
+      var ex = (p.extract || "").replace(/\s+/g, " ").trim();
+      if (ex) q("#fFeature").value = ex.length > 320 ? ex.slice(0, 320) + "…" : ex;
+      msg("下書きを入れました。特徴や似た野草を確認して保存してください。", true);
+    }).catch(function () {
+      msg("取得できませんでした（オフラインか通信エラー）。手入力で続けられます。");
+    });
+  }
+
+  /* ---------------- request text / json ---------------- */
+  var SCHEMA = {
+    name: "野草名",
+    kana: "よみがな（ひらがな）",
+    family: "科名",
+    latin: "学名",
+    seasonBloom: "主な開花期（例：3〜5月（春））",
+    habitat: "見かける場所（例：道端・空き地・公園の芝生）",
+    edibility: {
+      type: "食用・野草茶／薬草・民間利用／観賞・身近な草／⚠️ 有毒（要注意）のいずれか",
+      note: "利用と注意点。毒草は誤食注意を明確に、食用は採取場所と似た毒草への注意も書く"
+    },
+    feature: "特徴・見分け方（2〜3文）",
+    season: {
+      spring: ["春の姿"], summer: ["夏の姿"], autumn: ["秋の姿"], winter: ["冬の姿"]
+    },
+    varieties: [{ name: "似た野草・仲間の名前", bloom: "花期", note: "見分けのポイント" }],
+    image: "https://upload.wikimedia.org/…（実在する植物の写真URL）",
+    imagePage: "https://commons.wikimedia.org/wiki/File:…（写真の出典ページ）",
+    wiki: "https://ja.wikipedia.org/wiki/…"
+  };
+
+  function requestText() {
+    var name = q("#fName").value.trim() || q("#vName").value.trim() || "〇〇";
+    return "野草図鑑に「" + name + "」を追加したい。次のJSON形式で、各項目を埋めて返してください。\n" +
+      "・image は Wikimedia Commons（upload.wikimedia.org）の実在する植物の写真URL\n" +
+      "・edibility.type は4区分のいずれか。有毒なら注意点を具体的に\n" +
+      "・varieties は似た野草・近縁種を2〜4個、花期と見分けのポイントつき\n" +
+      "・season は春・夏・秋・冬の姿を各2行\n" +
+      "・道端で見られる日本の野草として、専門用語は短く\n" +
+      "出力はJSONのみ（説明文やマークダウン記号なし）。アプリの「野草を追加 → JSONを取り込む」に貼れば反映されます。\n\n" +
+      JSON.stringify(SCHEMA, null, 2).replace(/"野草名"/, '"' + name + '"');
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
+    }
+    return Promise.resolve(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function importJSON(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { msg("JSONの形式が正しくありません。"); return; }
+    var list = Array.isArray(data) ? data
+      : (data.items || data.entries || data.wildflowers || data.species || data.groups || [data]);
+    var added = 0, updated = 0, firstId = null;
+    list.forEach(function (o) {
+      var e = normalize(o);
+      if (!e) return;
+      var same = custom.find(function (c) { return c.n === e.n; });
+      e.custom = true;
+      if (same) { e.id = same.id; custom[custom.indexOf(same)] = e; updated++; }
+      else { e.id = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); custom.push(e); added++; }
+      if (!firstId) firstId = e.id;
+    });
+    if (!added && !updated) { msg("取り込める野草データが見つかりませんでした。"); return; }
+    if (!writeJSON(LS_CUSTOM, custom)) return;
+    reload(firstId);
+    msg(added + "件を追加、" + updated + "件を更新しました。", true);
+    toast("JSONを取り込みました");
+  }
+
+  function stripInternal(e) {
+    return {
+      id: e.id, name: e.n, kana: e.k, latin: e.latin, family: e.fam,
+      seasonBloom: e.bloom, habitat: e.habitat, edibility: e.ed, feature: e.f,
+      season: e.season,
+      varieties: (e.items || []).map(function (v) { return { name: v.n, bloom: v.hv, note: v.d }; }),
+      photos: e.photos, wiki: e.wiki, imagePage: e.imgPage
+    };
+  }
+  function exportJSON(all) {
+    var data = all ? ENTRIES.map(stripInternal) : custom.map(function (c) { return normalize(c, c.id); }).map(stripInternal);
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = all ? "yasou-zukan-all.json" : "yasou-zukan-added.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    stage = q("#stage");
+    stage.addEventListener("touchstart", onTouchStart, { passive: true });
+    stage.addEventListener("touchmove", onTouchMove, { passive: true });
+    stage.addEventListener("touchend", onTouchEnd, { passive: true });
+    stage.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+    stage.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mouseup", onMouseUp);
+    document.addEventListener("keydown", onKey);
+
+    q("#btnPrev").addEventListener("click", prev);
+    q("#btnNext").addEventListener("click", next);
+    q("#btnToc").addEventListener("click", function () { go(-1); });
+    q("#btnHome").addEventListener("click", function () { go(-2); });
+    q("#btnAdd").addEventListener("click", function () { openModal("group", null); });
+    q("#modalClose").addEventListener("click", closeModal);
+    q("#modal").addEventListener("click", function (e) { if (e.target.id === "modal") closeModal(); });
+    qa("#modal .seg button").forEach(function (b) {
+      b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+    });
+    q("#btnWiki").addEventListener("click", fetchWiki);
+    q("#btnCopyReq").addEventListener("click", function () {
+      var t = requestText();
+      copyText(t).then(function (ok) {
+        msg(ok ? "依頼文をコピーしました。ピクルとのチャットに貼り付けてください。" : "コピーできませんでした。下の依頼文を長押しで選択してください。", ok);
+        var rp = q("#reqPreview");
+        rp.value = t; rp.textContent = t;
+        var rb = q("#reqBox"); if (rb) rb.style.display = "";
+      });
+    });
+    q("#btnSave").addEventListener("click", saveEntry);
+    q("#btnImport").addEventListener("click", function () { q("#fileInput").click(); });
+    q("#fileInput").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () { importJSON(String(fr.result)); };
+      fr.readAsText(f);
+      ev.target.value = "";
+    });
+    q("#btnImportJson").addEventListener("click", function () {
+      var t = q("#jsonText").value.trim();
+      if (!t) { msg("JSONを貼り付けてください。"); return; }
+      importJSON(t);
+    });
+    q("#btnExportCustom").addEventListener("click", function () { exportJSON(false); });
+    q("#btnExportAll").addEventListener("click", function () { exportJSON(true); });
+
+    if (location.hash) state.i = fromHash();
+    else state.i = -2;
+    render(0);
+    window.addEventListener("hashchange", function () {
+      var i = fromHash();
+      if (i !== state.i) { state.i = i; render(0); }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+/* ===========================================================
+   バージョン情報（Ver.1.00）  ─  バッジ押下で更新履歴を開く
+   =========================================================== */
+(function () {
+  "use strict";
+  var modal = document.getElementById("verModal");
+  if (!modal) return;
+  var triggeredBy = null;
+  function open(e) {
+    if (e) { e.preventDefault(); triggeredBy = e.currentTarget; }
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var c = document.getElementById("verOk");
+    if (c) setTimeout(function () { c.focus(); }, 30);
+  }
+  function close() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (triggeredBy && triggeredBy.focus) triggeredBy.focus();
+  }
+  var btns = document.querySelectorAll("[data-ver-open]");
+  Array.prototype.forEach.call(btns, function (b) { b.addEventListener("click", open); });
+  var closeBtn = document.getElementById("verClose");
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  var okBtn = document.getElementById("verOk");
+  if (okBtn) okBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === " " ||
+        e.key === "PageDown" || e.key === "PageUp" || e.key === "Home") {
+      e.stopPropagation();
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

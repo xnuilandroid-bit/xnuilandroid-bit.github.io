@@ -1,22 +1,41 @@
 {
- "name": "バラ図鑑",
- "short_name": "バラ図鑑",
- "description": "バラ12グループ・144品種・写真119枚。品種ごとの写真・特徴・季節ごとの育て方を紹介。",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "background_color": "#f7f3ea",
- "theme_color": "#3f6b4f",
- "icons": [
-  {
-   "src": "assets/icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png"
-  },
-  {
-   "src": "assets/icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
-  }
- ]
+  "id": "/rose-zukan/",
+  "name": "バラ図鑑",
+  "short_name": "バラ図鑑",
+  "description": "バラ12グループ・144品種・写真119枚。品種ごとの写真・特徴・季節ごとの育て方を紹介。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/rose-zukan/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/rose-zukan/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4ecd9",
+  "theme_color": "#22401f",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

@@ -9,6 +9,8 @@
 - **日本の山野草図鑑** — https://xnuilandroid-bit.github.io/wildflower-zukan/
 - **日本の野草図鑑** — https://xnuilandroid-bit.github.io/yasou-zukan/
 - **多肉・サボテン図鑑** — https://xnuilandroid-bit.github.io/succulent-zukan/
+- **バラ図鑑** — https://xnuilandroid-bit.github.io/rose-zukan/
+- **花図鑑** — https://xnuilandroid-bit.github.io/flower-zukan/
 - **100均 買い物リスト** — https://xnuilandroid-bit.github.io/100yen-list/
 - **ぽってりプランツ（テスト中）** — https://xnuilandroid-bit.github.io/caudex-game/
 
@@ -24,6 +26,8 @@
 | 日本の山野草図鑑 | `wildflower-zukan/index.html` + `wildflower-zukan/assets/` |
 | 日本の野草図鑑 | `yasou-zukan/index.html` + `yasou-zukan/assets/` |
 | 多肉・サボテン図鑑 | `succulent-zukan/index.html` + `succulent-zukan/assets/` |
+| バラ図鑑 | `rose-zukan/index.html` + `rose-zukan/assets/` |
+| 花図鑑 | `flower-zukan/index.html` + `flower-zukan/assets/` |
 | 100均リスト | `100yen-list/index.html` |
 | ぽってりプランツ（テスト中） | `caudex-game/index.html` + `caudex-game/assets/` |
 
@@ -33,7 +37,7 @@
 
 - ホーム画面から開くと `?utm_source=homescreen&utm_medium=pwa` 付きで開くので、Google アナリティクス（GA4 `G-W3WQ7QD21B`）の「集客 → トラフィック獲得」で `homescreen / pwa` として見分けられます。
 - アイコンと manifest の原本は `pwa-icons/out/<サイト名>/`。作り直すときは `python3 pwa-icons/generate_icons.py`、公開は `bash publish-gh-pages.sh`（`pwa-icons/out` から各サイトへ自動でコピーされます）。
-  ただし山野草図鑑（`wildflower-zukan/`）・野草図鑑（`yasou-zukan/`）と多肉・サボテン図鑑（`succulent-zukan-pickle/`）、観葉植物図鑑（`houseplant-zukan/`）は、各アプリのフォルダに同梱した manifest・アイコンが原本です。
+  ただし山野草図鑑（`wildflower-zukan/`）・野草図鑑（`yasou-zukan/`）と多肉・サボテン図鑑（`succulent-zukan-pickle/`）、観葉植物図鑑（`houseplant-zukan/`）、バラ図鑑（`rose-zukan/`）・花図鑑（`flower-zukan/`）は、各アプリのフォルダに同梱した manifest・アイコンが原本です。
 
 入力した内容（追加した野菜、買い物リスト）はブラウザの localStorage に保存され、サーバーには送られません。写真は Wikimedia Commons のものを同梱しています。
 

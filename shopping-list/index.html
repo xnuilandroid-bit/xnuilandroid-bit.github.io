@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>買い忘れ防止リスト（静的版）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f2f6f0;
+        --surface: #ffffff;
+        --surface-2: #eaf1e7;
+        --ink: #1c2a1e;
+        --muted: #5d7160;
+        --line: #d9e5d6;
+        --accent: #2e8b57;
+        --accent-strong: #227347;
+        --accent-soft: #e2f2e6;
+        --warn-bg: #fff3d6;
+        --warn-ink: #7a5200;
+        --warn-line: #ecd28a;
+        --danger: #b3372a;
+        --danger-soft: #fbe9e6;
+        --shadow: 0 1px 3px rgba(28, 42, 30, 0.08), 0 4px 14px rgba(28, 42, 30, 0.05);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #11160f;
+          --surface: #1d261b;
+          --surface-2: #27331f;
+          --ink: #e9f2e6;
+          --muted: #a3b8a2;
+          --line: #33452f;
+          --accent: #5cb87f;
+          --accent-strong: #7cc795;
+          --accent-soft: #23402c;
+          --warn-bg: #3d3010;
+          --warn-ink: #f2cf7e;
+          --warn-line: #6b5518;
+          --danger: #e08a7d;
+          --danger-soft: #40231e;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+
+      .app { max-width: 640px; margin: 0 auto; padding: 16px 14px 0; }
+
+      /* ---------- headings ---------- */
+      h1.page-title {
+        font-size: 22px; font-weight: 900; margin: 4px 0 2px; letter-spacing: 0.02em;
+      }
+      .page-sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+      h2.sec-title { font-size: 16px; font-weight: 700; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
+      h2.sec-title .count {
+        background: var(--accent-soft); color: var(--accent-strong);
+        font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 9px;
+      }
+
+      /* ---------- cards & forms ---------- */
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px;
+      }
+      .field { margin-bottom: 10px; }
+      .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+      .field input[type="text"], .field select, .field textarea {
+        width: 100%; min-height: 44px; padding: 9px 11px;
+        border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface);
+      }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent);
+      }
+      .field-row { display: flex; gap: 10px; }
+      .field-row .field { flex: 1; margin-bottom: 10px; }
+      .hint { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 44px; padding: 9px 18px; border-radius: 999px;
+        border: 1.5px solid transparent; font-weight: 700; font-size: 15px;
+        background: var(--surface-2); color: var(--ink); text-decoration: none;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:active { background: var(--accent-strong); }
+      .btn-ghost { background: transparent; border-color: var(--line); }
+      .btn-danger { background: var(--danger-soft); color: var(--danger); }
+      .btn-block { width: 100%; }
+      .btn-sm { min-height: 38px; padding: 6px 13px; font-size: 13px; }
+      .btn:disabled { opacity: 0.45; cursor: default; }
+
+      /* ---------- store chips ---------- */
+      .store-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 7px;
+        min-height: 40px; padding: 7px 14px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--surface);
+        font-weight: 700; font-size: 14px;
+      }
+      .chip .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+      .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--ink); }
+      .chip .chip-count { font-size: 12px; color: var(--muted); font-weight: 500; }
+      .chip-manage { border-style: dashed; color: var(--muted); font-weight: 500; }
+
+      .store-tag {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px;
+        background: var(--surface-2); color: var(--ink); white-space: nowrap;
+      }
+      .store-tag .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+      /* ---------- color swatches ---------- */
+      .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+      .swatch {
+        width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent;
+        padding: 0; flex: none;
+      }
+      .swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--surface); }
+
+      /* ---------- item list ---------- */
+      .item-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .item {
+        display: flex; align-items: stretch; gap: 6px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 8px 8px 4px;
+      }
+      .item-check {
+        flex: none; width: 52px; min-height: 52px; border: none; background: transparent;
+        display: flex; align-items: center; justify-content: center; border-radius: 10px;
+      }
+      .box {
+        width: 28px; height: 28px; border-radius: 8px; border: 2.5px solid var(--muted);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 17px; font-weight: 900; line-height: 1; flex: none;
+      }
+      .item.done .box { background: var(--accent); border-color: var(--accent); }
+      .item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+      .item-name { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+      .item.done .item-name { color: var(--muted); text-decoration: line-through; }
+      .item-meta { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+      .item-meta .qty { font-weight: 700; color: var(--ink); }
+      .item.done .item-meta .qty { color: var(--muted); }
+      .item-actions { flex: none; display: flex; flex-direction: column; gap: 2px; justify-content: center; }
+      .icon-btn {
+        min-width: 40px; min-height: 36px; padding: 4px 8px; border: none; border-radius: 8px;
+        background: transparent; color: var(--muted); font-size: 12px; font-weight: 700;
+      }
+      .icon-btn:active { background: var(--surface-2); }
+      .icon-btn.danger { color: var(--danger); }
+
+      .empty {
+        border: 1.5px dashed var(--line); border-radius: var(--radius);
+        padding: 22px 16px; text-align: center; color: var(--muted); font-size: 14px;
+        background: var(--surface);
+      }
+      .empty strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+
+      /* ---------- due banner ---------- */
+      .due-banner {
+        background: var(--warn-bg); border: 1px solid var(--warn-line);
+        border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px;
+      }
+      .due-banner .due-title { font-weight: 900; color: var(--warn-ink); font-size: 14px; margin: 0 0 8px; }
+      .due-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; flex-wrap: wrap; }
+      .due-row .due-name { font-weight: 700; flex: 1; min-width: 110px; }
+      .due-row .due-days { font-size: 12px; color: var(--warn-ink); font-weight: 700; }
+
+      .badge-due {
+        display: inline-block; background: var(--warn-bg); color: var(--warn-ink);
+        border: 1px solid var(--warn-line); font-size: 11px; font-weight: 900;
+        border-radius: 999px; padding: 1px 8px; vertical-align: 2px; margin-left: 6px;
+      }
+
+      /* ---------- shopping mode ---------- */
+      .shop-head { text-align: center; padding: 10px 0 4px; }
+      .shop-store { font-size: 15px; font-weight: 700; color: var(--muted); }
+      .shop-remain { font-size: 40px; font-weight: 900; line-height: 1.2; }
+      .shop-remain small { font-size: 18px; font-weight: 700; }
+      .progress { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 10px 0 16px; }
+      .progress > div { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+      .shop-item {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 14px; min-height: 72px; margin-bottom: 10px;
+      }
+      .shop-item .box { width: 36px; height: 36px; border-radius: 10px; font-size: 21px; }
+      .shop-item.done .box { background: var(--accent); border-color: var(--accent); }
+      .shop-item .item-name { font-size: 18px; }
+      .shop-item.done .item-name { color: var(--muted); text-decoration: line-through; }
+      .shop-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+      /* ---------- modal ---------- */
+      .overlay {
+        position: fixed; inset: 0; background: rgba(10, 18, 10, 0.55);
+        display: none; align-items: flex-end; justify-content: center; z-index: 50;
+      }
+      .overlay.open { display: flex; }
+      .sheet {
+        background: var(--surface); width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto;
+        border-radius: 20px 20px 0 0; padding: 20px 16px calc(18px + env(safe-area-inset-bottom));
+      }
+      .sheet h3 { margin: 0 0 12px; font-size: 18px; font-weight: 900; }
+      .sheet .sheet-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .unchecked-list { list-style: none; margin: 0 0 6px; padding: 0; }
+      .unchecked-list li {
+        padding: 9px 12px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; margin-bottom: 6px; font-weight: 700;
+      }
+      @media (min-width: 560px) {
+        .overlay { align-items: center; }
+        .sheet { border-radius: 20px; margin: 16px; }
+      }
+
+      /* ---------- tab bar ---------- */
+      .tabbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: var(--surface); border-top: 1px solid var(--line);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .tabbar-inner { max-width: 640px; margin: 0 auto; display: flex; }
+      .tab {
+        flex: 1; min-height: 58px; border: none; background: transparent;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        font-size: 12px; font-weight: 700; color: var(--muted);
+      }
+      .tab svg { width: 23px; height: 23px; }
+      .tab[aria-selected="true"] { color: var(--accent-strong); }
+      .spacer { height: 12px; }
+      .bottom-pad { height: 84px; }
+
+      footer.version {
+        text-align: center; color: var(--muted); font-size: 12px;
+        padding: 26px 10px 6px; line-height: 1.7;
+      }
+
+      /* ---------- toast ---------- */
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+        bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60;
+        background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700;
+        padding: 11px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease; max-width: 92vw; text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      .divider-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+      .manage-row {
+        display: flex; align-items: center; gap: 8px; padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .manage-row:last-child { border-bottom: none; }
+      .manage-row .m-name { flex: 1; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="app" id="app">
+
+      <!-- ================= リスト ================= -->
+      <section id="view-list">
+        <h1 class="page-title">買い物リスト</h1>
+        <p class="page-sub">店舗ごとに分けて、買い忘れを防ぎましょう。</p>
+
+        <div id="dueBanner"></div>
+
+        <div class="store-bar" id="storeBar"></div>
+
+        <div id="storeManage" class="card" style="margin-top:12px" hidden>
+          <h2 class="sec-title" style="margin-top:0">店舗の管理</h2>
+          <div id="storeManageList"></div>
+          <h2 class="sec-title">店舗を追加</h2>
+          <div class="field">
+            <label for="newStoreName">店舗名</label>
+            <input type="text" id="newStoreName" placeholder="例：スーパー、ドラッグストア、100均" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label>カラー</label>
+            <div class="swatches" id="newStoreColors"></div>
+          </div>
+          <button class="btn btn-primary btn-block" id="addStoreBtn">店舗を追加する</button>
+        </div>
+
+        <div id="listMain">
+          <h2 class="sec-title"><span id="listTitle">リスト</span><span class="count" id="listCount"></span></h2>
+
+          <div class="card" style="margin-bottom:14px">
+            <div class="field">
+              <label for="newItemName">品目</label>
+              <input type="text" id="newItemName" placeholder="例：牛乳" autocomplete="off" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="newItemQty">数量</label>
+                <input type="text" id="newItemQty" placeholder="例：2個" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="newItemMemo">メモ</label>
+                <input type="text" id="newItemMemo" placeholder="例：低脂肪のもの" autocomplete="off" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" id="addItemBtn">リストに追加する</button>
+          </div>
+
+          <ul class="item-list" id="itemList"></ul>
+          <div id="itemEmpty"></div>
+
+          <div class="shop-actions">
+            <button class="btn btn-primary btn-block" id="startShopBtn" style="min-height:54px; font-size:17px">買い物モードで買い物する</button>
+            <button class="btn btn-ghost btn-block" id="clearDoneBtn" hidden>チェック済みを片付ける</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= いつもの ================= -->
+      <section id="view-usual" hidden>
+        <h1 class="page-title">いつものリスト</h1>
+        <p class="page-sub">定期的に買う物を登録しておくと、ワンタップで買い物リストに戻せます。</p>
+
+        <div id="dueBannerUsual"></div>
+
+        <div class="card">
+          <div class="field">
+            <label for="newUsualName">品目</label>
+            <input type="text" id="newUsualName" placeholder="例：洗濯洗剤" autocomplete="off" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="newUsualStore">買う店舗</label>
+              <select id="newUsualStore"></select>
+            </div>
+            <div class="field">
+              <label for="newUsualCycle">買い足し周期</label>
+              <select id="newUsualCycle">
+                <option value="">周期なし</option>
+                <option value="7">7日ごと</option>
+                <option value="14">14日ごと</option>
+                <option value="30">30日ごと</option>
+                <option value="45">45日ごと</option>
+                <option value="60">60日ごと</option>
+                <option value="90">90日ごと</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="addUsualBtn">いつものに追加する</button>
+          <p class="hint">周期を設定すると、前回買ってから周期を過ぎた物に「そろそろ」バッジが付きます。</p>
+        </div>
+
+        <h2 class="sec-title">登録済み<span class="count" id="usualCount"></span></h2>
+        <ul class="item-list" id="usualList"></ul>
+        <div id="usualEmpty"></div>
+      </section>
+
+      <!-- ================= データ ================= -->
+      <section id="view-data" hidden>
+        <h1 class="page-title">データの管理</h1>
+        <p class="page-sub">リストはこの端末のブラウザ内に保存されています。</p>
+
+        <div class="card">
+          <h2 class="sec-title" style="margin-top:0">書き出し（バックアップ）</h2>
+          <p class="hint" style="margin-bottom:12px">店舗・買い物リスト・いつものリストをJSONファイルに保存します。別の端末へ移すときや、バックアップに使えます。</p>
+          <button class="btn btn-primary btn-block" id="exportBtn">JSONファイルに書き出す</button>
+          <div class="spacer"></div>
+          <h2 class="sec-title">読み込み</h2>
+          <p class="hint" style="margin-bottom:12px">書き出したJSONファイルを読み込みます。今のデータは読み込んだ内容に置き換わります。</p>
+          <label class="btn btn-ghost btn-block" for="importFile">JSONファイルを読み込む</label>
+          <input type="file" id="importFile" accept=".json,application/json" hidden />
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2 class="sec-title" style="margin-top:0">すべてのデータを削除</h2>
+          <p class="hint" style="margin-bottom:12px">店舗・買い物リスト・いつものリストをすべて消して、最初の状態に戻します。</p>
+          <button class="btn btn-danger btn-block" id="resetBtn">すべてのデータを削除する</button>
+        </div>
+      </section>
+
+      <!-- ================= 買い物モード ================= -->
+      <section id="view-shop" hidden>
+        <div class="shop-head">
+          <div class="shop-store" id="shopStoreName"></div>
+          <div class="shop-remain">あと <span id="shopRemain">0</span> <small>件</small></div>
+          <div class="progress"><div id="shopProgress" style="width:0%"></div></div>
+        </div>
+        <div id="shopList"></div>
+        <div class="shop-actions">
+          <button class="btn btn-primary btn-block" id="finishShopBtn" style="min-height:54px; font-size:17px">買い物を終える</button>
+          <button class="btn btn-ghost btn-block" id="exitShopBtn">買い物モードをやめる</button>
+        </div>
+      </section>
+
+      <footer class="version">
+        買い忘れ防止リスト（静的版） バージョン 1.0.0<br />
+        更新日：2026年12月5日
+      </footer>
+      <div class="bottom-pad"></div>
+    </div>
+
+    <!-- bottom tabs -->
+    <nav class="tabbar" id="tabbar">
+      <div class="tabbar-inner">
+        <button class="tab" data-tab="list" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+          リスト
+        </button>
+        <button class="tab" data-tab="usual" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+          いつもの
+        </button>
+        <button class="tab" data-tab="data" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          データ
+        </button>
+      </div>
+    </nav>
+
+    <!-- finish confirmation -->
+    <div class="overlay" id="finishOverlay" role="dialog" aria-modal="true">
+      <div class="sheet">
+        <h3 id="finishTitle">買い物を終えますか？</h3>
+        <div id="finishBody"></div>
+        <div class="sheet-actions">
+          <button class="btn btn-primary btn-block" id="finishConfirmBtn">このまま終える</button>
+          <button class="btn btn-ghost btn-block" id="finishCancelBtn">買い物に戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- edit item -->
+    <div class="overlay" id="itemOverlay" role="dialog" aria-modal="true">
+      <div class="sheet">
+        <h3>品目を編集</h3>
+        <div class="field">
+          <label for="editItemName">品目</label>
+          <input type="text" id="editItemName" autocomplete="off" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="editItemQty">数量</label>
+            <input type="text" id="editItemQty" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="editItemMemo">メモ</label>
+            <input type="text" id="editItemMemo" autocomplete="off" />
+          </div>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-primary btn-block" id="itemSaveBtn">保存する</button>
+          <button class="btn btn-ghost btn-block" data-close="itemOverlay">キャンセル</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- edit store -->
+    <div class="overlay" id="storeOverlay" role="dialog" aria-modal="true">
+      <div class="sheet">
+        <h3>店舗を編集</h3>
+        <div class="field">
+          <label for="editStoreName">店舗名</label>
+          <input type="text" id="editStoreName" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>カラー</label>
+          <div class="swatches" id="editStoreColors"></div>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-primary btn-block" id="storeSaveBtn">保存する</button>
+          <button class="btn btn-danger btn-block" id="storeDeleteBtn">この店舗を削除する</button>
+          <button class="btn btn-ghost btn-block" data-close="storeOverlay">キャンセル</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- edit usual -->
+    <div class="overlay" id="usualOverlay" role="dialog" aria-modal="true">
+      <div class="sheet">
+        <h3>いつものを編集</h3>
+        <div class="field">
+          <label for="editUsualName">品目</label>
+          <input type="text" id="editUsualName" autocomplete="off" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="editUsualStore">買う店舗</label>
+            <select id="editUsualStore"></select>
+          </div>
+          <div class="field">
+            <label for="editUsualCycle">買い足し周期</label>
+            <select id="editUsualCycle">
+              <option value="">周期なし</option>
+              <option value="7">7日ごと</option>
+              <option value="14">14日ごと</option>
+              <option value="30">30日ごと</option>
+              <option value="45">45日ごと</option>
+              <option value="60">60日ごと</option>
+              <option value="90">90日ごと</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="editUsualLast">前回買った日</label>
+          <input type="text" id="editUsualLast" placeholder="例：2026-12-01（空欄なら未購入）" autocomplete="off" />
+          <p class="hint">YYYY-MM-DD の形式で入力してください。</p>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-primary btn-block" id="usualSaveBtn">保存する</button>
+          <button class="btn btn-ghost btn-block" data-close="usualOverlay">キャンセル</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- generic confirm -->
+    <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true">
+      <div class="sheet">
+        <h3 id="confirmTitle"></h3>
+        <p id="confirmBody" style="margin:0"></p>
+        <div class="sheet-actions">
+          <button class="btn btn-danger btn-block" id="confirmOkBtn">削除する</button>
+          <button class="btn btn-ghost btn-block" data-close="confirmOverlay">キャンセル</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      "use strict";
+      var STORAGE_KEY = "kaiwasureListStatic.v1";
+      var STORE_COLORS = ["#e75480", "#3d9970", "#e8862e", "#3b7dd8", "#7a5fb5", "#c9a227", "#4aa3a2", "#8a8f7a"];
+
+      var state = loadState();
+      var ui = {
+        tab: "list",
+        shopping: false,
+        shopStoreId: null,
+        newStoreColor: STORE_COLORS[1],
+        editStoreColor: STORE_COLORS[0],
+        editingItemId: null,
+        editingStoreId: null,
+        editingUsualId: null,
+        confirmAction: null
+      };
+
+      function defaultState() {
+        return { stores: [], items: [], usuals: [], activeStoreId: null };
+      }
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          var parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.stores) || !Array.isArray(parsed.items) || !Array.isArray(parsed.usuals)) return defaultState();
+          return parsed;
+        } catch (e) { return defaultState(); }
+      }
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      var idCounter = 0;
+      function newId() {
+        idCounter += 1;
+        return "id" + Date.now().toString(36) + idCounter.toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+      }
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function $(id) { return document.getElementById(id); }
+      function todayStr() {
+        var d = new Date();
+        var m = ("0" + (d.getMonth() + 1)).slice(-2);
+        var day = ("0" + d.getDate()).slice(-2);
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+      function daysSince(dateStr) {
+        if (!dateStr) return null;
+        var parts = dateStr.split("-");
+        if (parts.length !== 3) return null;
+        var then = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(then.getTime())) return null;
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        return Math.round((today - then) / 86400000);
+      }
+      function formatDate(dateStr) {
+        if (!dateStr) return "";
+        var parts = dateStr.split("-");
+        if (parts.length !== 3) return dateStr;
+        return Number(parts[0]) + "年" + Number(parts[1]) + "月" + Number(parts[2]) + "日";
+      }
+      function storeById(id) {
+        for (var i = 0; i < state.stores.length; i++) if (state.stores[i].id === id) return state.stores[i];
+        return null;
+      }
+      function activeStore() {
+        var s = storeById(state.activeStoreId);
+        if (!s && state.stores.length) { s = state.stores[0]; state.activeStoreId = s.id; }
+        return s;
+      }
+      function usualDue(u) {
+        if (!u.cycleDays) return null;
+        var d = daysSince(u.lastBought);
+        if (d === null) return { due: true, label: "まだ買っていません" };
+        if (d >= u.cycleDays) return { due: true, label: "前回から" + d + "日" };
+        return { due: false, label: "あと" + (u.cycleDays - d) + "日" };
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+      }
+
+      /* ================= render ================= */
+      function render() {
+        renderTabs();
+        if (ui.shopping) { renderShop(); return; }
+        renderList();
+        renderUsual();
+      }
+      function renderTabs() {
+        var tabs = document.querySelectorAll(".tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-tab") === ui.tab ? "true" : "false");
+        }
+        $("view-list").hidden = ui.shopping || ui.tab !== "list";
+        $("view-usual").hidden = ui.shopping || ui.tab !== "usual";
+        $("view-data").hidden = ui.shopping || ui.tab !== "data";
+        $("view-shop").hidden = !ui.shopping;
+        $("tabbar").style.display = ui.shopping ? "none" : "";
+      }
+      function storeTagHTML(store) {
+        if (!store) return '<span class="store-tag">店舗未設定</span>';
+        return '<span class="store-tag"><span class="dot" style="background:' + esc(store.color) + '"></span>' + esc(store.name) + "</span>";
+      }
+      function dueBannerHTML() {
+        var due = [];
+        for (var i = 0; i < state.usuals.length; i++) {
+          var info = usualDue(state.usuals[i]);
+          if (info && info.due) due.push({ u: state.usuals[i], info: info });
+        }
+        if (!due.length) return "";
+        var rows = "";
+        for (var j = 0; j < due.length; j++) {
+          var u = due[j].u;
+          rows += '<div class="due-row"><span class="due-name">' + esc(u.name) + '</span>' +
+            storeTagHTML(storeById(u.storeId)) +
+            '<span class="due-days">' + esc(due[j].info.label) + "</span>" +
+            '<button class="btn btn-sm btn-primary" data-add-usual="' + esc(u.id) + '">リストに追加</button></div>';
+        }
+        return '<div class="due-banner"><p class="due-title">そろそろ買い足し時期のものがあります</p>' + rows + "</div>";
+      }
+      function renderList() {
+        $("dueBanner").innerHTML = dueBannerHTML();
+
+        /* store chips */
+        var bar = "";
+        for (var i = 0; i < state.stores.length; i++) {
+          var s = state.stores[i];
+          var count = 0;
+          for (var k = 0; k < state.items.length; k++) if (state.items[k].storeId === s.id && !state.items[k].done) count++;
+          bar += '<button class="chip" data-store="' + esc(s.id) + '" aria-pressed="' + (state.activeStoreId === s.id ? "true" : "false") + '">' +
+            '<span class="dot" style="background:' + esc(s.color) + '"></span>' + esc(s.name) +
+            '<span class="chip-count">' + count + "件</span></button>";
+        }
+        bar += '<button class="chip chip-manage" id="toggleStoreManage">店舗の管理</button>';
+        $("storeBar").innerHTML = bar;
+        $("toggleStoreManage").addEventListener("click", function () {
+          var panel = $("storeManage");
+          panel.hidden = !panel.hidden;
+        });
+        var chips = $("storeBar").querySelectorAll("[data-store]");
+        for (var c = 0; c < chips.length; c++) {
+          chips[c].addEventListener("click", function () {
+            state.activeStoreId = this.getAttribute("data-store");
+            save(); render();
+          });
+        }
+        bindDueButtons($("dueBanner"));
+
+        /* store manage list */
+        var ml = "";
+        if (!state.stores.length) {
+          ml = '<p class="hint" style="padding:6px 0">まだ店舗がありません。下のフォームから追加してください。</p>';
+        }
+        for (var m = 0; m < state.stores.length; m++) {
+          var st = state.stores[m];
+          ml += '<div class="manage-row"><span class="dot" style="width:12px;height:12px;border-radius:50%;background:' + esc(st.color) + ';flex:none"></span>' +
+            '<span class="m-name">' + esc(st.name) + "</span>" +
+            '<button class="btn btn-sm btn-ghost" data-edit-store="' + esc(st.id) + '">編集</button></div>';
+        }
+        $("storeManageList").innerHTML = ml;
+        var editBtns = $("storeManageList").querySelectorAll("[data-edit-store]");
+        for (var e = 0; e < editBtns.length; e++) {
+          editBtns[e].addEventListener("click", function () { openStoreEdit(this.getAttribute("data-edit-store")); });
+        }
+        renderSwatches($("newStoreColors"), ui.newStoreColor, function (color) { ui.newStoreColor = color; renderList(); });
+
+        /* items of active store */
+        var store = activeStore();
+        $("listMain").style.display = store ? "" : "none";
+        if (!store) {
+          if (!state.stores.length) {
+            $("itemEmpty").innerHTML = '<div class="empty"><strong>まずは店舗を追加しましょう</strong>上の「店舗の管理」から、よく行くお店を登録してください。</div>';
+          }
+          $("itemList").innerHTML = "";
+          $("listTitle").textContent = "リスト";
+          $("listCount").textContent = "";
+          return;
+        }
+        $("listTitle").textContent = store.name + "のリスト";
+        var items = state.items.filter(function (it) { return it.storeId === store.id; });
+        var remaining = items.filter(function (it) { return !it.done; }).length;
+        $("listCount").textContent = "あと" + remaining + "件";
+        if (!items.length) {
+          $("itemEmpty").innerHTML = '<div class="empty"><strong>このお店のリストは空です</strong>上のフォームから買う物を追加してください。「いつもの」からワンタップで追加もできます。</div>';
+          $("itemList").innerHTML = "";
+        } else {
+          $("itemEmpty").innerHTML = "";
+          var html = "";
+          for (var n = 0; n < items.length; n++) {
+            var it = items[n];
+            var meta = "";
+            if (it.qty) meta += '<span class="qty">' + esc(it.qty) + "</span>";
+            if (it.qty && it.memo) meta += " ・ ";
+            if (it.memo) meta += esc(it.memo);
+            html += '<li class="item' + (it.done ? " done" : "") + '">' +
+              '<button class="item-check" data-toggle="' + esc(it.id) + '" aria-label="購入チェック"><span class="box">' + (it.done ? "✓" : "") + "</span></button>" +
+              '<div class="item-body"><div class="item-name">' + esc(it.name) + "</div>" +
+              (meta ? '<div class="item-meta">' + meta + "</div>" : "") + "</div>" +
+              '<div class="item-actions">' +
+              '<button class="icon-btn" data-edit-item="' + esc(it.id) + '">編集</button>' +
+              '<button class="icon-btn danger" data-del-item="' + esc(it.id) + '">削除</button>' +
+              "</div></li>";
+          }
+          $("itemList").innerHTML = html;
+        }
+        var hasDone = items.some(function (it) { return it.done; });
+        $("clearDoneBtn").hidden = !hasDone;
+        $("startShopBtn").disabled = !items.length;
+
+        bindItemButtons($("itemList"));
+      }
+      function bindItemButtons(root) {
+        var t = root.querySelectorAll("[data-toggle]");
+        for (var i = 0; i < t.length; i++) t[i].addEventListener("click", function () { toggleItem(this.getAttribute("data-toggle")); });
+        var ed = root.querySelectorAll("[data-edit-item]");
+        for (var j = 0; j < ed.length; j++) ed[j].addEventListener("click", function () { openItemEdit(this.getAttribute("data-edit-item")); });
+        var del = root.querySelectorAll("[data-del-item]");
+        for (var k = 0; k < del.length; k++) del[k].addEventListener("click", function () { askDeleteItem(this.getAttribute("data-del-item")); });
+      }
+      function bindDueButtons(root) {
+        var b = root.querySelectorAll("[data-add-usual]");
+        for (var i = 0; i < b.length; i++) b[i].addEventListener("click", function () { addUsualToList(this.getAttribute("data-add-usual")); });
+      }
+      function renderUsual() {
+        $("dueBannerUsual").innerHTML = dueBannerHTML();
+        bindDueButtons($("dueBannerUsual"));
+        fillStoreSelect($("newUsualStore"), null);
+        $("usualCount").textContent = state.usuals.length + "件";
+        if (!state.usuals.length) {
+          $("usualList").innerHTML = "";
+          $("usualEmpty").innerHTML = '<div class="empty"><strong>「いつもの」はまだ登録されていません</strong>牛乳・卵・洗剤など、定期的に買う物を登録しておくと便利です。</div>';
+          return;
+        }
+        $("usualEmpty").innerHTML = "";
+        var html = "";
+        for (var i = 0; i < state.usuals.length; i++) {
+          var u = state.usuals[i];
+          var info = usualDue(u);
+          var metaParts = [];
+          if (u.cycleDays) metaParts.push(u.cycleDays + "日ごと");
+          if (u.lastBought) metaParts.push("前回：" + formatDate(u.lastBought));
+          else metaParts.push("前回：未購入");
+          if (info && !info.due && u.cycleDays) metaParts.push(info.label);
+          html += '<li class="item"><div class="item-body" style="padding-left:10px">' +
+            '<div class="item-name">' + esc(u.name) + (info && info.due ? '<span class="badge-due">そろそろ</span>' : "") + "</div>" +
+            '<div class="item-meta">' + metaParts.map(esc).join(" ・ ") + "</div>" +
+            '<div style="margin-top:5px">' + storeTagHTML(storeById(u.storeId)) + "</div></div>" +
+            '<div class="item-actions">' +
+            '<button class="icon-btn" data-add-usual="' + esc(u.id) + '" style="color:var(--accent-strong)">追加</button>' +
+            '<button class="icon-btn" data-edit-usual="' + esc(u.id) + '">編集</button>' +
+            '<button class="icon-btn danger" data-del-usual="' + esc(u.id) + '">削除</button>' +
+            "</div></li>";
+        }
+        $("usualList").innerHTML = html;
+        bindDueButtons($("usualList"));
+        var ed = $("usualList").querySelectorAll("[data-edit-usual]");
+        for (var j = 0; j < ed.length; j++) ed[j].addEventListener("click", function () { openUsualEdit(this.getAttribute("data-edit-usual")); });
+        var del = $("usualList").querySelectorAll("[data-del-usual]");
+        for (var k = 0; k < del.length; k++) del[k].addEventListener("click", function () { askDeleteUsual(this.getAttribute("data-del-usual")); });
+      }
+      function renderShop() {
+        renderTabs();
+        var store = storeById(ui.shopStoreId);
+        var items = state.items.filter(function (it) { return it.storeId === ui.shopStoreId; });
+        var remain = items.filter(function (it) { return !it.done; }).length;
+        $("shopStoreName").textContent = store ? store.name + "で買い物中" : "買い物中";
+        $("shopRemain").textContent = remain;
+        var pct = items.length ? Math.round(((items.length - remain) / items.length) * 100) : 0;
+        $("shopProgress").style.width = pct + "%";
+        var html = "";
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var meta = "";
+          if (it.qty) meta += '<span class="qty">' + esc(it.qty) + "</span>";
+          if (it.qty && it.memo) meta += " ・ ";
+          if (it.memo) meta += esc(it.memo);
+          html += '<button class="shop-item' + (it.done ? " done" : "") + '" data-shop-toggle="' + esc(it.id) + '">' +
+            '<span class="box">' + (it.done ? "✓" : "") + "</span>" +
+            '<span class="item-body"><span class="item-name">' + esc(it.name) + "</span>" +
+            (meta ? '<span class="item-meta">' + meta + "</span>" : "") + "</span></button>";
+        }
+        if (!items.length) html = '<div class="empty"><strong>このお店のリストは空です</strong></div>';
+        $("shopList").innerHTML = html;
+        var t = $("shopList").querySelectorAll("[data-shop-toggle]");
+        for (var j = 0; j < t.length; j++) t[j].addEventListener("click", function () { toggleItem(this.getAttribute("data-shop-toggle")); });
+      }
+      function renderSwatches(container, selected, onPick) {
+        var html = "";
+        for (var i = 0; i < STORE_COLORS.length; i++) {
+          html += '<button class="swatch" data-color="' + STORE_COLORS[i] + '" style="background:' + STORE_COLORS[i] + '" aria-pressed="' + (STORE_COLORS[i] === selected ? "true" : "false") + '" aria-label="カラー"></button>';
+        }
+        container.innerHTML = html;
+        var sw = container.querySelectorAll("[data-color]");
+        for (var j = 0; j < sw.length; j++) {
+          sw[j].addEventListener("click", function () { onPick(this.getAttribute("data-color")); });
+        }
+      }
+      function fillStoreSelect(select, selectedId) {
+        var html = "";
+        if (!state.stores.length) html = '<option value="">（店舗がありません）</option>';
+        for (var i = 0; i < state.stores.length; i++) {
+          html += '<option value="' + esc(state.stores[i].id) + '"' + (state.stores[i].id === selectedId ? " selected" : "") + ">" + esc(state.stores[i].name) + "</option>";
+        }
+        select.innerHTML = html;
+      }
+
+      /* ================= actions ================= */
+      function toggleItem(id) {
+        for (var i = 0; i < state.items.length; i++) {
+          if (state.items[i].id === id) { state.items[i].done = !state.items[i].done; break; }
+        }
+        save(); render();
+      }
+      function recordPurchaseFor(item) {
+        for (var i = 0; i < state.usuals.length; i++) {
+          var u = state.usuals[i];
+          if (u.name === item.name && u.storeId === item.storeId) u.lastBought = todayStr();
+        }
+      }
+      function clearDoneItems(storeId) {
+        var removed = 0;
+        var kept = [];
+        for (var i = 0; i < state.items.length; i++) {
+          var it = state.items[i];
+          if (it.storeId === storeId && it.done) { recordPurchaseFor(it); removed++; }
+          else kept.push(it);
+        }
+        state.items = kept;
+        return removed;
+      }
+      function addUsualToList(usualId) {
+        var u = null;
+        for (var i = 0; i < state.usuals.length; i++) if (state.usuals[i].id === usualId) u = state.usuals[i];
+        if (!u) return;
+        var targetStoreId = u.storeId && storeById(u.storeId) ? u.storeId : state.activeStoreId;
+        if (!targetStoreId) { toast("先に店舗を追加してください"); return; }
+        for (var j = 0; j < state.items.length; j++) {
+          if (state.items[j].storeId === targetStoreId && state.items[j].name === u.name) {
+            toast("「" + u.name + "」はすでにリストに入っています");
+            return;
+          }
+        }
+        state.items.push({ id: newId(), storeId: targetStoreId, name: u.name, qty: "", memo: "", done: false });
+        state.activeStoreId = targetStoreId;
+        save(); render();
+        var st = storeById(targetStoreId);
+        toast("「" + u.name + "」を" + (st ? st.name : "") + "のリストに追加しました");
+      }
+
+      /* add store */
+      $("addStoreBtn").addEventListener("click", function () {
+        var name = $("newStoreName").value.trim();
+        if (!name) { toast("店舗名を入力してください"); $("newStoreName").focus(); return; }
+        var s = { id: newId(), name: name, color: ui.newStoreColor };
+        state.stores.push(s);
+        state.activeStoreId = s.id;
+        $("newStoreName").value = "";
+        save(); render();
+        toast("店舗「" + name + "」を追加しました");
+      });
+      /* add item */
+      function addItem() {
+        var store = activeStore();
+        if (!store) { toast("先に店舗を追加してください"); return; }
+        var name = $("newItemName").value.trim();
+        if (!name) { toast("品目を入力してください"); $("newItemName").focus(); return; }
+        state.items.push({
+          id: newId(), storeId: store.id, name: name,
+          qty: $("newItemQty").value.trim(), memo: $("newItemMemo").value.trim(), done: false
+        });
+        $("newItemName").value = ""; $("newItemQty").value = ""; $("newItemMemo").value = "";
+        save(); render();
+        $("newItemName").focus();
+      }
+      $("addItemBtn").addEventListener("click", addItem);
+      $("newItemName").addEventListener("keydown", function (e) { if (e.key === "Enter") addItem(); });
+
+      /* add usual */
+      $("addUsualBtn").addEventListener("click", function () {
+        var name = $("newUsualName").value.trim();
+        if (!name) { toast("品目を入力してください"); $("newUsualName").focus(); return; }
+        var cycleVal = $("newUsualCycle").value;
+        state.usuals.push({
+          id: newId(), name: name,
+          storeId: $("newUsualStore").value || null,
+          cycleDays: cycleVal ? Number(cycleVal) : null,
+          lastBought: null
+        });
+        $("newUsualName").value = "";
+        save(); render();
+        toast("「" + name + "」をいつものに追加しました");
+      });
+
+      /* clear done in normal mode */
+      $("clearDoneBtn").addEventListener("click", function () {
+        var store = activeStore();
+        if (!store) return;
+        var n = clearDoneItems(store.id);
+        save(); render();
+        toast(n + "件を片付けました");
+      });
+
+      /* ================= shopping mode ================= */
+      $("startShopBtn").addEventListener("click", function () {
+        var store = activeStore();
+        if (!store) return;
+        ui.shopping = true;
+        ui.shopStoreId = store.id;
+        render();
+        window.scrollTo(0, 0);
+      });
+      $("exitShopBtn").addEventListener("click", function () {
+        ui.shopping = false; ui.shopStoreId = null; render();
+      });
+      $("finishShopBtn").addEventListener("click", function () {
+        var items = state.items.filter(function (it) { return it.storeId === ui.shopStoreId; });
+        var unchecked = items.filter(function (it) { return !it.done; });
+        var doneCount = items.length - unchecked.length;
+        if (!items.length) { ui.shopping = false; ui.shopStoreId = null; render(); return; }
+        if (!unchecked.length) {
+          $("finishTitle").textContent = "全部買えました！";
+          $("finishBody").innerHTML = "<p style='margin:0'>" + doneCount + "件すべてチェック済みです。片付けて買い物を終えますか？</p>";
+        } else {
+          var list = "";
+          for (var i = 0; i < unchecked.length; i++) list += "<li>" + esc(unchecked[i].name) + (unchecked[i].qty ? "（" + esc(unchecked[i].qty) + "）" : "") + "</li>";
+          $("finishTitle").textContent = "まだ買っていないものがあります";
+          $("finishBody").innerHTML = '<ul class="unchecked-list">' + list + "</ul>" +
+            "<p style='margin:0'>チェック済みの" + doneCount + "件だけを片付けて終えますか？未チェックの物はリストに残ります。</p>";
+        }
+        $("finishOverlay").classList.add("open");
+      });
+      $("finishCancelBtn").addEventListener("click", function () { $("finishOverlay").classList.remove("open"); });
+      $("finishConfirmBtn").addEventListener("click", function () {
+        var n = clearDoneItems(ui.shopStoreId);
+        $("finishOverlay").classList.remove("open");
+        ui.shopping = false; ui.shopStoreId = null;
+        save(); render();
+        toast(n > 0 ? "お買い物おつかれさまでした。" + n + "件を片付けました" : "買い物を終えました");
+      });
+
+      /* ================= edit item ================= */
+      function openItemEdit(id) {
+        var it = null;
+        for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) it = state.items[i];
+        if (!it) return;
+        ui.editingItemId = id;
+        $("editItemName").value = it.name;
+        $("editItemQty").value = it.qty || "";
+        $("editItemMemo").value = it.memo || "";
+        $("itemOverlay").classList.add("open");
+      }
+      $("itemSaveBtn").addEventListener("click", function () {
+        var name = $("editItemName").value.trim();
+        if (!name) { toast("品目を入力してください"); return; }
+        for (var i = 0; i < state.items.length; i++) {
+          if (state.items[i].id === ui.editingItemId) {
+            state.items[i].name = name;
+            state.items[i].qty = $("editItemQty").value.trim();
+            state.items[i].memo = $("editItemMemo").value.trim();
+          }
+        }
+        $("itemOverlay").classList.remove("open");
+        save(); render();
+      });
+      function askDeleteItem(id) {
+        var it = null;
+        for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) it = state.items[i];
+        if (!it) return;
+        openConfirm("「" + it.name + "」を削除しますか？", "リストから削除します。この操作は元に戻せません。", function () {
+          state.items = state.items.filter(function (x) { return x.id !== id; });
+          save(); render(); toast("削除しました");
+        });
+      }
+
+      /* ================= edit store ================= */
+      function openStoreEdit(id) {
+        var s = storeById(id);
+        if (!s) return;
+        ui.editingStoreId = id;
+        ui.editStoreColor = s.color;
+        $("editStoreName").value = s.name;
+        var pickEditColor = function (color) {
+          ui.editStoreColor = color;
+          renderSwatches($("editStoreColors"), ui.editStoreColor, pickEditColor);
+        };
+        renderSwatches($("editStoreColors"), ui.editStoreColor, pickEditColor);
+        $("storeOverlay").classList.add("open");
+      }
+      $("storeSaveBtn").addEventListener("click", function () {
+        var name = $("editStoreName").value.trim();
+        if (!name) { toast("店舗名を入力してください"); return; }
+        var s = storeById(ui.editingStoreId);
+        if (s) { s.name = name; s.color = ui.editStoreColor; }
+        $("storeOverlay").classList.remove("open");
+        save(); render(); toast("店舗を保存しました");
+      });
+      $("storeDeleteBtn").addEventListener("click", function () {
+        var s = storeById(ui.editingStoreId);
+        if (!s) return;
+        var id = s.id;
+        $("storeOverlay").classList.remove("open");
+        openConfirm("店舗「" + s.name + "」を削除しますか？", "この店舗の買い物リストもすべて削除されます。「いつもの」の店舗設定は未設定に戻ります。", function () {
+          state.stores = state.stores.filter(function (x) { return x.id !== id; });
+          state.items = state.items.filter(function (x) { return x.storeId !== id; });
+          for (var i = 0; i < state.usuals.length; i++) if (state.usuals[i].storeId === id) state.usuals[i].storeId = null;
+          if (state.activeStoreId === id) state.activeStoreId = state.stores.length ? state.stores[0].id : null;
+          save(); render(); toast("店舗を削除しました");
+        });
+      });
+
+      /* ================= edit usual ================= */
+      function openUsualEdit(id) {
+        var u = null;
+        for (var i = 0; i < state.usuals.length; i++) if (state.usuals[i].id === id) u = state.usuals[i];
+        if (!u) return;
+        ui.editingUsualId = id;
+        $("editUsualName").value = u.name;
+        fillStoreSelect($("editUsualStore"), u.storeId);
+        $("editUsualCycle").value = u.cycleDays ? String(u.cycleDays) : "";
+        $("editUsualLast").value = u.lastBought || "";
+        $("usualOverlay").classList.add("open");
+      }
+      $("usualSaveBtn").addEventListener("click", function () {
+        var name = $("editUsualName").value.trim();
+        if (!name) { toast("品目を入力してください"); return; }
+        var last = $("editUsualLast").value.trim();
+        if (last && !/^\d{4}-\d{2}-\d{2}$/.test(last)) { toast("前回買った日は YYYY-MM-DD の形式で入力してください"); return; }
+        for (var i = 0; i < state.usuals.length; i++) {
+          if (state.usuals[i].id === ui.editingUsualId) {
+            state.usuals[i].name = name;
+            state.usuals[i].storeId = $("editUsualStore").value || null;
+            var cv = $("editUsualCycle").value;
+            state.usuals[i].cycleDays = cv ? Number(cv) : null;
+            state.usuals[i].lastBought = last || null;
+          }
+        }
+        $("usualOverlay").classList.remove("open");
+        save(); render(); toast("保存しました");
+      });
+      function askDeleteUsual(id) {
+        var u = null;
+        for (var i = 0; i < state.usuals.length; i++) if (state.usuals[i].id === id) u = state.usuals[i];
+        if (!u) return;
+        openConfirm("「" + u.name + "」を削除しますか？", "「いつもの」から削除します。買い物リストに入っている分は残ります。", function () {
+          state.usuals = state.usuals.filter(function (x) { return x.id !== id; });
+          save(); render(); toast("削除しました");
+        });
+      }
+
+      /* ================= confirm dialog ================= */
+      function openConfirm(title, body, action) {
+        $("confirmTitle").textContent = title;
+        $("confirmBody").textContent = body;
+        ui.confirmAction = action;
+        $("confirmOverlay").classList.add("open");
+      }
+      $("confirmOkBtn").addEventListener("click", function () {
+        $("confirmOverlay").classList.remove("open");
+        if (ui.confirmAction) { var a = ui.confirmAction; ui.confirmAction = null; a(); }
+      });
+      var closers = document.querySelectorAll("[data-close]");
+      for (var ci = 0; ci < closers.length; ci++) {
+        closers[ci].addEventListener("click", function () { $(this.getAttribute("data-close")).classList.remove("open"); });
+      }
+      var overlays = document.querySelectorAll(".overlay");
+      for (var oi = 0; oi < overlays.length; oi++) {
+        overlays[oi].addEventListener("click", function (e) { if (e.target === this) this.classList.remove("open"); });
+      }
+
+      /* ================= tabs ================= */
+      var tabBtns = document.querySelectorAll(".tab");
+      for (var ti = 0; ti < tabBtns.length; ti++) {
+        tabBtns[ti].addEventListener("click", function () {
+          ui.tab = this.getAttribute("data-tab");
+          render();
+          window.scrollTo(0, 0);
+        });
+      }
+
+      /* ================= export / import / reset ================= */
+      $("exportBtn").addEventListener("click", function () {
+        var payload = {
+          app: "kaiwasure-list-static",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          stores: state.stores, items: state.items, usuals: state.usuals
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "kaiwasure-list-" + todayStr() + ".json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        toast("JSONファイルを書き出しました");
+      });
+      $("importFile").addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        this.value = "";
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(String(reader.result));
+            if (!data || !Array.isArray(data.stores) || !Array.isArray(data.items) || !Array.isArray(data.usuals)) {
+              toast("ファイルの形式が正しくありません");
+              return;
+            }
+            state = {
+              stores: data.stores, items: data.items, usuals: data.usuals,
+              activeStoreId: data.stores.length ? data.stores[0].id : null
+            };
+            ui.shopping = false; ui.shopStoreId = null; ui.tab = "list";
+            save(); render();
+            toast("データを読み込みました");
+          } catch (e) {
+            toast("ファイルを読み込めませんでした");
+          }
+        };
+        reader.readAsText(file);
+      });
+      $("resetBtn").addEventListener("click", function () {
+        openConfirm("すべてのデータを削除しますか？", "店舗・買い物リスト・いつものリストがすべて消えます。先に書き出し（バックアップ）をしておくことをおすすめします。", function () {
+          state = defaultState();
+          ui.shopping = false; ui.shopStoreId = null; ui.tab = "list";
+          save(); render(); toast("すべてのデータを削除しました");
+        });
+      });
+
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#22401f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="食虫植物12グループ・144品種を「見開き1ページ＝1グループ」でめくれる図鑑。耐陰性・日照・水やり・耐寒温度と四季の育て方を写真とともに。品種をタップすると写真・特徴・季節ごとの育て方と食虫植物の通販4社の検索結果へ。">
+<title>食虫植物図鑑</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>/* ============ 食虫植物図鑑 ============ */
+:root{
+  --paper:#fcf8ee;
+  --paper-2:#f4ecd9;
+  --paper-3:#efe5cd;
+  --ink:#2e2a22;
+  --ink-soft:#6a6151;
+  --ink-faint:#9a907c;
+  --green:#3d6b3a;
+  --green-deep:#26472a;
+  --green-soft:#e6efe0;
+  --earth:#a4562a;
+  --gold:#b28a44;
+  --line:#ded2b7;
+  --line-soft:#eee3cd;
+  --shadow:0 10px 30px rgba(60,48,30,.14);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--sans);color:var(--ink);background:#ded7c4;
+  background-image:radial-gradient(circle at 20% 10%,#e9e3d1,#d9d2be 60%,#cec6b0);
+  display:flex;justify-content:center;line-height:1.6;
+}
+button{font-family:inherit;color:inherit}
+#app{
+  position:relative;width:100%;max-width:1220px;height:100dvh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper-2);
+  box-shadow:0 0 60px rgba(0,0,0,.18);
+}
+
+/* ---------- 上部バー ---------- */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+  background:linear-gradient(#2b4a2c,#203a22);
+  color:#f6efdc;border-bottom:1px solid #16301a;
+}
+.brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;overflow:hidden}
+.brand .mark{font-size:16px;line-height:1}
+.brand .t{
+  font-family:var(--serif);font-size:14.5px;letter-spacing:.06em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.brand .sub{font-size:10px;color:#c8d6b6;letter-spacing:.12em;white-space:nowrap}
+.tbtn{
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  border:1px solid rgba(246,239,220,.35);background:rgba(255,255,255,.08);
+  color:#f6efdc;border-radius:999px;padding:6px 11px;font-size:12px;white-space:nowrap;
+  transition:background .15s;
+}
+.tbtn:hover{background:rgba(255,255,255,.18)}
+.tbtn.primary{background:#e8dcb6;color:#22401f;border-color:#e8dcb6;font-weight:600}
+.tbtn:active{transform:translateY(1px)}
+
+/* ---------- ステージ ---------- */
+#stage{position:relative;flex:1 1 auto;overflow:hidden;background:var(--paper-3)}
+.screen{position:absolute;inset:0;overflow:hidden}
+.screen.toc,.screen.cover{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#stage.anim-f .screen{animation:turnF .42s cubic-bezier(.22,.7,.28,1)}
+#stage.anim-b .screen{animation:turnB .42s cubic-bezier(.22,.7,.28,1)}
+@keyframes turnF{
+  0%{opacity:.15;transform:perspective(1500px) rotateY(-11deg) translateX(3.5%) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+@keyframes turnB{
+  0%{opacity:.15;transform:perspective(1500px) rotateY(11deg) translateX(-3.5%) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 表紙 ---------- */
+.cover{
+  min-height:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;background:linear-gradient(160deg,#2c4b2d,#1d3721 55%,#16291a);
+  cursor:pointer;
+}
+.cover-inner{
+  position:relative;width:min(520px,calc(100vw - 34px));max-width:100%;flex:none;
+  aspect-ratio:3/4.05;max-height:94%;
+  border:1px solid rgba(226,206,158,.5);border-radius:6px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(226,206,158,.12);
+  display:flex;align-items:center;justify-content:center;
+  background:#efe6cf;
+}
+.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.cover-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(252,248,238,.82) 0%,rgba(252,248,238,.55) 34%,rgba(252,248,238,.42) 62%,rgba(252,248,238,.78) 100%);
+}
+.cover-inner:after{
+  content:"";position:absolute;inset:13px;border:1px solid rgba(96,74,38,.28);border-radius:3px;pointer-events:none;
+}
+.cover-text{
+  position:relative;padding:8% 6%;text-align:center;width:100%;
+  background:radial-gradient(ellipse 78% 62% at 50% 50%,rgba(253,250,242,.86) 0%,rgba(253,250,242,.55) 52%,rgba(253,250,242,0) 76%);
+}
+.cover-kicker{font-size:10.5px;letter-spacing:.36em;color:#5c6f45;margin-bottom:10px}
+.cover-title{
+  font-family:var(--serif);font-weight:700;color:#26402a;
+  font-size:clamp(34px,9vw,50px);line-height:1.22;letter-spacing:.14em;margin:0;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.cover-title small{display:block;font-size:.3em;letter-spacing:.22em;margin-top:12px;color:#5d6b48;font-weight:500}
+.cover-rule{width:54px;height:1px;background:#9b8a5e;margin:16px auto 14px}
+.cover-count{
+  display:inline-block;background:rgba(255,253,244,.85);border:1px solid rgba(96,74,38,.3);
+  color:#3d4f2c;padding:.4em 1.1em;border-radius:999px;font-weight:600;font-size:12.5px;
+  letter-spacing:.04em;
+}
+.cover-btn{
+  display:block;margin:20px auto 0;border:1.5px solid #2f5230;background:#2f5230;color:#f7f0dd;
+  font-size:14px;font-weight:600;letter-spacing:.08em;padding:.6em 1.6em;border-radius:999px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(20,40,20,.28);
+}
+.cover-btn:active{transform:scale(.98)}
+.cover-hint{margin-top:16px;font-size:11px;letter-spacing:.24em;color:#3f5632;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.cover-credit{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:9px;color:#4c5c3a;letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ---------- 目次 ---------- */
+.toc{min-height:100%;background:var(--paper);padding:0 0 84px}
+.toc-head{
+  position:sticky;top:0;z-index:3;background:linear-gradient(var(--paper) 70%,rgba(252,248,238,.86));
+  padding:14px 16px 10px;border-bottom:1px solid var(--line-soft);
+}
+.toc-title{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.toc-title h1{font-family:var(--serif);font-size:22px;letter-spacing:.24em;margin:0;font-weight:600}
+.toc-title span{font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
+.toc-search{position:relative}
+.toc-search input{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:9px 12px 9px 32px;font-size:14px;outline:none;color:var(--ink);
+}
+.toc-search input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,107,58,.12)}
+.toc-search .ic{position:absolute;left:10px;top:9px;opacity:.45;font-size:14px}
+.toc-body{padding:8px 14px 0}
+.row-block{display:flex;gap:10px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.row-block:last-child{border-bottom:0}
+.row-key{
+  flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:15px;color:#f7f0dd;background:var(--green);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
+}
+.row-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  gap:6px;flex:1;min-width:0;
+}
+.chip{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;
+  column-gap:7px;align-items:center;cursor:pointer;text-align:left;
+  border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:6px 9px;font-size:13px;line-height:1.3;color:var(--ink);min-width:0;
+  transition:border-color .12s,background .12s,transform .12s;
+}
+.chip:hover{border-color:var(--green);background:var(--green-soft)}
+.chip:active{transform:scale(.97)}
+.chip .no{grid-row:1/3;font-size:9px;color:var(--ink-faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.chip .nm{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .kn{font-size:9.5px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.chip .new{grid-row:1/3;font-size:9px;background:var(--earth);color:#fff;border-radius:4px;padding:2px 4px;align-self:center}
+.chip.empty{display:flex;align-items:center;justify-content:center;opacity:.42;cursor:default;font-size:12px}
+.toc-empty{padding:40px 10px;text-align:center;color:var(--ink-faint);font-size:13px}
+.toc-foot{padding:18px 6px 6px;font-size:11px;color:var(--ink-faint);line-height:1.9}
+
+/* ---------- 見開き ---------- */
+.spread{background:var(--paper-3)}
+.screen>.spread{height:100%;min-height:0}
+.book{
+  display:flex;flex-direction:column;height:100%;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+}
+.page{
+  position:relative;background:var(--paper);
+  padding:16px 16px 20px;
+}
+.page.left{border-bottom:1px solid var(--line)}
+.page.right{background:linear-gradient(#fffdf7,var(--paper))}
+.pgno{
+  position:absolute;top:6px;left:16px;z-index:2;font-size:10px;letter-spacing:.14em;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+.photo{
+  position:relative;margin:2px 0 8px;border-radius:12px;overflow:hidden;background:#e9e2cf;
+  box-shadow:0 4px 16px rgba(60,48,30,.16);aspect-ratio:4/3;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .src{
+  position:absolute;right:6px;bottom:6px;font-size:8.5px;color:#fff;background:rgba(30,28,20,.5);
+  padding:2px 6px;border-radius:999px;text-decoration:none;backdrop-filter:blur(2px);
+}
+.photo .cap{
+  position:absolute;left:0;bottom:0;max-width:70%;font-size:10px;color:#fff;
+  background:linear-gradient(90deg,rgba(28,26,18,.62),rgba(28,26,18,0));
+  padding:6px 22px 5px 9px;letter-spacing:.04em;
+}
+.thumbs{display:flex;gap:5px;overflow-x:auto;padding:0 0 6px;scrollbar-width:thin}
+.thumb{
+  flex:0 0 auto;width:52px;height:42px;border-radius:7px;overflow:hidden;padding:0;cursor:pointer;
+  border:2px solid transparent;background:#e9e2cf;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.on{border-color:var(--earth);box-shadow:0 0 0 2px rgba(164,86,42,.18)}
+.vegname{margin:0;font-family:var(--serif);font-size:clamp(24px,6.4vw,34px);letter-spacing:.06em;line-height:1.25;font-weight:600}
+.vegname .kana{font-family:var(--sans);font-size:11px;color:var(--ink-faint);letter-spacing:.16em;margin-left:8px;vertical-align:middle;font-weight:400}
+.subnames{font-size:11px;color:var(--ink-soft);letter-spacing:.03em;margin:3px 0 0;line-height:1.5;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.pill{
+  font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink-soft);
+  background:#fffdf6;
+}
+.pill.fam{background:var(--green-soft);border-color:#cfe0c4;color:#335c2f}
+.pill.bloom{background:#faf1dc;border-color:#e8d6b0;color:#7d6329}
+.facts{display:grid;grid-template-columns:1fr;gap:3px;margin:0 0 4px;padding:8px 10px;
+  border:1px solid var(--line-soft);border-radius:9px;background:#fffdf7}
+.facts div{display:flex;gap:8px;font-size:11.2px;line-height:1.55;min-width:0}
+.facts dt{flex:0 0 72px;white-space:nowrap;color:var(--green-deep);font-weight:600;letter-spacing:.06em}
+.facts dd{margin:0;color:var(--ink-soft);min-width:0}
+.photo-credit{font-size:9px;color:var(--ink-faint);margin:-2px 0 8px;line-height:1.45;word-break:break-word}
+.photo-credit a{color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green)}
+.tbtn .narrow{display:none}
+h2.sec{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:13.5px;letter-spacing:.14em;margin:14px 0 7px;color:var(--green-deep);font-weight:600;
+}
+h2.sec:before{content:"";width:3px;height:13px;background:var(--green);border-radius:2px}
+h2.sec .en{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(--ink-faint);font-weight:400}
+.vars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.vars li{background:#fffdf7;border:1px solid var(--line-soft);border-radius:9px;padding:0;overflow:hidden}
+.vars li:hover{border-color:#cfe0c4}
+.vbtn{display:block;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;
+  font-family:inherit;color:inherit;padding:6px 9px;line-height:1.4}
+.vbtn:hover{background:var(--green-soft)}
+.vbtn:active{transform:scale(.98)}
+.vbtn b{display:block;font-size:12.8px;color:var(--earth);letter-spacing:0;font-weight:700;overflow-wrap:anywhere}
+.vbtn b:after{content:"↗";font-size:9.5px;color:var(--gold);margin-left:3px;vertical-align:.5px}
+.vbtn span{font-size:10.5px;color:var(--ink-soft);line-height:1.4;display:block}
+.vbtn .hv{color:#8a6a2c}
+.feature{font-size:13px;line-height:1.9;margin:0 0 4px}
+.photo-credit{font-size:9.5px;color:var(--ink-faint);margin:2px 0 6px;line-height:1.5}
+.photo-credit a{color:inherit}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.season{border:1px solid var(--line-soft);border-radius:9px;padding:7px 9px;background:#fffdf7}
+.season h3{margin:0 0 3px;font-size:11.5px;letter-spacing:.1em;color:var(--green-deep);display:flex;align-items:center;gap:5px;font-weight:600}
+.season h3 i{font-style:normal;font-size:12px}
+.season ul{margin:0;padding:0 0 0 12px;list-style:none}
+.season li{position:relative;font-size:11px;line-height:1.55;color:var(--ink-soft);margin:0 0 2px;padding-left:8px}
+.season li:before{content:"・";position:absolute;left:-2px;color:var(--gold)}
+.hvlist{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:0;padding:0;list-style:none}
+.hvlist li{display:flex;gap:6px;justify-content:space-between;align-items:baseline;font-size:11.2px;
+  border-bottom:1px dotted var(--line-soft);padding:4px 0;min-width:0}
+.hvlist .hn{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hvlist .hh{color:#8a6a2c;white-space:nowrap;font-size:10px}
+.shops{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:2px}
+.shop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;
+  border:1px solid var(--line);border-radius:9px;padding:7px 3px;background:#fffdf7;color:var(--ink);
+  font-size:10.5px;text-align:center;transition:border-color .12s,background .12s;min-width:0;
+}
+.shop:hover{border-color:var(--green);background:var(--green-soft)}
+.shop .ico{font-size:15px}
+.shop b{font-size:10.5px;font-weight:600;line-height:1.3}
+.shop small{font-size:8.5px;color:var(--ink-faint);display:block;line-height:1.2}
+.note{font-size:10px;color:var(--ink-faint);margin-top:5px;line-height:1.6}
+.wiki-link{font-size:10px;color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green)}
+
+/* ---------- 品種からお店へ（ポップオーバー） ---------- */
+.vpop{position:fixed;inset:0;z-index:70;display:none}
+.vpop.open{display:block}
+.vpop-bg{position:absolute;inset:0;background:rgba(28,24,18,.42)}
+.vpop-in{
+  position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:540px;
+  max-height:84dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:18px 18px 0 0;
+  box-shadow:0 -12px 40px rgba(0,0,0,.32);
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 12px);
+  animation:sheetUp .24s cubic-bezier(.2,.8,.3,1);
+}
+.vpop-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:12px 14px 9px;background:linear-gradient(var(--paper),rgba(252,248,238,.94));
+  border-bottom:1px solid var(--line-soft)}
+.vpop-head b{font-family:var(--serif);font-size:16.5px;letter-spacing:.04em}
+.vpop-head .veg{flex:1;font-size:10.5px;color:var(--ink-faint);letter-spacing:.06em}
+.vpop-meta{margin:9px 14px 0;display:flex;flex-wrap:wrap;gap:5px}
+.vpop-meta span{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink-soft);background:#fffdf6}
+.vpop-note{margin:8px 14px 0;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+.vpop-list{display:grid;gap:7px;padding:10px 14px 2px}
+.vshop{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);background:#fffdf7;border-radius:11px;padding:9px 11px;
+  transition:border-color .12s,background .12s}
+.vshop:hover{border-color:var(--green);background:var(--green-soft)}
+.vshop .ico{font-size:16px;line-height:1}
+.vshop .nm{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.3}
+.vshop .nm .sub{display:block;font-weight:400;font-size:9.5px;color:var(--ink-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vshop .tag{flex:0 0 auto;font-size:9.5px;border-radius:5px;padding:2px 6px;border:1px solid;letter-spacing:.02em}
+.vshop .tag.search{background:#faf3e4;border-color:#e6d6b4;color:#8a6a2c}
+.vpop-foot{padding:8px 15px 2px;font-size:10px;color:var(--ink-faint);line-height:1.7}
+
+.bloomcal{margin:0 0 12px;border:1px solid var(--line-soft);border-radius:10px;background:#fffdf7;padding:8px 10px 9px}
+.bc-head{display:flex;align-items:baseline;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.bc-head span{font-family:var(--serif);font-size:12px;letter-spacing:.12em;color:var(--green-deep);font-weight:600}
+.bc-head small{font-size:8.5px;letter-spacing:.14em;color:var(--ink-faint)}
+.bc-head em{margin-left:auto;font-style:normal;font-size:10px;color:#8a6a2c;background:#faf1dc;border:1px solid #e8d6b0;border-radius:999px;padding:1px 8px}
+.bc-months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.bc-m{display:flex;align-items:center;justify-content:center;height:22px;border-radius:5px;background:#f1ead9;color:var(--ink-faint);font-size:9.5px;font-variant-numeric:tabular-nums}
+.bc-m.on{background:var(--green);color:#f7f0dd;font-weight:600}
+@media (min-width:1180px){.bc-m{height:24px;font-size:10px}}
+
+
+/* ---------- 品種詳細シート ---------- */
+.vpop-photo{margin:0}
+.vpop-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e2cf}
+.vpop-credit{margin:4px 14px 0}
+.vpop-latin{margin:8px 14px 0;font-size:11.5px;font-style:italic;color:var(--ink-faint);letter-spacing:.03em}
+.vpop-sec{margin:14px 14px 6px}
+.vpop-desc{margin:0 14px;font-size:13px;line-height:1.85;color:var(--ink)}
+.vpop-seasons{margin:0 14px}
+
+/* ---------- 下部バー ---------- */
+.navbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);
+  background:linear-gradient(#f6efdc,#efe4cb);border-top:1px solid var(--line);
+}
+.nbtn{
+  flex:0 0 auto;width:44px;height:40px;border-radius:10px;border:1px solid var(--line);
+  background:#fffdf7;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;
+  color:var(--green-deep);
+}
+.nbtn:disabled{opacity:.35;cursor:default}
+.nbtn:active:not(:disabled){background:var(--green-soft)}
+.pos{flex:1;text-align:center;font-size:11px;color:var(--ink-soft);letter-spacing:.08em}
+.pos b{font-family:var(--serif);font-size:13px;color:var(--ink)}
+.pos .bar{height:2px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+.pos .bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+
+/* ---------- 追加モーダル ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(28,24,18,.55);backdrop-filter:blur(2px)}
+.modal.open{display:flex}
+.sheet{
+  width:100%;max-width:620px;max-height:94dvh;overflow-y:auto;background:var(--paper);
+  border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.3);
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 14px);
+  animation:sheetUp .3s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:12px 16px;background:linear-gradient(var(--paper),rgba(252,248,238,.92));border-bottom:1px solid var(--line-soft)}
+.sheet-head h2{margin:0;flex:1;font-family:var(--serif);font-size:16px;letter-spacing:.1em;font-weight:600}
+.xbtn{border:0;background:#eee3cd;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;color:var(--ink-soft)}
+.sheet-body{padding:12px 16px 0}
+.seg{display:flex;gap:6px;margin-bottom:14px;background:#efe5cd;padding:3px;border-radius:10px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-size:12.5px;cursor:pointer;color:var(--ink-soft)}
+.seg button.on{background:#fffdf7;color:var(--green-deep);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:4px;letter-spacing:.04em}
+.fld input[type=text],.fld input[type=url],.fld textarea,.fld select{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;
+  font-size:13.5px;font-family:inherit;color:var(--ink);outline:none;
+}
+.fld textarea{resize:vertical;line-height:1.6}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,107,58,.1)}
+.fld .hint{font-size:10px;color:var(--ink-faint);margin-top:3px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.abtn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:9px;
+  padding:8px 12px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.abtn.ghost{background:#fffdf7;color:var(--green-deep)}
+.abtn.earth{background:var(--earth);border-color:var(--earth)}
+.abtn:disabled{opacity:.5}
+details.box{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#fffdf7;overflow:hidden}
+details.box>summary{cursor:pointer;padding:9px 12px;font-size:12.5px;color:var(--green-deep);font-weight:600;letter-spacing:.04em;list-style:none}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:before{content:"＋ ";color:var(--gold)}
+details.box[open]>summary:before{content:"－ "}
+details.box .inner{padding:2px 12px 12px;border-top:1px dashed var(--line-soft)}
+.sheet-foot{position:sticky;bottom:0;background:linear-gradient(rgba(252,248,238,.7),var(--paper));padding:10px 16px;display:flex;gap:8px}
+.sheet-foot .abtn{flex:1;justify-content:center;padding:11px}
+.msg{font-size:11px;color:var(--earth);min-height:16px;margin:4px 0 0}
+.msg.ok{color:var(--green)}
+textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;min-height:90px}
+.dropzone{border:1px dashed var(--line);border-radius:9px;padding:10px;text-align:center;font-size:11px;color:var(--ink-faint)}
+
+/* ---------- デスクトップ／横画面：左右見開き ---------- */
+@media (min-width:820px) and (min-height:560px){
+  .spread{overflow:hidden}
+  .book{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);
+    overflow:hidden;height:100%;
+    padding:16px 16px 10px;gap:0;background:var(--paper-3);
+  }
+  .book>.page{
+    height:100%;overflow-y:auto;padding:18px 28px 16px;
+    border:1px solid var(--line);border-radius:4px 0 0 4px;box-shadow:var(--shadow);
+    background:linear-gradient(90deg,#fffdf7,#fcf8ee 22%,#faf5e8);
+  }
+  .book>.page.right{
+    border-radius:0 4px 4px 0;border-left:0;
+    background:linear-gradient(270deg,#fffdf7,#fcf8ee 22%,#f7f1e2);
+    box-shadow:var(--shadow);
+  }
+  .book>.page.left{padding-right:32px;padding-top:28px}
+  .book>.page.right{padding-left:32px;padding-right:28px;padding-top:18px}
+  .book>.page.left:after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:26px;
+    background:linear-gradient(90deg,rgba(90,70,40,.10),rgba(90,70,40,0));pointer-events:none;
+  }
+  .book>.page.right:after{
+    content:"";display:block;position:sticky;bottom:-16px;height:16px;margin:0 -28px -16px;
+    background:linear-gradient(rgba(252,248,238,0),rgba(252,248,238,.85));pointer-events:none;
+  }
+  .book>.page.right:before{
+    content:"";position:absolute;top:0;left:0;bottom:0;width:22px;
+    background:linear-gradient(270deg,rgba(90,70,40,.10),rgba(90,70,40,0));pointer-events:none;
+  }
+  .photo{aspect-ratio:auto;height:212px;max-height:none;width:100%}
+  .thumb{width:46px;height:36px}
+  .vegname{font-size:26.5px}
+  .seasons{grid-template-columns:1fr 1fr}
+  .feature{font-size:12px;line-height:1.7}
+  h2.sec{margin:8px 0 5px}
+  .season{padding:8px 10px}
+  .season li{font-size:11.3px;line-height:1.62;margin-bottom:3px}
+  .care div{padding:5px 8px;font-size:11px}
+  .shop{padding:9px 3px}
+  .shops{grid-template-columns:repeat(2,1fr)}
+  .vbtn{padding:3px 8px;line-height:1.3}
+  .vbtn b{font-size:12.4px}
+  .vbtn span{font-size:10px;line-height:1.3}
+  .vpop{background:transparent}
+  .vpop-bg{background:transparent}
+  .vpop-in{bottom:auto;right:auto;margin:0;border-radius:13px;
+    border:1px solid var(--line);box-shadow:0 16px 44px rgba(30,24,14,.3);max-height:70dvh;
+    animation:vpopIn .18s ease-out}
+  @keyframes vpopIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .modal{align-items:center;padding:20px}
+  .sheet{border-radius:16px;max-height:88dvh}
+  .toc{padding-left:0;padding-right:0}
+  .toc-body{padding:10px 28px 0;column-gap:20px}
+  .toc-head{padding:18px 28px 12px}
+}
+@media (min-width:1180px){
+  .book{padding:22px 26px 12px}
+  .photo{height:206px}
+  .book>.page{padding:34px 44px 40px}
+}
+/* 横長スマホは左右見開き・コンパクト */
+@media (orientation:landscape) and (max-height:540px){
+  .book{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:100%}
+  .book>.page{overflow-y:auto;height:100%;border-radius:0;padding:10px 14px 18px}
+  .book>.page.left{padding-top:22px}
+  .photo{aspect-ratio:auto;height:92px;max-height:none;width:100%;margin-bottom:4px}
+  .thumb{width:38px;height:30px}
+  .vegname{font-size:18px}
+  .meta{margin:3px 0 4px;gap:3px}
+  .meta .pill{font-size:9px;padding:1px 7px}
+  .vars{grid-template-columns:1fr 1fr;gap:3px}
+  .vbtn{padding:2px 6px}
+  .vbtn b{font-size:11px}
+  .vbtn span{font-size:9px}
+  h2.sec{margin:6px 0 3px;font-size:12px}
+  .feature{font-size:10.5px;line-height:1.55}
+  .seasons{grid-template-columns:1fr 1fr;gap:5px}
+  .season{padding:5px 7px}
+  .season li{font-size:9.5px;line-height:1.45;margin-bottom:2px}
+  .hvlist li{font-size:9.5px;padding:2px 0}
+  .shop{padding:5px 2px}
+  .shop small{display:none}
+  .cover-inner{aspect-ratio:16/10;max-height:96%;width:auto;height:100%}
+  .cover-title{font-size:clamp(22px,4.2vw,34px)}
+  .cover-kicker{font-size:9px;margin-bottom:4px}
+  .cover-btn{margin-top:10px;font-size:12px}
+  .cover-hint{margin-top:8px}
+  .cover-count{font-size:10.5px}
+}
+@media (max-width:819px) and (orientation:landscape) and (min-height:541px){
+  .book{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:100%}
+  .book>.page{overflow-y:auto;height:100%;border-radius:0;padding:14px 16px 24px}
+  .photo{aspect-ratio:16/9;max-height:180px}
+  .vegname{font-size:22px}
+  .cover-inner{aspect-ratio:16/10;max-height:96%}
+}
+@media (max-width:819px){
+  .book>.page{padding-top:26px;padding-bottom:26px}
+  .photo{aspect-ratio:16/11}
+  .vars{grid-template-columns:1fr 1fr;gap:5px}
+  .hvlist{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .brand .t{font-size:13px}
+  .brand .sub{display:none}
+  #btnHome{display:none}
+  .tbtn{padding:6px 10px;font-size:11.5px}
+  .tbtn .wide{display:none}
+  .tbtn .narrow{display:inline}
+  .cover-inner{aspect-ratio:3/4.2;max-height:96%}
+}
+@media (max-width:359px){
+  .vars{grid-template-columns:1fr}
+  .brand .t{font-size:12px;letter-spacing:0}
+  .tbtn{padding:6px 8px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  #stage.anim-f .screen,#stage.anim-b .screen,.cover-hint,.sheet{animation:none!important}
+}
+/* 印刷 */
+@media print{
+  .topbar,.navbar,.modal{display:none!important}
+  .book{display:block;overflow:visible}
+  .page{page-break-inside:avoid;border:0;box-shadow:none}
+  body{background:#fff}
+}
+
+/* ---------- トースト ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);
+  transform:translate(-50%,14px);background:#2f3a2b;color:#f6efdc;
+  padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.02em;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:90;
+  max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#8a3b26}
+
+/* ---------- バージョン表示・更新履歴 ---------- */
+.nbtn.ver{width:auto;height:34px;border-radius:999px;padding:0 10px;font-size:10.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--green-deep);background:#fffdf7}
+.nbtn.ver:hover{background:var(--green-soft)}
+.nbtn.ver:active{background:var(--green-soft)}
+.vernow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:2px 0 12px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf7}
+.vernow .verNum{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--green-deep)}
+.vernow .verLabel{font-size:11px;color:var(--ink-soft);line-height:1.6}
+.verabout{margin:0 0 12px;font-size:11px;line-height:1.7;color:var(--ink-faint)}
+.verhist{list-style:none;margin:0 0 4px;padding:0}
+.verhist li{position:relative;padding:0 0 14px 18px;border-left:2px solid var(--line-soft)}
+.verhist li:last-child{padding-bottom:2px;border-left-color:transparent}
+.verhist li::before{content:"";position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px var(--paper)}
+.verhist li.now::before{background:var(--green)}
+.verhist .v{display:block;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--green-deep)}
+.verhist .d{display:block;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+.verfoot{margin:10px 0 4px;font-size:10.5px;line-height:1.6;color:var(--ink-faint)}
+@media (max-width:359px){.nbtn.ver{padding:0 7px;font-size:10px;letter-spacing:0}}
+
+/* ---------- 食虫植物図鑑：追加スタイル ---------- */
+.pill.shade{background:#eef4e6;border-color:#d5e3c6;color:#3f6136}
+.facts dt{flex:0 0 62px}
+.wiki-more{
+  display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px;
+  border:1px solid #cfe0c4;background:#f4f9ee;color:var(--green-deep);
+  border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;
+  text-decoration:none;letter-spacing:.03em;
+}
+.wiki-more:hover{background:var(--green-soft);border-color:var(--green)}
+.wiki-more .wico{font-size:12px;line-height:1}
+.wiki-more .arr{color:var(--gold);font-size:10px}
+.shops{grid-template-columns:repeat(2,1fr)}
+.shop b{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+@media (max-width:359px){.facts dt{flex-basis:56px;font-size:10.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W3WQ7QD21B');
+</script>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">🌼</span>
+      <span class="t">食虫植物図鑑</span>
+      <span class="sub">CARNIVOROUS PLANT GUIDE</span>
+    </div>
+    <button class="tbtn" id="btnHome" type="button" aria-label="表紙へ">表紙</button>
+    <button class="tbtn" id="btnToc" type="button">目次</button>
+    <button class="tbtn primary" id="btnAdd" type="button"><span class="wide">＋ 食虫植物を追加</span><span class="narrow">＋ 追加</span></button>
+  </header>
+
+  <main id="stage" aria-live="polite"><noscript><p style="padding:24px;font-family:sans-serif">この図鑑はJavaScriptを使ってページをめくります。ブラウザのJavaScriptを有効にしてください。</p></noscript></main>
+
+  <footer class="navbar">
+    <button class="nbtn" id="btnPrev" type="button" aria-label="前のページ">‹</button>
+    <div class="pos">
+      <div id="posText">表紙</div>
+      <div class="bar"><i id="posBar" style="width:0%"></i></div>
+    </div>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.00</button>
+    <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ 追加モーダル ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="modalTitle">食虫植物を追加</h2>
+      <button class="xbtn" id="modalClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+
+    <div class="sheet-body">
+
+      <div class="seg">
+        <button type="button" data-mode="group" class="on">食虫植物を追加</button>
+        <button type="button" data-mode="variety">品種・仲間を追加</button>
+      </div>
+
+      <!-- 依頼文 -->
+      <div class="act">
+        <button class="abtn earth" id="btnCopyReq" type="button">📋 ピクルに自動取得を頼む用テキストをコピー</button>
+      </div>
+      <div class="fld">
+        <div class="hint">ボタンを押すと、チャットにそのまま貼れる依頼文（JSON形式の指定つき）をコピーします。ピクルが返したJSONは、下の「JSONを取り込む」に貼れば即反映されます。</div>
+      </div>
+      <div class="fld" id="reqBox" style="display:none">
+        <label for="reqPreview">依頼文（コピーできないときは長押しで選択）</label>
+        <textarea id="reqPreview" readonly rows="4" style="font-size:11px;background:#fbf7ec"></textarea>
+      </div>
+
+      <!-- 品種モード -->
+      <div id="varietyFields" style="display:none">
+        <div class="fld">
+          <label for="vGroup">追加先の食虫植物</label>
+          <select id="vGroup"></select>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="vName">品種・仲間の名前</label><input type="text" id="vName" placeholder="例：マーブルクイーン"></div>
+          <div class="fld"><label for="vNote">ひとこと特徴</label><input type="text" id="vNote" placeholder="例：白い斑が大きく入る"></div>
+        </div>
+        <div class="act">
+          <button class="abtn" id="btnWikiV" type="button" onclick="document.getElementById('btnWiki').click()">🔎 Wikipediaから下書き</button>
+        </div>
+      </div>
+
+      <!-- グループモード -->
+      <div id="groupFields">
+        <div class="grid2">
+          <div class="fld"><label for="fName">食虫植物の名前<span style="color:#b4462b">*</span></label><input type="text" id="fName" placeholder="例：モンステラ"></div>
+          <div class="fld"><label for="fKana">よみがな</label><input type="text" id="fKana" placeholder="例：もんすてら"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fFam">科名</label><input type="text" id="fFam" placeholder="例：サトイモ科"></div>
+          <div class="fld"><label for="fLatin">学名</label><input type="text" id="fLatin" placeholder="例：Monstera deliciosa"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fShade">耐陰性</label><input type="text" id="fShade" placeholder="例：強い（日陰でも育つ）"></div>
+          <div class="fld"><label for="fLight">日照</label><input type="text" id="fLight" placeholder="例：明るい日陰〜半日陰"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fWater">水やり目安</label><input type="text" id="fWater" placeholder="例：土の表面が乾いたら週1〜2回"></div>
+          <div class="fld"><label for="fCold">耐寒温度</label><input type="text" id="fCold" placeholder="例：10℃以上"></div>
+        </div>
+        <div class="fld"><label for="fFeature">特徴</label>
+          <textarea id="fFeature" rows="3" placeholder="例：大きな葉に切れ込みと穴が入る、南米原産のつる性植物。"></textarea>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fImg">画像URL</label>
+            <input type="url" id="fImg" placeholder="https://upload.wikimedia.org/…">
+          </div>
+          <div class="fld"><label for="fKw">検索キーワード</label><input type="text" id="fKw" placeholder="例：モンステラ"></div>
+        </div>
+        <div class="fld"><div class="hint">画像URLは空のままでも、きれいな挿絵（SVG）で表示されます。</div></div>
+        <div class="act">
+          <button class="abtn" id="btnWiki" type="button">🔎 Wikipediaから下書きを取得</button>
+        </div>
+
+        <details class="box">
+          <summary>品種・季節ごとの管理（くわしく入力）</summary>
+          <div class="inner">
+            <div class="fld"><label for="fVars">品種・仲間（1行に「名前：ひとこと特徴」）</label>
+              <textarea id="fVars" rows="4" placeholder="デリシオサ：切れ込みと穴の入る大型の葉&#10;ヒメモンステラ：小型で葉に穴が多い"></textarea>
+            </div>
+            <div class="fld"><label for="fS1">春の管理（1行に1つ）</label><textarea id="fS1" rows="2"></textarea></div>
+            <div class="fld"><label for="fS2">夏の管理（1行に1つ）</label><textarea id="fS2" rows="2"></textarea></div>
+            <div class="fld"><label for="fS3">秋の管理（1行に1つ）</label><textarea id="fS3" rows="2"></textarea></div>
+            <div class="fld"><label for="fS4">冬の管理（1行に1つ）</label><textarea id="fS4" rows="2"></textarea></div>
+            <div class="fld"><label for="fWiki">出典ページ（Wikipediaなど）</label><input type="url" id="fWiki"></div>
+          </div>
+        </details>
+
+        <details class="box">
+          <summary>JSONを取り込む／書き出す</summary>
+          <div class="inner">
+            <div class="fld"><label for="jsonText">ピクルが返したJSONを貼り付け</label>
+              <textarea id="jsonText" class="json" rows="5" placeholder='{"name":"モンステラ","kana":"もんすてら","family":"サトイモ科", …}'></textarea>
+            </div>
+            <div class="act">
+              <button class="abtn" id="btnImportJson" type="button">📥 このJSONを取り込む</button>
+              <button class="abtn ghost" id="btnImport" type="button">ファイルを選ぶ</button>
+              <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+            </div>
+            <div class="dropzone">複数件は配列 [ ] でも、{"items":[ … ]} でも取り込めます。</div>
+            <div class="act" style="margin-top:10px">
+              <button class="abtn ghost" id="btnExportCustom" type="button">⬇ 追加分を書き出す</button>
+              <button class="abtn ghost" id="btnExportAll" type="button">⬇ 全件を書き出す</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="abtn ghost" id="btnCancel" type="button" onclick="document.getElementById('modalClose').click()">キャンセル</button>
+      <button class="abtn" id="btnSave" type="button">保存する</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ バージョン情報モーダル ============ -->
+<div class="modal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="verTitle">バージョン情報</h2>
+      <button class="xbtn" id="verClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="vernow">
+        <span class="verNum">Ver.1.00</span>
+        <span class="verLabel">いま公開しているバージョン</span>
+      </div>
+      <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
+      <ol class="verhist">
+        <li class="now"><span class="v">Ver.1.00</span><span class="d">食虫植物12グループ・144品種・写真146枚で初回公開</span></li>
+      </ol>
+      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="abtn" id="verOk" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>window.__CARNIVOROUS_DATA__ = [{"id": "dionaea", "name": "ハエトリソウ属", "kana": "はえとりそうぞく", "latin": "Dionaea", "family": "モウセンゴケ科", "shade": "弱い", "light": "日なた（1日4時間以上の直射日光）", "water": "腰水で常に湿らせる。雨水・蒸留水・RO水のみ", "cold": "-5℃程度まで（冬は休眠する）", "feature": "葉の先が二枚貝のように開き、虫が触れると一瞬で閉じる「罠」を持つ、食虫植物の代名詞。罠の内側の感覚毛に2回触れると閉じ、消化液で虫を溶かして養分を吸収します。罠は数回使うと枯れますが、新しい葉が次々に出ます。", "wiki": "https://ja.wikipedia.org/wiki/ハエトリソウ", "kw": "ハエトリソウ 食虫植物 苗", "season": {"spring": ["休眠から目覚め、新しい罠の葉が次々に出る。植え替えはこの時期に", "腰水を再開し、日なたに置く。肥料は与えない", "古い罠の葉は枯れたら取り除く"], "summer": ["成長の最盛期。罠が大きく赤く色づく。腰水を切らさない", "直射日光にしっかり当てると罠の色がよくなる", "虫を与えすぎない（1つの罠に1匹程度）"], "autumn": ["成長がゆるやかになる。腰水は浅めにしていく", "気温が下がると罠の動きが鈍くなる", "冬の休眠に備え、水やりを控えめに"], "winter": ["休眠期。葉が小さくなり成長が止まる。5℃以下で休ませる", "水は乾かさない程度に。室内の暖かい場所では休眠しない", "春まで肥料も虫も与えない"]}, "varieties": [{"name": "ハエトリソウ", "note": "基本種。緑の葉に赤い罠が印象的な定番。", "latin": "Dionaea muscipula", "long": "基本種。緑の葉に赤い罠が印象的な定番。", "photo": {"file": "assets/photos/var/dionaea-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Venus_flytrap_(Dionaea_muscipula)_Zagreb_Botanical_Garden_1060.jpg", "credit": "ImagePerson / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "アカハエトリソウ", "note": "全体が赤く染まる人気の赤色品種。", "latin": "Dionaea muscipula 'Akai Ryu'", "long": "全体が赤く染まる人気の赤色品種。", "photo": {"file": "assets/photos/var/dionaea-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Dionaea_muscipula_akai_ryu.jpg", "credit": "Matthias Jauernig / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "デンタル", "note": "罠の縁が短いギザギザの歯状になる。", "latin": "Dionaea muscipula 'Dentate Traps'", "long": "罠の縁が短いギザギザの歯状になる。", "photo": {"file": "assets/photos/var/dionaea-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Dionaea_muscipula_trap.jpg", "credit": "che / CC BY-SA 2.5", "license": "CC BY-SA 2.5"}}, {"name": "ジャイアント", "note": "罠が5cmを超える大型品種。", "latin": "Dionaea muscipula 'B52'", "long": "罠が5cmを超える大型品種。", "photo": {"file": "assets/photos/var/dionaea-03.webp", "src": "https://commons.wikimedia.org/wiki/File:B52-venus-flytrap.jpg", "credit": "Maronesty / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ソウテン", "note": "罠の縁がノコギリの歯のように鋭い。", "latin": "Dionaea muscipula 'Sawtooth'", "long": "罠の縁がノコギリの歯のように鋭い。", "photo": {"file": "assets/photos/var/dionaea-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Flytrap.jpg", "credit": "CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "フューズドトゥース", "note": "罠の歯がくっついて短くなる変わり種。", "latin": "Dionaea muscipula 'Fused Tooth'", "long": "罠の歯がくっついて短くなる変わり種。", "photo": {"file": "assets/photos/var/dionaea-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Fused_Tooth.jpg", "credit": "Mucrow / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ロイヤルレッド", "note": "葉も罠も深い赤に染まる。", "latin": "Dionaea muscipula 'Royal Red'", "long": "葉も罠も深い赤に染まる。", "photo": {"file": "assets/photos/var/dionaea-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Dionaea_muscipula_Royal_Red_Venus_Fly_Trap.jpg", "credit": "Lythlady / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ボヘミアンガーネット", "note": "赤い罠に緑の葉のコントラストが美しい。", "latin": "Dionaea muscipula 'Bohemian Garnet'", "long": "赤い罠に緑の葉のコントラストが美しい。", "photo": {"file": "assets/photos/var/dionaea-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Open_Mouths_(13552402463).jpg", "credit": "incidencematrix / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "ギガノーマス", "note": "罠が大きく育つ選抜品種。", "latin": "Dionaea muscipula 'Ginormous'", "long": "罠が大きく育つ選抜品種。", "photo": {"file": "assets/photos/var/dionaea-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Venus_Flytrap_Dionaea_muscipula_1060.jpg", "credit": "ImagePerson / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "ロングレッドフィンガーズ", "note": "罠の縁の突起が長く赤い。", "latin": "Dionaea muscipula 'Long Red Fingers'", "long": "罠の縁の突起が長く赤い。", "photo": {"file": "assets/photos/var/dionaea-09.webp", "src": "https://commons.wikimedia.org/wiki/File:(Montauban)_Dionaea_muscipula_-_stade_immature_-_Musée_Victor_Brun.jpg", "credit": "Didier Descouens / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "クロコダイル", "note": "罠の歯がワニの歯のように並ぶ。", "latin": "Dionaea muscipula 'Crocodile'", "long": "罠の歯がワニの歯のように並ぶ。", "photo": {"file": "assets/photos/var/dionaea-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Linz_Botanischer_Garten_Venusfliegenfalle_Dionaea_muscipula-2853.jpg", "credit": "Isiwal / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ファンネルトラップ", "note": "罠が漏斗状に立ち上がる珍しい形。", "latin": "Dionaea muscipula 'Funnel Trap'", "long": "罠が漏斗状に立ち上がる珍しい形。", "photo": {"file": "assets/photos/var/dionaea-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Venus_Flytrap_Dionaea_muscipula_(26455092815).jpg", "credit": "Len Worthington / CC BY-SA 2.0", "license": "CC BY-SA 2.0"}}], "photos": [{"vi": 0, "file": "assets/photos/dionaea.webp", "label": "ハエトリソウ", "src": "https://commons.wikimedia.org/wiki/File:Dionaea_muscipula_flower_1.JPG", "credit": "Calyponte / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}]}, {"id": "drosera", "name": "モウセンゴケ属", "kana": "もうせんごけぞく", "latin": "Drosera", "family": "モウセンゴケ科", "shade": "中程度", "light": "日なた〜半日陰", "water": "腰水で常に湿らせる。雨水・蒸留水・RO水のみ", "cold": "種類による（多くは5℃以上、耐寒種は-5℃まで）", "feature": "葉に生えた無数の腺毛の先に粘液の玉をつけ、キラキラと光って虫をおびき寄せます。虫がくっつくと葉がゆっくり巻き込んで消化します。世界に200種以上あり、形も大きさもさまざまで、食虫植物の中でもっとも種類が多い属です。", "wiki": "https://ja.wikipedia.org/wiki/モウセンゴケ属", "kw": "モウセンゴケ 食虫植物 苗", "season": {"spring": ["新葉が出始める。植え替えと株分けの適期", "腰水を再開し、明るい場所に置く", "粘液の玉がよく出るよう水を切らさない"], "summer": ["成長の最盛期。粘液がよく出て虫をよく捕る", "直射日光と腰水で葉が赤く色づく", "花茎が伸びたら、花を楽しむか切り取って株を温存する"], "autumn": ["成長がゆるやかになる。耐寒種は冬芽を作り始める", "水やりは控えめにし、腰水を浅くする", "枯れた葉は取り除いてカビを防ぐ"], "winter": ["耐寒種は冬芽で越冬。熱帯種は室内の明るい場所で管理", "水は乾かさない程度に与える", "春の芽吹きまで肥料は与えない"]}, "varieties": [{"name": "モウセンゴケ", "note": "日本の湿原に自生する丸い葉の原種。", "latin": "Drosera rotundifolia", "long": "日本の湿原に自生する丸い葉の原種。", "photo": {"file": "assets/photos/var/drosera-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Nationaal_Park_Drents-Friese_Wold._Locatie_Fochteloërveen._Ronde_zonnedauw_(Drosera_rotundifolia).jpg", "credit": "Dominicus Johannes Bergsma / CC BY-SA 3.0 nl", "license": "CC BY-SA 3.0 nl"}}, {"name": "ナガバモウセンゴケ", "note": "細長い葉を持つ湿原の原種。", "latin": "Drosera anglica", "long": "細長い葉を持つ湿原の原種。", "photo": {"file": "assets/photos/var/drosera-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_anglica_ne2.jpg", "credit": "Noah Elhardt / CC BY-SA 2.5", "license": "CC BY-SA 2.5"}}, {"name": "コモウセンゴケ", "note": "スプーン形の葉がロゼットになる小型種。", "latin": "Drosera spatulata", "long": "スプーン形の葉がロゼットになる小型種。", "photo": {"file": "assets/photos/var/drosera-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_Spatulata_in_white_sand_from_Fraser_Island_Australia_2.jpg", "credit": "Havardtl / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ケープサンシウ", "note": "細長い葉がよく育つ丈夫な人気種。", "latin": "Drosera capensis", "long": "細長い葉がよく育つ丈夫な人気種。", "photo": {"file": "assets/photos/var/drosera-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_capensis_kz01.jpg", "credit": "Krzysztof Ziarnek, Kenraiz / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "イシモチソウ", "note": "茎が立ち上がる日本自生のモウセンゴケ。", "latin": "Drosera peltata", "long": "茎が立ち上がる日本自生のモウセンゴケ。", "photo": {"file": "assets/photos/var/drosera-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_peltata_plant1_(16187201073).jpg", "credit": "Harry Rose from South West Rocks, Australia / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "トウカイコモウセンゴケ", "note": "東海地方の湿地に生える小型種。", "latin": "Drosera tokaiensis", "long": "東海地方の湿地に生える小型種。", "photo": {"file": "assets/photos/var/drosera-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_tokaiensis_(flower_and_bud).jpg", "credit": "Alpsdake / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "アデラエモウセンゴケ", "note": "細長い葉が放射状に広がる熱帯種。", "latin": "Drosera adelae", "long": "細長い葉が放射状に広がる熱帯種。", "photo": {"file": "assets/photos/var/drosera-06.webp", "src": "https://commons.wikimedia.org/wiki/File:9-Drosera_adelae_with_Plantlets.jpg", "credit": "Chimie chonga at English Wikipedia / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "フタマタモウセンゴケ", "note": "葉が二又に分かれるオーストラリア原産種。", "latin": "Drosera binata", "long": "葉が二又に分かれるオーストラリア原産種。", "photo": {"file": "assets/photos/var/drosera-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Ortobotanico_-_Drosera_binata_01.jpg", "credit": "Torque / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "イトバモウセンゴケ", "note": "糸のような細い葉が立ち上がる。", "latin": "Drosera filiformis", "long": "糸のような細い葉が立ち上がる。", "photo": {"file": "assets/photos/var/drosera-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_filiformis_6zz.jpg", "credit": "Photo by David J. Stang / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "マダガスカルモウセンゴケ", "note": "マダガスカル原産の大型種。", "latin": "Drosera madagascariensis", "long": "マダガスカル原産の大型種。", "photo": {"file": "assets/photos/var/drosera-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_madagascariensis_in_Jardin_des_Plantes_de_Toulouse_02.jpg", "credit": "Krzysztof Golik / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "プロリフェラモウセンゴケ", "note": "葉の先から子株を出す珍しい種。", "latin": "Drosera prolifera", "long": "葉の先から子株を出す珍しい種。", "photo": {"file": "assets/photos/var/drosera-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_prolifera_flower_-_cropped.jpg", "credit": "Petr Dlouhý / CC BY-SA 2.5", "license": "CC BY-SA 2.5"}}, {"name": "ニューカレドニアモウセンゴケ", "note": "ニューカレドニア原産の小型種。", "latin": "Drosera neocaledonica", "long": "ニューカレドニア原産の小型種。", "photo": {"file": "assets/photos/var/drosera-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Drosera_neocaledonica_flower_Darwiniana.jpg", "credit": "Rosťa Kracík / CC BY 3.0 cz", "license": "CC BY 3.0 cz"}}], "photos": [{"vi": 0, "file": "assets/photos/drosera.webp", "label": "モウセンゴケ", "src": "https://commons.wikimedia.org/wiki/File:Drosera_rotundifolia_leaf1.jpg", "credit": "Petr Dlouhý / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}]}, {"id": "nepenthes", "name": "ウツボカズラ属", "kana": "うつぼかずらぞく", "latin": "Nepenthes", "family": "ウツボカズラ科", "shade": "中程度", "light": "明るい日陰〜半日陰（直射日光は避ける）", "water": "土を湿らせ、葉水で湿度を保つ。雨水・蒸留水が理想", "cold": "10〜15℃以上（低温に弱い）", "feature": "葉の先にぶら下がる「袋」が罠になる、つる性の食虫植物。袋のふちは滑りやすく、蜜に誘われた虫が落ちると消化液で溶かされます。袋の形や色は種類によってさまざまで、大きなものは30cmを超えます。高温多湿を好み、室内の明るい窓辺で育てます。", "wiki": "https://ja.wikipedia.org/wiki/ウツボカズラ属", "kw": "ウツボカズラ 食虫植物 苗", "season": {"spring": ["新芽と新しい袋が出始める。植え替えの適期", "湿度を保ち、葉水をこまめに行う", "袋がつきやすくなるよう明るい日陰に置く"], "summer": ["成長の最盛期。袋が次々につく。湿度を高く保つ", "直射日光は避け、レースカーテン越しの光に", "水切れさせないよう、朝夕に葉水と水やり"], "autumn": ["成長がゆるやかになる。袋のつきが悪くなることも", "気温が下がったら室内の暖かい場所へ移す", "古い袋は枯れたら切り取る"], "winter": ["15℃以上を保ち、寒さに当てない", "水やりは控えめにし、乾かし気味に管理", "暖房の風が直接当たらない場所に置く"]}, "varieties": [{"name": "アラタウツボカズラ", "note": "細長い袋が特徴の定番種。育てやすい。", "latin": "Nepenthes alata", "long": "細長い袋が特徴の定番種。育てやすい。", "photo": {"file": "assets/photos/var/nepenthes-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_Alata_002.jpg", "credit": "Gere72 / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ベントラタウツボカズラ", "note": "アラタとアラタの交配種。丈夫で袋がよくつく。", "latin": "Nepenthes ventrata", "long": "アラタとアラタの交配種。丈夫で袋がよくつく。", "photo": {"file": "assets/photos/var/nepenthes-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Pitcher_Plant_(Nepenthes_×_ventrata).jpg", "credit": "Mokkie / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "トルンカータウツボカズラ", "note": "大きなハート形の葉と太い袋が魅力。", "latin": "Nepenthes truncata", "long": "大きなハート形の葉と太い袋が魅力。", "photo": {"file": "assets/photos/var/nepenthes-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_truncata_pitcher.jpg", "credit": "Thomas Gronemeyer / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "マキシマウツボカズラ", "note": "細長い袋に赤い斑が入る。", "latin": "Nepenthes maxima", "long": "細長い袋に赤い斑が入る。", "photo": {"file": "assets/photos/var/nepenthes-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_maxima_Sulawesi9.jpg", "credit": "Alfindra Primaldhi / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "ラジャウツボカズラ", "note": "袋が30cmを超える世界最大級のウツボカズラ。", "latin": "Nepenthes rajah", "long": "袋が30cmを超える世界最大級のウツボカズラ。", "photo": {"file": "assets/photos/var/nepenthes-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_rajah_(3).jpg", "credit": "NepGrower at English Wikipedia / Public domain", "license": "Public domain"}}, {"name": "ロウィウツボカズラ", "note": "袋のふちが大きく広がる高山種。", "latin": "Nepenthes lowii", "long": "袋のふちが大きく広がる高山種。", "photo": {"file": "assets/photos/var/nepenthes-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_Lowii_(13991706846).jpg", "credit": "incidencematrix / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "アンプラリアウツボカズラ", "note": "丸い小さな袋が地面に並ぶ。", "latin": "Nepenthes ampullaria", "long": "丸い小さな袋が地面に並ぶ。", "photo": {"file": "assets/photos/var/nepenthes-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_ampullaria_pitchers.jpg", "credit": "Mgiganteus / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ビカルカラタウツボカズラ", "note": "袋のふちに牙のような突起がある。", "latin": "Nepenthes bicalcarata", "long": "袋のふちに牙のような突起がある。", "photo": {"file": "assets/photos/var/nepenthes-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_bicalcarata_-_Conservatory_of_Flowers_-_San_Francisco,_CA.jpg", "credit": "Daderot / CC0", "license": "CC0"}}, {"name": "ハマタウツボカズラ", "note": "袋のふちがギザギザの歯状になる。", "latin": "Nepenthes hamata", "long": "袋のふちがギザギザの歯状になる。", "photo": {"file": "assets/photos/var/nepenthes-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_hamata_1.jpg", "credit": "Karelj / Public domain", "license": "Public domain"}}, {"name": "カシアナウツボカズラ", "note": "インド原産。赤い袋が美しい。", "latin": "Nepenthes khasiana", "long": "インド原産。赤い袋が美しい。", "photo": {"file": "assets/photos/var/nepenthes-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Plant_Nepenthes_khasiana_Pitcher_Plant_IMG_8143.jpg", "credit": "Rohit Naniwadekar / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ミラビリスウツボカズラ", "note": "東南アジアに広く分布する基本種。", "latin": "Nepenthes mirabilis", "long": "東南アジアに広く分布する基本種。", "photo": {"file": "assets/photos/var/nepenthes-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_mirabilis_pitcher.jpg", "credit": "Stewart C / CC BY-SA 2.0", "license": "CC BY-SA 2.0"}}, {"name": "サングイネアウツボカズラ", "note": "血のように赤い袋をつける。", "latin": "Nepenthes sanguinea", "long": "血のように赤い袋をつける。", "photo": {"file": "assets/photos/var/nepenthes-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_sanguinea_(6).JPG", "credit": "Sylvain Bezy / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}], "photos": [{"vi": 0, "file": "assets/photos/nepenthes.webp", "label": "アラタウツボカズラ", "src": "https://commons.wikimedia.org/wiki/File:Nepenthes_alata_(3).JPG", "credit": "Sylvain Bezy / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}]}, {"id": "sarracenia", "name": "サラセニア属", "kana": "さらせにあぞく", "latin": "Sarracenia", "family": "サラセニア科", "shade": "弱い", "light": "日なた（1日6時間以上の直射日光）", "water": "腰水で常に湿らせる。雨水・蒸留水・RO水のみ", "cold": "-10℃程度まで（冬は休眠する）", "feature": "筒状の葉が罠になる北アメリカ原産の食虫植物。筒の内側は滑りやすく、落ちた虫は消化液の中へ。筒のふちや蓋には蜜があり、色鮮やかな模様で虫を誘います。日なたと腰水さえあれば丈夫に育ち、冬は地上部が枯れて休眠します。", "wiki": "https://ja.wikipedia.org/wiki/サラセニア属", "kw": "サラセニア 食虫植物 苗", "season": {"spring": ["休眠から目覚め、新しい筒葉が次々に出る。植え替えの適期", "腰水を再開し、よく日に当てる", "花が咲く種類は、花後に筒葉が伸びる"], "summer": ["成長の最盛期。筒葉が色鮮やかに立ち上がる", "腰水を切らさず、直射日光にしっかり当てる", "筒の中の虫はそのままにしておく"], "autumn": ["成長がゆるやかになる。筒葉の色が変わり始める", "腰水を浅くし、冬の休眠に備える", "枯れた筒葉は春まで残しておく"], "winter": ["休眠期。地上部が枯れる。屋外で寒さに当てて休ませる", "水は乾かさない程度に与える", "春の芽吹きまで肥料は与えない"]}, "varieties": [{"name": "ムラサキヘイシソウ", "note": "低く横に広がる筒葉の定番種。", "latin": "Sarracenia purpurea", "long": "低く横に広がる筒葉の定番種。", "photo": {"file": "assets/photos/var/sarracenia-00.webp", "src": "https://commons.wikimedia.org/wiki/File:United_States_Botanic_Garden_-_Sarracenia_purpurea_and_sarracenia_naczi_pitcher_plants.jpg", "credit": "Kplans / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "ベノササラセニア", "note": "筒に赤い網目模様が入る亜種。", "latin": "Sarracenia purpurea subsp. venosa", "long": "筒に赤い網目模様が入る亜種。", "photo": {"file": "assets/photos/var/sarracenia-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarracenia_purpurea_subsp._venosa_The_Huntsmans_Horn.jpg", "credit": "Lythlady / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "キバナヘイシソウ", "note": "黄色い筒葉が高く立ち上がる。", "latin": "Sarracenia flava", "long": "黄色い筒葉が高く立ち上がる。", "photo": {"file": "assets/photos/var/sarracenia-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarracenia_flava_2_-_Göttingen.jpg", "credit": "Illustratedjc / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "タテバヘイシソウ", "note": "白い筒葉に赤い網目が美しい。", "latin": "Sarracenia leucophylla", "long": "白い筒葉に赤い網目が美しい。", "photo": {"file": "assets/photos/var/sarracenia-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarracenia_leucophylla_plants.jpg", "credit": "Tentaculata / CC0", "license": "CC0"}}, {"name": "コヘイシソウ", "note": "オウムの頭のような丸い筒葉。", "latin": "Sarracenia psittacina", "long": "オウムの頭のような丸い筒葉。", "photo": {"file": "assets/photos/var/sarracenia-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Parrot_Pitcherplant_(Sarracenia_psittacina)-saam_1970.355.574.jpg", "credit": "Walcott, Mary Vaux / CC0", "license": "CC0"}}, {"name": "アカヘイシソウ", "note": "赤い筒葉が細く立ち上がる。", "latin": "Sarracenia rubra", "long": "赤い筒葉が細く立ち上がる。", "photo": {"file": "assets/photos/var/sarracenia-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarracenia_rubra_ne.JPG", "credit": "No machine-readable author provided. NoahElhardt assumed (ba / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "アラタヘイシソウ", "note": "淡い緑の筒葉に赤い模様。", "latin": "Sarracenia alata", "long": "淡い緑の筒葉に赤い模様。", "photo": {"file": "assets/photos/var/sarracenia-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarracenia_alata_flowers.jpg", "credit": "No machine-readable author provided. NoahElhardt assumed (ba / CC BY 2.5", "license": "CC BY 2.5"}}, {"name": "ミノルヘイシソウ", "note": "小さな筒葉が群生する。", "latin": "Sarracenia minor", "long": "小さな筒葉が群生する。", "photo": {"file": "assets/photos/var/sarracenia-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarracenia_minor_at_the_Brooklyn_Botanic_Garden_(81407).jpg", "credit": "Rhododendrites / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "オオヘイシソウ", "note": "高く伸びる筒葉の大型種。", "latin": "Sarracenia oreophila", "long": "高く伸びる筒葉の大型種。", "photo": {"file": "assets/photos/var/sarracenia-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Green_pitcher_plant_(Sarracenia_oreophila)_habitat.jpg", "credit": "Pattavina, Pete - U.S. Fish &amp; Wildlife Service / Public domain", "license": "Public domain"}}, {"name": "ジョーンズヘイシソウ", "note": "赤い筒葉が美しい希少種。", "latin": "Sarracenia jonesii", "long": "赤い筒葉が美しい希少種。", "photo": {"file": "assets/photos/var/sarracenia-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarracenia_jonesii_flower_heads_FWS_(27149411031).jpg", "credit": "U.S. Fish and Wildlife Service Southeast Region / Public domain", "license": "Public domain"}}, {"name": "ジュディス・ヒンドル", "note": "赤と白の筒葉が華やかな園芸品種。", "latin": "Sarracenia 'Judith Hindle'", "long": "赤と白の筒葉が華やかな園芸品種。", "photo": {"file": "assets/photos/var/sarracenia-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Judith_Hindle_pitcher_plant_3.jpg", "credit": "Tippitiwichet / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "ダナズ・デライト", "note": "ピンクの筒葉が人気の園芸品種。", "latin": "Sarracenia 'Dana's Delight'", "long": "ピンクの筒葉が人気の園芸品種。"}], "photos": [{"vi": 0, "file": "assets/photos/sarracenia.webp", "label": "ムラサキヘイシソウ", "src": "https://commons.wikimedia.org/wiki/File:Purple_Pitcher_Plant_-_Sarracenia_purpurea,_Suitland_Bog,_Suitland,_Maryland,_April_30,_2019.jpg", "credit": "Judy Gallagher / CC BY 2.0", "license": "CC BY 2.0"}]}, {"id": "pinguicula", "name": "ムシトリスミレ属", "kana": "むしとりすみれぞく", "latin": "Pinguicula", "family": "タヌキモ科", "shade": "中程度", "light": "明るい日陰〜半日陰（直射日光は避ける）", "water": "土を湿らせる。雨水・蒸留水が理想", "cold": "種類による（多くは5℃以上、耐寒種は0℃まで）", "feature": "スミレに似た花を咲かせ、葉の表面に粘液を出して小さな虫を捕る食虫植物。葉は多肉質でロゼット状に広がり、虫がくっつくと葉が少し巻いて消化します。メキシコ原産の種類は冬に多肉質の冬葉になり、乾燥に強くなります。", "wiki": "https://ja.wikipedia.org/wiki/ムシトリスミレ属", "kw": "ムシトリスミレ 食虫植物 苗", "season": {"spring": ["新葉が出て成長を始める。植え替えの適期", "粘液が出始めたら虫をよく捕るようになる", "明るい日陰に置き、水を切らさない"], "summer": ["成長と開花の最盛期。スミレに似た花が咲く", "蒸れに注意し、風通しのよい場所に置く", "葉水はせず、株元に水やりする"], "autumn": ["メキシコ原産種は冬葉に変わり始める", "水やりを少しずつ控えめにしていく", "耐寒種は屋外で冬越しの準備をする"], "winter": ["メキシコ原産種は冬葉で乾燥気味に管理する", "耐寒種は寒さに当てて休ませる", "春まで肥料は与えない"]}, "varieties": [{"name": "ムシトリスミレ", "note": "日本の高山にも自生する紫の花の原種。", "latin": "Pinguicula vulgaris", "long": "日本の高山にも自生する紫の花の原種。", "photo": {"file": "assets/photos/var/pinguicula-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_vulgaris_flower_(side_view)_-_Keila.jpg", "credit": "Ivar Leidus / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "オオムシトリスミレ", "note": "大きな紫の花を咲かせるヨーロッパ原産種。", "latin": "Pinguicula grandiflora", "long": "大きな紫の花を咲かせるヨーロッパ原産種。", "photo": {"file": "assets/photos/var/pinguicula-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_grandiflora_(2944506808).jpg", "credit": "Alex Lomas / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "コムシトリスミレ", "note": "小さな花とロゼットがかわいい。", "latin": "Pinguicula macroceras", "long": "小さな花とロゼットがかわいい。", "photo": {"file": "assets/photos/var/pinguicula-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_vulgaris_var._macroceras_(flower_s7).jpg", "credit": "Alpsdake / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "メキシコミシトリスミレ", "note": "メキシコ原産。ピンクの花が長く咲く。", "latin": "Pinguicula moranensis", "long": "メキシコ原産。ピンクの花が長く咲く。", "photo": {"file": "assets/photos/var/pinguicula-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_moranensis_flowering.jpg", "credit": "Noah Elhardt / CC BY-SA 2.5", "license": "CC BY-SA 2.5"}}, {"name": "エセリアナムシトリスミレ", "note": "小さなロゼットが群生する人気種。", "latin": "Pinguicula esseriana", "long": "小さなロゼットが群生する人気種。", "photo": {"file": "assets/photos/var/pinguicula-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_esseriana_2021-06-09_01.jpg", "credit": "Agnieszka Kwiecień, Nova / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ギプシコラムシトリスミレ", "note": "細い葉が特徴のメキシコ原産種。", "latin": "Pinguicula gypsicola", "long": "細い葉が特徴のメキシコ原産種。", "photo": {"file": "assets/photos/var/pinguicula-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_gypsicola_habitus.jpg", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ラウエアナムシトリスミレ", "note": "赤い花が美しいメキシコ原産種。", "latin": "Pinguicula laueana", "long": "赤い花が美しいメキシコ原産種。", "photo": {"file": "assets/photos/var/pinguicula-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_laueana,_exhibition_in_Botanical_garden_Brno.JPG", "credit": "Michal Klajban / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "アグナタムシトリスミレ", "note": "淡い青紫の花を咲かせる。", "latin": "Pinguicula agnata", "long": "淡い青紫の花を咲かせる。", "photo": {"file": "assets/photos/var/pinguicula-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_agnata_in_Jardin_des_Plantes_de_Toulouse_01.jpg", "credit": "Krzysztof Golik / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "シクロセクタムシトリスミレ", "note": "紫の葉が美しいメキシコ原産種。", "latin": "Pinguicula cyclosecta", "long": "紫の葉が美しいメキシコ原産種。", "photo": {"file": "assets/photos/var/pinguicula-08.webp", "src": "https://commons.wikimedia.org/wiki/File:P._cyclosecta_flower_1.jpg", "credit": "Victoria / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "エーレルシエムシトリスミレ", "note": "小さなロゼットとピンクの花。", "latin": "Pinguicula ehlersiae", "long": "小さなロゼットとピンクの花。", "photo": {"file": "assets/photos/var/pinguicula-09.webp", "src": "https://commons.wikimedia.org/wiki/File:愛蘭捕蟲堇_Pinguicula_ehlersiae_-上海辰山植物園_Shanghai_Chenshan_Botanical_Garden-_(16697121574).jpg", "credit": "阿橋 HQ / CC BY-SA 2.0", "license": "CC BY-SA 2.0"}}, {"name": "ルシタニカムシトリスミレ", "note": "ヨーロッパ原産の小型種。", "latin": "Pinguicula lusitanica", "long": "ヨーロッパ原産の小型種。", "photo": {"file": "assets/photos/var/pinguicula-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_lusitanica.JPG", "credit": "Noah Elhardt / Public domain", "license": "Public domain"}}, {"name": "セトス", "note": "モラネンシスとエセリアナの交配種。育てやすい。", "latin": "Pinguicula 'Sethos'", "long": "モラネンシスとエセリアナの交配種。育てやすい。", "photo": {"file": "assets/photos/var/pinguicula-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_'Sethos'.JPG", "credit": "User:Ch.Andrew / CC BY 3.0", "license": "CC BY 3.0"}}], "photos": [{"vi": 0, "file": "assets/photos/pinguicula.webp", "label": "ムシトリスミレ", "src": "https://commons.wikimedia.org/wiki/File:Pinguicula_vulgaris_flower_(front_view)_-_Keila.jpg", "credit": "Ivar Leidus / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}]}, {"id": "utricularia", "name": "タヌキモ属", "kana": "たぬきもぞく", "latin": "Utricularia", "family": "タヌキモ科", "shade": "中程度", "light": "日なた〜半日陰", "water": "水中または常に湿った土で育てる", "cold": "種類による（多くは5℃以上）", "feature": "水中に浮かぶ種類と、湿った土に生える種類がある食虫植物。根の代わりに「捕虫嚢」という小さな袋を持ち、ミジンコなどの小さな生き物が触れると一瞬で吸い込んで捕らえます。花はランのように美しく、地面からすっと伸びて咲きます。", "wiki": "https://ja.wikipedia.org/wiki/タヌキモ属", "kw": "タヌキモ 食虫植物 苗", "season": {"spring": ["新芽が出て成長を始める。水生種は水を張り替える", "花茎が伸びる種類は、明るい場所に置く", "水を切らさないよう注意する"], "summer": ["成長と開花の最盛期。ランのような花が咲く", "水生種は水温が上がりすぎないよう日陰に置く", "花が咲いたら水を切らさない"], "autumn": ["成長がゆるやかになる。冬芽を作る種類もある", "水やりは控えめにし、腰水を浅くする", "枯れた葉や花茎を取り除く"], "winter": ["水生種は冬芽で越冬。陸生種は室内の明るい場所へ", "水は乾かさない程度に与える", "春の芽吹きまで肥料は与えない"]}, "varieties": [{"name": "タヌキモ", "note": "日本の池や水田に浮かぶ水生種。", "latin": "Utricularia japonica", "long": "日本の池や水田に浮かぶ水生種。", "photo": {"file": "assets/photos/var/utricularia-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_australis.JPG", "credit": "Abalg / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "コタヌキモ", "note": "小さな黄色い花を咲かせる水生種。", "latin": "Utricularia gibba", "long": "小さな黄色い花を咲かせる水生種。", "photo": {"file": "assets/photos/var/utricularia-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_gibba_stolons_and_insect_trap.jpg", "credit": "Hammunculs / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "オオタヌキモ", "note": "大きな捕虫嚢を持つ水生種。", "latin": "Utricularia vulgaris", "long": "大きな捕虫嚢を持つ水生種。", "photo": {"file": "assets/photos/var/utricularia-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_vulgaris_kz05.jpg", "credit": "Krzysztof Ziarnek, Kenraiz / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "イヌタヌキモ", "note": "日本の水辺に生える水生種。", "latin": "Utricularia australis", "long": "日本の水辺に生える水生種。", "photo": {"file": "assets/photos/var/utricularia-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_australis,_Northland,_NZ.jpg", "credit": "Taylor Davies-Colley / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ヒメタヌキモ", "note": "小さな花が咲く水生種。", "latin": "Utricularia minor", "long": "小さな花が咲く水生種。", "photo": {"file": "assets/photos/var/utricularia-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_minor_traps_(07).jpg", "credit": "Andrea Moro / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "サンダーソニータヌキモ", "note": "ウサギの耳のような花が人気の陸生種。", "latin": "Utricularia sandersonii", "long": "ウサギの耳のような花が人気の陸生種。", "photo": {"file": "assets/photos/var/utricularia-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_sandersonii_flower.jpg", "credit": "Petr Dlouhý / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "リビダタヌキモ", "note": "淡い紫の花を咲かせる陸生種。", "latin": "Utricularia livida", "long": "淡い紫の花を咲かせる陸生種。", "photo": {"file": "assets/photos/var/utricularia-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_livida_flower.jpg", "credit": "Petr Dlouhý / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ビスクアマタタヌキモ", "note": "小さな花が地面を覆う陸生種。", "latin": "Utricularia bisquamata", "long": "小さな花が地面を覆う陸生種。", "photo": {"file": "assets/photos/var/utricularia-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_bisquamata_leaves.jpg", "credit": "User:Ch.Andrew / CC BY 2.5", "license": "CC BY 2.5"}}, {"name": "レニフォルミスタヌキモ", "note": "腎臓形の葉が特徴の陸生種。", "latin": "Utricularia reniformis", "long": "腎臓形の葉が特徴の陸生種。", "photo": {"file": "assets/photos/var/utricularia-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_reniformis_(Flower).jpg", "credit": "Christian Hummert (Ixitixel) / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ロンギフォリアタヌキモ", "note": "長い葉と紫の花が美しい陸生種。", "latin": "Utricularia longifolia", "long": "長い葉と紫の花が美しい陸生種。", "photo": {"file": "assets/photos/var/utricularia-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_longifolia_139-8516.jpg", "credit": "M.S. del, J.N.Fitch, lith. / Public domain", "license": "Public domain"}}, {"name": "アルピナタヌキモ", "note": "高山に生える白い花の陸生種。", "latin": "Utricularia alpina", "long": "高山に生える白い花の陸生種。", "photo": {"file": "assets/photos/var/utricularia-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Alpina_flower.JPG", "credit": "Noah Elhardt / CC BY 2.5", "license": "CC BY 2.5"}}, {"name": "フンボルティータヌキモ", "note": "大きな花を咲かせる南米原産種。", "latin": "Utricularia humboldtii", "long": "大きな花を咲かせる南米原産種。", "photo": {"file": "assets/photos/var/utricularia-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Roraima_Utricularia_humboldtii.JPG", "credit": "Gérard Vigo / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}], "photos": [{"vi": 0, "file": "assets/photos/utricularia.webp", "label": "タヌキモ", "src": "https://commons.wikimedia.org/wiki/File:Utricularia_japonica.jpg", "credit": "Daiju Azuma / CC BY-SA 2.5", "license": "CC BY-SA 2.5"}]}, {"id": "genlisea", "name": "ミミカキグサ属", "kana": "みみかきぐさぞく", "latin": "Genlisea", "family": "タヌキモ科", "shade": "中程度", "light": "明るい日陰〜半日陰", "water": "常に湿った土で育てる。腰水がおすすめ", "cold": "10℃以上（低温に弱い）", "feature": "地中にらせん状の「罠」を伸ばし、土の中の小さな生き物を捕らえる、めずらしい食虫植物。地上には小さな花だけが出るので、罠は土の中でしか見られません。花は紫や黄色で、タヌキモの仲間らしくランのような形をしています。", "wiki": "https://ja.wikipedia.org/wiki/ミミカキグサ属", "kw": "ミミカキグサ 食虫植物 苗", "season": {"spring": ["新芽と花茎が出始める。植え替えの適期", "土を湿らせ、明るい日陰に置く", "花が咲いたら種を採ることもできる"], "summer": ["成長の最盛期。花が次々に咲く", "水切れさせないよう腰水を保つ", "蒸れに注意し、風通しをよくする"], "autumn": ["成長がゆるやかになる。花が少なくなる", "水やりは控えめにし、腰水を浅くする", "枯れた花茎を取り除く"], "winter": ["10℃以上を保ち、室内の明るい場所で管理", "水は乾かさない程度に与える", "春まで肥料は与えない"]}, "varieties": [{"name": "ミミカキグサ", "note": "黄色い花を咲かせるブラジル原産種。", "latin": "Genlisea aurea", "long": "黄色い花を咲かせるブラジル原産種。", "photo": {"file": "assets/photos/var/genlisea-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_aurea.JPG", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ビオラケアミミカキグサ", "note": "紫の花が美しいブラジル原産種。", "latin": "Genlisea violacea", "long": "紫の花が美しいブラジル原産種。", "photo": {"file": "assets/photos/var/genlisea-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_violacea.JPG", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ヒスピデュラミミカキグサ", "note": "アフリカ原産。細い葉と小さな花。", "latin": "Genlisea hispidula", "long": "アフリカ原産。細い葉と小さな花。", "photo": {"file": "assets/photos/var/genlisea-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_hispidula.jpg", "credit": "The original uploader was Botanicus at German Wikipedia. / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ロバタミミカキグサ", "note": "紫の花を咲かせるブラジル原産種。", "latin": "Genlisea lobata", "long": "紫の花を咲かせるブラジル原産種。", "photo": {"file": "assets/photos/var/genlisea-03.webp", "src": "https://commons.wikimedia.org/wiki/File:GenliseaLobata.jpg", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "アフリカナミミカキグサ", "note": "アフリカに広く分布する種。", "latin": "Genlisea africana", "long": "アフリカに広く分布する種。", "photo": {"file": "assets/photos/var/genlisea-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_africana_-_Robert_Taylor_-_455849527.jpeg", "credit": "Robert Taylor / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "フィリフォルミスミミカキグサ", "note": "糸のような細い葉を持つ種。", "latin": "Genlisea filiformis", "long": "糸のような細い葉を持つ種。", "photo": {"file": "assets/photos/var/genlisea-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_filiformis_flower_Darwiniana.jpg", "credit": "Michal Rubeš / CC BY 3.0 cz", "license": "CC BY 3.0 cz"}}, {"name": "マルガレタエミミカキグサ", "note": "マダガスカル原産の小型種。", "latin": "Genlisea margaretae", "long": "マダガスカル原産の小型種。", "photo": {"file": "assets/photos/var/genlisea-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_margaretae_-_Romer_N._Rabarijaona_-_1580145.jpeg", "credit": "Romer N. Rabarijaona / CC0", "license": "CC0"}}, {"name": "レペンスミミカキグサ", "note": "地面を這うように広がる種。", "latin": "Genlisea repens", "long": "地面を這うように広がる種。", "photo": {"file": "assets/photos/var/genlisea-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_repens.JPG", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ピグマエアミミカキグサ", "note": "小さな花が咲く小型種。", "latin": "Genlisea pygmaea", "long": "小さな花が咲く小型種。", "photo": {"file": "assets/photos/var/genlisea-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_pygmaea.JPG", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "グラブラミミカキグサ", "note": "ブラジル原産の小型種。", "latin": "Genlisea glabra", "long": "ブラジル原産の小型種。"}, {"name": "ウンキナタミミカキグサ", "note": "花の形が特徴的なブラジル原産種。", "latin": "Genlisea uncinata", "long": "花の形が特徴的なブラジル原産種。"}, {"name": "ギアナミミカキグサ", "note": "南米ギアナ地方に分布する種。", "latin": "Genlisea guianensis", "long": "南米ギアナ地方に分布する種。"}], "photos": [{"vi": 0, "file": "assets/photos/genlisea.webp", "label": "ミミカキグサ", "src": "https://commons.wikimedia.org/wiki/File:Genlisea_aurea_flower_Darwiniana.jpg", "credit": "Michal Rubeš / CC BY 3.0 cz", "license": "CC BY 3.0 cz"}]}, {"id": "cephalotus", "name": "フクロユキノシタ属", "kana": "ふくろゆきのしたぞく", "latin": "Cephalotus", "family": "フクロユキノシタ科", "shade": "中程度", "light": "明るい日陰〜半日陰（直射日光は避ける）", "water": "土を湿らせるが、蒸れに注意。水は株元に", "cold": "5℃以上（霜に当てない）", "feature": "オーストラリア南西部にだけ自生する、1属1種の食虫植物。ふた付きの小さな袋が地面に並び、歩くアリなどを捕らえます。袋はウツボカズラに似ていますが、まったく別の進化をたどったもので、食虫植物の不思議を象徴する存在です。", "wiki": "https://ja.wikipedia.org/wiki/フクロユキノシタ属", "kw": "フクロユキノシタ セファロタス 食虫植物", "season": {"spring": ["新芽と新しい袋が出始める。植え替えの適期", "明るい日陰に置き、水を切らさない", "古い袋は枯れたら取り除く"], "summer": ["成長の最盛期。袋が赤く色づく", "蒸れに弱いので風通しをよくする", "直射日光は避け、レースカーテン越しの光に"], "autumn": ["成長がゆるやかになる。袋の色が深まる", "水やりは少し控えめにしていく", "寒さに備えて室内の明るい場所へ"], "winter": ["5℃以上を保ち、霜に当てない", "水は乾かさない程度に与える", "春まで肥料は与えない"]}, "varieties": [{"name": "フクロユキノシタ", "note": "基本種。ふた付きの袋が地面に並ぶ。", "latin": "Cephalotus follicularis", "long": "基本種。ふた付きの袋が地面に並ぶ。", "photo": {"file": "assets/photos/var/cephalotus-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotaceae_Cephalotus_follicularis_3.jpg", "credit": "NasserHalaweh / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ハマーズ・ジャイアント", "note": "袋が大きくなる選抜品種。", "latin": "Cephalotus follicularis 'Hummer's Giant'", "long": "袋が大きくなる選抜品種。", "photo": {"file": "assets/photos/var/cephalotus-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_Kew_Gardens.jpg", "credit": "Eddie Johnston / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "エデン・ブラック", "note": "袋がほぼ黒に染まる人気品種。", "latin": "Cephalotus follicularis 'Eden Black'", "long": "袋がほぼ黒に染まる人気品種。", "photo": {"file": "assets/photos/var/cephalotus-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_Eden_Black_cultivar.jpg", "credit": "Gabriele Zoppoli / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ビッグボーイ", "note": "袋が大きく育つ園芸品種。", "latin": "Cephalotus follicularis 'Big Boy'", "long": "袋が大きく育つ園芸品種。", "photo": {"file": "assets/photos/var/cephalotus-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_Hennern_3_(cropped).jpg", "credit": "Holger Hennern / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ジャーマン・ジャイアント", "note": "ドイツで選抜された大型品種。", "latin": "Cephalotus follicularis 'German Giant'", "long": "ドイツで選抜された大型品種。", "photo": {"file": "assets/photos/var/cephalotus-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_28012007.jpg", "credit": "Florent Chouffot / Public domain", "license": "Public domain"}}, {"name": "クレイトンズ・レッド", "note": "袋が赤く色づく園芸品種。", "latin": "Cephalotus follicularis 'Claytons Red'", "long": "袋が赤く色づく園芸品種。", "photo": {"file": "assets/photos/var/cephalotus-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_02.JPG", "credit": "AfroBrazilian / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "赤色型", "note": "袋が赤く染まる色の濃い個体。", "latin": "Cephalotus follicularis", "long": "袋が赤く染まる色の濃い個体。", "photo": {"file": "assets/photos/var/cephalotus-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_Hennern_2.jpg", "credit": "Holger Hennern / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "緑色型", "note": "袋が緑のままの色の薄い個体。", "latin": "Cephalotus follicularis", "long": "袋が緑のままの色の薄い個体。", "photo": {"file": "assets/photos/var/cephalotus-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_-_California_Carnivores_-_Sarah_Stierch.jpg", "credit": "Sarah Stierch / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "大型", "note": "袋が大きく育つ個体。", "latin": "Cephalotus follicularis", "long": "袋が大きく育つ個体。", "photo": {"file": "assets/photos/var/cephalotus-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_(2944514714).jpg", "credit": "Alex Lomas / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "小型", "note": "袋が小さくまとまる個体。", "latin": "Cephalotus follicularis", "long": "袋が小さくまとまる個体。", "photo": {"file": "assets/photos/var/cephalotus-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_in_Sakuya_Konohana_Kan,_Osaka.jpg", "credit": "M108t / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "丸袋型", "note": "袋が丸くふっくらする個体。", "latin": "Cephalotus follicularis", "long": "袋が丸くふっくらする個体。", "photo": {"file": "assets/photos/var/cephalotus-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis001.jpg", "credit": "Alexander Fisch / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "細袋型", "note": "袋が細長く伸びる個体。", "latin": "Cephalotus follicularis", "long": "袋が細長く伸びる個体。", "photo": {"file": "assets/photos/var/cephalotus-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus.jpg", "credit": "Daiju Azuma / CC BY-SA 2.5", "license": "CC BY-SA 2.5"}}], "photos": [{"vi": 0, "file": "assets/photos/cephalotus.webp", "label": "フクロユキノシタ", "src": "https://commons.wikimedia.org/wiki/File:Cephalotus_follicularis_Hennern_3.jpg", "credit": "Holger Hennern / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}]}, {"id": "heliamphora", "name": "ヘリアンフォラ属", "kana": "へりあんふぉらぞく", "latin": "Heliamphora", "family": "サラセニア科", "shade": "中程度", "light": "明るい日陰（直射日光は避ける）", "water": "土を湿らせ、葉水で湿度を保つ。雨水・蒸留水が理想", "cold": "10℃以上。暑さに弱く、夏は涼しく保つ", "feature": "南米のテーブルマウンテン（テプイ）の頂上にだけ生える、高山性の食虫植物。筒状の葉はふたがなく、雨水がたまって虫を溺れさせます。涼しく湿った環境を好み、暑さに弱いため、夏の管理が難しい上級者向けの属です。", "wiki": "https://ja.wikipedia.org/wiki/ヘリアンフォラ属", "kw": "ヘリアンフォラ 食虫植物 苗", "season": {"spring": ["新葉が出始める。植え替えの適期", "湿度を高く保ち、明るい日陰に置く", "昼と夜の温度差があるとよく育つ"], "summer": ["暑さに弱いので、涼しい場所で管理する", "葉水と腰水で湿度を保ち、水温を上げない", "直射日光は避け、風通しをよくする"], "autumn": ["涼しくなると成長がよくなる。筒葉が色づく", "水やりは控えめにし、湿度を保つ", "古い筒葉は枯れたら取り除く"], "winter": ["10℃以上を保ち、寒さに当てない", "水は乾かさない程度に与える", "春まで肥料は与えない"]}, "varieties": [{"name": "ヌタンスヘリアンフォラ", "note": "ロライマ山原産の基本種。", "latin": "Heliamphora nutans", "long": "ロライマ山原産の基本種。", "photo": {"file": "assets/photos/var/heliamphora-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Heliamphora_nutans_(Habitus).jpg", "credit": "Christian Hummert (ixitixel / CC BY-SA 2.5", "license": "CC BY-SA 2.5"}}, {"name": "タテイヘリアンフォラ", "note": "筒が細長く伸びる種。", "latin": "Heliamphora tatei", "long": "筒が細長く伸びる種。", "photo": {"file": "assets/photos/var/heliamphora-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Heliamhora_tatei_juvenile_pitcher.JPG", "credit": "Petr Dlouhý / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ミノルヘリアンフォラ", "note": "小さな筒が群生する人気種。", "latin": "Heliamphora minor", "long": "小さな筒が群生する人気種。", "photo": {"file": "assets/photos/var/heliamphora-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Heliamphora_minor_-_Conservatory_of_Flowers_-_San_Francisco,_CA.jpg", "credit": "Daderot / CC0", "license": "CC0"}}, {"name": "プルケラヘリアンフォラ", "note": "赤い筒が美しい小型種。", "latin": "Heliamphora pulchella", "long": "赤い筒が美しい小型種。", "photo": {"file": "assets/photos/var/heliamphora-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Heliamphora_pulchella_akopan.jpg", "credit": "Dals093838 / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "イオナシヘリアンフォラ", "note": "大きな筒を持つイリュプテプイ原産種。", "latin": "Heliamphora ionasi", "long": "大きな筒を持つイリュプテプイ原産種。", "photo": {"file": "assets/photos/var/heliamphora-04.webp", "src": "https://commons.wikimedia.org/wiki/File:H_ionasii_pitchers.jpg", "credit": "Andreas Eils / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "チマンテンシスヘリアンフォラ", "note": "チマンタ山地原産の大型種。", "latin": "Heliamphora chimantensis", "long": "チマンタ山地原産の大型種。", "photo": {"file": "assets/photos/var/heliamphora-05.webp", "src": "https://commons.wikimedia.org/wiki/File:H_chimantensis2.jpg", "credit": "Andreas Eils / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ヘテロドクサヘリアンフォラ", "note": "育てやすいとされる種。", "latin": "Heliamphora heterodoxa", "long": "育てやすいとされる種。", "photo": {"file": "assets/photos/var/heliamphora-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Heliamphora_heterodoxa_x_nutans_-_Conservatory_of_Flowers_-_San_Francisco,_CA.jpg", "credit": "Daderot / CC0", "license": "CC0"}}, {"name": "フォリキュラタヘリアンフォラ", "note": "袋状の筒が特徴の種。", "latin": "Heliamphora folliculata", "long": "袋状の筒が特徴の種。", "photo": {"file": "assets/photos/var/heliamphora-07.webp", "src": "https://commons.wikimedia.org/wiki/File:H_folliculata_mouth1.jpg", "credit": "Andreas Eils / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ネブリナエヘリアンフォラ", "note": "ネブリナ山原産の大型種。", "latin": "Heliamphora neblinae", "long": "ネブリナ山原産の大型種。", "photo": {"file": "assets/photos/var/heliamphora-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Heliamphora_neblinae_var._neblinae_isotype.jpg", "credit": "Ingrid Pol-Yin Lin, Multimedia Technician, Smithsonian Insti / Public domain", "license": "Public domain"}}, {"name": "エクスアペンディキュラタヘリアンフォラ", "note": "ふたのない筒が特徴の種。", "latin": "Heliamphora exappendiculata", "long": "ふたのない筒が特徴の種。", "photo": {"file": "assets/photos/var/heliamphora-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Heliamphora.jpg", "credit": "Alexander Fisch / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "パルバヘリアンフォラ", "note": "小さな筒が群生する種。", "latin": "Heliamphora parva", "long": "小さな筒が群生する種。", "photo": {"file": "assets/photos/var/heliamphora-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Heliamphora_neblinae_var._parva_isotype.jpg", "credit": "Ingrid Pol-Yin Lin, Multimedia Technician, Smithsonian Insti / Public domain", "license": "Public domain"}}, {"name": "サラセニオイデスヘリアンフォラ", "note": "サラセニアに似た筒を持つ種。", "latin": "Heliamphora sarracenioides", "long": "サラセニアに似た筒を持つ種。"}], "photos": [{"vi": 0, "file": "assets/photos/heliamphora.webp", "label": "ヌタンスヘリアンフォラ", "src": "https://commons.wikimedia.org/wiki/File:Heliamphora_nutans_(Habitus)_edit.jpg", "credit": "Christian Hummert (ixitixel / CC BY-SA 2.5", "license": "CC BY-SA 2.5"}]}, {"id": "darlingtonia", "name": "ダーリントニア属", "kana": "だーりんとにあぞく", "latin": "Darlingtonia", "family": "サラセニア科", "shade": "弱い", "light": "日なた〜半日陰", "water": "冷たい水で腰水。根を冷やすのがコツ", "cold": "-5℃程度まで（冬は休眠する）", "feature": "北アメリカ西海岸の湿地に生える、1属1種の食虫植物。筒の先がコブラの頭のように曲がり、赤い舌のような突起が目印で「コブラリリー」とも呼ばれます。根を冷やす必要があり、夏の暑さに弱いため、冷たい水での腰水が育てるコツです。", "wiki": "https://ja.wikipedia.org/wiki/ダーリントニア属", "kw": "ダーリントニア コブラリリー 食虫植物", "season": {"spring": ["休眠から目覚め、新しい筒が伸び始める。植え替えの適期", "冷たい水で腰水を再開する", "日なたに置き、根元を冷やす工夫をする"], "summer": ["成長の最盛期。コブラの頭のような筒が立つ", "暑さに弱いので、腰水の水を冷たく保つ", "直射日光は葉に、根元は日陰になるよう工夫する"], "autumn": ["成長がゆるやかになる。筒の色が変わり始める", "腰水を浅くし、冬の休眠に備える", "枯れた筒は春まで残しておく"], "winter": ["休眠期。地上部が枯れる。屋外で寒さに当てて休ませる", "水は乾かさない程度に与える", "春の芽吹きまで肥料は与えない"]}, "varieties": [{"name": "ダーリントニア", "note": "基本種。コブラの頭のような筒が立つ。", "latin": "Darlingtonia californica", "long": "基本種。コブラの頭のような筒が立つ。", "photo": {"file": "assets/photos/var/darlingtonia-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia_californica_in_late_summer_in_Trinity_Alps_Wilderness.jpg", "credit": "Vertaholic / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "オセロ", "note": "筒が赤黒く染まる園芸品種。", "latin": "Darlingtonia californica 'Othello'", "long": "筒が赤黒く染まる園芸品種。", "photo": {"file": "assets/photos/var/darlingtonia-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Cobra_Lily_(Darlingtonia_californica).jpg", "credit": "Aaron Carlson from Menomonie, WI, USA / CC BY-SA 2.0", "license": "CC BY-SA 2.0"}}, {"name": "シスキュー山地型", "note": "シスキュー山地に自生する個体群。", "latin": "Darlingtonia californica", "long": "シスキュー山地に自生する個体群。", "photo": {"file": "assets/photos/var/darlingtonia-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia_californica_-_Flickr_-_peganum_(1).jpg", "credit": "peganum from Small Dole, England / CC BY-SA 2.0", "license": "CC BY-SA 2.0"}}, {"name": "トリニティ山地型", "note": "トリニティ山地に自生する個体群。", "latin": "Darlingtonia californica", "long": "トリニティ山地に自生する個体群。", "photo": {"file": "assets/photos/var/darlingtonia-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia_californica_-_Flickr_-_peganum.jpg", "credit": "peganum from Small Dole, England / CC BY-SA 2.0", "license": "CC BY-SA 2.0"}}, {"name": "赤色型", "note": "筒が赤く色づく個体。", "latin": "Darlingtonia californica", "long": "筒が赤く色づく個体。", "photo": {"file": "assets/photos/var/darlingtonia-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Cobra_Lily_(Darlingtonia_californica)_(5108542185).jpg", "credit": "Aaron Carlson from Menomonie, WI, USA / CC BY-SA 2.0", "license": "CC BY-SA 2.0"}}, {"name": "緑色型", "note": "筒が緑のままの個体。", "latin": "Darlingtonia californica", "long": "筒が緑のままの個体。", "photo": {"file": "assets/photos/var/darlingtonia-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia_californica_(2944465034).jpg", "credit": "Alex Lomas / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "大型", "note": "筒が1m近くまで伸びる個体。", "latin": "Darlingtonia californica", "long": "筒が1m近くまで伸びる個体。", "photo": {"file": "assets/photos/var/darlingtonia-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia_Californica_(14007752361).jpg", "credit": "incidencematrix / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "矮性型", "note": "筒が低くまとまる個体。", "latin": "Darlingtonia californica", "long": "筒が低くまとまる個体。", "photo": {"file": "assets/photos/var/darlingtonia-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia_californica.jpg", "credit": "DanKeshet / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "丸頭型", "note": "筒の先が丸くふくらむ個体。", "latin": "Darlingtonia californica", "long": "筒の先が丸くふくらむ個体。", "photo": {"file": "assets/photos/var/darlingtonia-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Cobra_lilies_with_flowers_1_-_Darlingtonia_SNS_Oregon.jpg", "credit": "Ian Poellet / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "細葉型", "note": "筒が細くすらりと伸びる個体。", "latin": "Darlingtonia californica", "long": "筒が細くすらりと伸びる個体。", "photo": {"file": "assets/photos/var/darlingtonia-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia_californica_(2943653753).jpg", "credit": "Alex Lomas / CC BY 2.0", "license": "CC BY 2.0"}}, {"name": "斑入り型", "note": "筒に白い斑が入る個体。", "latin": "Darlingtonia californica", "long": "筒に白い斑が入る個体。", "photo": {"file": "assets/photos/var/darlingtonia-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia,_Oregon_coast.jpg", "credit": "Bobjgalindo / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "北限型", "note": "北限の冷涼な地域に自生する個体群。", "latin": "Darlingtonia californica", "long": "北限の冷涼な地域に自生する個体群。"}], "photos": [{"vi": 0, "file": "assets/photos/darlingtonia.webp", "label": "ダーリントニア", "src": "https://commons.wikimedia.org/wiki/File:Darlingtonia_californica_ne1.JPG", "credit": "NoahElhardt (talk · contribs) / CC BY 2.5", "license": "CC BY 2.5"}]}, {"id": "aldrovanda", "name": "ムジナモ属", "kana": "むじなもぞく", "latin": "Aldrovanda", "family": "モウセンゴケ科", "shade": "中程度", "light": "日なた〜半日陰", "water": "水中で育てる。水温20〜30℃が適温", "cold": "5℃以上（冬は冬芽で越冬）", "feature": "水中に浮かぶ、根のない食虫植物。ハエトリソウの罠を小さくしたような捕虫葉を輪生させ、ミジンコなどを一瞬で閉じ込めます。日本の水田や池にも自生しますが、環境の変化で数が減り、絶滅が心配される種類です。", "wiki": "https://ja.wikipedia.org/wiki/ムジナモ属", "kw": "ムジナモ 食虫植物 苗", "season": {"spring": ["冬芽から芽吹き、水面に浮かび始める", "水温が上がると成長が活発になる", "日当たりのよい水槽やビオトープに置く"], "summer": ["成長の最盛期。水面いっぱいに広がる", "水温が上がりすぎないよう日陰を作る", "水が減ったら雨水や蒸留水を足す"], "autumn": ["成長がゆるやかになり、冬芽を作り始める", "水温が下がると冬芽が水底に沈む", "冬芽は取り出して冷暗所で保管することもできる"], "winter": ["冬芽で越冬。水底で春を待つ", "水が凍らないよう注意する", "春の芽吹きまで肥料は与えない"]}, "varieties": [{"name": "ムジナモ", "note": "基本種。日本の水田にも自生する。", "latin": "Aldrovanda vesiculosa", "long": "基本種。日本の水田にも自生する。", "photo": {"file": "assets/photos/var/aldrovanda-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_kz03.jpg", "credit": "Krzysztof Ziarnek, Kenraiz / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "日本産ムジナモ", "note": "日本の湿地に自生する個体群。", "latin": "Aldrovanda vesiculosa", "long": "日本の湿地に自生する個体群。", "photo": {"file": "assets/photos/var/aldrovanda-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_kz01.jpg", "credit": "Krzysztof Ziarnek, Kenraiz / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ヨーロッパ産ムジナモ", "note": "ヨーロッパの湿地に自生する個体群。", "latin": "Aldrovanda vesiculosa", "long": "ヨーロッパの湿地に自生する個体群。", "photo": {"file": "assets/photos/var/aldrovanda-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_sl37.jpg", "credit": "Stefan.lefnaer / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "オーストラリア産ムジナモ", "note": "オーストラリアに自生する個体群。", "latin": "Aldrovanda vesiculosa", "long": "オーストラリアに自生する個体群。", "photo": {"file": "assets/photos/var/aldrovanda-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_kz02.jpg", "credit": "Krzysztof Ziarnek, Kenraiz / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "赤色型", "note": "捕虫葉が赤く色づく個体。", "latin": "Aldrovanda vesiculosa", "long": "捕虫葉が赤く色づく個体。", "photo": {"file": "assets/photos/var/aldrovanda-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_kz05.jpg", "credit": "Krzysztof Ziarnek, Kenraiz / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "緑色型", "note": "捕虫葉が緑のままの個体。", "latin": "Aldrovanda vesiculosa", "long": "捕虫葉が緑のままの個体。", "photo": {"file": "assets/photos/var/aldrovanda-05.webp", "src": "https://commons.wikimedia.org/wiki/File:AldrovandaVesiculosaHabit.jpg", "credit": "CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "大型", "note": "株が大きく育つ個体。", "latin": "Aldrovanda vesiculosa", "long": "株が大きく育つ個体。", "photo": {"file": "assets/photos/var/aldrovanda-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_sl23.jpg", "credit": "Stefan.lefnaer / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "矮性型", "note": "株が小さくまとまる個体。", "latin": "Aldrovanda vesiculosa", "long": "株が小さくまとまる個体。", "photo": {"file": "assets/photos/var/aldrovanda-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_-_Flora_Exsiccata_Macedonica.jpg", "credit": "Orce Wiki / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "温帯型", "note": "温帯の湿地に自生する個体群。", "latin": "Aldrovanda vesiculosa", "long": "温帯の湿地に自生する個体群。", "photo": {"file": "assets/photos/var/aldrovanda-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_sl35.jpg", "credit": "Stefan.lefnaer / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "熱帯型", "note": "熱帯の水域に自生する個体群。", "latin": "Aldrovanda vesiculosa", "long": "熱帯の水域に自生する個体群。", "photo": {"file": "assets/photos/var/aldrovanda-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_sl15.jpg", "credit": "Stefan.lefnaer / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "水田型", "note": "水田に自生する個体群。", "latin": "Aldrovanda vesiculosa", "long": "水田に自生する個体群。", "photo": {"file": "assets/photos/var/aldrovanda-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_sl27.jpg", "credit": "Stefan.lefnaer / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "池型", "note": "池や沼に自生する個体群。", "latin": "Aldrovanda vesiculosa", "long": "池や沼に自生する個体群。"}], "photos": [{"vi": 0, "file": "assets/photos/aldrovanda.webp", "label": "ムジナモ", "src": "https://commons.wikimedia.org/wiki/File:Aldrovanda_vesiculosa_kz04.jpg", "credit": "Krzysztof Ziarnek, Kenraiz / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}]}, {"id": "byblis", "name": "ビブリス属", "kana": "びぶりすぞく", "latin": "Byblis", "family": "ビブリス科", "shade": "弱い", "light": "日なた（1日4時間以上の直射日光）", "water": "土を湿らせる。雨水・蒸留水が理想", "cold": "10℃以上（一年草が多く、寒さに弱い）", "feature": "オーストラリア原産の、細い葉に粘液の玉をつける食虫植物。モウセンゴケに似ていますが、葉が動かない「受動の罠」で、くっついた虫を消化液で溶かします。紫の花が美しく、一年草の種類が多いため、種から育てる楽しみがあります。", "wiki": "https://ja.wikipedia.org/wiki/ビブリス属", "kw": "ビブリス 食虫植物 苗", "season": {"spring": ["種まきの適期。発芽には光と湿り気が必要", "芽が出たら日なたに置き、水を切らさない", "苗が小さいうちは霧吹きで湿らせる"], "summer": ["成長と開花の最盛期。紫の花が次々に咲く", "直射日光に当て、腰水で湿らせる", "花後に種ができるので、採種して翌年に備える"], "autumn": ["一年草は枯れ始める。種を採っておく", "多年草の種類は水やりを控えめにする", "種は乾燥させて紙袋で保存する"], "winter": ["一年草は種で越冬。多年草は室内の明るい場所へ", "10℃以上を保ち、寒さに当てない", "春の種まきまで種を冷暗所で保管する"]}, "varieties": [{"name": "ギガンテアビブリス", "note": "大きく育つ多年草のビブリス。", "latin": "Byblis gigantea", "long": "大きく育つ多年草のビブリス。", "photo": {"file": "assets/photos/var/byblis-00.webp", "src": "https://commons.wikimedia.org/wiki/File:(Byblis_gigantea_in_California,_envelope_IE08-091)_-_DPLA_-_73d90aec0bb07295dc8ead8ab1478f91.jpg", "credit": "Carlquist, Sherwin John, 1930-2021 / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "リニフロラビブリス", "note": "細い葉に紫の花が咲く一年草。", "latin": "Byblis liniflora", "long": "細い葉に紫の花が咲く一年草。", "photo": {"file": "assets/photos/var/byblis-01.webp", "src": "https://commons.wikimedia.org/wiki/File:ByblisLinifloraHabitus.JPG", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "アクアティカビブリス", "note": "水辺に生える一年草。", "latin": "Byblis aquatica", "long": "水辺に生える一年草。", "photo": {"file": "assets/photos/var/byblis-02.webp", "src": "https://commons.wikimedia.org/wiki/File:ByblisAquaticaFlora.jpg", "credit": "Denis Barthel / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "フィリフォリアビブリス", "note": "糸のような細い葉を持つ種。", "latin": "Byblis filifolia", "long": "糸のような細い葉を持つ種。", "photo": {"file": "assets/photos/var/byblis-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Byblis_filifolia_flower1.jpg", "credit": "Petr Dlouhý / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ロリダビブリス", "note": "北オーストラリア原産の種。", "latin": "Byblis rorida", "long": "北オーストラリア原産の種。", "photo": {"file": "assets/photos/var/byblis-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Byblis_rorida_imported_from_iNaturalist_photo_179480572_on_14_February_2024.jpg", "credit": "(c) Hugo Innes, some rights reserved (CC BY) / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "ラメラタビブリス", "note": "大きな花を咲かせる種。", "latin": "Byblis lamellata", "long": "大きな花を咲かせる種。", "photo": {"file": "assets/photos/var/byblis-05.webp", "src": "https://commons.wikimedia.org/wiki/File:ByblisLamellataYoung.jpg", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "グエホイビブリス", "note": "近年発見された大型種。", "latin": "Byblis guehoi", "long": "近年発見された大型種。"}, {"name": "ピルバラナビブリス", "note": "ピルバラ地方原産の種。", "latin": "Byblis pilbarana", "long": "ピルバラ地方原産の種。", "photo": {"file": "assets/photos/var/byblis-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Byblis_pilbarana.jpg", "credit": "Hugo Innes\n\nhttps://www.inaturalist.org/people/hugo_innes / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "アレニコラビブリス", "note": "砂地に生える種。", "latin": "Byblis arenicola", "long": "砂地に生える種。"}, {"name": "ゴライアス", "note": "ギガンテアの大型選抜品種。", "latin": "Byblis 'Goliath'", "long": "ギガンテアの大型選抜品種。"}, {"name": "リニフロラ白花型", "note": "白い花を咲かせる個体。", "latin": "Byblis liniflora", "long": "白い花を咲かせる個体。", "photo": {"file": "assets/photos/var/byblis-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Byblis_liniflora_capsule1.JPG", "credit": "No machine-readable author provided. Denis Barthel assumed ( / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "アクアティカ大型", "note": "大きく育つ個体。", "latin": "Byblis aquatica", "long": "大きく育つ個体。", "photo": {"file": "assets/photos/var/byblis-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Byblis_aquatica,_Shoal_Bay_Coastal_Reserve,_Northern_Territory_imported_from_iNaturalist_photo_641839599.jpg", "credit": "(c) Thomas Mesaglio, some rights reserved (CC BY) / CC BY 4.0", "license": "CC BY 4.0"}}], "photos": [{"vi": 0, "file": "assets/photos/byblis.webp", "label": "ギガンテアビブリス", "src": "https://commons.wikimedia.org/wiki/File:Byblis_gigantea_-_Flickr_-_Kevin_Thiele.jpg", "credit": "Kevin Thiele from Perth, Australia / CC BY 2.0", "license": "CC BY 2.0"}]}];</script>
+<script>/* ===========================================================
+   食虫植物図鑑  app.js
+   =========================================================== */
+(function () {
+  "use strict";
+
+  var BASE = window.__CARNIVOROUS_DATA__ || [];
+  var LS_CUSTOM = "carnivorous-zukan-user-v1";
+  var LS_PATCH = "carnivorous-zukan-patch-v1";
+  var LS_POS = "carnivorous-zukan-pos-v1";
+
+  var ROWS = [
+    ["あ", "あいうえお"], ["か", "かきくけこがぎぐげご"], ["さ", "さしすせそざじずぜぞ"],
+    ["た", "たちつてとだぢづでど"], ["な", "なにぬねの"], ["は", "はひふへほばびぶべぼぱぴぷぺぽ"],
+    ["ま", "まみむめも"], ["や", "やゆよ"], ["ら", "らりるれろ"], ["わ", "わをん"], ["他", ""]
+  ];
+
+  var SHOPS = [
+    { id: "seedstock", name: "SEEDSTOCK", sub: "種苗・園芸の通販", ico: "🌱",
+      url: function (k) { return "https://seedstock.jp/?s=" + encodeURIComponent(k); } },
+    { id: "plantbros", name: "プラントブラザーズ", sub: "観葉植物の専門店", ico: "🌿",
+      url: function (k) { return "https://plant-brothers.jp/?s=" + encodeURIComponent(k); } },
+    { id: "amazon", name: "Amazon", sub: "Amazon.co.jp", ico: "🛒",
+      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k); } },
+    { id: "rakuten", name: "楽天市場", sub: "楽天グループ", ico: "🛍️",
+      url: function (k) { return "https://search.rakuten.co.jp/search/mall/" + encodeURIComponent(k) + "/"; } }
+  ];
+
+  var SEASON = [["spring", "春", "🌼"], ["summer", "夏", "☀️"], ["autumn", "秋", "🍂"], ["winter", "冬", "❄️"]];
+
+  /* ---------------- utils ---------------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function kataToHira(s) {
+    return String(s || "").replace(/[\u30a1-\u30f6]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0x60);
+    });
+  }
+  function rowOf(kana, name) {
+    var src = kataToHira(kana || "") || kataToHira(name || "");
+    var c = src.charAt(0);
+    for (var i = 0; i < ROWS.length; i++) {
+      if (ROWS[i][1] && ROWS[i][1].indexOf(c) >= 0) return ROWS[i][0];
+    }
+    return "他";
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function q(sel, root) { return (root || document).querySelector(sel); }
+  function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function pick(o) {
+    for (var i = 1; i < arguments.length; i++) {
+      var k = arguments[i];
+      if (o[k] != null && o[k] !== "") return o[k];
+    }
+    return "";
+  }
+  function toArr(v) {
+    if (v == null) return [];
+    if (Array.isArray(v)) return v.map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean);
+    return String(v).split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function isUrl(s) { return /^(https?:)?\/\//i.test(String(s || "")) || /^data:/i.test(String(s || "")); }
+
+  function svgPh(name) {
+    var t = String(name || "").replace(/[<>&"]/g, "");
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#f2ece0"/><stop offset="1" stop-color="#d9e0c9"/></linearGradient></defs>' +
+      '<rect width="480" height="360" fill="url(#g)"/>' +
+      '<g fill="none" stroke="#8a9d6f" stroke-opacity=".65" stroke-width="2.4" stroke-linecap="round">' +
+      '<path d="M240 322c0-70 1-124 1-186"/>' +
+      '<path d="M241 208c-52-6-80-38-86-84 50 4 78 30 86 84z"/>' +
+      '<path d="M241 246c50-8 78-42 80-88-50 6-76 34-80 88z"/>' +
+      '<path d="M241 268c-34-4-52-24-56-54 32 2 50 20 56 54z"/>' +
+      '</g><text x="240" y="346" text-anchor="middle" font-family="serif" font-size="22" fill="#6b7d55">' + t + "</text></svg>";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  /* ---------------- storage ---------------- */
+  function readJSON(key, def) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; }
+    catch (e) { return def; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { toast("保存できませんでした（容量不足の可能性）", true); return false; }
+  }
+  var custom = readJSON(LS_CUSTOM, []);
+  var patches = readJSON(LS_PATCH, {});
+
+  /* ---------------- normalize ---------------- */
+  var JP_SEASON = { spring: "春", summer: "夏", autumn: "秋", winter: "冬" };
+
+  function normalize(o, forceId) {
+    if (!o || typeof o !== "object") return null;
+    var name = pick(o, "name", "n", "名前", "食虫植物の名前", "group");
+    if (!name) return null;
+    var g = {
+      id: forceId || String(o.id || ("u" + Math.random().toString(36).slice(2, 8))),
+      n: String(name),
+      k: o.k ? String(o.k) : kataToHira(String(pick(o, "kana", "よみ", "読み", "ふりがな") || "")),
+      latin: String(pick(o, "latin", "学名") || ""),
+      fam: String(pick(o, "fam", "family", "科名", "科") || ""),
+      shade: String(pick(o, "shade", "耐陰性", "tolerance") || ""),
+      light: String(pick(o, "light", "日照", "sunlight", "place") || ""),
+      water: String(pick(o, "water", "水やり", "水やり目安", "watering") || ""),
+      cold: String(pick(o, "cold", "耐寒温度", "耐寒", "hardiness") || ""),
+      f: String(pick(o, "f", "feature", "intro", "特徴", "説明", "summary") || ""),
+      wiki: String(pick(o, "wiki", "imagePage", "出典", "ページ", "url") || ""),
+      care: { spring: [], summer: [], autumn: [], winter: [] },
+      items: [],
+      photos: [],
+      kw: String(pick(o, "kw", "searchKeyword", "検索キーワード", "keyword") || name),
+      custom: !!forceId ? false : true
+    };
+    if (forceId && !o.custom) g.custom = false;
+
+    var care = o.care || {};
+    var season = o.season || o.s || {};
+    SEASON.forEach(function (s) {
+      var v = care[s[0]] || season[s[0]] || season[JP_SEASON[s[0]]] || "";
+      g.care[s[0]] = toArr(v);
+    });
+
+    var items = o.items || o.varieties || o.vars || o["品種"] || [];
+    if (Array.isArray(items)) {
+      items.forEach(function (it) {
+        if (!it) return;
+        if (Array.isArray(it)) {
+          g.items.push({ n: String(it[0] || ""), d: String(it[2] || it[1] || ""), q: String(it[0] || "") });
+          return;
+        }
+        if (typeof it === "string") {
+          g.items.push({ n: it, d: "", q: it });
+          return;
+        }
+        var vn = pick(it, "name", "n", "品種名", "名前");
+        if (!vn) return;
+        var vph = it.photo && typeof it.photo === "object" ? it.photo : null;
+        g.items.push({
+          n: String(vn),
+          d: String(pick(it, "note", "d", "desc", "feature", "特徴", "説明") || ""),
+          q: String(pick(it, "q", "検索語") || vn),
+          latin: String(pick(it, "latin", "学名") || ""),
+          long: String(pick(it, "long", "detail") || ""),
+          photo: vph ? { file: String(vph.file || ""), src: String(vph.src || ""),
+                         credit: String(vph.credit || ""), license: String(vph.license || "") } : null
+        });
+      });
+    }
+    g.items = g.items.filter(function (it) { return it.n; });
+
+    if (Array.isArray(o.photos) && o.photos.length) {
+      o.photos.forEach(function (ph) {
+        if (!ph) return;
+        if (typeof ph === "string") { g.photos.push({ file: ph, label: "", src: "", credit: "", license: "" }); return; }
+        var file = String(ph.file || ph.url || "");
+        if (!file) return;
+        g.photos.push({
+          file: file,
+          label: String(ph.label || ""),
+          src: String(ph.src || ""),
+          credit: String(ph.credit || ""),
+          license: String(ph.license || "")
+        });
+      });
+    } else {
+      var img = String(pick(o, "image", "img", "画像", "画像URL") || "");
+      if (img) g.photos.push({ file: img, label: "", src: g.wiki, credit: "", license: "" });
+    }
+    g.r = rowOf(g.k, g.n);
+    return g;
+  }
+
+  function loadAll() {
+    var base = BASE.map(function (b) {
+      var e = normalize(b, b.id);
+      if (patches[b.id] && patches[b.id].vars) {
+        var known = {};
+        e.items.forEach(function (v) { known[v.n] = 1; });
+        patches[b.id].vars.forEach(function (v) {
+          if (v && v[0] && !known[v[0]]) {
+            e.items.push({ n: v[0], d: v[1] || "", q: v[0] });
+          }
+        });
+      }
+      return e;
+    });
+    var extra = custom.map(function (c) { return normalize(c, c.id); }).filter(Boolean);
+    var all = base.concat(extra);
+    all.sort(function (a, b) {
+      var ra = ROWS.findIndex(function (r) { return r[0] === a.r; });
+      var rb = ROWS.findIndex(function (r) { return r[0] === b.r; });
+      if (ra !== rb) return ra - rb;
+      return (a.k || a.n).localeCompare(b.k || b.n, "ja");
+    });
+    all.forEach(function (e, i) { e._i = i; });
+    return all;
+  }
+
+  var ENTRIES = loadAll();
+  var state = { i: -2, filter: "" };
+
+  /* ---------------- image fallback ---------------- */
+  window.imgErr = function (img) {
+    if (img.dataset.fb === "2") return;
+    img.dataset.fb = "2";
+    img.src = svgPh(img.getAttribute("data-name") || "");
+  };
+
+  /* ---------------- rendering ---------------- */
+  var stage;
+
+  function counts() {
+    var vc = 0, pc = 0;
+    ENTRIES.forEach(function (e) { vc += (e.items || []).length; pc += (e.photos || []).length;
+      (e.items || []).forEach(function (v) { if (v.photo && v.photo.file && v.photo.file.indexOf('/var/') >= 0) pc += 1; }); });
+    return { v: vc, p: pc };
+  }
+
+  function coverHTML() {
+    var c = counts();
+    return '' +
+      '<div class="cover" id="coverTap">' +
+      '<div class="cover-inner">' +
+      '<img class="cover-art" src="assets/cover.webp" alt="食虫植物図鑑の表紙写真" onerror="this.style.display=\'none\'">' +
+      '<div class="cover-veil"></div>' +
+      '<div class="cover-text">' +
+      '<div class="cover-kicker">CARNIVOROUS PLANT GUIDE</div>' +
+      '<h1 class="cover-title">食虫植物図鑑<small>ふしぎな捕虫のしくみ ' + ENTRIES.length + 'グループ</small></h1>' +
+      '<div class="cover-rule"></div>' +
+      '<div class="cover-count">' + ENTRIES.length + 'グループ ・ 品種' + c.v + ' ・ 写真' + c.p + '枚</div>' +
+      '<button class="cover-btn" id="coverOpen" type="button">目次をひらく</button>' +
+      '<div class="cover-hint">タップして めくる</div>' +
+      '</div>' +
+      '<div class="cover-credit">表紙写真：Sylvain Bezy（CC BY-SA 3.0）</div>' +
+      '</div></div>';
+  }
+
+  function tocHTML() {
+    var rows = ROWS.map(function (r) {
+      var list = ENTRIES.filter(function (e) { return e.r === r[0]; });
+      if (r[0] === "他" && !list.length) return "";
+      var chips = list.length
+        ? list.map(function (e) {
+            return '<button class="chip" data-jump="' + e._i + '" title="' + esc(e.n + (e.latin ? "（" + e.latin + "）" : "")) + '" data-s="' +
+              esc((e.n + " " + e.k + " " + (e.items || []).map(function (v) { return v.n; }).join(" ")).toLowerCase()) + '">' +
+              '<span class="no">' + pad2(e._i + 1) + '</span>' +
+              '<span class="nm">' + esc(e.n) + '</span>' +
+              (e.k ? '<span class="kn">' + esc(e.k) + (e.items.length ? '・品種' + e.items.length : "") + '</span>' : "") +
+              (e.custom ? '<span class="new">追加</span>' : "") +
+              '</button>';
+          }).join("")
+        : '<span class="chip empty">—</span>';
+      return '<div class="row-block" data-row="' + r[0] + '">' +
+        '<div class="row-key">' + r[0] + '</div><div class="row-list">' + chips + '</div></div>';
+    }).join("");
+
+    return '<div class="toc">' +
+      '<div class="toc-head">' +
+      '<div class="toc-title"><h1>もくじ</h1><span>五十音順 ・ 全' + ENTRIES.length + 'グループ</span></div>' +
+      '<div class="toc-search"><span class="ic">🔍</span>' +
+      '<input id="tocSearch" type="search" placeholder="食虫植物の名前・よみ・品種でしぼりこむ" value="' + esc(state.filter) + '"></div>' +
+      '</div>' +
+      '<div class="toc-body" id="tocBody">' + rows + '</div>' +
+      '<div class="toc-foot">' +
+      '・食虫植物の名前をタップすると、その見開きページへ移ります。<br>' +
+      '・画面を左右にスワイプ（PCはドラッグ／←→キー）でページをめくれます。<br>' +
+      '・「＋ 食虫植物を追加」から、ピクルに自動取得を頼んだり、JSONを取り込んで種類を増やせます。' +
+      '</div></div>';
+  }
+
+  function groupKeyword(e) {
+    return String(e.kw || e.n || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+  }
+  function groupShopQuery(e, shopId) {
+    var kw = groupKeyword(e) || String(e.n || "");
+    return shopId === "amazon" ? kw + " 食虫植物" : kw;
+  }
+  function shopHTML(e) {
+    return SHOPS.map(function (s) {
+      return '<a class="shop" href="' + esc(s.url(groupShopQuery(e, s.id))) + '" target="_blank" rel="noopener">' +
+        '<span class="ico">' + s.ico + '</span><b>' + esc(s.name) + '</b><small>' + esc(s.sub) + '</small></a>';
+    }).join("");
+  }
+
+  /* ---- 品種ごとのお店リンク ---- */
+  function plantNameOf(e) {
+    return String((e && e.n) || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+  }
+  function varShopQuery(item, shopId) {
+    var vn = String(item.n || "").trim();
+    return shopId === "amazon" ? vn + " 食虫植物" : vn;
+  }
+  function varLinks(item) {
+    return SHOPS.map(function (s) {
+      return { shop: s, url: s.url(varShopQuery(item, s.id)) };
+    });
+  }
+
+  function photoHTML(e) {
+    var phs = e.photos || [];
+    var main = phs[0];
+    var file = main ? main.file : svgPh(e.n);
+    var cap = main && main.label ? main.label : "";
+    var src = main && main.src ? main.src : "";
+    var credit = main && main.credit ? main.credit : "";
+    var lic = main && main.license ? main.license : "";
+    var creditLine = "";
+    if (credit || src) {
+      creditLine = '<div class="photo-credit">写真：' +
+        (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(credit || "Wikimedia Commons") + '</a>'
+             : esc(credit)) +
+        (lic ? '（' + esc(lic) + '）' : '') + '</div>';
+    }
+    return '<div class="photo">' +
+      '<img id="mainPhoto" src="' + esc(file) + '" alt="' + esc(e.n + "の写真") + '" ' +
+      'data-name="' + esc(cap || e.n) + '" onerror="imgErr(this)">' +
+      (cap ? '<span class="cap" id="photoCap">' + esc(cap) + "</span>" : '<span class="cap" id="photoCap"></span>') +
+      (src ? '<a class="src" id="photoSrc" href="' + esc(src) + '" target="_blank" rel="noopener">Wikimedia</a>' : '<a class="src" id="photoSrc" style="display:none"></a>') +
+      '</div>' + creditLine;
+  }
+
+  function factsHTML(e) {
+    var rows = [
+      ["耐陰性", e.shade], ["日照", e.light], ["水やり", e.water], ["耐寒温度", e.cold]
+    ].filter(function (r) { return r[1]; });
+    if (!rows.length) return "";
+    return '<dl class="facts">' + rows.map(function (r) {
+      return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join("") + '</dl>';
+  }
+
+  function spreadHTML(e) {
+    var isC = !!e.custom;
+    var items = e.items || [];
+    var vars = items.length
+      ? items.map(function (v, vi) {
+          var note = v.d || "";
+          return '<li><button type="button" class="vbtn" ' +
+            'data-vi="' + vi + '" aria-label="' + esc(v.n + " の詳細を見る") + '" title="' + esc(v.n + " の詳細") + '">' +
+            '<b>' + esc(v.n) + '</b><span' + (note ? ' class="hv"' : '') + '>' + esc(note) + '</span></button></li>';
+        }).join("")
+      : '<li><b>—</b><span>品種情報はまだありません</span></li>';
+
+    var seasons = SEASON.map(function (r) {
+      var arr = (e.care && e.care[r[0]]) || [];
+      if (!arr.length) return "";
+      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
+        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("");
+
+    var shadeShort = String(e.shade || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+    var meta = [
+      (e.fam ? '<span class="pill fam">' + esc(e.fam) + '</span>' : ""),
+      (shadeShort ? '<span class="pill shade">耐陰性 ' + esc(shadeShort) + '</span>' : ""),
+      (items.length ? '<span class="pill">品種・仲間 ' + items.length + '</span>' : "")
+    ].join("");
+
+    var wiki = e.wiki
+      ? '<a class="wiki-more" id="wikiMore" href="' + esc(e.wiki) + '" target="_blank" rel="noopener">' +
+        '<span class="wico">📖</span>Wikipediaで詳しく見る<span class="arr">↗</span></a>'
+      : "";
+
+    /* ---- 左ページ ---- */
+    var left = '<div class="page left">' +
+      '<div class="pgno">No.' + pad2(e._i + 1) + '</div>' +
+      photoHTML(e) +
+      '<h1 class="vegname">' + esc(e.n) + (e.k ? '<span class="kana">' + esc(e.k) + '</span>' : "") + '</h1>' +
+      (e.latin ? '<div class="subnames">' + esc(e.latin) + '</div>' : "") +
+      '<div class="meta">' + meta + '</div>' +
+      factsHTML(e) +
+      wiki +
+      '<h2 class="sec">特徴 <span class="en">PROFILE</span></h2>' +
+      '<p class="feature">' + (e.f ? esc(e.f) : "—（特徴はまだ登録されていません）") + '</p>' +
+      '</div>';
+
+    /* ---- 右ページ ---- */
+    var right = '<div class="page right">' +
+      '<h2 class="sec">品種・仲間 <span class="en">VARIETIES</span></h2>' +
+      '<ul class="vars">' + vars + '</ul>' +
+      '<div class="note">品種名をタップすると、写真・特徴・季節ごとの育て方と、seedstock・プラントブラザーズ・Amazon・楽天市場へのリンクが見られます。' +
+      (isC ? ' <a href="#" class="wiki-link" id="editEntry">このページを編集</a> ・ <a href="#" class="wiki-link" id="delEntry">削除</a>' : "") +
+      '</div>' +
+      '</div>';
+
+    return '<div class="spread"><div class="book" id="book">' + left + right + '</div></div>';
+  }
+
+  /* ---------------- 品種 → お店へ ---------------- */
+  var popEl = null;
+
+  function within(root, node) {
+    var n = node;
+    while (n) { if (n === root) return true; n = n.parentNode; }
+    return false;
+  }
+
+  function ensurePop() {
+    if (popEl) return popEl;
+    popEl = document.createElement("div");
+    popEl.id = "vpop";
+    popEl.className = "vpop";
+    popEl.innerHTML = '<div class="vpop-bg"></div><div class="vpop-in" role="dialog" aria-modal="true" aria-labelledby="vpopName"></div>';
+    document.body.appendChild(popEl);
+    popEl.addEventListener("click", function (ev) {
+      var inner = q(".vpop-in", popEl);
+      if (!inner || !within(inner, ev.target)) closeVarPop();
+    });
+    return popEl;
+  }
+
+  function docClickVar(ev) {
+    if (!popEl || !popEl.classList.contains("open")) return;
+    if (within(popEl, ev.target)) return;
+    closeVarPop();
+  }
+
+  function openVarPop(e, vi, anchor) {
+    var v = (e.items || [])[vi];
+    if (!v) return;
+    var el = ensurePop();
+    var inner = q(".vpop-in", el);
+    var links = varLinks(v);
+    var rows = links.map(function (L) {
+      return '<a class="vshop" href="' + esc(L.url) + '" target="_blank" rel="noopener">' +
+        '<span class="ico">' + L.shop.ico + '</span>' +
+        '<span class="nm">' + esc(L.shop.name) + '<span class="sub">' + esc(varShopQuery(v, L.shop.id)) + '</span></span>' +
+        '<span class="tag search">検索</span></a>';
+    }).join("");
+    var ph = v.photo && v.photo.file ? v.photo : null;
+    var photoBlock = ph
+      ? '<div class="vpop-photo"><img src="' + esc(ph.file) + '" alt="' + esc(v.n + "の写真") + '" onerror="imgErr(this)"></div>' +
+        ((ph.credit || ph.src)
+          ? '<div class="photo-credit vpop-credit">写真：' +
+            (ph.src ? '<a href="' + esc(ph.src) + '" target="_blank" rel="noopener">' + esc(ph.credit || "Wikimedia Commons") + '</a>' : esc(ph.credit)) +
+            (ph.license ? '（' + esc(ph.license) + '）' : '') + '</div>'
+          : '')
+      : '';
+    var seasons = SEASON.map(function (r) {
+      var arr = (e.care && e.care[r[0]]) || [];
+      if (!arr.length) return "";
+      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
+        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("");
+    inner.innerHTML =
+      '<div class="vpop-head"><b id="vpopName">' + esc(v.n) + '</b><span class="veg">' + esc(plantNameOf(e)) + '</span>' +
+      '<button class="xbtn" id="vpopClose" type="button" aria-label="閉じる">✕</button></div>' +
+      photoBlock +
+      (v.latin ? '<div class="vpop-latin">' + esc(v.latin) + '</div>' : '') +
+      '<h2 class="sec vpop-sec">特徴 <span class="en">PROFILE</span></h2>' +
+      '<p class="vpop-desc">' + esc(v.long || v.d || "—") + '</p>' +
+      (seasons
+        ? '<h2 class="sec vpop-sec">季節ごとの育て方 <span class="en">SEASON</span></h2>' +
+          '<div class="seasons vpop-seasons">' + seasons + '</div>'
+        : '') +
+      '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
+      '<div class="vpop-list">' + rows + '</div>' +
+      '<div class="vpop-foot">4社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
+
+    inner.classList.remove("anchor");
+    inner.style.left = "";
+    inner.style.top = "";
+    inner.style.width = "";
+    inner.scrollTop = 0;
+    el.classList.add("open");
+
+    var cb = q("#vpopClose", el);
+    if (cb) cb.addEventListener("click", closeVarPop);
+    setTimeout(function () { document.addEventListener("click", docClickVar); }, 0);
+  }
+
+  function closeVarPop() {
+    if (!popEl) return;
+    popEl.classList.remove("open");
+    var inner = q(".vpop-in", popEl);
+    if (inner) {
+      inner.classList.remove("anchor");
+      inner.style.left = "";
+      inner.style.top = "";
+      inner.style.width = "";
+    }
+    document.removeEventListener("click", docClickVar);
+  }
+
+  function render(anim) {
+    closeVarPop();
+    var html;
+    if (state.i === -2) html = coverHTML();
+    else if (state.i === -1) html = tocHTML();
+    else html = spreadHTML(ENTRIES[state.i]);
+
+    var mode = state.i === -2 ? "cover" : state.i === -1 ? "toc" : "spread";
+    stage.innerHTML = '<section class="screen ' + mode + '">' + html + '</section>';
+
+    if (anim) {
+      stage.classList.remove("anim-f", "anim-b");
+      void stage.offsetWidth;
+      stage.classList.add(anim > 0 ? "anim-f" : "anim-b");
+    }
+    updateNav();
+
+    if (state.i === -1) {
+      var inp = q("#tocSearch");
+      if (inp) {
+        inp.addEventListener("input", function () {
+          state.filter = inp.value;
+          applyFilter();
+        });
+        applyFilter();
+      }
+      qa(".chip[data-jump]").forEach(function (c) {
+        c.addEventListener("click", function () { go(parseInt(c.getAttribute("data-jump"), 10)); });
+      });
+    }
+    if (state.i === -2) {
+      var cv = q("#coverTap");
+      if (cv) cv.addEventListener("click", function () { go(-1); });
+    }
+    if (state.i >= 0) {
+      var e = ENTRIES[state.i];
+      var ed = q("#editEntry"), dl = q("#delEntry");
+      if (ed) ed.addEventListener("click", function (ev) { ev.preventDefault(); openModal("edit", e); });
+      if (dl) dl.addEventListener("click", function (ev) { ev.preventDefault(); deleteEntry(e); });
+      qa(".vbtn[data-vi]").forEach(function (b) {
+        b.addEventListener("click", function (ev) {
+          if (ev.preventDefault) ev.preventDefault();
+          if (ev.stopPropagation) ev.stopPropagation();
+          openVarPop(e, parseInt(b.getAttribute("data-vi"), 10), b);
+        });
+      });
+      var book = q("#book");
+      if (book) book.scrollTop = 0;
+    }
+    try { localStorage.setItem(LS_POS, String(state.i)); } catch (e2) {}
+  }
+
+  function applyFilter() {
+    var f = kataToHira((state.filter || "").trim().toLowerCase());
+    qa(".row-block").forEach(function (blk) {
+      var any = false;
+      qa(".chip[data-jump]", blk).forEach(function (c) {
+        var hit = !f || kataToHira(c.getAttribute("data-s") || "").indexOf(f) >= 0;
+        c.style.display = hit ? "" : "none";
+        if (hit) any = true;
+      });
+      blk.style.display = (any || !f) ? "" : "none";
+    });
+    var body = q("#tocBody");
+    if (body) {
+      var empty = q("#tocEmpty");
+      var visible = qa(".chip[data-jump]").some(function (c) { return c.style.display !== "none"; });
+      if (!visible && f) {
+        if (!empty) {
+          empty = document.createElement("div");
+          empty.id = "tocEmpty";
+          empty.className = "toc-empty";
+          body.appendChild(empty);
+        }
+        empty.textContent = "「" + f + "」に一致する食虫植物はありません。＋ 食虫植物を追加 から登録できます。";
+      } else if (empty) { empty.remove(); }
+    }
+  }
+
+  function updateNav() {
+    var total = ENTRIES.length;
+    var pos = q("#posText"), bar = q("#posBar"), prev = q("#btnPrev"), next = q("#btnNext");
+    if (state.i === -2) {
+      if (pos) pos.innerHTML = "表紙";
+      if (bar) bar.style.width = "0%";
+    } else if (state.i === -1) {
+      if (pos) pos.innerHTML = "もくじ <b>" + total + "</b> グループ";
+      if (bar) bar.style.width = "0%";
+    } else {
+      if (pos) pos.innerHTML = "<b>" + (state.i + 1) + "</b> / " + total + " ・ " + esc(ENTRIES[state.i].n);
+      if (bar) bar.style.width = ((state.i + 1) / total * 100).toFixed(1) + "%";
+    }
+    if (prev) prev.disabled = state.i === -2;
+    if (next) next.disabled = state.i >= total - 1;
+    if (next && state.i >= total - 1) next.textContent = "完";
+    else if (next) next.textContent = "›";
+  }
+
+  function go(idx, silent) {
+    if (idx < -2) idx = -2;
+    if (idx > ENTRIES.length - 1) idx = ENTRIES.length - 1;
+    if (idx === state.i) return;
+    var dir = idx > state.i ? 1 : -1;
+    state.i = idx;
+    render(dir);
+    if (!silent) setHash();
+  }
+
+  function setHash() {
+    var h = state.i === -2 ? "" : (state.i === -1 ? "mokuji" : ENTRIES[state.i].id);
+    try {
+      if (h) history.replaceState(null, "", "#" + h);
+      else history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {
+      try { location.hash = h ? h : "cover"; } catch (e2) {}
+    }
+  }
+
+  function fromHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (!h) return -2;
+    if (h === "mokuji" || h === "toc") return -1;
+    if (h === "cover") return -2;
+    var i = ENTRIES.findIndex(function (e) { return e.id === h; });
+    if (i >= 0) return i;
+    var d = decodeURIComponent(h);
+    i = ENTRIES.findIndex(function (e) { return e.id === d; });
+    return i >= 0 ? i : -2;
+  }
+  function next() { go(state.i === -2 ? -1 : state.i + 1); }
+  function prev() { go(state.i - 1); }
+
+  /* ---------------- gestures ---------------- */
+  var tx = 0, ty = 0, dx = 0, dy = 0, tracking = false, mouseX = null, mouseY = null;
+
+  function onTouchStart(e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; dx = 0; dy = 0; tracking = true;
+  }
+  function onTouchMove(e) {
+    if (!tracking || e.touches.length !== 1) return;
+    dx = e.touches[0].clientX - tx;
+    dy = e.touches[0].clientY - ty;
+  }
+  function onTouchEnd() {
+    if (!tracking) return;
+    tracking = false;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      if (dx < 0) next(); else prev();
+    }
+    dx = dy = 0;
+  }
+
+  function onMouseDown(e) {
+    if (e.button !== 0) return;
+    if (e.target.closest("a,button,input,textarea,select,summary,label")) { mouseX = null; return; }
+    mouseX = e.clientX; mouseY = e.clientY;
+  }
+  function onMouseUp(e) {
+    if (mouseX === null) return;
+    var d = e.clientX - mouseX, v = e.clientY - mouseY;
+    mouseX = null;
+    if (Math.abs(d) > 64 && Math.abs(d) > Math.abs(v) * 1.2) { if (d < 0) next(); else prev(); }
+  }
+
+  function onKey(e) {
+    if (popEl && popEl.classList.contains("open") && e.key === "Escape") { closeVarPop(); return; }
+    if (q("#modal.open") || q("#verModal.open")) {
+      if (e.key === "Escape") { if (q("#modal.open")) closeModal(); }
+      return;
+    }
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { e.preventDefault(); go(-2); }
+    else if (e.key === "t" || e.key === "T") { e.preventDefault(); go(-1); }
+  }
+
+  /* ---------------- modal ---------------- */
+  var modalMode = "group", editingId = null;
+
+  function fillGroupSelect(sel) {
+    sel.innerHTML = ENTRIES.map(function (e) {
+      return '<option value="' + esc(e.id) + '">' + esc(e.n) + '</option>';
+    }).join("");
+  }
+  function openModal(mode, entry) {
+    var m = q("#modal");
+    m.classList.add("open");
+    document.body.style.overflow = "hidden";
+    editingId = entry && entry.custom ? entry.id : null;
+    setMode(entry && !entry.custom ? "variety" : (mode === "edit" ? "group" : mode));
+    clearMsg();
+    ["fName", "fKana", "fFam", "fLatin", "fShade", "fLight", "fWater", "fCold",
+      "fFeature", "fImg", "fWiki", "fKw", "fVars",
+      "fS1", "fS2", "fS3", "fS4", "vName", "vNote", "jsonText"].forEach(function (id) {
+        var el = q("#" + id); if (el) el.value = "";
+      });
+    var gs = q("#vGroup"); fillGroupSelect(gs);
+    if (entry) {
+      gs.value = entry.id;
+      if (mode === "edit" || entry.custom) fillForm(entry);
+    } else if (state.i >= 0) {
+      gs.value = ENTRIES[state.i].id;
+    }
+    q("#modalTitle").textContent = mode === "edit" ? "食虫植物ページを編集" : "食虫植物を追加";
+    setTimeout(function () { var n = q("#fName"); if (n && mode !== "variety") n.focus(); }, 120);
+  }
+  function closeModal() {
+    q("#modal").classList.remove("open");
+    document.body.style.overflow = "";
+    editingId = null;
+  }
+  function setMode(mode) {
+    modalMode = mode;
+    qa("#modal .seg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === mode); });
+    q("#groupFields").style.display = mode === "group" ? "" : "none";
+    q("#varietyFields").style.display = mode === "variety" ? "" : "none";
+  }
+  function fillForm(e) {
+    q("#fName").value = e.n || "";
+    q("#fKana").value = e.k || "";
+    q("#fFam").value = e.fam || "";
+    q("#fLatin").value = e.latin || "";
+    q("#fShade").value = e.shade || "";
+    q("#fLight").value = e.light || "";
+    q("#fWater").value = e.water || "";
+    q("#fCold").value = e.cold || "";
+    q("#fFeature").value = e.f || "";
+    q("#fImg").value = (e.photos && e.photos[0] && isUrl(e.photos[0].file)) ? e.photos[0].file : "";
+    q("#fWiki").value = e.wiki || "";
+    q("#fKw").value = e.kw || "";
+    q("#fS1").value = (e.care && e.care.spring || []).join("\n");
+    q("#fS2").value = (e.care && e.care.summer || []).join("\n");
+    q("#fS3").value = (e.care && e.care.autumn || []).join("\n");
+    q("#fS4").value = (e.care && e.care.winter || []).join("\n");
+    q("#fVars").value = (e.items || []).map(function (v) {
+      return v.n + (v.d ? "：" + v.d : "");
+    }).join("\n");
+  }
+
+  function msg(t, ok) {
+    var m = q("#msg");
+    if (!m) return;
+    m.textContent = t || "";
+    m.className = "msg" + (ok ? " ok" : "");
+  }
+  function clearMsg() { msg(""); }
+  function toast(t, bad) {
+    var el = q("#toast");
+    if (!el) return;
+    el.textContent = t;
+    el.className = "toast show" + (bad ? " bad" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.className = "toast"; }, 2600);
+  }
+
+  function collectForm() {
+    var vars = q("#fVars").value.split(/\n+/).map(function (line) {
+      line = line.trim(); if (!line) return null;
+      var m = line.split(/[:：]/);
+      if (m.length > 2) return [m[0].trim(), "", m.slice(1).join("：").trim()];
+      if (m.length === 2) return [m[0].trim(), "", m[1].trim()];
+      return [line, "", ""];
+    }).filter(Boolean);
+    return normalize({
+      name: q("#fName").value.trim(),
+      kana: q("#fKana").value.trim(),
+      family: q("#fFam").value.trim(),
+      latin: q("#fLatin").value.trim(),
+      shade: q("#fShade").value.trim(),
+      light: q("#fLight").value.trim(),
+      water: q("#fWater").value.trim(),
+      cold: q("#fCold").value.trim(),
+      feature: q("#fFeature").value.trim(),
+      image: q("#fImg").value.trim(),
+      wiki: q("#fWiki").value.trim(),
+      searchKeyword: q("#fKw").value.trim() || q("#fName").value.trim(),
+      season: {
+        spring: q("#fS1").value.trim(), summer: q("#fS2").value.trim(),
+        autumn: q("#fS3").value.trim(), winter: q("#fS4").value.trim()
+      },
+      varieties: vars.map(function (v) { return { name: v[0], note: v[2] }; }),
+      custom: true
+    });
+  }
+
+  function saveEntry() {
+    if (modalMode === "variety") {
+      var gid = q("#vGroup").value;
+      var vn = q("#vName").value.trim();
+      if (!vn) { msg("品種・仲間の名前を入力してください"); return; }
+      var target = ENTRIES.find(function (e) { return e.id === gid; });
+      if (!target) { msg("食虫植物が見つかりません"); return; }
+      var note = q("#vNote").value.trim();
+      if (target.custom) {
+        var c = custom.find(function (x) { return x.id === gid; });
+        if (c) {
+          c.items = (c.items || []).concat([{ n: vn, note: note }]);
+          writeJSON(LS_CUSTOM, custom);
+        }
+      } else {
+        patches[gid] = patches[gid] || {};
+        patches[gid].vars = (target.items || []).map(function (v) { return [v.n, v.d || ""]; })
+          .concat([[vn, note]]);
+        if (!writeJSON(LS_PATCH, patches)) return;
+      }
+      reload(gid);
+      closeModal();
+      toast("「" + vn + "」を" + target.n + "に追加しました");
+      return;
+    }
+    var entry = collectForm();
+    if (!entry) { msg("食虫植物の名前を入力してください"); return; }
+    if (editingId) {
+      entry.id = editingId;
+      entry.custom = true;
+      var idx = custom.findIndex(function (x) { return x.id === editingId; });
+      if (idx >= 0) custom[idx] = entry; else custom.push(entry);
+    } else {
+      entry.id = "u" + Date.now().toString(36);
+      custom.push(entry);
+    }
+    if (!writeJSON(LS_CUSTOM, custom)) return;
+    reload(entry.id);
+    closeModal();
+    toast("「" + entry.n + "」を図鑑に追加しました");
+  }
+
+  function deleteEntry(e) {
+    if (!e.custom) return;
+    if (!confirm("「" + e.n + "」を図鑑から削除しますか？")) return;
+    custom = custom.filter(function (x) { return x.id !== e.id; });
+    writeJSON(LS_CUSTOM, custom);
+    reload(null, -1);
+    toast("削除しました");
+  }
+
+  function reload(gotoId, goTo) {
+    ENTRIES = loadAll();
+    if (goTo != null) state.i = goTo;
+    else if (gotoId) {
+      var i = ENTRIES.findIndex(function (e) { return e.id === gotoId; });
+      state.i = i >= 0 ? i : state.i;
+    }
+    if (state.i >= ENTRIES.length) state.i = ENTRIES.length - 1;
+    render(0);
+  }
+
+  /* ---------------- wikipedia draft ---------------- */
+  function fetchWiki() {
+    var name = q("#fName").value.trim() || (modalMode === "variety" && q("#vName").value.trim());
+    if (!name) { msg("先に食虫植物の名前（または品種名）を入力してください"); return; }
+    msg("Wikipediaから取得中…");
+    var api = "https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1" +
+      "&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1" +
+      "&titles=" + encodeURIComponent(name);
+    fetch(api).then(function (r) { return r.json(); }).then(function (j) {
+      var pages = (j.query && j.query.pages) || {};
+      var key = Object.keys(pages)[0];
+      var p = pages[key];
+      if (!p || p.missing != null) { msg("Wikipediaにページが見つかりませんでした。手入力してください。"); return; }
+      if (p.thumbnail && p.thumbnail.source) q("#fImg").value = p.thumbnail.source.split("?")[0];
+      q("#fWiki").value = "https://ja.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_"));
+      var ex = (p.extract || "").replace(/\s+/g, " ").trim();
+      if (ex) q("#fFeature").value = ex.length > 320 ? ex.slice(0, 320) + "…" : ex;
+      if (!q("#fKw").value) q("#fKw").value = name;
+      msg("下書きを入れました。特徴や品種を確認して保存してください。", true);
+    }).catch(function () {
+      msg("取得できませんでした（オフラインか通信エラー）。手入力で続けられます。");
+    });
+  }
+
+  /* ---------------- request text / json ---------------- */
+  var SCHEMA = {
+    name: "食虫植物の名前",
+    kana: "よみがな（ひらがな）",
+    family: "科名",
+    latin: "学名",
+    shade: "耐陰性（例：強い（日陰でも育つ）／中程度／弱い）",
+    light: "日照（例：明るい日陰〜半日陰）",
+    water: "水やり目安（例：土の表面が乾いたら週1〜2回）",
+    cold: "耐寒温度（例：10℃以上）",
+    feature: "特徴（2〜3文）",
+    varieties: [{ name: "品種・仲間の名前", note: "ひとこと特徴" }],
+    season: {
+      spring: ["春の管理・作業"], summer: ["夏の管理・作業"],
+      autumn: ["秋の管理・作業"], winter: ["冬の管理・作業"]
+    },
+    image: "https://upload.wikimedia.org/…（実在する画像URL）",
+    imagePage: "https://ja.wikipedia.org/wiki/…",
+    searchKeyword: "園芸店で検索するキーワード"
+  };
+
+  function requestText() {
+    var name = q("#fName").value.trim() || q("#vName").value.trim() || "〇〇";
+    return "食虫植物図鑑に「" + name + "」を追加したい。次のJSON形式で、各項目を埋めて返してください。\n" +
+      "・image は Wikimedia Commons（upload.wikimedia.org）の実在する植物の写真URL\n" +
+      "・shade / light / water / cold は、室内で育てる食虫植物としての目安\n" +
+      "・varieties は代表的な品種・近縁種を5〜15個、短い特徴つき\n" +
+      "・season は春・夏・秋・冬の管理（水やり・日照・植え替え・夏越し/冬越し）を各2〜3行\n" +
+      "出力はJSONのみ（説明文やマークダウン記号なし）。アプリの「食虫植物を追加 → JSONを取り込む」に貼れば反映されます。\n\n" +
+      JSON.stringify(SCHEMA, null, 2).replace(/"食虫植物の名前"/, '"' + name + '"');
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
+    }
+    return Promise.resolve(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function importJSON(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { msg("JSONの形式が正しくありません。"); return; }
+    var list = Array.isArray(data) ? data
+      : (data.items || data.entries || data.houseplants || data.plants || data.groups || [data]);
+    var added = 0, updated = 0, firstId = null;
+    list.forEach(function (o) {
+      var e = normalize(o);
+      if (!e) return;
+      var same = custom.find(function (c) { return c.n === e.n; });
+      e.custom = true;
+      if (same) { e.id = same.id; custom[custom.indexOf(same)] = e; updated++; }
+      else { e.id = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); custom.push(e); added++; }
+      if (!firstId) firstId = e.id;
+    });
+    if (!added && !updated) { msg("取り込めるデータが見つかりませんでした。"); return; }
+    if (!writeJSON(LS_CUSTOM, custom)) return;
+    reload(firstId);
+    msg(added + "件を追加、" + updated + "件を更新しました。", true);
+    toast("JSONを取り込みました");
+  }
+
+  function stripInternal(e) {
+    return {
+      id: e.id, name: e.n, kana: e.k, latin: e.latin, family: e.fam,
+      shade: e.shade, light: e.light, water: e.water, cold: e.cold,
+      feature: e.f, wiki: e.wiki,
+      season: e.care,
+      varieties: (e.items || []).map(function (v) { return { name: v.n, note: v.d }; }),
+      photos: e.photos, searchKeyword: e.kw
+    };
+  }
+  function exportJSON(all) {
+    var data = all ? ENTRIES.map(stripInternal) : custom.map(function (c) { return normalize(c, c.id); }).map(stripInternal);
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = all ? "carnivorous-zukan-all.json" : "carnivorous-zukan-added.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    stage = q("#stage");
+    stage.addEventListener("touchstart", onTouchStart, { passive: true });
+    stage.addEventListener("touchmove", onTouchMove, { passive: true });
+    stage.addEventListener("touchend", onTouchEnd, { passive: true });
+    stage.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+    stage.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mouseup", onMouseUp);
+    document.addEventListener("keydown", onKey);
+
+    q("#btnPrev").addEventListener("click", prev);
+    q("#btnNext").addEventListener("click", next);
+    q("#btnToc").addEventListener("click", function () { go(-1); });
+    q("#btnHome").addEventListener("click", function () { go(-2); });
+    q("#btnAdd").addEventListener("click", function () { openModal("group", null); });
+    q("#modalClose").addEventListener("click", closeModal);
+    q("#modal").addEventListener("click", function (e) { if (e.target.id === "modal") closeModal(); });
+    qa("#modal .seg button").forEach(function (b) {
+      b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+    });
+    q("#btnWiki").addEventListener("click", fetchWiki);
+    q("#btnCopyReq").addEventListener("click", function () {
+      var t = requestText();
+      copyText(t).then(function (ok) {
+        msg(ok ? "依頼文をコピーしました。ピクルとのチャットに貼り付けてください。" : "コピーできませんでした。下の依頼文を長押しで選択してください。", ok);
+        var rp = q("#reqPreview");
+        rp.value = t; rp.textContent = t;
+        var rb = q("#reqBox"); if (rb) rb.style.display = "";
+      });
+    });
+    q("#btnSave").addEventListener("click", saveEntry);
+    q("#btnImport").addEventListener("click", function () { q("#fileInput").click(); });
+    q("#fileInput").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () { importJSON(String(fr.result)); };
+      fr.readAsText(f);
+      ev.target.value = "";
+    });
+    q("#btnImportJson").addEventListener("click", function () {
+      var t = q("#jsonText").value.trim();
+      if (!t) { msg("JSONを貼り付けてください。"); return; }
+      importJSON(t);
+    });
+    q("#btnExportCustom").addEventListener("click", function () { exportJSON(false); });
+    q("#btnExportAll").addEventListener("click", function () { exportJSON(true); });
+
+    if (location.hash) state.i = fromHash();
+    else state.i = -2;
+    render(0);
+    window.addEventListener("hashchange", function () {
+      var i = fromHash();
+      if (i !== state.i) { state.i = i; render(0); }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+/* ===========================================================
+   バージョン情報（Ver.1.00）  ─  バッジ押下で更新履歴を開く
+   =========================================================== */
+(function () {
+  "use strict";
+  var modal = document.getElementById("verModal");
+  if (!modal) return;
+  var triggeredBy = null;
+  function open(e) {
+    if (e) { e.preventDefault(); triggeredBy = e.currentTarget; }
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var c = document.getElementById("verOk");
+    if (c) setTimeout(function () { c.focus(); }, 30);
+  }
+  function close() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (triggeredBy && triggeredBy.focus) triggeredBy.focus();
+  }
+  var btns = document.querySelectorAll("[data-ver-open]");
+  Array.prototype.forEach.call(btns, function (b) { b.addEventListener("click", open); });
+  var closeBtn = document.getElementById("verClose");
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  var okBtn = document.getElementById("verOk");
+  if (okBtn) okBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === " " ||
+        e.key === "PageDown" || e.key === "PageUp" || e.key === "Home") {
+      e.stopPropagation();
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

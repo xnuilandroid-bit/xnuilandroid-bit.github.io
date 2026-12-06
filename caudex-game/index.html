@@ -14,12 +14,21 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="./assets/app.css">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
+<!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1 では読み込まない -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-W3WQ7QD21B');
+  (function () {
+    if (navigator.webdriver) return;
+    if (location.hostname !== 'xnuilandroid-bit.github.io') return;
+    if (/[?&]no_ga=1/.test(location.search)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B';
+    (document.head || document.documentElement).appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-W3WQ7QD21B');
+  })();
 </script>
 </head>
 <body>

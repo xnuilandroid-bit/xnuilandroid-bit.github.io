@@ -298,6 +298,11 @@ h2.sec .en{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(
 .vpop-meta{margin:9px 14px 0;display:flex;flex-wrap:wrap;gap:5px}
 .vpop-meta span{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink-soft);background:#fffdf6}
 .vpop-note{margin:8px 14px 0;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+.vpop-photo{margin:10px 14px 0;border-radius:10px;overflow:hidden}
+.vpop-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.vpop-photo .cap{display:block;padding:4px 8px;font-size:10px;color:var(--ink-faint)}
+.vpop-sec{margin:14px 14px 0}
+.vpop-seasons{margin:6px 14px 0}
 .vpop-list{display:grid;gap:7px;padding:10px 14px 2px}
 .vshop{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
   border:1px solid var(--line);background:#fffdf7;border-radius:11px;padding:9px 11px;
@@ -607,7 +612,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.12</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.13</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -742,12 +747,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.12</span>
+        <span class="verNum">Ver.1.13</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
+        <li class="now"><span class="v">Ver.1.13</span><span class="d">グループページから季節ごとの育て方と通販リンクを外し、品種をタップした詳細シートに写真・特徴・季節ごとの育て方・4社の通販リンクを表示するように変更</span></li>
+        <li><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">チランジア（エアプランツ）のグループを追加（15品種、全31グループ・427品種）</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">シンゴニウム・エピプレナム・アロカシア・スキンダプサス・ディフェンバキアの5グループを追加し、各グループの品種数を拡充（全31グループ・427品種）</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">観葉植物25グループ・85品種で初回公開</span></li>
@@ -1127,6 +1133,15 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     toast("「" + name + "」を" + e.n + "から削除しました");
   }
 
+  function seasonHTML(e) {
+    return SEASON.map(function (r) {
+      var arr = (e.care && e.care[r[0]]) || [];
+      if (!arr.length) return "";
+      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
+        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("");
+  }
+
   function spreadHTML(e) {
     var isC = !!e.custom;
     var items = e.items || [];
@@ -1140,12 +1155,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
         }).join("")
       : '<li><b>—</b><span>品種情報はまだありません</span></li>';
 
-    var seasons = SEASON.map(function (r) {
-      var arr = (e.care && e.care[r[0]]) || [];
-      if (!arr.length) return "";
-      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
-        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
-    }).join("");
+    var seasons = seasonHTML(e);
 
     var shadeShort = String(e.shade || "").replace(/（.*?）|\(.*?\)/g, "").trim();
     var meta = [
@@ -1170,18 +1180,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       wiki +
       '<h2 class="sec">特徴 <span class="en">PROFILE</span></h2>' +
       '<p class="feature">' + (e.f ? esc(e.f) : "—（特徴はまだ登録されていません）") + '</p>' +
-      '<h2 class="sec">品種・仲間 <span class="en">VARIETIES</span></h2>' +
-      '<ul class="vars">' + vars + '</ul>' +
       '</div>';
 
     /* ---- 右ページ ---- */
     var right = '<div class="page right">' +
-      '<h2 class="sec">季節ごとの育て方 <span class="en">SEASON</span></h2>' +
-      (seasons ? '<div class="seasons">' + seasons + '</div>'
-               : '<p class="note">季節ごとの育て方はまだ登録されていません。</p>') +
-      '<h2 class="sec">苗を探す <span class="en">SHOP</span></h2>' +
-      '<div class="shops">' + shopHTML(e) + '</div>' +
-      '<div class="note">「' + esc(groupKeyword(e)) + '」で4社の通販を検索します（Amazonは「' + esc(groupKeyword(e)) + ' 観葉植物」）。品種名をタップすると、その名前で4社を検索できます。' +
+      '<h2 class="sec">品種・仲間 <span class="en">VARIETIES</span></h2>' +
+      '<ul class="vars">' + vars + '</ul>' +
+      '<div class="note">品種名をタップすると、写真・特徴・季節ごとの育て方と、seedstock・プラントブラザーズ・Amazon・楽天市場のリンクが表示されます。' +
       (isC ? ' <a href="#" class="wiki-link" id="editEntry">このページを編集</a> ・ <a href="#" class="wiki-link" id="delEntry">削除</a>' : "") +
       '</div>' +
       '</div>';
@@ -1224,6 +1229,8 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     var el = ensurePop();
     var inner = q(".vpop-in", el);
     var links = varLinks(v);
+    var vphoto = (e.photos || [])[0] || null;
+    var vseasons = seasonHTML(e);
     var rows = links.map(function (L) {
       return '<a class="vshop" href="' + esc(L.url) + '" target="_blank" rel="noopener">' +
         '<span class="ico">' + L.shop.ico + '</span>' +
@@ -1234,6 +1241,10 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<div class="vpop-head"><b id="vpopName">' + esc(v.n) + '</b><span class="veg">' + esc(plantNameOf(e)) + '</span>' +
       '<button class="xbtn" id="vpopClose" type="button" aria-label="閉じる">✕</button></div>' +
       (v.d ? '<p class="vpop-note">' + esc(v.d) + '</p>' : '') +
+      (vphoto ? '<div class="vpop-photo"><img src="' + esc(vphoto.file) + '" alt="' + esc(v.n + "の写真") + '">' +
+        (vphoto.label ? '<span class="cap">' + esc(vphoto.label) + '</span>' : '') + '</div>' : '') +
+      (vseasons ? '<h2 class="sec vpop-sec">季節ごとの育て方 <span class="en">SEASON</span></h2><div class="seasons vpop-seasons">' + vseasons + '</div>' : '') +
+      '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
       '<div class="vpop-list">' + rows + '</div>' +
       '<div class="vpop-foot">4社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
 
@@ -1807,7 +1818,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.12）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.13）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

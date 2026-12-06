@@ -223,6 +223,72 @@ nav .meter .num{font-size:11px;color:#93a184}
 .vfootbtn button{width:100%;min-height:44px;border:0;background:var(--deep);color:var(--paper);
   font-family:inherit;font-size:13px;cursor:pointer}
 
+/* ---------- 追加した品種・グループ（この端末に保存） ---------- */
+.plant{position:relative}
+.fab{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 66px);z-index:60;
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--deep);background:var(--paper-2);
+  color:var(--deep);border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13px;font-weight:700;
+  box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+.fab:active{transform:translateY(1px)}
+@media(min-width:900px){.fab{right:calc(50% - 392px);bottom:80px}}
+.tag-added{display:inline-block;margin-left:8px;font-size:10px;letter-spacing:.08em;border:1px solid var(--sage);
+  color:var(--sage);border-radius:999px;padding:1px 7px;vertical-align:middle;font-family:var(--sans)}
+.pdel{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:var(--paper-2);color:var(--accent);font-size:15px;line-height:1;cursor:pointer;z-index:3}
+.pdel:active{background:#f2e6d8}
+.gacts{margin-top:20px;display:grid;gap:8px}
+.gadd,.gdel{width:100%;border-radius:2px;padding:10px 12px;font-family:inherit;font-size:12.5px;cursor:pointer}
+.gadd{border:1px solid var(--deep);background:var(--paper-2);color:var(--deep)}
+.gdel{border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.tocaddrow{margin:10px 0 2px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tocadd{border:1px dashed var(--deep);background:var(--paper-2);color:var(--deep);border-radius:2px;
+  padding:9px 14px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.tochint{font-size:10.5px;color:var(--muted)}
+.amodal{position:fixed;inset:0;z-index:130;display:none;align-items:flex-end;justify-content:center;background:rgba(15,24,12,.62)}
+.amodal.open{display:flex}
+.asheet{width:100%;max-width:560px;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);color:var(--ink);border-radius:3px 3px 0 0;
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 6px);box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+@media(min-width:640px){.amodal{align-items:center;padding:20px}.asheet{border-radius:3px}}
+.ahead{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:var(--paper);
+  padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.ahead h2{margin:0;flex:1;font-family:var(--mincho);font-size:16px;letter-spacing:.08em}
+.ax{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;width:34px;height:34px}
+.abody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 18px}
+.aseg{display:flex;gap:6px;margin:2px 0 14px;background:#e9e1cd;padding:3px;border-radius:3px}
+.aseg button{flex:1;border:0;background:transparent;padding:8px;border-radius:2px;font-family:inherit;
+  font-size:12.5px;color:var(--muted);cursor:pointer}
+.aseg button.on{background:var(--paper-2);color:var(--deep);font-weight:700}
+.afld{margin-bottom:10px}
+.afld label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;letter-spacing:.04em}
+.afld input,.afld textarea,.afld select{width:100%;border:1px solid var(--line);background:#fff;border-radius:2px;
+  padding:8px 10px;font-family:inherit;font-size:13px;color:var(--ink);outline:none}
+.afld textarea{resize:vertical;line-height:1.6}
+.afld textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.afld input:focus,.afld textarea:focus,.afld select:focus{border-color:var(--sage);box-shadow:0 0 0 2px rgba(125,139,106,.18)}
+.afld .hint{font-size:10.5px;color:var(--muted);line-height:1.6}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+details.abox{border:1px solid var(--line);background:var(--paper-2);border-radius:2px;margin:0 0 10px;padding:0 10px}
+details.abox>summary{cursor:pointer;padding:9px 0;font-size:12px;color:var(--deep);font-weight:700;list-style:none}
+details.abox>summary::-webkit-details-marker{display:none}
+details.abox>summary:before{content:"＋ ";color:var(--accent)}
+details.abox[open]>summary:before{content:"－ "}
+details.abox .inner{padding:2px 0 8px;border-top:1px dashed var(--line-soft)}
+.arow{display:flex;gap:8px;margin:6px 0 8px}
+.arow button{flex:1;min-height:36px;border:1px solid var(--line);background:var(--paper-2);color:var(--deep);
+  border-radius:2px;font-family:inherit;font-size:12px;cursor:pointer}
+.afoot{flex:0 0 auto;display:flex;gap:8px;padding:10px 16px 4px;border-top:1px solid var(--line-soft);
+  background:var(--paper)}
+.afoot button{flex:1;min-height:42px;border-radius:2px;font-family:inherit;font-size:13px;cursor:pointer}
+.afoot .cancel{border:1px solid var(--line);background:var(--paper-2);color:var(--deep)}
+.afoot .save{border:1px solid var(--deep);background:var(--deep);color:var(--paper)}
+.amsg{min-height:16px;font-size:11.5px;color:var(--accent);margin:4px 0 0}
+.amsg.ok{color:var(--sage)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 122px);transform:translate(-50%,12px);
+  z-index:150;background:var(--deep);color:var(--paper);font-size:12.5px;padding:10px 16px;border-radius:3px;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
@@ -267,21 +333,70 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
   var groupsById = {};
   C.groups.forEach(function(g){ groupsById[g.id] = g; });
 
+  /* ---- 追加した品種・グループの保存（この端末の localStorage） ---- */
+  var BASE = { groups: C.groups.slice(), plants: C.plants.slice() };
+  var CUSTOM_KEY = 'caudex-zukan-custom-v1';
+
+  function loadDB(){
+    var d = { groups: [], items: [] };
+    try {
+      var raw = JSON.parse(localStorage.getItem(CUSTOM_KEY) || 'null');
+      if (!raw || typeof raw !== 'object') return d;
+      if (Array.isArray(raw.groups)) {
+        d.groups = raw.groups.filter(function(g){ return g && typeof g.id === 'number' && g.nameJa; }).map(function(g){
+          return { id: g.id, nameJa: String(g.nameJa), nameLatin: g.nameLatin || g.latin || '—',
+                   description: g.description || '', _custom: true };
+        });
+      }
+      if (Array.isArray(raw.items)) {
+        d.items = raw.items.filter(function(p){ return p && typeof p.id === 'number' && p.varietyJa && typeof p.groupId === 'number'; }).map(function(p){
+          var o = {};
+          for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) o[k] = p[k];
+          o._added = true;
+          o.care = Array.isArray(p.care) ? p.care.slice(0, 4) : [];
+          o.sourceUrls = Array.isArray(p.sourceUrls) ? p.sourceUrls : [];
+          return o;
+        });
+      }
+    } catch (e) {}
+    return d;
+  }
+  var DB = loadDB();
+  function saveDB(){
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(DB)); } catch (e) {}
+  }
+  function mergeData(){
+    var ids = {};
+    BASE.groups.forEach(function(g){ ids[g.id] = true; });
+    DB.groups = DB.groups.filter(function(g){ return g && !ids[g.id]; });
+    DB.groups.forEach(function(g){ ids[g.id] = true; });
+    DB.items = DB.items.filter(function(p){ return p && ids[p.groupId]; });
+    C.groups = BASE.groups.concat(DB.groups);
+    C.plants = BASE.plants.concat(DB.items);
+    groupsById = {};
+    C.groups.forEach(function(g){ groupsById[g.id] = g; });
+  }
+
   /* ---- spreads ---- */
-  var spreads = [{kind:'cover'},{kind:'toc'}];
-  var plantIndex = {}, groupIndex = {};
-  C.groups.forEach(function(g){
-    groupIndex[g.id] = spreads.length;
-    spreads.push({kind:'group', group:g});
-    var members = C.plants.filter(function(p){ return p.groupId === g.id; })
-      .sort(function(a,b){ return coll.compare(a.reading || a.varietyJa, b.reading || b.varietyJa); });
-    members.forEach(function(p){
-      plantIndex[p.id] = spreads.length;
-      spreads.push({kind:'plant', plant:p, group:g});
+  var spreads = [], plantIndex = {}, groupIndex = {}, TOC = 1, COLO = 0;
+  function buildSpreads(){
+    spreads = [{kind:'cover'},{kind:'toc'}];
+    plantIndex = {}; groupIndex = {};
+    C.groups.forEach(function(g){
+      groupIndex[g.id] = spreads.length;
+      spreads.push({kind:'group', group:g});
+      var members = C.plants.filter(function(p){ return p.groupId === g.id; })
+        .sort(function(a,b){ return coll.compare(a.reading || a.varietyJa, b.reading || b.varietyJa); });
+      members.forEach(function(p){
+        plantIndex[p.id] = spreads.length;
+        spreads.push({kind:'plant', plant:p, group:g});
+      });
     });
-  });
-  spreads.push({kind:'colophon'});
-  var TOC = 1, COLO = spreads.length - 1;
+    spreads.push({kind:'colophon'});
+    COLO = spreads.length - 1;
+  }
+  mergeData();
+  buildSpreads();
 
   function sectionLabel(s){
     if (s.kind === 'cover') return '表紙';
@@ -290,6 +405,232 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
     if (s.kind === 'plant') return s.group.nameJa + ' ' + s.plant.varietyJa;
     return '奥付';
   }
+
+  /* ---- 追加・削除の操作 ---- */
+  var addModalEl = null;
+  var addMode = 'variety';
+  function $(id){ return document.getElementById(id); }
+  function val(id){ var el = $(id); return el ? String(el.value || '') : ''; }
+  var toastTimer = null;
+  function toast(msg){
+    var toastEl = document.getElementById('toast');
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+  function amsg(text, ok){
+    var el = $('amsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('ok', !!ok);
+  }
+  function rebuildAndGo(fn){
+    mergeData(); buildSpreads();
+    var target = typeof fn === 'function' ? fn() : fn;
+    if (target == null || isNaN(target)) target = TOC;
+    index = Math.max(0, Math.min(target, spreads.length - 1));
+    render();
+    try { history.replaceState({ i: index }, '', hashFor(index)); } catch (e) {}
+  }
+
+  function nextGroupId(){
+    var m = 1000;
+    DB.groups.forEach(function(g){ if (g.id > m) m = g.id; });
+    return m + 1;
+  }
+  function nextPlantId(){
+    var m = 90000;
+    DB.items.forEach(function(p){ if (p.id > m) m = p.id; });
+    return m + 1;
+  }
+
+  function fillGroupSelect(){
+    var sel = $('avGroup');
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = C.groups.map(function(g){
+      return '<option value="' + g.id + '">' + esc(g.nameJa) + (g._custom ? '（追加）' : '') + '</option>';
+    }).join('');
+    if (cur && groupsById[cur]) sel.value = cur;
+  }
+  function setAddMode(m){
+    addMode = (m === 'group') ? 'group' : 'variety';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-amode]'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-amode') === addMode);
+    });
+    if ($('afld-variety')) $('afld-variety').style.display = addMode === 'variety' ? '' : 'none';
+    if ($('afld-group')) $('afld-group').style.display = addMode === 'group' ? '' : 'none';
+    if ($('addTitle')) $('addTitle').textContent = addMode === 'group' ? 'グループを追加' : '品種を追加';
+    amsg('');
+  }
+  function openAdd(mode, groupId){
+    if (!addModalEl) return;
+    mergeData(); buildSpreads();
+    fillGroupSelect();
+    if (groupId != null) { var sel = $('avGroup'); if (sel) sel.value = String(groupId); }
+    setAddMode(mode || 'variety');
+    addModalEl.classList.add('open');
+    var first = addMode === 'group' ? $('agName') : $('avName');
+    if (first) setTimeout(function(){ try { first.focus(); } catch (e) {} }, 40);
+  }
+  function closeAdd(){ if (addModalEl) addModalEl.classList.remove('open'); }
+  function resetAddForm(){
+    ['avName','avReading','avSci','avAlias','avOrigin','avGrowth','avFeatures','avCare1','avCare2','avCare3','avCare4','avImg','avSrc','agName','agLatin','agDesc'].forEach(function(id){
+      var el = $(id); if (el) el.value = '';
+    });
+    amsg('');
+  }
+  function saveAdd(){
+    if (addMode === 'group') {
+      var gn = val('agName').trim();
+      if (!gn) return amsg('グループ名を入力してください。');
+      var gid = nextGroupId();
+      DB.groups.push({ id: gid, nameJa: gn, nameLatin: val('agLatin').trim() || '—', description: val('agDesc').trim(), _custom: true });
+      saveDB(); closeAdd(); resetAddForm();
+      rebuildAndGo(function(){ return groupIndex[gid]; });
+      toast('「' + gn + '」グループを追加しました');
+      return;
+    }
+    var gid2 = parseInt(val('avGroup'), 10);
+    var vn = val('avName').trim();
+    if (!vn) return amsg('品種名を入力してください。');
+    if (!groupsById[gid2]) return amsg('追加先のグループを選んでください。');
+    var pid = nextPlantId();
+    DB.items.push({
+      id: pid, groupId: gid2, varietyJa: vn,
+      reading: val('avReading').trim() || vn,
+      scientificName: val('avSci').trim() || '—',
+      alias: val('avAlias').trim(),
+      origin: val('avOrigin').trim(),
+      growthType: val('avGrowth').trim(),
+      features: val('avFeatures').trim(),
+      care: [val('avCare1').trim(), val('avCare2').trim(), val('avCare3').trim(), val('avCare4').trim()],
+      image: null,
+      imageUrl: val('avImg').trim() || null,
+      imageSrc: val('avSrc').trim() || null,
+      sourceUrls: val('avSrc').trim() ? [val('avSrc').trim()] : [],
+      _added: true
+    });
+    saveDB(); closeAdd(); resetAddForm();
+    rebuildAndGo(function(){ return plantIndex[pid]; });
+    toast('「' + vn + '」を追加しました');
+  }
+
+  function gidByName(name){
+    if (!name) return null;
+    var hit = null;
+    C.groups.forEach(function(g){ if (hit == null && (g.nameJa === name || g.nameLatin === name)) hit = g.id; });
+    return hit;
+  }
+  function importJSON(){
+    var txt = val('ajson').trim();
+    if (!txt) return amsg('JSONを貼り付けてください。');
+    var data;
+    try { data = JSON.parse(txt); } catch (e) { return amsg('JSONの形式が正しくありません。'); }
+    var groups = [], items = [];
+    if (Array.isArray(data)) items = data;
+    else if (data && typeof data === 'object') {
+      groups = Array.isArray(data.groups) ? data.groups : [];
+      items = Array.isArray(data.items) ? data.items : (data.varietyJa ? [data] : []);
+    }
+    var addedG = 0, addedI = 0;
+    groups.forEach(function(g){
+      if (!g || !g.nameJa) return;
+      DB.groups.push({ id: nextGroupId(), nameJa: String(g.nameJa), nameLatin: g.nameLatin || g.latin || '—',
+                       description: g.description || '', _custom: true });
+      addedG++;
+    });
+    mergeData(); buildSpreads();
+    items.forEach(function(it){
+      if (!it || !it.varietyJa) return;
+      var gid = typeof it.groupId === 'number' ? it.groupId : gidByName(it.group || it.groupName);
+      if (!groupsById[gid]) return;
+      DB.items.push({
+        id: nextPlantId(), groupId: gid, varietyJa: String(it.varietyJa),
+        reading: it.reading || String(it.varietyJa),
+        scientificName: it.scientificName || '—',
+        alias: it.alias || '', origin: it.origin || '', growthType: it.growthType || '',
+        features: it.features || '',
+        care: Array.isArray(it.care) ? it.care.slice(0, 4) : [],
+        image: null, imageUrl: it.imageUrl || null, imageSrc: it.imageSrc || null,
+        sourceUrls: Array.isArray(it.sourceUrls) ? it.sourceUrls : (it.imageSrc ? [it.imageSrc] : []),
+        _added: true
+      });
+      addedI++;
+    });
+    saveDB();
+    if (!addedG && !addedI) return amsg('追加できる項目がありませんでした。JSONの形を確認してください。');
+    amsg('グループ ' + addedG + ' 件・品種 ' + addedI + ' 件を追加しました。', true);
+    closeAdd();
+    rebuildAndGo(function(){ return TOC; });
+    toast('JSONから ' + (addedG + addedI) + ' 件を追加しました');
+  }
+  function exportJSON(){
+    var out = JSON.stringify({ groups: DB.groups, items: DB.items }, null, 2);
+    var ta = $('ajson');
+    if (ta) ta.value = out;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out); } catch (e) {}
+    amsg('追加分のJSONを書き出しました（下の欄に表示しています）。', true);
+  }
+
+  function deletePlant(id){
+    var p = DB.items.filter(function(x){ return x.id === id; })[0];
+    if (!p) return;
+    var g = groupsById[p.groupId];
+    var gname = g ? g.nameJa : 'このグループ';
+    if (!confirm('「' + p.varietyJa + '」を' + gname + 'から削除しますか？')) return;
+    DB.items = DB.items.filter(function(x){ return x.id !== id; });
+    saveDB();
+    rebuildAndGo(function(){ return groupIndex[p.groupId]; });
+    toast('「' + p.varietyJa + '」を' + gname + 'から削除しました');
+  }
+  function deleteGroup(id){
+    var g = DB.groups.filter(function(x){ return x.id === id; })[0];
+    if (!g) return;
+    if (!confirm('「' + g.nameJa + '」をグループごと削除しますか？\nこのグループに追加した品種も一緒に消えます。')) return;
+    DB.groups = DB.groups.filter(function(x){ return x.id !== id; });
+    DB.items = DB.items.filter(function(x){ return x.groupId !== id; });
+    saveDB();
+    rebuildAndGo(function(){ return TOC; });
+    toast('「' + g.nameJa + '」を削除しました');
+  }
+
+  function initAddUI(){
+    if (addModalEl) return;
+    addModalEl = document.getElementById('addModal');
+    var btnAddEl = document.getElementById('btnAdd');
+    if (btnAddEl) btnAddEl.addEventListener('click', function(){ openAdd('variety'); });
+    if (!addModalEl) return;
+    addModalEl.addEventListener('click', function(e){ if (e.target === addModalEl) closeAdd(); });
+    Array.prototype.forEach.call(addModalEl.querySelectorAll('[data-amode]'), function(b){
+      b.addEventListener('click', function(){ setAddMode(b.getAttribute('data-amode')); });
+    });
+    if ($('addClose')) $('addClose').addEventListener('click', closeAdd);
+    if ($('addCancel')) $('addCancel').addEventListener('click', closeAdd);
+    if ($('addSave')) $('addSave').addEventListener('click', saveAdd);
+    if ($('ajsonImport')) $('ajsonImport').addEventListener('click', importJSON);
+    if ($('ajsonExport')) $('ajsonExport').addEventListener('click', exportJSON);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAddUI);
+  else initAddUI();
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var dp = t.closest('[data-del-plant]');
+    if (dp) { deletePlant(parseInt(dp.getAttribute('data-del-plant'), 10)); return; }
+    var dg = t.closest('[data-del-group]');
+    if (dg) { deleteGroup(parseInt(dg.getAttribute('data-del-group'), 10)); return; }
+    var ad = t.closest('[data-add-to]');
+    if (ad) { openAdd('variety', parseInt(ad.getAttribute('data-add-to'), 10)); return; }
+    if (t.closest('#tocAdd')) { openAdd('variety'); return; }
+  });
+  window.addEventListener('keydown', function(e){
+    if (!addModalEl || !addModalEl.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeAdd(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') e.stopPropagation();
+  }, true);
 
   /* ---- renderers ---- */
   function coverView(){
@@ -310,7 +651,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
         '<p class="lead">塊根植物（コーデックス）は、乾燥地で生き抜くために根や幹に水を蓄えた植物たちです。この図鑑では、品種ごとに姿の特徴と季節ごとの育て方を、1ページにまとめました。</p>' +
         '<p class="lead">名前・産地・写真に続けて、特徴・育て方と、種苗や株を探せるショップへのリンクを縦に並べています。ページはスワイプか下のボタンでめくれます。</p>' +
         '<button type="button" class="bigbtn" data-go="' + TOC + '">目次を開く</button>' +
-        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.11</span><span class="t">更新履歴を見る</span></button></div>' +
+        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.12</span><span class="t">更新履歴を見る</span></button></div>' +
         (skipped.length ? '<p class="note">情報が見つからず収録を見送った品種：' + esc(skipped.join('、')) + '</p>' : '') +
         '<p class="note">表紙イラスト：温室で育つ塊根植物。各品種の写真と出典は各ページに記載しています。</p>' +
       '</div>' +
@@ -323,6 +664,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
         '<p>グループ名をタップすると、そのグループの品種が開きます。品種名をタップすると、その品種のページへ進みます。名前でも探せます。</p>' +
       '</div>' +
       '<div class="searchbox"><input id="q" type="search" placeholder="品種名・学名で探す（例：グラキリス）" autocomplete="off" aria-label="品種名・学名で探す"></div>' +
+      '<div class="tocaddrow"><button type="button" class="tocadd" id="tocAdd">＋ 品種・グループを追加</button><span class="tochint">追加した内容はこの端末に保存されます</span></div>' +
       '<div class="toc-list" id="toclist"></div>';
   }
 
@@ -349,7 +691,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
       var open = openGroup === g.id;
       return '<div class="grow">' +
         '<button type="button" class="gbtn" data-group="' + g.id + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(g.nameJa) + ' の品種一覧を' + (open ? '閉じる' : '開く') + '">' +
-          '<span style="min-width:0"><span class="n">' + esc(g.nameJa) + '</span><span class="l">' + esc(g.nameLatin) + '</span></span>' +
+          '<span style="min-width:0"><span class="n">' + esc(g.nameJa) + (g._custom ? '<span class="tag-added">追加</span>' : '') + '</span><span class="l">' + esc(g.nameLatin) + '</span></span>' +
           '<span class="r"><span>' + members.length + ' 種</span><span class="arrow" aria-hidden="true">' + (open ? '▾' : '▸') + '</span></span>' +
         '</button>' +
         (open ? '<div class="gbody">' +
@@ -369,7 +711,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
     var members = C.plants.filter(function(p){ return p.groupId === g.id; })
       .sort(function(a,b){ return coll.compare(a.reading || a.varietyJa, b.reading || b.varietyJa); });
     return '<section class="grp">' +
-      '<p class="eyebrow">GROUP</p>' +
+      '<p class="eyebrow">GROUP' + (g._custom ? '<span class="tag-added">追加</span>' : '') + '</p>' +
       '<h2>' + esc(g.nameJa) + '</h2>' +
       '<p class="latin">' + esc(g.nameLatin) + '</p>' +
       '<div class="desc">' + esc(g.description || 'このグループの紹介文はまだありません。') + '</div>' +
@@ -382,11 +724,16 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
           '</button></li>';
         }).join('') + '</ul>' +
       '</div>' +
+      '<div class="gacts">' +
+        '<button type="button" class="gadd" data-add-to="' + g.id + '">＋ このグループに品種を追加</button>' +
+        (g._custom ? '<button type="button" class="gdel" data-del-group="' + g.id + '">このグループを削除</button>' : '') +
+      '</div>' +
     '</section>';
   }
 
   function plantView(p, g){
-    var seasons = [['春','#7d8b6a',p.care[0]],['夏','#b0512c',p.care[1]],['秋','#c07f2a',p.care[2]],['冬','#5a7290',p.care[3]]];
+    var care = Array.isArray(p.care) ? p.care : [];
+    var seasons = [['春','#7d8b6a',care[0]],['夏','#b0512c',care[1]],['秋','#c07f2a',care[2]],['冬','#5a7290',care[3]]];
     var kw = encodeURIComponent(g.nameJa + ' ' + p.varietyJa);
     var shops = [
       ['seedstock で探す','https://seedstock.jp/?s=' + kw],
@@ -394,11 +741,16 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
       ['ヤフーフリマ で探す','https://paypayfleamarket.yahoo.co.jp/search/' + kw],
       ['プラントブラザーズ で探す','https://plant-brothers.jp/?s=' + kw]
     ];
-    var fig = p.image
-      ? '<img src="./img/' + esc(p.image) + '" alt="' + esc(g.nameJa + ' ' + p.varietyJa + '（' + p.scientificName + '）の写真') + '" loading="lazy" decoding="async">'
+    var imgSrc = p.imageUrl ? p.imageUrl : (p.image ? './img/' + p.image : '');
+    var fig = imgSrc
+      ? '<img src="' + esc(imgSrc) + '" alt="' + esc(g.nameJa + ' ' + p.varietyJa + '（' + p.scientificName + '）の写真') + '" loading="lazy" decoding="async">'
       : '<div class="nophoto"><p class="s">' + esc(p.scientificName) + '</p><p class="t">写真は見つかりませんでした</p></div>';
+    var cap = p.imageSrc
+      ? '<figcaption>写真出典：<a href="' + esc(p.imageSrc) + '" target="_blank" rel="noreferrer">' + (p.imageUrl ? '元ページ' : 'Wikimedia') + '</a></figcaption>'
+      : '';
     return '<section class="plant">' +
-      '<p class="gname">' + esc(g.nameJa) + '</p>' +
+      (p._added ? '<button type="button" class="pdel" data-del-plant="' + p.id + '" aria-label="' + esc(p.varietyJa) + ' を削除" title="この品種を削除">✕</button>' : '') +
+      '<p class="gname">' + esc(g.nameJa) + (p._added ? '<span class="tag-added">追加</span>' : '') + '</p>' +
       '<h2>' + esc(p.varietyJa) + '</h2>' +
       '<p class="sci">' + esc(p.scientificName) + '</p>' +
       (p.alias ? '<p class="alias">別名：' + esc(p.alias) + '</p>' : '') +
@@ -406,9 +758,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
         '<div><dt>産地</dt><dd>' + esc(p.origin || '—') + '</dd></div>' +
         '<div><dt>生育型</dt><dd>' + esc(p.growthType || '—') + '</dd></div>' +
       '</dl>' +
-      '<figure>' + fig +
-        (p.imageSrc ? '<figcaption>写真出典：<a href="' + esc(p.imageSrc) + '" target="_blank" rel="noreferrer">Wikimedia</a></figcaption>' : '') +
-      '</figure>' +
+      '<figure>' + fig + cap + '</figure>' +
       '<h3 class="sec">特徴</h3>' +
       '<p class="features">' + esc(p.features || '—') + '</p>' +
       '<h3 class="sec">季節ごとの育て方</h3>' +
@@ -441,8 +791,8 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
         }).join('') + '</ul>' +
       '</div>' +
       '<div class="block"><h2 style="font-size:15px">この公開版について</h2>' +
-        '<p class="small">図鑑の内容をそのまま静的ページにして公開しています。ページはスワイプ、キーボードの左右キー、下のボタンでめくれます。品種の追加（Webで調べて自動で書き足す機能）はアプリ版のみです。</p>' +
-        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.11</span><span class="t">更新履歴を見る</span></button></div>' +
+        '<p class="small">図鑑の内容をそのまま静的ページにして公開しています。ページはスワイプ、キーボードの左右キー、下のボタンでめくれます。品種やグループの追加・削除は「＋ 追加」から行え、追加した内容はこの端末（ブラウザ）に保存されます。</p>' +
+        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.12</span><span class="t">更新履歴を見る</span></button></div>' +
       '<a class="back" href="../">← アプリ置き場へ</a>' +
       '</div>' +
       '<div class="block"><p class="mincho" style="font-size:14px;color:#262a20">塊根植物図鑑</p>' +
@@ -559,6 +909,82 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
 })();
 </script>
 
+<button type="button" class="fab" id="btnAdd" aria-label="品種やグループを追加">＋ 追加</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="amodal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="asheet">
+    <div class="ahead">
+      <h2 id="addTitle">品種を追加</h2>
+      <button type="button" class="ax" id="addClose" aria-label="閉じる">✕</button>
+    </div>
+    <div class="abody">
+      <div class="aseg">
+        <button type="button" data-amode="variety" class="on">品種を追加</button>
+        <button type="button" data-amode="group">グループを追加</button>
+      </div>
+
+      <div id="afld-variety">
+        <div class="afld"><label for="avGroup">追加先のグループ</label><select id="avGroup"></select></div>
+        <div class="agrid">
+          <div class="afld"><label for="avName">品種名 <span style="color:#b0512c">*</span></label><input type="text" id="avName" placeholder="例：白鯨"></div>
+          <div class="afld"><label for="avReading">よみがな</label><input type="text" id="avReading" placeholder="例：はくげい"></div>
+        </div>
+        <div class="afld"><label for="avSci">学名</label><input type="text" id="avSci" placeholder="例：Pachypodium rosulatum"></div>
+        <div class="agrid">
+          <div class="afld"><label for="avAlias">別名</label><input type="text" id="avAlias"></div>
+          <div class="afld"><label for="avGrowth">生育型</label><input type="text" id="avGrowth" placeholder="例：夏型"></div>
+        </div>
+        <div class="afld"><label for="avOrigin">産地</label><input type="text" id="avOrigin"></div>
+        <div class="afld"><label for="avFeatures">特徴</label><textarea id="avFeatures" rows="3" placeholder="姿の特徴や育て方のポイント"></textarea></div>
+        <details class="abox">
+          <summary>季節ごとの育て方（任意・空欄は「—」）</summary>
+          <div class="inner">
+            <div class="afld"><label for="avCare1">春</label><textarea id="avCare1" rows="2"></textarea></div>
+            <div class="afld"><label for="avCare2">夏</label><textarea id="avCare2" rows="2"></textarea></div>
+            <div class="afld"><label for="avCare3">秋</label><textarea id="avCare3" rows="2"></textarea></div>
+            <div class="afld"><label for="avCare4">冬</label><textarea id="avCare4" rows="2"></textarea></div>
+          </div>
+        </details>
+        <div class="agrid">
+          <div class="afld"><label for="avImg">写真URL</label><input type="url" id="avImg" placeholder="https://…"></div>
+          <div class="afld"><label for="avSrc">参考ページURL</label><input type="url" id="avSrc" placeholder="https://…"></div>
+        </div>
+        <p class="afld hint">写真URLは空のままでもかまいません（「写真は見つかりませんでした」と表示します）。</p>
+      </div>
+
+      <div id="afld-group" style="display:none">
+        <div class="agrid">
+          <div class="afld"><label for="agName">グループ名 <span style="color:#b0512c">*</span></label><input type="text" id="agName" placeholder="例：ドルステニア"></div>
+          <div class="afld"><label for="agLatin">属名（学名）</label><input type="text" id="agLatin" placeholder="例：Dorstenia"></div>
+        </div>
+        <div class="afld"><label for="agDesc">グループの説明</label><textarea id="agDesc" rows="3" placeholder="このグループの特徴や育て方の概要"></textarea></div>
+        <p class="afld hint">グループを作ったあとは、上の「品種を追加」で中身を足せます。</p>
+      </div>
+
+      <details class="abox">
+        <summary>JSONでまとめて追加・書き出し</summary>
+        <div class="inner">
+          <div class="afld"><label for="ajson">JSONを貼り付け</label>
+            <textarea id="ajson" class="json" rows="5" placeholder='{"groups":[{"nameJa":"ドルステニア","nameLatin":"Dorstenia","description":"…"}],"items":[{"groupId":1,"varietyJa":"白鯨","scientificName":"…"}]}'></textarea>
+          </div>
+          <div class="arow">
+            <button type="button" id="ajsonImport">📥 取り込む</button>
+            <button type="button" id="ajsonExport">⬇ 追加分を書き出す</button>
+          </div>
+          <p class="afld hint">items の groupId は、追加先グループの番号です（グループ名でも指定できます）。</p>
+        </div>
+      </details>
+
+      <p class="amsg" id="amsg"></p>
+    </div>
+    <div class="afoot">
+      <button type="button" class="cancel" id="addCancel">キャンセル</button>
+      <button type="button" class="save" id="addSave">保存する</button>
+    </div>
+  </div>
+</div>
+
 <div class="vmodal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verTitle">
   <div class="vsheet">
     <div class="vhead">
@@ -567,12 +993,13 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
     </div>
     <div class="vbody">
       <div class="vnow">
-        <span class="n">Ver.1.11</span>
+        <span class="n">Ver.1.12</span>
         <span class="l">いま公開しているバージョン</span>
       </div>
       <p class="vabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="vhist">
-        <li class="now"><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
+        <li class="now"><span class="v">Ver.1.12</span><span class="d">追加機能と個別・ページ削除機能を追加</span></li>
+        <li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">GA4・ホーム画面追加対応</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">20グループ・71種 初回公開</span></li>
       </ol>
@@ -584,7 +1011,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
   </div>
 </div>
 <script>
-/* バージョン情報（Ver.1.11）  ─  バッジ押下で更新履歴を開く */
+/* バージョン情報（Ver.1.12）  ─  バッジ押下で更新履歴を開く */
 (function(){
   var modal = document.getElementById('verModal');
   if (!modal) return;

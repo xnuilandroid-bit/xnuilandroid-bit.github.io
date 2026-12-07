@@ -756,12 +756,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.13</span>
+        <span class="verNum">Ver.1.14</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.13</span><span class="d">グループページから季節ごとの育て方と通販リンクを外し、品種をタップした詳細シートに写真・特徴・季節ごとの育て方・4社の通販リンクを表示するように変更</span></li>
+        <li class="now"><span class="v">Ver.1.14</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
+        <li><span class="v">Ver.1.13</span><span class="d">グループページから季節ごとの育て方と通販リンクを外し、品種をタップした詳細シートに写真・特徴・季節ごとの育て方・4社の通販リンクを表示するように変更</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">チランジア（エアプランツ）のグループを追加（15品種、全31グループ・427品種）</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">シンゴニウム・エピプレナム・アロカシア・スキンダプサス・ディフェンバキアの5グループを追加し、各グループの品種数を拡充（全31グループ・427品種）</span></li>
@@ -1232,7 +1233,18 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     closeVarPop();
   }
 
-  function openVarPop(e, vi, anchor) {
+  /* ===== 園芸ネット カテゴリリンク（取り扱いのある植物のみ） ===== */
+var ENGEI_LINKS = {"monstera":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"ficus-umbellata":["https://www.engei.net/products?category=026101","ゴムの木・フィカス類"],"ficus-elastica":["https://www.engei.net/products?category=026101","ゴムの木・フィカス類"],"gajumaru":["https://www.engei.net/products?category=026101","ゴムの木・フィカス類"],"ficus-altissima":["https://www.engei.net/products?category=026101","ゴムの木・フィカス類"],"pothos":["https://www.engei.net/products?category=026096","ポトス"],"pachira":["https://www.engei.net/products?category=026079","パキラ"],"sansevieria":["https://www.engei.net/products?category=026093","サンセベリア"],"dracaena":["https://www.engei.net/products?category=026097","ドラセナ・ユッカ"],"strelitzia":["https://www.engei.net/products?category=026108","ストレリチア"],"schefflera":["https://www.engei.net/products?category=026089","シェフレラ・ウコギ科"],"calathea":["https://www.engei.net/products?category=026084","カラテア・マランタ"],"philodendron":["https://www.engei.net/products?category=026083","フィロデンドロン"],"anthurium":["https://www.engei.net/products?category=016062","アンスリウム"],"platycerium":["https://www.engei.net/products?category=026095","ビカクシダ・コウモリラン"],"olive":["https://www.engei.net/products?category=022018","オリーブ"],"eucalyptus":["https://www.engei.net/products?category=022013","アカシア（ミモザ）・カリステモン・ユーカリ"],"yucca":["https://www.engei.net/products?category=026097","ドラセナ・ユッカ"],"ivy":["https://www.engei.net/products?category=021107","ヘデラ（アイビー）"],"syngonium":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"epipremnum":["https://www.engei.net/products?category=026096","ポトス"],"alocasia":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"scindapsus":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"dieffenbachia":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"spathiphyllum":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"tillandsia":["https://www.engei.net/products?category=026031","エアプランツ（チランジア）"],"chamaedorea":["https://www.engei.net/products?category=026100","ヤシ類"],"adiantum":["https://www.engei.net/products?category=026105","シダ類"]};
+function engeiRow(e, vname) {
+  var hit = ENGEI_LINKS[e.id + "|" + vname] || ENGEI_LINKS[e.id];
+  if (!hit) return "";
+  return '<a class="vshop" href="' + hit[0] + '" target="_blank" rel="noopener">' +
+    '<span class="ico">🌿</span>' +
+    '<span class="nm">園芸ネット<span class="sub">' + hit[1] + 'のカテゴリで探す</span></span>' +
+    '<span class="tag search">カテゴリ</span></a>';
+}
+
+function openVarPop(e, vi, anchor) {
     var v = (e.items || [])[vi];
     if (!v) return;
     var el = ensurePop();
@@ -1254,7 +1266,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
         (vphoto.label ? '<span class="cap">' + esc(vphoto.label) + '</span>' : '') + '</div>' : '') +
       (vseasons ? '<h2 class="sec vpop-sec">季節ごとの育て方 <span class="en">SEASON</span></h2><div class="seasons vpop-seasons">' + vseasons + '</div>' : '') +
       '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
-      '<div class="vpop-list">' + rows + '</div>' +
+      '<div class="vpop-list">' + rows + engeiRow(e, v.n) + '</div>' +
       '<div class="vpop-foot">4社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
 
     inner.classList.remove("anchor");
@@ -1827,7 +1839,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.13）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.14）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

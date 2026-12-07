@@ -732,12 +732,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.12</span>
+        <span class="verNum">Ver.1.13</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
+        <li class="now"><span class="v">Ver.1.13</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
+        <li><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">苗リンクを楽天市場・Amazonの2社へ更新</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">36種・仲間106・写真36枚 初回公開</span></li>
@@ -1229,7 +1230,18 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     closeVarPop();
   }
 
-  function openVarPop(e, vi, anchor) {
+  /* ===== 園芸ネット カテゴリリンク（取り扱いのある植物のみ） ===== */
+var ENGEI_LINKS = {"shunran":["https://www.engei.net/products?category=019023","東洋蘭・セッコク・エビネ・春蘭"],"ebine":["https://www.engei.net/products?category=019023","東洋蘭・セッコク・エビネ・春蘭"],"tsuwabuki":["https://www.engei.net/products?category=019050","ツワブキ（古典園芸植物）"],"kikyou":["https://www.engei.net/products?category=021088","キキョウ（桔梗）"],"kawaranadeshiko":["https://www.engei.net/products?category=021011","ナデシコ・ダイアンサス"],"shuumeigiku":["https://www.engei.net/products?category=021049","シュウメイギク"],"misumiso":["https://www.engei.net/products?category=019012","ユキワリソウ（雪割草）"],"yamayuri":["https://www.engei.net/products?category=015123","ユリ（百合）"],"seiryo":["https://www.engei.net/categories?category=019","山野草の苗"],"fukujuso":["https://www.engei.net/categories?category=019","山野草の苗"],"mizubasho":["https://www.engei.net/categories?category=019","山野草の苗"],"katakuri":["https://www.engei.net/categories?category=019","山野草の苗"],"nirinso":["https://www.engei.net/categories?category=019","山野草の苗"],"shiraneaoi":["https://www.engei.net/categories?category=019","山野草の苗"],"otome":["https://www.engei.net/categories?category=019","山野草の苗"],"himesayuri":["https://www.engei.net/categories?category=019","山野草の苗"],"kibana":["https://www.engei.net/categories?category=019","山野草の苗"],"yamaudo":["https://www.engei.net/categories?category=019","山野草の苗"],"sasayuri":["https://www.engei.net/categories?category=019","山野草の苗"],"kurumayuri":["https://www.engei.net/categories?category=019","山野草の苗"],"yamasakura":["https://www.engei.net/categories?category=019","山野草の苗"],"kobushi":["https://www.engei.net/categories?category=019","山野草の苗"],"yamabuki":["https://www.engei.net/categories?category=019","山野草の苗"],"himeshara":["https://www.engei.net/categories?category=019","山野草の苗"],"yamatsutsuji":["https://www.engei.net/categories?category=019","山野草の苗"],"mitsuba":["https://www.engei.net/categories?category=019","山野草の苗"],"yamawasa":["https://www.engei.net/categories?category=019","山野草の苗"],"sasayuriboke":["https://www.engei.net/categories?category=019","山野草の苗"]};
+function engeiRow(e, vname) {
+  var hit = ENGEI_LINKS[e.id + "|" + vname] || ENGEI_LINKS[e.id];
+  if (!hit) return "";
+  return '<a class="vshop" href="' + hit[0] + '" target="_blank" rel="noopener">' +
+    '<span class="ico">🌿</span>' +
+    '<span class="nm">園芸ネット<span class="sub">' + hit[1] + 'のカテゴリで探す</span></span>' +
+    '<span class="tag search">カテゴリ</span></a>';
+}
+
+function openVarPop(e, vi, anchor) {
     var v = (e.items || [])[vi];
     if (!v) return;
     var el = ensurePop();
@@ -1248,7 +1260,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<button class="xbtn" id="vpopClose" type="button" aria-label="閉じる">✕</button></div>' +
       (metaRows.length ? '<div class="vpop-meta">' + metaRows.join("") + '</div>' : "") +
       (v.d ? '<p class="vpop-note">' + esc(v.d) + '</p>' : '') +
-      '<div class="vpop-list">' + rows + '</div>' +
+      '<div class="vpop-list">' + rows + engeiRow(e, v.n) + '</div>' +
       '<div class="vpop-foot">2社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(e, v, "amazon")) + '」）を検索します。</div>';
 
     inner.classList.remove("anchor");
@@ -1814,7 +1826,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.12）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.13）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

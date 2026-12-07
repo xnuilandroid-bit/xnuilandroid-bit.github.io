@@ -660,7 +660,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
         '<p class="lead">塊根植物（コーデックス）は、乾燥地で生き抜くために根や幹に水を蓄えた植物たちです。この図鑑では、品種ごとに姿の特徴と季節ごとの育て方を、1ページにまとめました。</p>' +
         '<p class="lead">名前・産地・写真に続けて、特徴・育て方と、種苗や株を探せるショップへのリンクを縦に並べています。ページはスワイプか下のボタンでめくれます。</p>' +
         '<button type="button" class="bigbtn" data-go="' + TOC + '">目次を開く</button>' +
-        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.12</span><span class="t">更新履歴を見る</span></button></div>' +
+        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.13</span><span class="t">更新履歴を見る</span></button></div>' +
         (skipped.length ? '<p class="note">情報が見つからず収録を見送った品種：' + esc(skipped.join('、')) + '</p>' : '') +
         '<p class="note">表紙イラスト：温室で育つ塊根植物。各品種の写真と出典は各ページに記載しています。</p>' +
       '</div>' +
@@ -750,6 +750,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
       ['ヤフーフリマ で探す','https://paypayfleamarket.yahoo.co.jp/search/' + kw],
       ['プラントブラザーズ で探す','https://plant-brothers.jp/?s=' + kw]
     ];
+    shops.push(['園芸ネット で探す', 'https://www.engei.net/products?category=026090']);
     var imgSrc = p.imageUrl ? p.imageUrl : (p.image ? './img/' + p.image : '');
     var fig = imgSrc
       ? '<img src="' + esc(imgSrc) + '" alt="' + esc(g.nameJa + ' ' + p.varietyJa + '（' + p.scientificName + '）の写真') + '" loading="lazy" decoding="async">'
@@ -801,7 +802,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
       '</div>' +
       '<div class="block"><h2 style="font-size:15px">この公開版について</h2>' +
         '<p class="small">図鑑の内容をそのまま静的ページにして公開しています。ページはスワイプ、キーボードの左右キー、下のボタンでめくれます。品種やグループの追加・削除は「＋ 追加」から行え、追加した内容はこの端末（ブラウザ）に保存されます。</p>' +
-        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.12</span><span class="t">更新履歴を見る</span></button></div>' +
+        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.13</span><span class="t">更新履歴を見る</span></button></div>' +
       '<a class="back" href="../">← アプリ置き場へ</a>' +
       '</div>' +
       '<div class="block"><p class="mincho" style="font-size:14px;color:#262a20">塊根植物図鑑</p>' +
@@ -1002,12 +1003,13 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
     </div>
     <div class="vbody">
       <div class="vnow">
-        <span class="n">Ver.1.12</span>
+        <span class="n">Ver.1.13</span>
         <span class="l">いま公開しているバージョン</span>
       </div>
       <p class="vabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="vhist">
-        <li class="now"><span class="v">Ver.1.12</span><span class="d">追加機能と個別・ページ削除機能を追加</span></li>
+        <li class="now"><span class="v">Ver.1.13</span><span class="d">各種ページの通販リンクに園芸ネット（塊根植物カテゴリ）を追加</span></li>
+        <li><span class="v">Ver.1.12</span><span class="d">追加機能と個別・ページ削除機能を追加</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">GA4・ホーム画面追加対応</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">20グループ・71種 初回公開</span></li>
@@ -1020,7 +1022,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
   </div>
 </div>
 <script>
-/* バージョン情報（Ver.1.12）  ─  バッジ押下で更新履歴を開く */
+/* バージョン情報（Ver.1.13）  ─  バッジ押下で更新履歴を開く */
 (function(){
   var modal = document.getElementById('verModal');
   if (!modal) return;

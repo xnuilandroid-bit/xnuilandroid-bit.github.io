@@ -716,12 +716,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.12</span>
+        <span class="verNum">Ver.1.13</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
+        <li class="now"><span class="v">Ver.1.13</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
+        <li><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">44種・331品種・4社リンクへ拡充、目次スクロール修正、GA4・ホーム画面追加対応</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">野菜図鑑 初回公開</span></li>
@@ -1161,7 +1162,18 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     closeVarPop();
   }
 
-  function openVarPop(e, vi, anchor) {
+  /* ===== 園芸ネット カテゴリリンク（取り扱いのある植物のみ） ===== */
+var ENGEI_LINKS = {"tomato":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"kyuri":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"nasu":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"piman":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"kabocha":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"togarashi":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"zucchini":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"suika":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"melon":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"okura":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"goya":["https://www.engei.net/products?category=010060","野菜の種・果菜類"],"daikon":["https://www.engei.net/products?category=010066","野菜の種・根菜・ネギ類"],"ninjin":["https://www.engei.net/products?category=010066","野菜の種・根菜・ネギ類"],"gobo":["https://www.engei.net/products?category=010066","野菜の種・根菜・ネギ類"],"kabu":["https://www.engei.net/products?category=010066","野菜の種・根菜・ネギ類"],"tamanegi":["https://www.engei.net/products?category=010066","野菜の種・根菜・ネギ類"],"negi":["https://www.engei.net/products?category=010066","野菜の種・根菜・ネギ類"],"kyabetsu":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"hakusai":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"komatsuna":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"hourensou":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"retasu":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"mizuna":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"shungiku":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"hamono":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"ensai":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"broccoli":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"karifurawa":["https://www.engei.net/products?category=010063","野菜の種・葉もの"],"ingen":["https://www.engei.net/products?category=010062","野菜の種・豆類・穀類"],"edamame":["https://www.engei.net/products?category=010062","野菜の種・豆類・穀類"],"mame":["https://www.engei.net/products?category=010062","野菜の種・豆類・穀類"],"toumorokoshi":["https://www.engei.net/products?category=010062","野菜の種・豆類・穀類"],"rakkasei":["https://www.engei.net/products?category=010062","野菜の種・豆類・穀類"],"ichigo":["https://www.engei.net/products?category=029070","イチゴの苗"],"asuparagasu":["https://www.engei.net/products?category=029007","アスパラガス"],"sansai":["https://www.engei.net/products?category=029200","山菜・宿根野菜"]};
+function engeiRow(e, vname) {
+  var hit = ENGEI_LINKS[e.id + "|" + vname] || ENGEI_LINKS[e.id];
+  if (!hit) return "";
+  return '<a class="vshop" href="' + hit[0] + '" target="_blank" rel="noopener">' +
+    '<span class="ico">🌿</span>' +
+    '<span class="nm">園芸ネット<span class="sub">' + hit[1] + 'のカテゴリで探す</span></span>' +
+    '<span class="tag search">カテゴリ</span></a>';
+}
+
+function openVarPop(e, vi, anchor) {
     var v = (e.vars || [])[vi];
     if (!v) return;
     var el = ensurePop();
@@ -1179,7 +1191,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<div class="vpop-head"><b id="vpopName">' + esc(v[0]) + '</b><span class="veg">' + esc(vegOf(e)) + '</span>' +
       '<button class="xbtn" id="vpopClose" type="button" aria-label="閉じる">✕</button></div>' +
       (v[1] ? '<p class="vpop-note">' + esc(v[1]) + '</p>' : '') +
-      '<div class="vpop-list">' + rows + '</div>' +
+      '<div class="vpop-list">' + rows + engeiRow(e, v[0]) + '</div>' +
       '<div class="vpop-foot">' + (anyProduct
         ? '「商品ページ」は各店の商品ページ、「検索」はその品種名での検索結果です。'
         : 'この品種は各店の検索結果を開きます。') + '</div>';
@@ -1747,7 +1759,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.12）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.13）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

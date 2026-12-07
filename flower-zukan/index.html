@@ -761,12 +761,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.12</span>
+        <span class="verNum">Ver.1.13</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.10 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.12</span><span class="d">品種の詳細シートの通販リンクにタキイ種苗とサカタのタネを追加（Amazon・楽天市場と合わせて4社）</span></li>
+        <li class="now"><span class="v">Ver.1.13</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
+        <li><span class="v">Ver.1.12</span><span class="d">品種の詳細シートの通販リンクにタキイ種苗とサカタのタネを追加（Amazon・楽天市場と合わせて4社）</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">グループ分けを科別に変更（キク科・バラ科・シソ科など12科・144品種・写真155枚）</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">花12グループ・144品種・写真148枚で初回公開</span></li>
@@ -1238,7 +1239,18 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     closeVarPop();
   }
 
-  function openVarPop(e, vi, anchor) {
+  /* ===== 園芸ネット カテゴリリンク（取り扱いのある植物のみ） ===== */
+var ENGEI_LINKS = {"kiku|ダリア":["https://www.engei.net/products?category=021074","ダリア"],"kiku|キク":["https://www.engei.net/products?category=021115","キク・マム類"],"kiku|エキナセア":["https://www.engei.net/products?category=021062","エキナセア"],"kiku|ヒマワリ":["https://www.engei.net/products?category=021095","ヒマワリ"],"kiku|コスモス":["https://www.engei.net/products?category=021208","コスモス"],"kiku|マーガレット":["https://www.engei.net/products?category=021063","マーガレット・オステオスペルマム"],"kiku|ガーベラ":["https://www.engei.net/products?category=021024","ガーデンガーベラ（ガルビネア）"],"bara-ka|サクラ（ソメイヨシノ）":["https://www.engei.net/products?category=022015","サクラ・ハナウメ・ハナモモ"],"bara-ka|ウメ":["https://www.engei.net/products?category=023043","ウメ（梅）"],"bara-ka|ヤマブキ":["https://www.engei.net/products?category=022047","ユキヤナギ・コデマリ・シモツケ・ヤマブキ"],"bara-ka|ユキヤナギ":["https://www.engei.net/products?category=022047","ユキヤナギ・コデマリ・シモツケ・ヤマブキ"],"bara-ka|シモツケ":["https://www.engei.net/products?category=022047","ユキヤナギ・コデマリ・シモツケ・ヤマブキ"],"bara-ka|モモ（ハナモモ）":["https://www.engei.net/products?category=022015","サクラ・ハナウメ・ハナモモ"],"bara-ka|イチゴの花":["https://www.engei.net/products?category=029070","イチゴの苗"],"shiso|ラベンダー":["https://www.engei.net/products?category=025017","ラベンダー"],"shiso|ローズマリー":["https://www.engei.net/products?category=025018","ローズマリー"],"shiso|セージ":["https://www.engei.net/products?category=025011","セージ・サルビア（ハーブ）"],"shiso|タイム":["https://www.engei.net/products?category=025014","タイム"],"shiso|ミント":["https://www.engei.net/products?category=025015","ミント"],"shiso|サルビア":["https://www.engei.net/products?category=021203","サルビア（セージ）"],"nasu|ペチュニア":["https://www.engei.net/products?category=021013","ペチュニア"],"ayame|フリージア":["https://www.engei.net/products?category=015137","フリージア"],"ayame|クロッカス":["https://www.engei.net/products?category=015128","クロッカス"],"ayame|グラジオラス":["https://www.engei.net/tokusyu/list?code=flower%3Agladiolus","グラジオラス"],"yuri|ユリ":["https://www.engei.net/products?category=015123","ユリ（百合）"],"yuri|チューリップ":["https://www.engei.net/products?category=015126","チューリップ"],"yuri|スイセン":["https://www.engei.net/products?category=015127","スイセン"],"yuri|アマリリス":["https://www.engei.net/products?category=015121","アマリリス"],"yuri|アガパンサス":["https://www.engei.net/products?category=021053","アガパンサス"],"yuri|アリウム":["https://www.engei.net/products?category=015991","アリウム"],"yuri|ムスカリ":["https://www.engei.net/products?category=015129","ムスカリ"],"yuri|ヒヤシンス":["https://www.engei.net/products?category=015124","ヒヤシンス"],"satoimo|アンスリウム":["https://www.engei.net/products?category=016062","アンスリウム"],"satoimo|モンステラ":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"satoimo|フィロデンドロン":["https://www.engei.net/products?category=026083","フィロデンドロン"],"satoimo|ポトス":["https://www.engei.net/products?category=026096","ポトス"],"satoimo|カラー":["https://www.engei.net/tokusyu/list?code=flower%3AZantedeschia","カラー（オランダカイウ）"],"satoimo|スパティフィラム":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"satoimo|アロカシア":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"satoimo|カラジウム":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"satoimo|アグラオネマ":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"satoimo|ディフェンバキア":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"satoimo|シンゴニウム":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"satoimo|ザミオクルカス":["https://www.engei.net/products?category=026106","モンステラ・原種アンス・サトイモ科"],"tsutsuji|ツツジ":["https://www.engei.net/products?category=022025","ツツジ・シャクナゲ"],"tsutsuji|シャクナゲ":["https://www.engei.net/products?category=022025","ツツジ・シャクナゲ"],"tsutsuji|エリカ":["https://www.engei.net/products?category=022017","エリカ"],"tsutsuji|ブルーベリーの花":["https://www.engei.net/products?category=023010","ブルーベリー"],"tsutsuji|サツキ":["https://www.engei.net/products?category=022025","ツツジ・シャクナゲ"],"aoi|ハイビスカス":["https://www.engei.net/tokusyu/list?code=osusume%3Ahibiscus","ハイビスカス"],"aoi|ムクゲ":["https://www.engei.net/products?category=022011","ムクゲ・アオイ・フヨウ"],"aoi|フヨウ":["https://www.engei.net/products?category=022011","ムクゲ・アオイ・フヨウ"],"kinpouge|アネモネ":["https://www.engei.net/products?category=021006","アネモネとラナンキュラス"],"kinpouge|ラナンキュラス":["https://www.engei.net/products?category=021006","アネモネとラナンキュラス"],"kinpouge|クレマチス":["https://www.engei.net/categories?category=020","クレマチス"],"kinpouge|オダマキ":["https://www.engei.net/products?category=021185","アキレギア（オダマキ）"],"kinpouge|デルフィニウム":["https://www.engei.net/products?category=021055","ジギタリス・デルフィニウム・ルピナス"],"kinpouge|クリスマスローズ":["https://www.engei.net/categories?category=028","クリスマスローズ"],"kinpouge|シュウメイギク":["https://www.engei.net/products?category=021049","シュウメイギク"],"mame|ルピナス":["https://www.engei.net/products?category=021055","ジギタリス・デルフィニウム・ルピナス"],"mame|フジ":["https://www.engei.net/products?category=022038","フジ（藤）"],"mame|エンジュ":["https://www.engei.net/products?category=022061","ニセアカシア・エンジュ・ハナズオウ"],"mame|ミモザ（ギンヨウアカシア）":["https://www.engei.net/products?category=022013","アカシア（ミモザ）・カリステモン・ユーカリ"],"nadeshiko|ナデシコ（カワラナデシコ）":["https://www.engei.net/products?category=021011","ナデシコ・ダイアンサス"],"nadeshiko|カーネーション":["https://www.engei.net/products?category=021011","ナデシコ・ダイアンサス"]};
+function engeiRow(e, vname) {
+  var hit = ENGEI_LINKS[e.id + "|" + vname] || ENGEI_LINKS[e.id];
+  if (!hit) return "";
+  return '<a class="vshop" href="' + hit[0] + '" target="_blank" rel="noopener">' +
+    '<span class="ico">🌿</span>' +
+    '<span class="nm">園芸ネット<span class="sub">' + hit[1] + 'のカテゴリで探す</span></span>' +
+    '<span class="tag search">カテゴリ</span></a>';
+}
+
+function openVarPop(e, vi, anchor) {
     var v = (e.items || [])[vi];
     if (!v) return;
     var el = ensurePop();
@@ -1277,7 +1289,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
           '<div class="seasons vpop-seasons">' + seasons + '</div>'
         : '') +
       '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
-      '<div class="vpop-list">' + rows + '</div>' +
+      '<div class="vpop-list">' + rows + engeiRow(e, v.n) + '</div>' +
       '<div class="vpop-foot">4社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
 
     inner.classList.remove("anchor");
@@ -1839,7 +1851,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.12）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.13）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

@@ -761,12 +761,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.03</span>
+        <span class="verNum">Ver.1.04</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.02 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.03</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
+        <li class="now"><span class="v">Ver.1.04</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
+        <li><span class="v">Ver.1.03</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.02</span><span class="d">品種をタップすると写真・特徴・季節ごとの育て方と商品リンクが見られるように変更（品種写真124枚追加）</span></li>
         <li><span class="v">Ver.1.01</span><span class="d">商品リンクをAmazon・楽天市場の2社に変更</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">蘭12グループ・144品種で初回公開</span></li>
@@ -1234,7 +1235,18 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     closeVarPop();
   }
 
-  function openVarPop(e, vi, anchor) {
+  /* ===== 園芸ネット カテゴリリンク（取り扱いのある植物のみ） ===== */
+var ENGEI_LINKS = {"phalaenopsis":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"dendrobium":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"cattleya":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"cymbidium":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"oncidium":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"vanda":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"paphiopedilum":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"miltonia":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"others":["https://www.engei.net/products?category=026201","洋ラン・胡蝶蘭"],"furan":["https://www.engei.net/products?category=019023","東洋蘭・セッコク・エビネ・春蘭"],"toyoran":["https://www.engei.net/products?category=019023","東洋蘭・セッコク・エビネ・春蘭"]};
+function engeiRow(e, vname) {
+  var hit = ENGEI_LINKS[e.id + "|" + vname] || ENGEI_LINKS[e.id];
+  if (!hit) return "";
+  return '<a class="vshop" href="' + hit[0] + '" target="_blank" rel="noopener">' +
+    '<span class="ico">🌿</span>' +
+    '<span class="nm">園芸ネット<span class="sub">' + hit[1] + 'のカテゴリで探す</span></span>' +
+    '<span class="tag search">カテゴリ</span></a>';
+}
+
+function openVarPop(e, vi, anchor) {
     var v = (e.items || [])[vi];
     if (!v) return;
     var el = ensurePop();
@@ -1273,7 +1285,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
           '<div class="seasons vpop-seasons">' + seasons + '</div>'
         : '') +
       '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
-      '<div class="vpop-list">' + rows + '</div>' +
+      '<div class="vpop-list">' + rows + engeiRow(e, v.n) + '</div>' +
       '<div class="vpop-foot">2社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
 
     inner.classList.remove("anchor");
@@ -1835,7 +1847,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.03）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.04）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

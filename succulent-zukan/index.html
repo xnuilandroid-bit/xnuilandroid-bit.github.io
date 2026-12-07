@@ -798,12 +798,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.20</span>
+        <span class="verNum">Ver.1.21</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.20</span><span class="d">他の図鑑と同じ「濃緑×生成りの見開き図鑑」形式に組み替え。16グループ・260品種・写真191枚を引き継ぎ、品種をタップすると写真・学名・別名・季節ごとの管理と4社の通販リンクを表示。追加・削除・お気に入りも継続</span></li>
+        <li class="now"><span class="v">Ver.1.21</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
+        <li><span class="v">Ver.1.20</span><span class="d">他の図鑑と同じ「濃緑×生成りの見開き図鑑」形式に組み替え。16グループ・260品種・写真191枚を引き継ぎ、品種をタップすると写真・学名・別名・季節ごとの管理と4社の通販リンクを表示。追加・削除・お気に入りも継続</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">グループ・品種の追加機能と、追加した品種・グループの削除機能を追加</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">写真191枚・表紙イラストのWebP軽量化</span></li>
@@ -1357,7 +1358,18 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     ].join("");
   }
 
-  function openVarPop(e, vi, anchor) {
+  /* ===== 園芸ネット カテゴリリンク（取り扱いのある植物のみ） ===== */
+var ENGEI_LINKS = {"echeveria":["https://www.engei.net/products?category=026072","エケベリア・センペルビウム"],"haworthia":["https://www.engei.net/products?category=026073","ハオルチア・メセン"],"agave":["https://www.engei.net/products?category=026091","アガベ"],"crassula":["https://www.engei.net/tokusyu/list?code=taniku%3ACrassula","多肉植物・クラッスラ"],"sedum":["https://www.engei.net/products?category=026050","セダム"],"kalanchoe":["https://www.engei.net/tokusyu/list?code=taniku%3AKalanchoe","多肉植物・カランコエ"],"aloe":["https://www.engei.net/products?category=026092","アロエ"],"euphorbia":["https://www.engei.net/products?category=026098","サボテン・ユーフォルビア"],"mesemb":["https://www.engei.net/products?category=026073","ハオルチア・メセン"],"aeonium":["https://www.engei.net/tokusyu/list?code=taniku%3AAeonium","多肉植物・アエオニウム"],"sansevieria":["https://www.engei.net/products?category=026093","サンセベリア"],"mammillaria":["https://www.engei.net/tokusyu/list?code=taniku%3AMammillaria","多肉植物・マミラリア"],"gymnocalycium":["https://www.engei.net/tokusyu/list?code=taniku%3AGymnocalycium","多肉植物・ギムノカリキウム"],"cactus":["https://www.engei.net/products?category=026098","サボテン・ユーフォルビア"],"cactus|リプサリス":["https://www.engei.net/tokusyu/list?code=taniku%3ARhipsalis","多肉植物・リプサリス"]};
+function engeiRow(e, vname) {
+  var hit = ENGEI_LINKS[e.id + "|" + vname] || ENGEI_LINKS[e.id];
+  if (!hit) return "";
+  return '<a class="vshop" href="' + hit[0] + '" target="_blank" rel="noopener">' +
+    '<span class="ico">🌿</span>' +
+    '<span class="nm">園芸ネット<span class="sub">' + hit[1] + 'のカテゴリで探す</span></span>' +
+    '<span class="tag search">カテゴリ</span></a>';
+}
+
+function openVarPop(e, vi, anchor) {
     var v = (e.items || [])[vi];
     if (!v) return;
     var el = ensurePop();
@@ -1386,7 +1398,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
         (vphoto.src ? (isGroupPhoto ? "／" : "") + '<a href="' + esc(vphoto.src) + '" target="_blank" rel="noopener">写真出典：Wikimedia Commons</a>' : "") + '</span></div>' : "") +
       (vseasons ? '<h2 class="sec vpop-sec">季節ごとの管理 <span class="en">SEASON</span></h2><div class="seasons vpop-seasons">' + vseasons + '</div>' : "") +
       '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
-      '<div class="vpop-list">' + rows + '</div>' +
+      '<div class="vpop-list">' + rows + engeiRow(e, v.n) + '</div>' +
       '<div class="vpop-foot">4社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
 
     inner.classList.remove("anchor");
@@ -2032,7 +2044,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.20）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.21）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

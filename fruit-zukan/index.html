@@ -1239,7 +1239,7 @@ function openVarPop(e, vi, anchor) {
     var vphBlock = "";
     if (vph) {
       vphBlock = '<div class="vpop-photo"><img src="' + esc(vph.file) + '" alt="' + esc(v.n + "の写真") + '" onerror="imgErr(this)">' +
-        '<span class="cap">' + (vph.kind === "species" ? "同じ種の写真" : "品種の写真") +
+        '<span class="cap">' + (vph.kind === "species" ? "同種の写真" : "品種の写真") +
         (vph.src ? '／<a href="' + esc(vph.src) + '" target="_blank" rel="noopener">写真出典：Wikimedia Commons</a>' : '') +
         (vph.license ? '（' + esc(vph.license) + '）' : '') + '</span></div>';
     } else if (gph && gph.file) {

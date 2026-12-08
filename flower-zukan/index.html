@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
 <meta name="theme-color" content="#22401f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="花12グループ・144品種を「見開き1ページ＝1グループ」でめくれる図鑑。耐陰性・日照・水やり・耐寒温度と四季の育て方を写真とともに。品種をタップすると写真・特徴・季節ごとの育て方と園芸店4社の検索結果へ。">
+<meta name="description" content="花12グループ・144品種を「見開き1ページ＝1グループ」でめくれる図鑑。耐陰性・日照・水やり・耐寒温度と四季の育て方を写真とともに。品種をタップすると写真・特徴・季節ごとの育て方と園芸店3社の検索結果へ。">
 <title>花図鑑</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.webp" type="image/webp">
@@ -626,7 +626,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.12</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.14</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -761,12 +761,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.13</span>
+        <span class="verNum">Ver.1.14</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.10 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.13</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
+        <li class="now"><span class="v">Ver.1.14</span><span class="d">サカタのタネへのリンクを削除（Amazon・楽天市場・タキイ種苗の3社に）</span></li>
+        <li><span class="v">Ver.1.13</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">品種の詳細シートの通販リンクにタキイ種苗とサカタのタネを追加（Amazon・楽天市場と合わせて4社）</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">グループ分けを科別に変更（キク科・バラ科・シソ科など12科・144品種・写真155枚）</span></li>
@@ -804,9 +805,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     { id: "rakuten", name: "楽天市場", sub: "楽天グループ", ico: "🛍️",
       url: function (k) { return "https://search.rakuten.co.jp/search/mall/" + encodeURIComponent(k) + "/"; } },
     { id: "takii", name: "タキイ種苗", sub: "タキイネット通販", ico: "🌿",
-      url: function (k) { return "https://shop.takii.co.jp/shop/goods/search.aspx?search=x&keyword=" + encodeURIComponent(k); } },
-    { id: "sakata", name: "サカタのタネ", sub: "サカタのタネ オンラインショップ", ico: "🌱",
-      url: function (k) { return "https://sakata-netshop.com/shop/goods/search.aspx?keyword=" + encodeURIComponent(k) + "&search=search"; } }
+      url: function (k) { return "https://shop.takii.co.jp/shop/goods/search.aspx?search=x&keyword=" + encodeURIComponent(k); } }
   ];
 
   var SEASON = [["spring", "春", "🌼"], ["summer", "夏", "☀️"], ["autumn", "秋", "🍂"], ["winter", "冬", "❄️"]];
@@ -1290,7 +1289,7 @@ function openVarPop(e, vi, anchor) {
         : '') +
       '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
       '<div class="vpop-list">' + rows + engeiRow(e, v.n) + '</div>' +
-      '<div class="vpop-foot">4社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
+      '<div class="vpop-foot">3社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
 
     inner.classList.remove("anchor");
     inner.style.left = "";
@@ -1851,7 +1850,7 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.13）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.14）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

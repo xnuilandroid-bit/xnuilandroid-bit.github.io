@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#22401f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="きのこ12グループ・144種を「見開き1ページ＝1グループ」でめくれる図鑑。発生時期・発生環境・見分けポイントと季節ごとの観察ポイントを写真とともに。品種をタップすると写真・特徴と通販リンクが見られます。">
+<title>きのこ図鑑</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>/* ============ きのこ図鑑 ============ */
+:root{
+  --paper:#fcf8ee;
+  --paper-2:#f4ecd9;
+  --paper-3:#efe5cd;
+  --ink:#2e2a22;
+  --ink-soft:#6a6151;
+  --ink-faint:#9a907c;
+  --green:#3d6b3a;
+  --green-deep:#26472a;
+  --green-soft:#e6efe0;
+  --earth:#a4562a;
+  --gold:#b28a44;
+  --line:#ded2b7;
+  --line-soft:#eee3cd;
+  --shadow:0 10px 30px rgba(60,48,30,.14);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--sans);color:var(--ink);background:#ded7c4;
+  background-image:radial-gradient(circle at 20% 10%,#e9e3d1,#d9d2be 60%,#cec6b0);
+  display:flex;justify-content:center;line-height:1.6;
+}
+button{font-family:inherit;color:inherit}
+#app{
+  position:relative;width:100%;max-width:1220px;height:100dvh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper-2);
+  box-shadow:0 0 60px rgba(0,0,0,.18);
+}
+
+/* ---------- 上部バー ---------- */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+  background:linear-gradient(#2b4a2c,#203a22);
+  color:#f6efdc;border-bottom:1px solid #16301a;
+}
+.brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;overflow:hidden}
+.brand .mark{font-size:16px;line-height:1}
+.brand .t{
+  font-family:var(--serif);font-size:14.5px;letter-spacing:.06em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.brand .sub{font-size:10px;color:#c8d6b6;letter-spacing:.12em;white-space:nowrap}
+.tbtn{
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  border:1px solid rgba(246,239,220,.35);background:rgba(255,255,255,.08);
+  color:#f6efdc;border-radius:999px;padding:6px 11px;font-size:12px;white-space:nowrap;
+  transition:background .15s;
+}
+.tbtn:hover{background:rgba(255,255,255,.18)}
+.tbtn.primary{background:#e8dcb6;color:#22401f;border-color:#e8dcb6;font-weight:600}
+.tbtn:active{transform:translateY(1px)}
+
+/* ---------- ステージ ---------- */
+#stage{position:relative;flex:1 1 auto;overflow:hidden;background:var(--paper-3)}
+.screen{position:absolute;inset:0;overflow:hidden}
+.screen.toc,.screen.cover{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#stage.anim-f .screen{animation:turnF .42s cubic-bezier(.22,.7,.28,1)}
+#stage.anim-b .screen{animation:turnB .42s cubic-bezier(.22,.7,.28,1)}
+@keyframes turnF{
+  0%{opacity:.15;transform:perspective(1500px) rotateY(-11deg) translateX(3.5%) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+@keyframes turnB{
+  0%{opacity:.15;transform:perspective(1500px) rotateY(11deg) translateX(-3.5%) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 表紙 ---------- */
+.cover{
+  min-height:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;background:linear-gradient(160deg,#2c4b2d,#1d3721 55%,#16291a);
+  cursor:pointer;
+}
+.cover-inner{
+  position:relative;width:min(520px,calc(100vw - 34px));max-width:100%;flex:none;
+  aspect-ratio:3/4.05;max-height:94%;
+  border:1px solid rgba(226,206,158,.5);border-radius:6px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(226,206,158,.12);
+  display:flex;align-items:center;justify-content:center;
+  background:#efe6cf;
+}
+.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.cover-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(252,248,238,.82) 0%,rgba(252,248,238,.55) 34%,rgba(252,248,238,.42) 62%,rgba(252,248,238,.78) 100%);
+}
+.cover-inner:after{
+  content:"";position:absolute;inset:13px;border:1px solid rgba(96,74,38,.28);border-radius:3px;pointer-events:none;
+}
+.cover-text{
+  position:relative;padding:8% 6%;text-align:center;width:100%;
+  background:radial-gradient(ellipse 78% 62% at 50% 50%,rgba(253,250,242,.86) 0%,rgba(253,250,242,.55) 52%,rgba(253,250,242,0) 76%);
+}
+.cover-kicker{font-size:10.5px;letter-spacing:.36em;color:#5c6f45;margin-bottom:10px}
+.cover-title{
+  font-family:var(--serif);font-weight:700;color:#26402a;
+  font-size:clamp(34px,9vw,50px);line-height:1.22;letter-spacing:.14em;margin:0;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.cover-title small{display:block;font-size:.3em;letter-spacing:.22em;margin-top:12px;color:#5d6b48;font-weight:500}
+.cover-rule{width:54px;height:1px;background:#9b8a5e;margin:16px auto 14px}
+.cover-count{
+  display:inline-block;background:rgba(255,253,244,.85);border:1px solid rgba(96,74,38,.3);
+  color:#3d4f2c;padding:.4em 1.1em;border-radius:999px;font-weight:600;font-size:12.5px;
+  letter-spacing:.04em;
+}
+.cover-btn{
+  display:block;margin:20px auto 0;border:1.5px solid #2f5230;background:#2f5230;color:#f7f0dd;
+  font-size:14px;font-weight:600;letter-spacing:.08em;padding:.6em 1.6em;border-radius:999px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(20,40,20,.28);
+}
+.cover-btn:active{transform:scale(.98)}
+.cover-hint{margin-top:16px;font-size:11px;letter-spacing:.24em;color:#3f5632;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.cover-credit{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:9px;color:#4c5c3a;letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ---------- 目次 ---------- */
+.toc{min-height:100%;background:var(--paper);padding:0 0 84px}
+.toc-head{
+  position:sticky;top:0;z-index:3;background:linear-gradient(var(--paper) 70%,rgba(252,248,238,.86));
+  padding:14px 16px 10px;border-bottom:1px solid var(--line-soft);
+}
+.toc-title{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.toc-title h1{font-family:var(--serif);font-size:22px;letter-spacing:.24em;margin:0;font-weight:600}
+.toc-title span{font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
+.toc-search{position:relative}
+.toc-search input{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:9px 12px 9px 32px;font-size:14px;outline:none;color:var(--ink);
+}
+.toc-search input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,107,58,.12)}
+.toc-search .ic{position:absolute;left:10px;top:9px;opacity:.45;font-size:14px}
+.toc-body{padding:8px 14px 0}
+.row-block{display:flex;gap:10px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.row-block:last-child{border-bottom:0}
+.row-key{
+  flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:15px;color:#f7f0dd;background:var(--green);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
+}
+.row-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  gap:6px;flex:1;min-width:0;
+}
+.chip{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;
+  column-gap:7px;align-items:center;cursor:pointer;text-align:left;
+  border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:6px 9px;font-size:13px;line-height:1.3;color:var(--ink);min-width:0;
+  transition:border-color .12s,background .12s,transform .12s;
+}
+.chip:hover{border-color:var(--green);background:var(--green-soft)}
+.chip:active{transform:scale(.97)}
+.chip .no{grid-row:1/3;font-size:9px;color:var(--ink-faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.chip .nm{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .kn{font-size:9.5px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.chip .new{grid-row:1/3;font-size:9px;background:var(--earth);color:#fff;border-radius:4px;padding:2px 4px;align-self:center}
+.chip.empty{display:flex;align-items:center;justify-content:center;opacity:.42;cursor:default;font-size:12px}
+.toc-empty{padding:40px 10px;text-align:center;color:var(--ink-faint);font-size:13px}
+.toc-foot{padding:18px 6px 6px;font-size:11px;color:var(--ink-faint);line-height:1.9}
+
+/* ---------- 見開き ---------- */
+.spread{background:var(--paper-3)}
+.screen>.spread{height:100%;min-height:0}
+.book{
+  display:flex;flex-direction:column;height:100%;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+}
+.page{
+  position:relative;background:var(--paper);
+  padding:16px 16px 20px;
+}
+.page.left{border-bottom:1px solid var(--line)}
+.page.right{background:linear-gradient(#fffdf7,var(--paper))}
+.pgno{
+  position:absolute;top:6px;left:16px;z-index:2;font-size:10px;letter-spacing:.14em;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+.photo{
+  position:relative;margin:2px 0 8px;border-radius:12px;overflow:hidden;background:#e9e2cf;
+  box-shadow:0 4px 16px rgba(60,48,30,.16);aspect-ratio:4/3;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .src{
+  position:absolute;right:6px;bottom:6px;font-size:8.5px;color:#fff;background:rgba(30,28,20,.5);
+  padding:2px 6px;border-radius:999px;text-decoration:none;backdrop-filter:blur(2px);
+}
+.photo .cap{
+  position:absolute;left:0;bottom:0;max-width:70%;font-size:10px;color:#fff;
+  background:linear-gradient(90deg,rgba(28,26,18,.62),rgba(28,26,18,0));
+  padding:6px 22px 5px 9px;letter-spacing:.04em;
+}
+.thumbs{display:flex;gap:5px;overflow-x:auto;padding:0 0 6px;scrollbar-width:thin}
+.thumb{
+  flex:0 0 auto;width:52px;height:42px;border-radius:7px;overflow:hidden;padding:0;cursor:pointer;
+  border:2px solid transparent;background:#e9e2cf;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.on{border-color:var(--earth);box-shadow:0 0 0 2px rgba(164,86,42,.18)}
+.vegname{margin:0;font-family:var(--serif);font-size:clamp(24px,6.4vw,34px);letter-spacing:.06em;line-height:1.25;font-weight:600}
+.vegname .kana{font-family:var(--sans);font-size:11px;color:var(--ink-faint);letter-spacing:.16em;margin-left:8px;vertical-align:middle;font-weight:400}
+.subnames{font-size:11px;color:var(--ink-soft);letter-spacing:.03em;margin:3px 0 0;line-height:1.5;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.pill{
+  font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink-soft);
+  background:#fffdf6;
+}
+.pill.fam{background:var(--green-soft);border-color:#cfe0c4;color:#335c2f}
+.pill.bloom{background:#faf1dc;border-color:#e8d6b0;color:#7d6329}
+.facts{display:grid;grid-template-columns:1fr;gap:3px;margin:0 0 4px;padding:8px 10px;
+  border:1px solid var(--line-soft);border-radius:9px;background:#fffdf7}
+.facts div{display:flex;gap:8px;font-size:11.2px;line-height:1.55;min-width:0}
+.facts dt{flex:0 0 72px;white-space:nowrap;color:var(--green-deep);font-weight:600;letter-spacing:.06em}
+.facts dd{margin:0;color:var(--ink-soft);min-width:0}
+.photo-credit{font-size:9px;color:var(--ink-faint);margin:-2px 0 8px;line-height:1.45;word-break:break-word}
+.photo-credit a{color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green)}
+.tbtn .narrow{display:none}
+h2.sec{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:13.5px;letter-spacing:.14em;margin:14px 0 7px;color:var(--green-deep);font-weight:600;
+}
+h2.sec:before{content:"";width:3px;height:13px;background:var(--green);border-radius:2px}
+h2.sec .en{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(--ink-faint);font-weight:400}
+.vars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.vars li{background:#fffdf7;border:1px solid var(--line-soft);border-radius:9px;padding:0;overflow:hidden}
+.vars li:hover{border-color:#cfe0c4}
+.vbtn{display:block;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;
+  font-family:inherit;color:inherit;padding:6px 9px;line-height:1.4}
+.vbtn:hover{background:var(--green-soft)}
+.vbtn:active{transform:scale(.98)}
+.vbtn b{display:block;font-size:12.8px;color:var(--earth);letter-spacing:0;font-weight:700;overflow-wrap:anywhere}
+.vbtn b:after{content:"↗";font-size:9.5px;color:var(--gold);margin-left:3px;vertical-align:.5px}
+.vbtn span{font-size:10.5px;color:var(--ink-soft);line-height:1.4;display:block}
+.vbtn .hv{color:#8a6a2c}
+.feature{font-size:13px;line-height:1.9;margin:0 0 4px}
+.photo-credit{font-size:9.5px;color:var(--ink-faint);margin:2px 0 6px;line-height:1.5}
+.photo-credit a{color:inherit}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.season{border:1px solid var(--line-soft);border-radius:9px;padding:7px 9px;background:#fffdf7}
+.season h3{margin:0 0 3px;font-size:11.5px;letter-spacing:.1em;color:var(--green-deep);display:flex;align-items:center;gap:5px;font-weight:600}
+.season h3 i{font-style:normal;font-size:12px}
+.season ul{margin:0;padding:0 0 0 12px;list-style:none}
+.season li{position:relative;font-size:11px;line-height:1.55;color:var(--ink-soft);margin:0 0 2px;padding-left:8px}
+.season li:before{content:"・";position:absolute;left:-2px;color:var(--gold)}
+.hvlist{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:0;padding:0;list-style:none}
+.hvlist li{display:flex;gap:6px;justify-content:space-between;align-items:baseline;font-size:11.2px;
+  border-bottom:1px dotted var(--line-soft);padding:4px 0;min-width:0}
+.hvlist .hn{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hvlist .hh{color:#8a6a2c;white-space:nowrap;font-size:10px}
+.shops{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:2px}
+.shop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;
+  border:1px solid var(--line);border-radius:9px;padding:7px 3px;background:#fffdf7;color:var(--ink);
+  font-size:10.5px;text-align:center;transition:border-color .12s,background .12s;min-width:0;
+}
+.shop:hover{border-color:var(--green);background:var(--green-soft)}
+.shop .ico{font-size:15px}
+.shop b{font-size:10.5px;font-weight:600;line-height:1.3}
+.shop small{font-size:8.5px;color:var(--ink-faint);display:block;line-height:1.2}
+.note{font-size:10px;color:var(--ink-faint);margin-top:5px;line-height:1.6}
+.wiki-link{font-size:10px;color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green)}
+
+/* ---------- 品種からお店へ（ポップオーバー） ---------- */
+.vpop{position:fixed;inset:0;z-index:70;display:none}
+.vpop.open{display:block}
+.vpop-bg{position:absolute;inset:0;background:rgba(28,24,18,.42)}
+.vpop-in{
+  position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:540px;
+  max-height:84dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:18px 18px 0 0;
+  box-shadow:0 -12px 40px rgba(0,0,0,.32);
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 12px);
+  animation:sheetUp .24s cubic-bezier(.2,.8,.3,1);
+}
+.vpop-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:12px 14px 9px;background:linear-gradient(var(--paper),rgba(252,248,238,.94));
+  border-bottom:1px solid var(--line-soft)}
+.vpop-head b{font-family:var(--serif);font-size:16.5px;letter-spacing:.04em}
+.vpop-head .veg{flex:1;font-size:10.5px;color:var(--ink-faint);letter-spacing:.06em}
+.vpop-meta{margin:9px 14px 0;display:flex;flex-wrap:wrap;gap:5px}
+.vpop-meta span{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink-soft);background:#fffdf6}
+.vpop-note{margin:8px 14px 0;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+.vpop-list{display:grid;gap:7px;padding:10px 14px 2px}
+.vshop{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);background:#fffdf7;border-radius:11px;padding:9px 11px;
+  transition:border-color .12s,background .12s}
+.vshop:hover{border-color:var(--green);background:var(--green-soft)}
+.vshop .ico{font-size:16px;line-height:1}
+.vshop .nm{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.3}
+.vshop .nm .sub{display:block;font-weight:400;font-size:9.5px;color:var(--ink-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vshop .tag{flex:0 0 auto;font-size:9.5px;border-radius:5px;padding:2px 6px;border:1px solid;letter-spacing:.02em}
+.vshop .tag.search{background:#faf3e4;border-color:#e6d6b4;color:#8a6a2c}
+.vpop-foot{padding:8px 15px 2px;font-size:10px;color:var(--ink-faint);line-height:1.7}
+
+.bloomcal{margin:0 0 12px;border:1px solid var(--line-soft);border-radius:10px;background:#fffdf7;padding:8px 10px 9px}
+.bc-head{display:flex;align-items:baseline;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.bc-head span{font-family:var(--serif);font-size:12px;letter-spacing:.12em;color:var(--green-deep);font-weight:600}
+.bc-head small{font-size:8.5px;letter-spacing:.14em;color:var(--ink-faint)}
+.bc-head em{margin-left:auto;font-style:normal;font-size:10px;color:#8a6a2c;background:#faf1dc;border:1px solid #e8d6b0;border-radius:999px;padding:1px 8px}
+.bc-months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.bc-m{display:flex;align-items:center;justify-content:center;height:22px;border-radius:5px;background:#f1ead9;color:var(--ink-faint);font-size:9.5px;font-variant-numeric:tabular-nums}
+.bc-m.on{background:var(--green);color:#f7f0dd;font-weight:600}
+@media (min-width:1180px){.bc-m{height:24px;font-size:10px}}
+
+
+/* ---------- 品種詳細シート ---------- */
+.vpop-photo{margin:0}
+.vpop-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e2cf}
+.vpop-credit{margin:4px 14px 0}
+.vpop-latin{margin:8px 14px 0;font-size:11.5px;font-style:italic;color:var(--ink-faint);letter-spacing:.03em}
+.vpop-sec{margin:14px 14px 6px}
+.vpop-desc{margin:0 14px;font-size:13px;line-height:1.85;color:var(--ink)}
+.vpop-seasons{margin:0 14px}
+
+/* ---------- 下部バー ---------- */
+.navbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);
+  background:linear-gradient(#f6efdc,#efe4cb);border-top:1px solid var(--line);
+}
+.nbtn{
+  flex:0 0 auto;width:44px;height:40px;border-radius:10px;border:1px solid var(--line);
+  background:#fffdf7;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;
+  color:var(--green-deep);
+}
+.nbtn:disabled{opacity:.35;cursor:default}
+.nbtn:active:not(:disabled){background:var(--green-soft)}
+.pos{flex:1;text-align:center;font-size:11px;color:var(--ink-soft);letter-spacing:.08em}
+.pos b{font-family:var(--serif);font-size:13px;color:var(--ink)}
+.pos .bar{height:2px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+.pos .bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+
+/* ---------- 追加モーダル ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(28,24,18,.55);backdrop-filter:blur(2px)}
+.modal.open{display:flex}
+.sheet{
+  width:100%;max-width:620px;max-height:94dvh;overflow-y:auto;background:var(--paper);
+  border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.3);
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 14px);
+  animation:sheetUp .3s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:12px 16px;background:linear-gradient(var(--paper),rgba(252,248,238,.92));border-bottom:1px solid var(--line-soft)}
+.sheet-head h2{margin:0;flex:1;font-family:var(--serif);font-size:16px;letter-spacing:.1em;font-weight:600}
+.xbtn{border:0;background:#eee3cd;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;color:var(--ink-soft)}
+.sheet-body{padding:12px 16px 0}
+.seg{display:flex;gap:6px;margin-bottom:14px;background:#efe5cd;padding:3px;border-radius:10px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-size:12.5px;cursor:pointer;color:var(--ink-soft)}
+.seg button.on{background:#fffdf7;color:var(--green-deep);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:4px;letter-spacing:.04em}
+.fld input[type=text],.fld input[type=url],.fld textarea,.fld select{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;
+  font-size:13.5px;font-family:inherit;color:var(--ink);outline:none;
+}
+.fld textarea{resize:vertical;line-height:1.6}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,107,58,.1)}
+.fld .hint{font-size:10px;color:var(--ink-faint);margin-top:3px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.abtn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:9px;
+  padding:8px 12px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.abtn.ghost{background:#fffdf7;color:var(--green-deep)}
+.abtn.earth{background:var(--earth);border-color:var(--earth)}
+.abtn:disabled{opacity:.5}
+details.box{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#fffdf7;overflow:hidden}
+details.box>summary{cursor:pointer;padding:9px 12px;font-size:12.5px;color:var(--green-deep);font-weight:600;letter-spacing:.04em;list-style:none}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:before{content:"＋ ";color:var(--gold)}
+details.box[open]>summary:before{content:"－ "}
+details.box .inner{padding:2px 12px 12px;border-top:1px dashed var(--line-soft)}
+.sheet-foot{position:sticky;bottom:0;background:linear-gradient(rgba(252,248,238,.7),var(--paper));padding:10px 16px;display:flex;gap:8px}
+.sheet-foot .abtn{flex:1;justify-content:center;padding:11px}
+.msg{font-size:11px;color:var(--earth);min-height:16px;margin:4px 0 0}
+.msg.ok{color:var(--green)}
+textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;min-height:90px}
+.dropzone{border:1px dashed var(--line);border-radius:9px;padding:10px;text-align:center;font-size:11px;color:var(--ink-faint)}
+
+/* ---------- デスクトップ／横画面：左右見開き ---------- */
+@media (min-width:820px) and (min-height:560px){
+  .spread{overflow:hidden}
+  .book{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);
+    overflow:hidden;height:100%;
+    padding:16px 16px 10px;gap:0;background:var(--paper-3);
+  }
+  .book>.page{
+    height:100%;overflow-y:auto;padding:18px 28px 16px;
+    border:1px solid var(--line);border-radius:4px 0 0 4px;box-shadow:var(--shadow);
+    background:linear-gradient(90deg,#fffdf7,#fcf8ee 22%,#faf5e8);
+  }
+  .book>.page.right{
+    border-radius:0 4px 4px 0;border-left:0;
+    background:linear-gradient(270deg,#fffdf7,#fcf8ee 22%,#f7f1e2);
+    box-shadow:var(--shadow);
+  }
+  .book>.page.left{padding-right:32px;padding-top:28px}
+  .book>.page.right{padding-left:32px;padding-right:28px;padding-top:18px}
+  .book>.page.left:after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:26px;
+    background:linear-gradient(90deg,rgba(90,70,40,.10),rgba(90,70,40,0));pointer-events:none;
+  }
+  .book>.page.right:after{
+    content:"";display:block;position:sticky;bottom:-16px;height:16px;margin:0 -28px -16px;
+    background:linear-gradient(rgba(252,248,238,0),rgba(252,248,238,.85));pointer-events:none;
+  }
+  .book>.page.right:before{
+    content:"";position:absolute;top:0;left:0;bottom:0;width:22px;
+    background:linear-gradient(270deg,rgba(90,70,40,.10),rgba(90,70,40,0));pointer-events:none;
+  }
+  .photo{aspect-ratio:auto;height:212px;max-height:none;width:100%}
+  .thumb{width:46px;height:36px}
+  .vegname{font-size:26.5px}
+  .seasons{grid-template-columns:1fr 1fr}
+  .feature{font-size:12px;line-height:1.7}
+  h2.sec{margin:8px 0 5px}
+  .season{padding:8px 10px}
+  .season li{font-size:11.3px;line-height:1.62;margin-bottom:3px}
+  .care div{padding:5px 8px;font-size:11px}
+  .shop{padding:9px 3px}
+  .shops{grid-template-columns:repeat(2,1fr)}
+  .vbtn{padding:3px 8px;line-height:1.3}
+  .vbtn b{font-size:12.4px}
+  .vbtn span{font-size:10px;line-height:1.3}
+  .vpop{background:transparent}
+  .vpop-bg{background:transparent}
+  .vpop-in{bottom:auto;right:auto;margin:0;border-radius:13px;
+    border:1px solid var(--line);box-shadow:0 16px 44px rgba(30,24,14,.3);max-height:70dvh;
+    animation:vpopIn .18s ease-out}
+  @keyframes vpopIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .modal{align-items:center;padding:20px}
+  .sheet{border-radius:16px;max-height:88dvh}
+  .toc{padding-left:0;padding-right:0}
+  .toc-body{padding:10px 28px 0;column-gap:20px}
+  .toc-head{padding:18px 28px 12px}
+}
+@media (min-width:1180px){
+  .book{padding:22px 26px 12px}
+  .photo{height:206px}
+  .book>.page{padding:34px 44px 40px}
+}
+/* 横長スマホは左右見開き・コンパクト */
+@media (orientation:landscape) and (max-height:540px){
+  .book{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:100%}
+  .book>.page{overflow-y:auto;height:100%;border-radius:0;padding:10px 14px 18px}
+  .book>.page.left{padding-top:22px}
+  .photo{aspect-ratio:auto;height:92px;max-height:none;width:100%;margin-bottom:4px}
+  .thumb{width:38px;height:30px}
+  .vegname{font-size:18px}
+  .meta{margin:3px 0 4px;gap:3px}
+  .meta .pill{font-size:9px;padding:1px 7px}
+  .vars{grid-template-columns:1fr 1fr;gap:3px}
+  .vbtn{padding:2px 6px}
+  .vbtn b{font-size:11px}
+  .vbtn span{font-size:9px}
+  h2.sec{margin:6px 0 3px;font-size:12px}
+  .feature{font-size:10.5px;line-height:1.55}
+  .seasons{grid-template-columns:1fr 1fr;gap:5px}
+  .season{padding:5px 7px}
+  .season li{font-size:9.5px;line-height:1.45;margin-bottom:2px}
+  .hvlist li{font-size:9.5px;padding:2px 0}
+  .shop{padding:5px 2px}
+  .shop small{display:none}
+  .cover-inner{aspect-ratio:16/10;max-height:96%;width:auto;height:100%}
+  .cover-title{font-size:clamp(22px,4.2vw,34px)}
+  .cover-kicker{font-size:9px;margin-bottom:4px}
+  .cover-btn{margin-top:10px;font-size:12px}
+  .cover-hint{margin-top:8px}
+  .cover-count{font-size:10.5px}
+}
+@media (max-width:819px) and (orientation:landscape) and (min-height:541px){
+  .book{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:100%}
+  .book>.page{overflow-y:auto;height:100%;border-radius:0;padding:14px 16px 24px}
+  .photo{aspect-ratio:16/9;max-height:180px}
+  .vegname{font-size:22px}
+  .cover-inner{aspect-ratio:16/10;max-height:96%}
+}
+@media (max-width:819px){
+  .book>.page{padding-top:26px;padding-bottom:26px}
+  .photo{aspect-ratio:16/11}
+  .vars{grid-template-columns:1fr 1fr;gap:5px}
+  .hvlist{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .brand .t{font-size:13px}
+  .brand .sub{display:none}
+  #btnHome{display:none}
+  .tbtn{padding:6px 10px;font-size:11.5px}
+  .tbtn .wide{display:none}
+  .tbtn .narrow{display:inline}
+  .cover-inner{aspect-ratio:3/4.2;max-height:96%}
+}
+@media (max-width:359px){
+  .vars{grid-template-columns:1fr}
+  .brand .t{font-size:12px;letter-spacing:0}
+  .tbtn{padding:6px 8px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  #stage.anim-f .screen,#stage.anim-b .screen,.cover-hint,.sheet{animation:none!important}
+}
+/* 印刷 */
+@media print{
+  .topbar,.navbar,.modal{display:none!important}
+  .book{display:block;overflow:visible}
+  .page{page-break-inside:avoid;border:0;box-shadow:none}
+  body{background:#fff}
+}
+
+/* ---------- トースト ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);
+  transform:translate(-50%,14px);background:#2f3a2b;color:#f6efdc;
+  padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.02em;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:90;
+  max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#8a3b26}
+
+/* ---------- バージョン表示・更新履歴 ---------- */
+.nbtn.ver{width:auto;height:34px;border-radius:999px;padding:0 10px;font-size:10.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--green-deep);background:#fffdf7}
+.nbtn.ver:hover{background:var(--green-soft)}
+.nbtn.ver:active{background:var(--green-soft)}
+.vernow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:2px 0 12px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf7}
+.vernow .verNum{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--green-deep)}
+.vernow .verLabel{font-size:11px;color:var(--ink-soft);line-height:1.6}
+.verabout{margin:0 0 12px;font-size:11px;line-height:1.7;color:var(--ink-faint)}
+.verhist{list-style:none;margin:0 0 4px;padding:0}
+.verhist li{position:relative;padding:0 0 14px 18px;border-left:2px solid var(--line-soft)}
+.verhist li:last-child{padding-bottom:2px;border-left-color:transparent}
+.verhist li::before{content:"";position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px var(--paper)}
+.verhist li.now::before{background:var(--green)}
+.verhist .v{display:block;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--green-deep)}
+.verhist .d{display:block;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+.verfoot{margin:10px 0 4px;font-size:10.5px;line-height:1.6;color:var(--ink-faint)}
+@media (max-width:359px){.nbtn.ver{padding:0 7px;font-size:10px;letter-spacing:0}}
+
+/* ---------- きのこ図鑑：追加スタイル ---------- */
+.pill.shade{background:#eef4e6;border-color:#d5e3c6;color:#3f6136}
+.facts dt{flex:0 0 62px}
+.wiki-more{
+  display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px;
+  border:1px solid #cfe0c4;background:#f4f9ee;color:var(--green-deep);
+  border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;
+  text-decoration:none;letter-spacing:.03em;
+}
+.wiki-more:hover{background:var(--green-soft);border-color:var(--green)}
+.wiki-more .wico{font-size:12px;line-height:1}
+.wiki-more .arr{color:var(--gold);font-size:10px}
+.shops{grid-template-columns:repeat(2,1fr)}
+.shop b{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+@media (max-width:359px){.facts dt{flex-basis:56px;font-size:10.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W3WQ7QD21B');
+</script>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">🌼</span>
+      <span class="t">きのこ図鑑</span>
+      <span class="sub">MUSHROOM GUIDE</span>
+    </div>
+    <button class="tbtn" id="btnHome" type="button" aria-label="表紙へ">表紙</button>
+    <button class="tbtn" id="btnToc" type="button">目次</button>
+    <button class="tbtn primary" id="btnAdd" type="button"><span class="wide">＋ きのこを追加</span><span class="narrow">＋ 追加</span></button>
+  </header>
+
+  <main id="stage" aria-live="polite"><noscript><p style="padding:24px;font-family:sans-serif">この図鑑はJavaScriptを使ってページをめくります。ブラウザのJavaScriptを有効にしてください。</p></noscript></main>
+
+  <footer class="navbar">
+    <button class="nbtn" id="btnPrev" type="button" aria-label="前のページ">‹</button>
+    <div class="pos">
+      <div id="posText">表紙</div>
+      <div class="bar"><i id="posBar" style="width:0%"></i></div>
+    </div>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.00</button>
+    <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ 追加モーダル ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="modalTitle">きのこを追加</h2>
+      <button class="xbtn" id="modalClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+
+    <div class="sheet-body">
+
+      <div class="seg">
+        <button type="button" data-mode="group" class="on">きのこを追加</button>
+        <button type="button" data-mode="variety">品種・仲間を追加</button>
+      </div>
+
+      <!-- 依頼文 -->
+      <div class="act">
+        <button class="abtn earth" id="btnCopyReq" type="button">📋 ピクルに自動取得を頼む用テキストをコピー</button>
+      </div>
+      <div class="fld">
+        <div class="hint">ボタンを押すと、チャットにそのまま貼れる依頼文（JSON形式の指定つき）をコピーします。ピクルが返したJSONは、下の「JSONを取り込む」に貼れば即反映されます。</div>
+      </div>
+      <div class="fld" id="reqBox" style="display:none">
+        <label for="reqPreview">依頼文（コピーできないときは長押しで選択）</label>
+        <textarea id="reqPreview" readonly rows="4" style="font-size:11px;background:#fbf7ec"></textarea>
+      </div>
+
+      <!-- 品種モード -->
+      <div id="varietyFields" style="display:none">
+        <div class="fld">
+          <label for="vGroup">追加先のきのこ</label>
+          <select id="vGroup"></select>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="vName">品種・仲間の名前</label><input type="text" id="vName" placeholder="例：マーブルクイーン"></div>
+          <div class="fld"><label for="vNote">ひとこと特徴</label><input type="text" id="vNote" placeholder="例：白い斑が大きく入る"></div>
+        </div>
+        <div class="act">
+          <button class="abtn" id="btnWikiV" type="button" onclick="document.getElementById('btnWiki').click()">🔎 Wikipediaから下書き</button>
+        </div>
+      </div>
+
+      <!-- グループモード -->
+      <div id="groupFields">
+        <div class="grid2">
+          <div class="fld"><label for="fName">きのこの名前<span style="color:#b4462b">*</span></label><input type="text" id="fName" placeholder="例：モンステラ"></div>
+          <div class="fld"><label for="fKana">よみがな</label><input type="text" id="fKana" placeholder="例：もんすてら"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fFam">科名</label><input type="text" id="fFam" placeholder="例：サトイモ科"></div>
+          <div class="fld"><label for="fLatin">学名</label><input type="text" id="fLatin" placeholder="例：Monstera deliciosa"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fShade">発生時期</label><input type="text" id="fShade" placeholder="例：強い（日陰でも育つ）"></div>
+          <div class="fld"><label for="fLight">発生環境</label><input type="text" id="fLight" placeholder="例：明るい日陰〜半日陰"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fWater">観察のコツ</label><input type="text" id="fWater" placeholder="例：土の表面が乾いたら週1〜2回"></div>
+          <div class="fld"><label for="fCold">毒性・食用</label><input type="text" id="fCold" placeholder="例：10℃以上"></div>
+        </div>
+        <div class="fld"><label for="fFeature">特徴</label>
+          <textarea id="fFeature" rows="3" placeholder="例：大きな葉に切れ込みと穴が入る、南米原産のつる性植物。"></textarea>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fImg">画像URL</label>
+            <input type="url" id="fImg" placeholder="https://upload.wikimedia.org/…">
+          </div>
+          <div class="fld"><label for="fKw">検索キーワード</label><input type="text" id="fKw" placeholder="例：モンステラ"></div>
+        </div>
+        <div class="fld"><div class="hint">画像URLは空のままでも、きれいな挿絵（SVG）で表示されます。</div></div>
+        <div class="act">
+          <button class="abtn" id="btnWiki" type="button">🔎 Wikipediaから下書きを取得</button>
+        </div>
+
+        <details class="box">
+          <summary>品種・季節ごとの管理（くわしく入力）</summary>
+          <div class="inner">
+            <div class="fld"><label for="fVars">品種・仲間（1行に「名前：ひとこと特徴」）</label>
+              <textarea id="fVars" rows="4" placeholder="デリシオサ：切れ込みと穴の入る大型の葉&#10;ヒメモンステラ：小型で葉に穴が多い"></textarea>
+            </div>
+            <div class="fld"><label for="fS1">春の管理（1行に1つ）</label><textarea id="fS1" rows="2"></textarea></div>
+            <div class="fld"><label for="fS2">夏の管理（1行に1つ）</label><textarea id="fS2" rows="2"></textarea></div>
+            <div class="fld"><label for="fS3">秋の管理（1行に1つ）</label><textarea id="fS3" rows="2"></textarea></div>
+            <div class="fld"><label for="fS4">冬の管理（1行に1つ）</label><textarea id="fS4" rows="2"></textarea></div>
+            <div class="fld"><label for="fWiki">出典ページ（Wikipediaなど）</label><input type="url" id="fWiki"></div>
+          </div>
+        </details>
+
+        <details class="box">
+          <summary>JSONを取り込む／書き出す</summary>
+          <div class="inner">
+            <div class="fld"><label for="jsonText">ピクルが返したJSONを貼り付け</label>
+              <textarea id="jsonText" class="json" rows="5" placeholder='{"name":"モンステラ","kana":"もんすてら","family":"サトイモ科", …}'></textarea>
+            </div>
+            <div class="act">
+              <button class="abtn" id="btnImportJson" type="button">📥 このJSONを取り込む</button>
+              <button class="abtn ghost" id="btnImport" type="button">ファイルを選ぶ</button>
+              <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+            </div>
+            <div class="dropzone">複数件は配列 [ ] でも、{"items":[ … ]} でも取り込めます。</div>
+            <div class="act" style="margin-top:10px">
+              <button class="abtn ghost" id="btnExportCustom" type="button">⬇ 追加分を書き出す</button>
+              <button class="abtn ghost" id="btnExportAll" type="button">⬇ 全件を書き出す</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="abtn ghost" id="btnCancel" type="button" onclick="document.getElementById('modalClose').click()">キャンセル</button>
+      <button class="abtn" id="btnSave" type="button">保存する</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ バージョン情報モーダル ============ -->
+<div class="modal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="verTitle">バージョン情報</h2>
+      <button class="xbtn" id="verClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="vernow">
+        <span class="verNum">Ver.1.00</span>
+        <span class="verLabel">いま公開しているバージョン</span>
+      </div>
+      <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
+      <ol class="verhist">
+        <li class="now"><span class="v">Ver.1.00</span><span class="d">きのこ図鑑12グループ・144品種・写真152枚で初回公開</span></li>
+      </ol>
+      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="abtn" id="verOk" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>window.__MUSHROOM_DATA__ = [{"id": "saibai", "name": "栽培きのこの定番", "kana": "さいばいきのこのていばん", "latin": "Cultivated Mushrooms", "family": "栽培菌", "shade": "通年（栽培品）", "light": "菌床栽培・原木栽培", "water": "スーパーや直売所で新鮮なものを選ぶ", "cold": "食用（栽培品は安全性が高い）", "feature": "菌床ブロックや原木に菌を植え付けて育てる、食卓の定番きのこたち。スーパーで一年中買えるものが中心で、家庭でも栽培キットで収穫を楽しめます。野生品と違い、種類がはっきりしているのが安心な点です。", "wiki": "https://ja.wikipedia.org/wiki/シイタケ", "kw": "きのこ 栽培キット 菌床", "season": {"spring": ["菌床キットは春と秋が始めどき。原木への植菌は2〜4月が適期", "ホダ木は乾燥させず、林内や軒下の陰に置く", "収穫は傘が開ききる前が食べごろ"], "summer": ["高温多湿で傷みやすい。買ったら早めに使い切る", "菌床は直射日光を避け、風通しのよい場所へ", "冷蔵保存はキッチンペーパーで包んでから"], "autumn": ["きのこの季節本番。原木栽培は秋にたくさん発生する", "収穫が続く菌床は休ませると次の発生がよくなる", "乾燥きのこ作りにも向く季節"], "winter": ["室内栽培は加湿がポイント。乾燥すると発生が止まる", "原木は寒さに当てると春の発生がそろう", "鍋物用にまとめ買いして冷凍保存もできる"]}, "varieties": [{"name": "シイタケ", "note": "傘は茶褐色で、開くと縁が内側に巻く。肉厚でうま味が強い日本の代表的食用きのこ。原木栽培と菌床栽培があり、干しシイタケは戻し汁もだしになる。", "latin": "Lentinula edodes", "long": "傘は茶褐色で、開くと縁が内側に巻く。肉厚でうま味が強い日本の代表的食用きのこ。原木栽培と菌床栽培があり、干しシイタケは戻し汁もだしになる。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Lentinula_edodes_20101113_c.jpg", "credit": "Batholith (talk) / Public domain", "license": "Public domain"}}, {"name": "エノキタケ", "note": "白く細長い栽培品が定番だが、野生品は茶色くて太く、冬に枯れ木に生える。傘にぬめりがあり、株元がまとまって生えるのが特徴。", "latin": "Flammulina velutipes", "long": "白く細長い栽培品が定番だが、野生品は茶色くて太く、冬に枯れ木に生える。傘にぬめりがあり、株元がまとまって生えるのが特徴。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Fluweelpootje,_(Flammulina_velutipes),_22-01-2026._(d.j.b.)._01.jpg", "credit": "Dominicus Johannes Bergsma. / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ブナシメジ", "note": "傘に大理石のような模様がある栽培シメジ。歯ごたえがよく、炒め物や鍋に万能。野生のシメジ類と違い、栽培品は安心して食べられる。", "latin": "Hypsizygus tessulatus", "long": "傘に大理石のような模様がある栽培シメジ。歯ごたえがよく、炒め物や鍋に万能。野生のシメジ類と違い、栽培品は安心して食べられる。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Bøgehattene_(Hypsizygus_tessulatus)_2023-08-20_ubt.jpg", "credit": "Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail. / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "エリンギ", "note": "太く白い柄と小さめの傘が特徴の地中海原産種。コリコリした食感で、バター焼きやアヒージョに向く。栽培専用で野生にはない。", "latin": "Pleurotus eryngii", "long": "太く白い柄と小さめの傘が特徴の地中海原産種。コリコリした食感で、バター焼きやアヒージョに向く。栽培専用で野生にはない。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG", "credit": "Diego Delso / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "マイタケ", "note": "灰褐色の薄い傘が重なり合う大型菌。ミズナラなどの根元に発生する。栽培品は通年流通し、天ぷらや炊き込みご飯で香りが立つ。", "latin": "Grifola frondosa", "long": "灰褐色の薄い傘が重なり合う大型菌。ミズナラなどの根元に発生する。栽培品は通年流通し、天ぷらや炊き込みご飯で香りが立つ。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Grifola_frondosa_2014_G1.jpg", "credit": "George Chernilevsky / Public domain", "license": "Public domain"}}, {"name": "ナメコ", "note": "茶色い傘と強いぬめりが特徴。ブナやナラの枯れ木に群生する。味噌汁の定番で、栽培品は菌床ブロックから採れる。", "latin": "Pholiota microspora", "long": "茶色い傘と強いぬめりが特徴。ブナやナラの枯れ木に群生する。味噌汁の定番で、栽培品は菌床ブロックから採れる。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Pholiota_microspora_miso_soup_001.jpg", "credit": "Ocdp / CC0", "license": "CC0"}}, {"name": "ヒラタケ", "note": "貝殻形の傘が重なって生える。広葉樹の枯れ木に秋〜冬に発生し、栽培も盛ん。傘の色は灰色〜褐色で変異が多い。", "latin": "Pleurotus ostreatus", "long": "貝殻形の傘が重なって生える。広葉樹の枯れ木に秋〜冬に発生し、栽培も盛ん。傘の色は灰色〜褐色で変異が多い。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-06.webp", "src": "https://commons.wikimedia.org/wiki/File:20210718_Pleurotus_ostreatus_116-138.jpg", "credit": "Zinnmann / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "キクラゲ", "note": "耳の形をしたゼラチン質のきのこ。クワやニワトコの枯れ枝に雨のあと発生する。コリコリした食感で中華料理に欠かせない。", "latin": "Auricularia auricula-judae", "long": "耳の形をしたゼラチン質のきのこ。クワやニワトコの枯れ枝に雨のあと発生する。コリコリした食感で中華料理に欠かせない。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Echt_judasoor_(Auricularia_auricula-judae)_op_een_stam_van_een_vlier._15-02-2024._(actm.)_15-02-2024._(actm.).jpg", "credit": "Agnes Monkelbaan / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "アラゲキクラゲ", "note": "キクラゲより大きく、裏面に白い毛が密生する。栽培が主流で、乾燥品が多く出回る。水で戻すと数倍に膨らむ。", "latin": "Auricularia polytricha", "long": "キクラゲより大きく、裏面に白い毛が密生する。栽培が主流で、乾燥品が多く出回る。水で戻すと数倍に膨らむ。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Auricularia_polytricha.jpg", "credit": "Pieria(Uploader and Photographer) / Public domain", "license": "Public domain"}}, {"name": "タモギタケ", "note": "鮮やかな黄色い傘が目立つ美しいきのこ。タモやブナの枯れ木に初夏〜秋に発生。栽培品もあり、だしがよく出る。", "latin": "Pleurotus cornucopiae var. citrinopileatus", "long": "鮮やかな黄色い傘が目立つ美しいきのこ。タモやブナの枯れ木に初夏〜秋に発生。栽培品もあり、だしがよく出る。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Pleurotus_cornucopiae,_Branching_Oyster,_UK.JPG", "credit": "Stu's Images / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ヤナギマツタケ", "note": "ヤナギなどの枯れ木に生える。傘は黄褐色でひび割れやすく、柄は細長い。歯切れがよく、栽培もされる食用菌。", "latin": "Cyclocybe cylindracea", "long": "ヤナギなどの枯れ木に生える。傘は黄褐色でひび割れやすく、柄は細長い。歯切れがよく、栽培もされる食用菌。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Cyclocybe_cylindracea_1302550.jpg", "credit": "This image was created by user Richard Daniel (RichardDaniel / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ハタケシメジ", "note": "畑や道端、埋もれ木のある場所に束生する。傘は灰褐色で肉厚。野生ではホンシメジに似るが、発生場所が人家近くであることが多い。", "latin": "Lyophyllum decastes", "long": "畑や道端、埋もれ木のある場所に束生する。傘は灰褐色で肉厚。野生ではホンシメジに似るが、発生場所が人家近くであることが多い。", "engei": "https://www.engei.net/products?category=029800", "engeicat": "きのこのカテゴリ", "photo": {"file": "assets/photos/var/saibai-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Lyophyllum_decastes_(Haute-Loire,_France)_03.jpg", "credit": "Adrien BENOIT à la GUILLAUME / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}], "photos": [{"vi": 0, "file": "assets/photos/saibai.webp", "label": "シイタケ", "src": "https://commons.wikimedia.org/wiki/File:Shiitake_(Lentinula_edodes).jpg", "credit": "Edruska / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}]}, {"id": "aki", "name": "野生の食用きのこ（秋の味覚）", "kana": "やせいのしょくようきのこ", "latin": "Wild Edible Mushrooms", "family": "野生菌", "shade": "主に秋（9〜11月）", "light": "山林・雑木林・針葉樹林", "water": "発生場所と結ぶ木を覚えるのが近道", "cold": "食用とされるが同定に注意", "feature": "秋の山で出会える味覚のきのこたち。結ぶ樹種や発生場所が決まっているものが多く、木を見ることが最大の手がかりです。ただし食用と紛らわしい毒きのこもあるため、少しでも迷ったら食べないことが鉄則です。", "wiki": "https://ja.wikipedia.org/wiki/マツタケ", "kw": "食用きのこ 山の味覚", "season": {"spring": ["春に出る種類は少ない。発生場所の下見に歩く季節", "去年の発生ポイントと結ぶ木を確認しておく", "山菜採りと合わせて地形を覚える"], "summer": ["梅雨明けから早生の種類が出始める", "雨の数日後が狙い目。発生は短期間で終わることも", "熱中症とマダニ対策をして入山する"], "autumn": ["最盛期。雨のあと2〜3日が観察の好機", "傘の裏・柄の付け根・根元のつぼまで確認する", "似た毒きのこがないか必ず照合する"], "winter": ["発生はほぼ終わり。来季に向けて記録を整理する", "写真と発生場所・樹種をノートに残す", "同定できなかった標本は食べずに観察のみ"]}, "varieties": [{"name": "マツタケ", "note": "アカマツ林の秋の王者。強い香りとシャキッとした歯ごたえが特徴。傘は茶褐色で繊維状、柄の根元は太い。ツチカブリなど紛らわしい種があるため香りと発生環境で総合判断する。", "latin": "Tricholoma matsutake", "long": "アカマツ林の秋の王者。強い香りとシャキッとした歯ごたえが特徴。傘は茶褐色で繊維状、柄の根元は太い。ツチカブリなど紛らわしい種があるため香りと発生環境で総合判断する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/aki-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Dried_matsutake_mushrooms.jpg", "credit": "Fumikas Sagisavas / CC0", "license": "CC0"}}, {"name": "ホンシメジ", "note": "コナラやミズナラの林に群生する「香りマツタケ、味シメジ」のシメジ。傘は灰褐色で肉厚。栽培が難しく、野生品は高値で取引される。", "latin": "Lyophyllum shimeji", "long": "コナラやミズナラの林に群生する「香りマツタケ、味シメジ」のシメジ。傘は灰褐色で肉厚。栽培が難しく、野生品は高値で取引される。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/aki-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Lyophyllum_shimeji_cultivés_Kyôto.jpg", "credit": "Japonica / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "クリタケ", "note": "クリなどの切り株や枯れ木に群生する小型の食用菌。傘は赤褐色で、柄は細い。ニガクリタケ（毒）と似るため、苦味と発生木を確認する。", "latin": "Hypholoma lateritium", "long": "クリなどの切り株や枯れ木に群生する小型の食用菌。傘は赤褐色で、柄は細い。ニガクリタケ（毒）と似るため、苦味と発生木を確認する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/aki-02.webp", "src": "https://commons.wikimedia.org/wiki/File:2025-11-22_D500-1815_Achim-Lammerts_Hypholoma-lateritium.jpg", "credit": "Achim Lammerts (Syntaxys) / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ムキタケ", "note": "ブナやミズナラの枯れ木に晩秋〜初冬に重なって生える。傘はオリーブ色〜黄褐色でぬめりがあり、皮がむきやすい。遅い季節の貴重な食用菌。", "latin": "Sarcomyxa serotina", "long": "ブナやミズナラの枯れ木に晩秋〜初冬に重なって生える。傘はオリーブ色〜黄褐色でぬめりがあり、皮がむきやすい。遅い季節の貴重な食用菌。", "photo": {"file": "assets/photos/var/aki-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarcomyxa_serotina_103240852.jpg", "credit": "Deana Thomas / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ムラサキシメジ", "note": "全体に淡い紫色を帯びる美しいきのこ。落ち葉の多い林床に輪になって生えることがある。生食は厳禁で、必ず加熱する。", "latin": "Lepista nuda", "long": "全体に淡い紫色を帯びる美しいきのこ。落ち葉の多い林床に輪になって生えることがある。生食は厳禁で、必ず加熱する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/aki-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Paarse_schijnridderzwam_(Lepista_nuda)._14-12-2023._(d.j.b).jpg", "credit": "Dominicus Johannes Bergsma / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ハツタケ", "note": "アカマツ林に生え、傷つけると青緑色に変色する乳液を出す。傘は橙褐色で環紋がある。変色と乳液が同定の決め手。", "latin": "Lactarius hatsudake", "long": "アカマツ林に生え、傷つけると青緑色に変色する乳液を出す。傘は橙褐色で環紋がある。変色と乳液が同定の決め手。", "photo": {"file": "assets/photos/var/aki-05.webp", "src": "https://commons.wikimedia.org/wiki/File:ハツタケ.jpg", "credit": "水凪唯維 / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "アミタケ", "note": "マツ林の地上に群生するイグチの仲間。傘の裏の管孔が網目状に大きく、ぬめりがある。加熱すると紫色に変色するのが特徴。", "latin": "Suillus bovinus", "long": "マツ林の地上に群生するイグチの仲間。傘の裏の管孔が網目状に大きく、ぬめりがある。加熱すると紫色に変色するのが特徴。", "photo": {"file": "assets/photos/var/aki-06.webp", "src": "https://commons.wikimedia.org/wiki/File:2025-10-15_D500-1045_Achim-Lammerts_Suillus-bovinus.jpg", "credit": "Achim Lammerts (Syntaxys) / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "コウタケ", "note": "傘の裏が針状の突起で覆われ、表面は黒褐色の鱗片がある。広葉樹林に発生し、香りが強く炊き込みご飯に向く。大型で見つけやすい。", "latin": "Sarcodon aspratus", "long": "傘の裏が針状の突起で覆われ、表面は黒褐色の鱗片がある。広葉樹林に発生し、香りが強く炊き込みご飯に向く。大型で見つけやすい。", "photo": {"file": "assets/photos/var/aki-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarcodon_aspratus.jpg", "credit": "さつまやまいもすけ / CC0", "license": "CC0"}}, {"name": "シャカシメジ", "note": "多数の小さな傘が株立ちになるシメジ類。広葉樹林の林床に発生する。白〜灰褐色で目立たないため、足元をよく探す。", "latin": "Lyophyllum fumosum", "long": "多数の小さな傘が株立ちになるシメジ類。広葉樹林の林床に発生する。白〜灰褐色で目立たないため、足元をよく探す。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/aki-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Lyophyllum_fumosum.jpg", "credit": "Strobilomyces / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ウラベニホテイシメジ", "note": "大型で傘の裏のひだが熟すと紅色になる。クヌギやコナラの林に発生。イッポンシメジ類の毒菌と紛らわしいため、ひだの色の変化を確認する。", "latin": "Entoloma sarcopum", "long": "大型で傘の裏のひだが熟すと紅色になる。クヌギやコナラの林に発生。イッポンシメジ類の毒菌と紛らわしいため、ひだの色の変化を確認する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/aki-09.webp", "src": "https://commons.wikimedia.org/wiki/File:2017-10-10_Entoloma_sarcopum_Nagas._&_Hongo_797763.jpg", "credit": "This image was created by user lxjfx at Mushroom Observer, a / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ニンギョウタケ", "note": "白っぽい傘が重なり合う大型菌。針葉樹や広葉樹の林床に発生する。肉は緻密で、若いものが食用とされる。", "latin": "Albatrellus confluens", "long": "白っぽい傘が重なり合う大型菌。針葉樹や広葉樹の林床に発生する。肉は緻密で、若いものが食用とされる。", "photo": {"file": "assets/photos/var/aki-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Albatrellus-confluens.jpg", "credit": "Bernypisa / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "バカマツタケ", "note": "マツタケに似るが、広葉樹（コナラ・シイなど）の林に発生し、やや小型で香りも似る。発生する森の樹種がマツタケとの見分け点。", "latin": "Tricholoma bakamatsutake", "long": "マツタケに似るが、広葉樹（コナラ・シイなど）の林に発生し、やや小型で香りも似る。発生する森の樹種がマツタケとの見分け点。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/aki-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Bakamatsutake.jpg", "credit": "ヘブンリーブルー / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}], "photos": [{"vi": 0, "file": "assets/photos/aki.webp", "label": "マツタケ", "src": "https://commons.wikimedia.org/wiki/File:Matsutake.jpg", "credit": "Tomomarusan / CC BY 2.5", "license": "CC BY 2.5"}]}, {"id": "tengu", "name": "テングタケの仲間", "kana": "てんぐたけのなかま", "latin": "Amanita", "family": "テングタケ科", "shade": "夏〜秋", "light": "林床（樹木と菌根を作る）", "water": "根元の「つぼ」と柄の「つば」を必ず確認", "cold": "毒種が多い。食用厳禁のグループ", "feature": "傘に白いイボ（外皮膜の破片）をつけ、柄にはつば、根元にはつぼを持つグループ。ベニテングタケのように美しいものから、猛毒のタマゴテングタケまで含まれます。観察は楽しいものの、食用には絶対にしないグループです。", "wiki": "https://ja.wikipedia.org/wiki/テングタケ属", "kw": "テングタケ ベニテングタケ", "season": {"spring": ["発生は少ない。幼菌は卵形で「つぼ」の形を学ぶ好機", "去年の発生林を下見する", "図鑑で猛毒種の姿を覚えておく"], "summer": ["梅雨明けからベニテングタケなどが姿を見せる", "幼菌は卵状で有毒種と区別がつきにくい。触らない", "写真は傘・ひだ・柄・根元まで撮る"], "autumn": ["最盛期。多くの種類が観察できる", "根元を掘って「つぼ」の有無を確認するのが同定の基本", "猛毒種は観察のみ。持ち帰らない"], "winter": ["発生は終わる。写真の整理と同定の復習をする", "来季に向けて発生林の樹種を記録する", "標本写真はスケールを入れて撮ると比較しやすい"]}, "varieties": [{"name": "ベニテングタケ", "note": "赤い傘に白いイボが散る、童話に出てくる姿そのもの。シラカバやマツの林に発生する毒きのこ。美しさで知られるが食用にはしない。", "latin": "Amanita muscaria", "long": "赤い傘に白いイボが散る、童話に出てくる姿そのもの。シラカバやマツの林に発生する毒きのこ。美しさで知られるが食用にはしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_qtl4.jpg", "credit": "Quartl / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "テングタケ", "note": "傘は褐色で白いイボがあり、柄の根元はつぼ状。広葉樹・針葉樹どちらの林にも発生する毒きのこ。イボテングタケとよく似る。", "latin": "Amanita pantherina", "long": "傘は褐色で白いイボがあり、柄の根元はつぼ状。広葉樹・針葉樹どちらの林にも発生する毒きのこ。イボテングタケとよく似る。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Pantherpilz_Amanita_pantherina.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "イボテングタケ", "note": "テングタケに似るが、つぼの上にイボ状の隆起が輪になって並ぶのが特徴。マツ林などに発生する毒きのこ。", "latin": "Amanita ibotengutake", "long": "テングタケに似るが、つぼの上にイボ状の隆起が輪になって並ぶのが特徴。マツ林などに発生する毒きのこ。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Japanese_Ringed-Bulb_Amanita_from_iNaturalist_11453555.jpg", "credit": "no rights reserved / CC0", "license": "CC0"}}, {"name": "タマゴテングタケ", "note": "傘はオリーブ色〜黄緑色で、つばと大きなつぼを持つ猛毒種。食べて数時間後に激しい症状が出る。ヨーロッパ原産で世界的に死亡事故が多い。", "latin": "Amanita phalloides", "long": "傘はオリーブ色〜黄緑色で、つばと大きなつぼを持つ猛毒種。食べて数時間後に激しい症状が出る。ヨーロッパ原産で世界的に死亡事故が多い。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Amanita_phalloides_2011_G1.jpg", "credit": "George Chernilevsky / Public domain", "license": "Public domain"}}, {"name": "シロタマゴテングタケ", "note": "全体が白い猛毒種。春〜初夏にも発生する点がタマゴテングタケと違う。白い食用菌と間違えやすく、つぼの確認が不可欠。", "latin": "Amanita verna", "long": "全体が白い猛毒種。春〜初夏にも発生する点がタマゴテングタケと違う。白い食用菌と間違えやすく、つぼの確認が不可欠。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Amanita_verna_4.jpg", "credit": "Sinisa Radic / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ドクツルタケ", "note": "純白で傘の中央が少し盛り上がる猛毒種。「死の天使」とも呼ばれる。林床に単生し、つばとつぼを持つ。絶対に口にしない。", "latin": "Amanita virosa", "long": "純白で傘の中央が少し盛り上がる猛毒種。「死の天使」とも呼ばれる。林床に単生し、つばとつぼを持つ。絶対に口にしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Amanita_virosa_UL_01.jpg", "credit": "Cephas / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "コタマゴテングタケ", "note": "傘は淡いレモン色で、ジャガイモのような匂いがあるとされる毒種。つぼは皿状。秋に広葉樹林でよく見かける。", "latin": "Amanita citrina", "long": "傘は淡いレモン色で、ジャガイモのような匂いがあるとされる毒種。つぼは皿状。秋に広葉樹林でよく見かける。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Amanita_citrina_-_Gelber_Knollenblätterpilz_-_false_death_cap_-_Citron_Amanita_-_Amanita_citrina_-_01.jpg", "credit": "Norbert Nagel / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ウスキテングタケ", "note": "傘は淡黄色で白いイボをつけ、つぼは溝のある輪になる。毒性があるとされ、観察対象として楽しむ。", "latin": "Amanita orientogemmata", "long": "傘は淡黄色で白いイボをつけ、つぼは溝のある輪になる。毒性があるとされ、観察対象として楽しむ。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。"}, {"name": "ヘビキノコモドキ", "note": "傘は灰褐色で角状のイボが密生し、ヘビの皮膚のように見える。毒性は不明とされ、食用にはしない。", "latin": "Amanita spissacea", "long": "傘は灰褐色で角状のイボが密生し、ヘビの皮膚のように見える。毒性は不明とされ、食用にはしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Amanita_spissacea_01.jpg", "credit": "Σ64 / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ガンタケ", "note": "傷つけるとゆっくり赤褐色に変色するのが特徴。生では毒性があり、食用にする地域もあるが、本図鑑では食用非推奨。", "latin": "Amanita rubescens", "long": "傷つけるとゆっくり赤褐色に変色するのが特徴。生では毒性があり、食用にする地域もあるが、本図鑑では食用非推奨。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-09.webp", "src": "https://commons.wikimedia.org/wiki/File:20210710_Amanita_rubescens_01.jpg", "credit": "Flocci Nivis / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "ツルタケ", "note": "傘は灰褐色で縁に溝があり、つばがなく深いつぼを持つ。食用とされることもあるが、猛毒種との誤認事故が絶えないため食用非推奨。", "latin": "Amanita vaginata", "long": "傘は灰褐色で縁に溝があり、つばがなく深いつぼを持つ。食用とされることもあるが、猛毒種との誤認事故が絶えないため食用非推奨。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Amanita_vaginata_165999312.jpg", "credit": "Michel Langeveld / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "フクロツルタケ", "note": "ツルタケに似て、根元に袋状の大きいつぼを持つ毒種。傘は白〜灰色。ツルタケ類は同定が難しく、観察のみにとどめる。", "latin": "Amanita volvata", "long": "ツルタケに似て、根元に袋状の大きいつぼを持つ毒種。傘は白〜灰色。ツルタケ類は同定が難しく、観察のみにとどめる。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/tengu-11.webp", "src": "https://commons.wikimedia.org/wiki/File:American_Amidella_from_iNaturalist_141911335.jpg", "credit": "(c) Fluff Berger, some rights reserved (CC BY-SA) / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}], "photos": [{"vi": 0, "file": "assets/photos/tengu.webp", "label": "ベニテングタケ", "src": "https://commons.wikimedia.org/wiki/File:Fliegenpilz_fly_agaric_Amanita_muscaria.JPG", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}]}, {"id": "iguchi", "name": "イグチの仲間", "kana": "いぐちのなかま", "latin": "Boletes", "family": "イグチ科", "shade": "夏〜秋", "light": "林床（樹木と菌根を作る）", "water": "傘の裏の管孔の色と変色をチェック", "cold": "食用種が多いが毒種も混じる", "feature": "傘の裏がひだではなく、スポンジ状の管孔になっているグループ。ヤマドリタケ（ポルチーニ）は世界的な高級食材です。傷つけると青く変色する種や、苦い種、毒種も含まれるため、総合的な判断が必要です。", "wiki": "https://ja.wikipedia.org/wiki/イグチ科", "kw": "イグチ ポルチーニ ヤマドリタケ", "season": {"spring": ["発生は少ない。マツ林・雑木林の下見をする", "去年の発生場所を記録から確認する", "管孔の色の変化を図鑑で予習する"], "summer": ["梅雨明けからハナイグチなどが出始める", "若い菌は管孔が白く、熟すと黄色〜オリーブ色になる", "虫が入りやすいので新鮮な個体を選ぶ"], "autumn": ["最盛期。ヤマドリタケ類は秋が本番", "傷つけたときの変色を必ず確認する", "苦い種・毒種を除外してから判断する"], "winter": ["発生は終わる。乾燥ポルチーニで料理を楽しむ", "写真と発生樹種の記録を整理する", "来季の観察林を決めておく"]}, "varieties": [{"name": "ヤマドリタケ", "note": "世界的に珍重されるポルチーニ。傘は茶褐色で、管孔は白から黄色に変わる。柄は太く網目模様がある。針葉樹・広葉樹どちらの林にも出る。", "latin": "Boletus edulis", "long": "世界的に珍重されるポルチーニ。傘は茶褐色で、管孔は白から黄色に変わる。柄は太く網目模様がある。針葉樹・広葉樹どちらの林にも出る。", "photo": {"file": "assets/photos/var/iguchi-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Gemeine_Steinpilz_(Boletus_edulis).JPG", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ヤマドリタケモドキ", "note": "ヤマドリタケに似るが、傘の表面がひび割れやすく、夏に発生することが多い。広葉樹林に多く、香りがよい食用菌。", "latin": "Boletus reticulatus", "long": "ヤマドリタケに似るが、傘の表面がひび割れやすく、夏に発生することが多い。広葉樹林に多く、香りがよい食用菌。", "photo": {"file": "assets/photos/var/iguchi-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Boletus_reticulatus_2019_G04.jpg", "credit": "George Chernilevsky / Public domain", "license": "Public domain"}}, {"name": "アカヤマドリ", "note": "赤褐色の大きな傘を持つ大型のイグチ。管孔は黄色で、肉は厚い。広葉樹林に夏〜秋に発生する。", "latin": "Rugiboletus extremiorientalis", "long": "赤褐色の大きな傘を持つ大型のイグチ。管孔は黄色で、肉は厚い。広葉樹林に夏〜秋に発生する。", "photo": {"file": "assets/photos/var/iguchi-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Rugiboletus_extremiorientalis_-_りなべる_-_444071433.jpeg", "credit": "りなべる / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "ハナイグチ", "note": "カラマツ林に必ず出る鮮やかな橙色のイグチ。傘に強いぬめりがあり、柄につばがある。カラマツの木が目印。", "latin": "Suillus grevillei", "long": "カラマツ林に必ず出る鮮やかな橙色のイグチ。傘に強いぬめりがあり、柄につばがある。カラマツの木が目印。", "photo": {"file": "assets/photos/var/iguchi-03.webp", "src": "https://commons.wikimedia.org/wiki/File:2025-10-14_D500-0975_Achim-Lammerts_Suillus-grevillei.jpg", "credit": "Achim Lammerts (Syntaxys) / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ヌメリイグチ", "note": "マツ林に発生し、傘は茶色でぬめりが強く、柄に紫色を帯びたつばがある。皮をむいて調理するのが一般的。", "latin": "Suillus luteus", "long": "マツ林に発生し、傘は茶色でぬめりが強く、柄に紫色を帯びたつばがある。皮をむいて調理するのが一般的。", "photo": {"file": "assets/photos/var/iguchi-04.webp", "src": "https://commons.wikimedia.org/wiki/File:2025-10-15_D500-1030_Achim-Lammerts_Suillus-luteus.jpg", "credit": "Achim Lammerts (Syntaxys) / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "チチアワタケ", "note": "マツ林に群生する小型のイグチ。傘の裏から乳液状の滴を出すことがある。ぬめりは弱く、若いものが食用とされる。", "latin": "Suillus granulatus", "long": "マツ林に群生する小型のイグチ。傘の裏から乳液状の滴を出すことがある。ぬめりは弱く、若いものが食用とされる。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/iguchi-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Körnchen-Röhrling_Suillus_granulatus_1.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "アワタケ", "note": "傘の表面がビロード状で、管孔は黄色。広葉樹林に普通に発生する。地味だが覚えやすいイグチの入門種。", "latin": "Boletus subtomentosus", "long": "傘の表面がビロード状で、管孔は黄色。広葉樹林に普通に発生する。地味だが覚えやすいイグチの入門種。", "photo": {"file": "assets/photos/var/iguchi-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Yellow_cracked_bolete;_Boletus_subtomentosus.JPG", "credit": "Treetale / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "イロガワリ", "note": "全体が粉を吹いたように暗色で、触れると瞬時に濃い青に変色するのが特徴。変色の速さが同定の決め手。食用にはしない。", "latin": "Cyanoboletus pulverulentus", "long": "全体が粉を吹いたように暗色で、触れると瞬時に濃い青に変色するのが特徴。変色の速さが同定の決め手。食用にはしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/iguchi-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Boletus_pulverulentus_2011_G1.jpg", "credit": "George Chernilevsky / Public domain", "license": "Public domain"}}, {"name": "ベニイグチ", "note": "傘も管孔も紅色の美しいイグチ。広葉樹林に発生する。色は鮮やかだが食用かどうかはっきりせず、観察対象とする。", "latin": "Heimioporus japonicus", "long": "傘も管孔も紅色の美しいイグチ。広葉樹林に発生する。色は鮮やかだが食用かどうかはっきりせず、観察対象とする。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/iguchi-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Red_mushroom_in_Mount_Miroku_-_2.jpg", "credit": "KKPCW / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "アシベニイグチ", "note": "柄の根元が紅色になる小型の毒種とされるイグチ。マツ林に発生する。小型のイグチは同定が難しく注意が必要。", "latin": "Chalciporus rubinellus", "long": "柄の根元が紅色になる小型の毒種とされるイグチ。マツ林に発生する。小型のイグチは同定が難しく注意が必要。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/iguchi-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Chalciporus_rubinellus_(Peck)_Singer_665287.jpg", "credit": "This image was created by user Geoff Balme (geoff balme) at / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ドクヤマドリ", "note": "ヤマドリタケに似た姿の毒種とされる。管孔がピンク色を帯び、肉に苦味があるとされる。食用のヤマドリタケ類との区別が重要。", "latin": "Tylopilus ferrugineus", "long": "ヤマドリタケに似た姿の毒種とされる。管孔がピンク色を帯び、肉に苦味があるとされる。食用のヤマドリタケ類との区別が重要。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/iguchi-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Tylopilus_ferrugineus_162998.jpg", "credit": "I. G. Safonov (IGSafonov) / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ニガイグチ", "note": "名の通り強い苦味を持つ不食のイグチ。管孔は白からピンク色になり、柄に黒い網目がある。ヤマドリタケと間違えやすい。", "latin": "Tylopilus felleus", "long": "名の通り強い苦味を持つ不食のイグチ。管孔は白からピンク色になり、柄に黒い網目がある。ヤマドリタケと間違えやすい。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/iguchi-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Gemeine_Gallenröhrling_Tylopilus_felleus.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}], "photos": [{"vi": 0, "file": "assets/photos/iguchi.webp", "label": "ヤマドリタケ", "src": "https://commons.wikimedia.org/wiki/File:(Gemeine_Steinpilz)_Boletus_edulis.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}]}, {"id": "benitake", "name": "ベニタケ・チチタケの仲間", "kana": "べにたけ・ちちたけのなかま", "latin": "Russula & Lactarius", "family": "ベニタケ科", "shade": "夏〜秋", "light": "林床（樹木と菌根を作る）", "water": "肉がチョークのようにもろいのが特徴", "cold": "毒種を含む。辛味の強い種は避ける", "feature": "カラフルな傘と、もろくて折れやすい肉が特徴の大きなグループ。乳液を出すチチタケ類と、出さないベニタケ類に分かれます。猛毒のニセクロハツなど危険な種も含まれるため、色だけでの判断は禁物です。", "wiki": "https://ja.wikipedia.org/wiki/ベニタケ科", "kw": "ベニタケ チチタケ ハツタケ", "season": {"spring": ["発生は少ない。林の下見をする", "去年の発生場所と樹種を記録から確認する", "色の変異が多いグループなので図鑑で予習する"], "summer": ["梅雨明けからカラフルな種が出始める", "傘の色・ひだの色・乳液の有無を確認する", "辛味の強い種は毒種の可能性。味見はしない"], "autumn": ["最盛期。多くの種が観察できる", "肉のもろさと胞子紋の色をチェックする", "猛毒種ニセクロハツの姿を覚える"], "winter": ["発生は終わる。写真の整理をする", "色の記録は写真の色調に注意して比較する", "来季の観察計画を立てる"]}, "varieties": [{"name": "アイタケ", "note": "傘が青緑色でひび割れた模様になる美しい食用菌として知られる。広葉樹林に発生する。似た緑色の種との区別に注意。", "latin": "Russula virescens", "long": "傘が青緑色でひび割れた模様になる美しい食用菌として知られる。広葉樹林に発生する。似た緑色の種との区別に注意。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/benitake-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Russula_virescens_duo.jpg", "credit": "xulescu_g / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ルリハツタケ", "note": "全体が鮮やかな藍色で、乳液も青い驚きのきのこ。マツ林に発生する。色が退色しやすいので新鮮な個体を探す。", "latin": "Lactarius indigo", "long": "全体が鮮やかな藍色で、乳液も青い驚きのきのこ。マツ林に発生する。色が退色しやすいので新鮮な個体を探す。", "photo": {"file": "assets/photos/var/benitake-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Lactarius_indigo_48568_edit.jpg", "credit": "Dan Molter / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "アカモミタケ", "note": "橙色の傘と乳液を持つチチタケ類。モミなどの針葉樹林に発生する。ハツタケに似るが変色はしない。", "latin": "Lactarius laeticolorus", "long": "橙色の傘と乳液を持つチチタケ類。モミなどの針葉樹林に発生する。ハツタケに似るが変色はしない。", "photo": {"file": "assets/photos/var/benitake-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Hypomyces_luteovirens.jpg", "credit": "水凪唯維 / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "チチタケ", "note": "傷つけると白い乳液を大量に出す。傘は橙褐色で、干物や魚のようなにおいがすることもある。広葉樹林に発生する。", "latin": "Lactarius volemus", "long": "傷つけると白い乳液を大量に出す。傘は橙褐色で、干物や魚のようなにおいがすることもある。広葉樹林に発生する。", "photo": {"file": "assets/photos/var/benitake-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Brätling_Lactarius_volemus.JPG", "credit": "H. Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ヒロハチチタケ", "note": "ひだが疎らで白い乳液を出すチチタケ類。傘は橙褐色。広葉樹林の林床に発生する。", "latin": "Lactifluus hygrophoroides", "long": "ひだが疎らで白い乳液を出すチチタケ類。傘は橙褐色。広葉樹林の林床に発生する。", "photo": {"file": "assets/photos/var/benitake-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Lactarius_hygrophoroides_48817.jpg", "credit": "This image was created by user Dan Molter (shroomydan) at Mu / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ベニタケ", "note": "鮮やかな紅色の傘を持つベニタケ類の代表格。ブナ林に発生し、辛味がある。紅色のベニタケ類は毒種が多く食用にしない。", "latin": "Russula nobilis", "long": "鮮やかな紅色の傘を持つベニタケ類の代表格。ブナ林に発生し、辛味がある。紅色のベニタケ類は毒種が多く食用にしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/benitake-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Buchen-Spei-Täubling_Russula_nobilis.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ドクベニタケ", "note": "紅色の傘と白い柄を持つ毒種。湿った場所や針葉樹林に発生する。ベニタケ類の同定は難しく、紅色種は避けるのが安全。", "latin": "Russula emetica", "long": "紅色の傘と白い柄を持つ毒種。湿った場所や針葉樹林に発生する。ベニタケ類の同定は難しく、紅色種は避けるのが安全。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/benitake-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Russula_emetica1.JPG", "credit": "Piotr J / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "カワリハツ", "note": "傘の色が紫・緑・灰色など変化に富む大型種。ひだが脂のようにしなるのが特徴。広葉樹林に普通に発生する。", "latin": "Russula cyanoxantha", "long": "傘の色が紫・緑・灰色など変化に富む大型種。ひだが脂のようにしなるのが特徴。広葉樹林に普通に発生する。", "photo": {"file": "assets/photos/var/benitake-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Frauen-Täubling_Russula_cyanoxantha.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ツチカブリ", "note": "白い傘で、辛い白い乳液を大量に出す毒種とされる。広葉樹林に群生する。辛味の強いチチタケ類は食用にしない。", "latin": "Lactarius piperatus", "long": "白い傘で、辛い白い乳液を大量に出す毒種とされる。広葉樹林に群生する。辛味の強いチチタケ類は食用にしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/benitake-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Lactarius_piperatus_98569.jpg", "credit": "This image was created by user Copyright ©2010 Hamilton at M / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "シロハツ", "note": "全体が白い大型のベニタケ類。土臭いにおいがあり、傘に土や落ち葉を付けて出てくる。広葉樹林に発生する。", "latin": "Russula delica", "long": "全体が白い大型のベニタケ類。土臭いにおいがあり、傘に土や落ち葉を付けて出てくる。広葉樹林に発生する。", "photo": {"file": "assets/photos/var/benitake-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Gemeine_Weiß-Täubling_Russula_delica.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "クロハツ", "note": "傷つけると赤くなり、やがて黒くなる大型種。老菌は真っ黒になる。毒性が指摘されており食用にしない。", "latin": "Russula nigricans", "long": "傷つけると赤くなり、やがて黒くなる大型種。老菌は真っ黒になる。毒性が指摘されており食用にしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/benitake-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Dickblättrige_Schwärz-Täubling_Russula_nigricans.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ニセクロハツ", "note": "傷つけるとゆっくり赤変する猛毒種で、死亡事故がある。クロハツに似るが変色が赤のみで黒くならない点が違いとされる。絶対に食べない。", "latin": "Russula subnigricans", "long": "傷つけるとゆっくり赤変する猛毒種で、死亡事故がある。クロハツに似るが変色が赤のみで黒くならない点が違いとされる。絶対に食べない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/benitake-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Russula_subnigricans.jpg", "credit": "中距離快速 / CC0", "license": "CC0"}}], "photos": [{"vi": 0, "file": "assets/photos/benitake.webp", "label": "アイタケ", "src": "https://commons.wikimedia.org/wiki/File:Russula_virescens3.JPG", "credit": "Paffka / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}]}, {"id": "anzu", "name": "アンズタケ・ホウキタケの仲間", "kana": "あんずたけ・ほうきたけのなかま", "latin": "Cantharellus & Ramaria", "family": "アンズタケ科ほか", "shade": "夏〜秋", "light": "林床（樹木と菌根を作る）", "water": "ひだではなく「しわひだ」や珊瑚状の形を見る", "cold": "食用種と毒種が混在", "feature": "傘の裏がしわ状のひだになっているアンズタケ類と、サンゴのような形のホウキタケ類のグループ。アンズタケはヨーロッパで愛される食用菌ですが、ホウキタケ類には毒種が多く、形の面白さを観察で楽しむのがおすすめです。", "wiki": "https://ja.wikipedia.org/wiki/アンズタケ", "kw": "アンズタケ ホウキタケ", "season": {"spring": ["発生は少ない。発生林の下見をする", "去年の記録を確認する", "サンゴ状の種の見分けを予習する"], "summer": ["梅雨明けからアンズタケ類が出始める", "しわひだの形をルーペで観察する", "ホウキタケ類は毒種が多いので観察のみ"], "autumn": ["最盛期。多くの種が観察できる", "色と香り（アンズのような甘い香り）を確認する", "食用判断は慎重に。迷ったら食べない"], "winter": ["発生は終わる。写真を整理する", "来季に向けて発生樹種を記録する", "標本写真は全体と裏面をセットで"]}, "varieties": [{"name": "アンズタケ", "note": "黄色でアンズのような甘い香りがする世界的食用菌。傘の裏はひだではなく低いしわ状。広葉樹・針葉樹どちらの林にも出る。よく似た毒種に注意。", "latin": "Cantharellus cibarius", "long": "黄色でアンズのような甘い香りがする世界的食用菌。傘の裏はひだではなく低いしわ状。広葉樹・針葉樹どちらの林にも出る。よく似た毒種に注意。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/anzu-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Cantharellus_cibarius_2009_G4.jpg", "credit": "George Chernilevsky / Public domain", "license": "Public domain"}}, {"name": "トキイロラッパタケ", "note": "朱色（ときいろ）の小型のアンズタケ類。ラッパ形に開く傘が特徴。針葉樹林に発生する。", "latin": "Cantharellus luteocomus", "long": "朱色（ときいろ）の小型のアンズタケ類。ラッパ形に開く傘が特徴。針葉樹林に発生する。", "photo": {"file": "assets/photos/var/anzu-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Cantharellus_lutescens.jpg", "credit": "Pau Cabot / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "クロラッパタケ", "note": "黒いラッパ形の姿が独特で、ヨーロッパでは高級食材。傘の裏は滑らか。広葉樹林の林床に群生する。", "latin": "Craterellus cornucopioides", "long": "黒いラッパ形の姿が独特で、ヨーロッパでは高級食材。傘の裏は滑らか。広葉樹林の林床に群生する。", "photo": {"file": "assets/photos/var/anzu-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Craterellus_cornucopioides_Eestis.JPG", "credit": "Marko Vainu / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ウスタケ", "note": "橙色のラッパ形で表面に鱗片がある大型種。腹痛を起こす毒成分が指摘されており、食用にしない。針葉樹林に発生する。", "latin": "Turbinellus floccosus", "long": "橙色のラッパ形で表面に鱗片がある大型種。腹痛を起こす毒成分が指摘されており、食用にしない。針葉樹林に発生する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/anzu-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Turbinellus_floccosus_floccosus_6053.jpg", "credit": "Walter Siegmund (talk) / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ホウキタケ", "note": "サンゴ状に枝分かれし、先端がピンク色になる美しい種。毒性のある個体群が知られており、食用にはしない。広葉樹林に発生する。", "latin": "Ramaria botrytis", "long": "サンゴ状に枝分かれし、先端がピンク色になる美しい種。毒性のある個体群が知られており、食用にはしない。広葉樹林に発生する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/anzu-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Ramaria_botrytis_299869.jpg", "credit": "John Kirkpatrick (natashadak) / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ハナホウキタケ", "note": "黄色の枝にピンク色の先端を持つ毒種。ホウキタケ類の同定は非常に難しく、サンゴ状の種はすべて観察のみが安全。", "latin": "Ramaria formosa", "long": "黄色の枝にピンク色の先端を持つ毒種。ホウキタケ類の同定は非常に難しく、サンゴ状の種はすべて観察のみが安全。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/anzu-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Ramaria_formosa_101440924.jpg", "credit": "linkie / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "ヒメホウキタケ", "note": "小型で枝が直立するホウキタケ類。枯れ木や埋もれ木から発生する。", "latin": "Ramaria stricta", "long": "小型で枝が直立するホウキタケ類。枯れ木や埋もれ木から発生する。", "photo": {"file": "assets/photos/var/anzu-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Steifen_Koralle_(Ramaria_stricta)_Bruderwald-20261012-RM-164722.jpg", "credit": "Reinhold Möller Ermell / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "フサヒメホウキタケ", "note": "細く繊細な枝を房状に広げる小型種。針葉樹の枯れ木付近に発生する。", "latin": "Ramaria gracilis", "long": "細く繊細な枝を房状に広げる小型種。針葉樹の枯れ木付近に発生する。", "photo": {"file": "assets/photos/var/anzu-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Zierliche_Koralle_Ramaria_gracilis.JPG", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "シロソウメンタケ", "note": "白いソウメンのような細い棒状のきのこ。草地や林床に群生する姿が愛らしい。", "latin": "Clavaria fragilis", "long": "白いソウメンのような細い棒状のきのこ。草地や林床に群生する姿が愛らしい。", "photo": {"file": "assets/photos/var/anzu-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Clavaria_fragilis_100960390.jpg", "credit": "Ashwin Srinivasan / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "ベニナギナタタケ", "note": "鮮やかな紅色のなぎなた形の小型菌。林床に単生・群生し、色がよく目立つ。", "latin": "Clavulinopsis miyabeana", "long": "鮮やかな紅色のなぎなた形の小型菌。林床に単生・群生し、色がよく目立つ。", "photo": {"file": "assets/photos/var/anzu-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Clavulinopsis_miyabeana.jpg", "credit": "Alpsdake / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ナギナタタケ", "note": "黄色のなぎなた形で束生する。草地や林縁に発生する小型種。", "latin": "Clavulinopsis fusiformis", "long": "黄色のなぎなた形で束生する。草地や林縁に発生する小型種。", "photo": {"file": "assets/photos/var/anzu-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Clavulinopsis_fusiformis_103404095.jpg", "credit": "Laura Gaudette / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "ケロウジ", "note": "傘の裏に針状の突起を持ち、表面は黒褐色の鱗片がある。苦味が強く不食。コウタケに似るが色が暗い。", "latin": "Sarcodon scabrosus", "long": "傘の裏に針状の突起を持ち、表面は黒褐色の鱗片がある。苦味が強く不食。コウタケに似るが色が暗い。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/anzu-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarcodon_scabrosus-_the_Bitter_Tooth_-_Flickr_-_Dick_Culbert.jpg", "credit": "Dick Culbert from Gibsons, B.C., Canada / CC BY 2.0", "license": "CC BY 2.0"}}], "photos": [{"vi": 0, "file": "assets/photos/anzu.webp", "label": "アンズタケ", "src": "https://commons.wikimedia.org/wiki/File:Cantharellus_cibarius_2009_G3.jpg", "credit": "George Chernilevsky / Public domain", "license": "Public domain"}]}, {"id": "chi", "name": "草地・庭のきのこ", "kana": "くさち・にわのきのこ", "latin": "Grassland Fungi", "family": "草地生菌", "shade": "春〜秋（雨のあと）", "light": "芝生・牧草地・公園・畑", "water": "フェアリーリング（菌輪）を探す", "cold": "食用種と毒種が混在", "feature": "芝生や公園、畑の土から生える身近なきのこたち。輪になって生える「菌輪（フェアリーリング）」を作る種も多いグループです。庭に出る小型の毒種も混じるため、家の庭のきのこは安易に食べないのが安全です。", "wiki": "https://ja.wikipedia.org/wiki/ツクリタケ", "kw": "芝生 きのこ 菌輪", "season": {"spring": ["芝生にシバフタケなどが出始める", "菌輪の位置を記録しておくと毎年楽しめる", "庭の小型種は観察のみにする"], "summer": ["雨のあとに一斉に発生し、数日で消えるものが多い", "オオシロカラカサタケなど毒種も出る季節", "朝の涼しいうちに観察・撮影する"], "autumn": ["ハラタケ類の最盛期。牧草地や土手に発生", "傘の裏のひだの色（ピンク→チョコ色）の変化を確認", "似た毒種がないか必ず照合する"], "winter": ["発生は少なくなる。菌輪の跡（草の色の違い）を観察できる", "来季に向けて発生場所を記録する", "室内に持ち込まず、写真で楽しむ"]}, "varieties": [{"name": "ハラタケ", "note": "草地に生える野生のマッシュルームの仲間。ひだは若いときピンク色で熟すとチョコレート色になる。毒種のドクカラカサタケ類とはひだの色で区別する。", "latin": "Agaricus campestris", "long": "草地に生える野生のマッシュルームの仲間。ひだは若いときピンク色で熟すとチョコレート色になる。毒種のドクカラカサタケ類とはひだの色で区別する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Agaricus_campestris_garden_050830B.JPG", "credit": "Strobilomyces / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ツクリタケ", "note": "世界で最も栽培されるマッシュルームそのもの。野生品も草地に発生するが、栽培品を利用するのが確実。ひだの色の変化が特徴。", "latin": "Agaricus bisporus", "long": "世界で最も栽培されるマッシュルームそのもの。野生品も草地に発生するが、栽培品を利用するのが確実。ひだの色の変化が特徴。", "photo": {"file": "assets/photos/var/chi-01.webp", "src": "https://commons.wikimedia.org/wiki/File:2016-01_Agaricus_bisporus_07.jpg", "credit": "0x010C / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "カラカサタケ", "note": "長い柄に大きな傘を開く草地の大型菌。柄のささくれ模様と動くつばが特徴。毒種のオオシロカラカサタケとは発生場所とひだの色で区別する。", "latin": "Macrolepiota procera", "long": "長い柄に大きな傘を開く草地の大型菌。柄のささくれ模様と動くつばが特徴。毒種のオオシロカラカサタケとは発生場所とひだの色で区別する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Parasol_oder_Riesenschirmpilz,_Macrolepiota_procera_3.JPG", "credit": "Feel free to use my photos, but please mention me as the aut / CC BY-SA 3.0 at", "license": "CC BY-SA 3.0 at"}}, {"name": "オオシロカラカサタケ", "note": "芝生や庭に夏〜秋に生える代表的な毒きのこ。ひだは熟すと緑灰色になるのが決め手。誤食事故が多く、庭で見つけても食べない。", "latin": "Chlorophyllum molybdites", "long": "芝生や庭に夏〜秋に生える代表的な毒きのこ。ひだは熟すと緑灰色になるのが決め手。誤食事故が多く、庭で見つけても食べない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Chlorophyllum_molybdites_2013-09-10.jpg", "credit": "Laitche / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ノウタケ", "note": "脳のようなしわのある白い球形のきのこ。林縁や草地に発生し、若くて中が白いものが食用とされる。内部が黄色くなったら食べない。", "latin": "Calvatia craniiformis", "long": "脳のようなしわのある白い球形のきのこ。林縁や草地に発生し、若くて中が白いものが食用とされる。内部が黄色くなったら食べない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Calvatia_craniiformis_05.jpg", "credit": "Σ64 / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "オニフスベ", "note": "バレーボールほどにもなる巨大な球形菌。草地や林縁に発生する。幼菌のうちは内部が白く、熟すと胞子の塊になる。", "latin": "Calvatia nipponica", "long": "バレーボールほどにもなる巨大な球形菌。草地や林縁に発生する。幼菌のうちは内部が白く、熟すと胞子の塊になる。", "photo": {"file": "assets/photos/var/chi-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Calvatia_nipponica.jpg", "credit": "Apple2000 / CC0", "license": "CC0"}}, {"name": "ホコリタケ", "note": "小さな球形で、表面に取れやすいトゲがある。林床や草地に群生し、頭を押すと穴から胞子の煙が出る。食用は若いものだけとされる。", "latin": "Lycoperdon perlatum", "long": "小さな球形で、表面に取れやすいトゲがある。林床や草地に群生し、頭を押すと穴から胞子の煙が出る。食用は若いものだけとされる。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Lycoperdon-perlatum-flaschenstaeubling.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "キツネノチャブクロ", "note": "ナシ形の小型のホコリタケ類で、枯れ木の上に群生する。草地ではなく木に生える点が仲間との違い。", "latin": "Apioperdon pyriforme", "long": "ナシ形の小型のホコリタケ類で、枯れ木の上に群生する。草地ではなく木に生える点が仲間との違い。", "photo": {"file": "assets/photos/var/chi-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Silbersee_III,_Lycoperdon_pyriforme_--_2020_--_3237.jpg", "credit": "Dietmar Rabich / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ササクレヒトヨタケ", "note": "白い傘にささくれ状の鱗片があり、熟すと傘が黒く溶けてインク状になる。草地や畑に発生する。採ったらすぐに調理する必要がある。", "latin": "Coprinus comatus", "long": "白い傘にささくれ状の鱗片があり、熟すと傘が黒く溶けてインク状になる。草地や畑に発生する。採ったらすぐに調理する必要がある。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Geschubde_inktzwam_(Coprinus_comatus)._Locatie,_Paddenstoelenreservaat._11-10-2021._(actm.)_02.jpg", "credit": "Agnes Monkelbaan / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ヒトヨタケ", "note": "灰色の傘で、熟すと黒く液化する。アルコールと一緒に食べると中毒するため、食用にはしないのが無難。庭や切り株近くに出る。", "latin": "Coprinopsis atramentaria", "long": "灰色の傘で、熟すと黒く液化する。アルコールと一緒に食べると中毒するため、食用にはしないのが無難。庭や切り株近くに出る。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-09.webp", "src": "https://commons.wikimedia.org/wiki/File:20221007_Coprinopsis_atramentaria.jpg", "credit": "Flocci Nivis / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "シバフタケ", "note": "芝生に菌輪を作る小型の食用菌として知られる。乾燥すると縮み、雨で復活する性質がある。有毒の小型種と混生することもあり注意。", "latin": "Marasmius oreades", "long": "芝生に菌輪を作る小型の食用菌として知られる。乾燥すると縮み、雨で復活する性質がある。有毒の小型種と混生することもあり注意。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Weidekringzwam_(Marasmius_oreades)._Locatie,_Paddenstoelenreservaat._31-10-2022._(actm.)_02.jpg", "credit": "Agnes Monkelbaan / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ワタカラカサタケ", "note": "庭や畑に出る小型の毒きのこ。傘は白地に茶色の鱗片があり、独特のにおいがある。小型のカラカサタケ類は毒種が多く、食用にしない。", "latin": "Lepiota cristata", "long": "庭や畑に出る小型の毒きのこ。傘は白地に茶色の鱗片があり、独特のにおいがある。小型のカラカサタケ類は毒種が多く、食用にしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/chi-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Lepiota_cristata_20070819w.jpg", "credit": "User:Strobilomyces / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}], "photos": [{"vi": 0, "file": "assets/photos/chi.webp", "label": "ハラタケ", "src": "https://commons.wikimedia.org/wiki/File:Agaricus_campestris_051011A.JPG", "credit": "Strobilomyces / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}]}, {"id": "hayashi", "name": "秋の林床のきのこ", "kana": "あきのりんしょうのきのこ", "latin": "Forest Floor Fungi", "family": "林床生菌", "shade": "秋（9〜11月）", "light": "雑木林・針葉樹林の林床", "water": "落ち葉をどかして足元を探す", "cold": "毒種が多い。慎重な同定が必要", "feature": "秋の林の落ち葉の間から顔を出す、フウセンタケ類やシメジ類のグループ。地味な色の種が多く、毒種も数多く含まれるため、きのこ狩り上級者でも油断できない顔ぶれです。観察中心に楽しむのがおすすめです。", "wiki": "https://ja.wikipedia.org/wiki/フウセンタケ属", "kw": "フウセンタケ 林床 きのこ", "season": {"spring": ["発生はほぼない。林の下見と樹種の確認をする", "去年の記録を見直す", "毒種の姿を図鑑で覚える"], "summer": ["早生の種が雨のあとに出ることがある", "小型のフウセンタケ類は同定が難しい。観察のみ", "標本は根元まで掘って全体を撮る"], "autumn": ["最盛期。落ち葉の下に隠れていることも多い", "傘の色・ひだの色・胞子紋の色を確認する", "食用と迷うものは採らない・食べない"], "winter": ["発生は終わる。写真と記録を整理する", "胞子紋を取った標本写真は同定の助けになる", "来季の観察林を決めておく"]}, "varieties": [{"name": "サクラシメジ", "note": "桜色〜ワイン色の傘を持つ大型の食用菌として知られる。広葉樹林に発生する。似た毒種があるため、傘の斑点とひだの密さを確認する。", "latin": "Hygrophorus russula", "long": "桜色〜ワイン色の傘を持つ大型の食用菌として知られる。広葉樹林に発生する。似た毒種があるため、傘の斑点とひだの密さを確認する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Hygrophorus_russula_(Moselle,_France).jpg", "credit": "Jean.claude / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ショウゲンジ", "note": "傘に白い粉をかぶり、柄に大きなつばを持つ食用菌。針葉樹林や広葉樹林に発生する。フウセンタケ類では例外的に特徴がはっきりしている。", "latin": "Cortinarius caperatus", "long": "傘に白い粉をかぶり、柄に大きなつばを持つ食用菌。針葉樹林や広葉樹林に発生する。フウセンタケ類では例外的に特徴がはっきりしている。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Cortinarius_caperatus_20121111w.JPG", "credit": "Strobilomyces / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ムラサキフウセンタケ", "note": "全体が濃い紫色で美しい大型菌。ひだも紫色で、胞子はさび色。毒性は低いとされるが食用にはせず、観察を楽しむ。", "latin": "Cortinarius violaceus", "long": "全体が濃い紫色で美しい大型菌。ひだも紫色で、胞子はさび色。毒性は低いとされるが食用にはせず、観察を楽しむ。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Dunkelviolette_Schleierling_Cortinarius_violaceus_pic1.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "カワムラフウセンタケ", "note": "腎臓を傷める猛毒種。傘は橙褐色で、ヨーロッパで死亡事故が多いオレラヌス群の一種。フウセンタケ類の食用判断は専門家でも難しい。", "latin": "Cortinarius orellanus", "long": "腎臓を傷める猛毒種。傘は橙褐色で、ヨーロッパで死亡事故が多いオレラヌス群の一種。フウセンタケ類の食用判断は専門家でも難しい。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Cortinarius_orellanus_(1).JPG", "credit": "Thomas Pruß / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "カキシメジ", "note": "柿色の傘と苦い味が特徴の毒きのこ。広葉樹林に群生し、食用のチャナメツムタケなどと間違えやすい。味見での確認はしない。", "latin": "Tricholoma ustale", "long": "柿色の傘と苦い味が特徴の毒きのこ。広葉樹林に群生し、食用のチャナメツムタケなどと間違えやすい。味見での確認はしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Brandiger_Ritterling_Tricholoma_ustale.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "マツタケモドキ", "note": "マツタケに似た姿の毒きのこ。広葉樹林に発生し、傘の鱗片が大きい。マツタケとは発生する森と香りで区別されるが、食用にはしない。", "latin": "Tricholoma caligatum", "long": "マツタケに似た姿の毒きのこ。広葉樹林に発生し、傘の鱗片が大きい。マツタケとは発生する森と香りで区別されるが、食用にはしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Tricholoma_caligatum_160269553.jpg", "credit": "dsmorris / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "スギタケ", "note": "スギなどの根元や切り株に束生する毒きのこ。全体にささくれ状の鱗片がある。ナメコやエノキタケと間違えないよう注意。", "latin": "Pholiota squarrosa", "long": "スギなどの根元や切り株に束生する毒きのこ。全体にささくれ状の鱗片がある。ナメコやエノキタケと間違えないよう注意。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Pholiota_squarrosa,_Shaggy_Scalycap,_UK.JPG", "credit": "Stu's Images / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "チャナメツムタケ", "note": "茶色くぬめりのある傘を持つ食用菌として知られる。枯れ木や地中の埋もれ木から発生する。カキシメジ（毒）との区別が重要。", "latin": "Pholiota lubrica", "long": "茶色くぬめりのある傘を持つ食用菌として知られる。枯れ木や地中の埋もれ木から発生する。カキシメジ（毒）との区別が重要。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Young_Pholiota_lubrica_middle_section_cut.jpg", "credit": "Горбунова М.С. / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ヌメリガサ", "note": "白い傘の縁に黄色い粉をつける美しい種。広葉樹林に発生する。食用かどうか情報が少なく、観察対象とする。", "latin": "Hygrophorus chrysodon", "long": "白い傘の縁に黄色い粉をつける美しい種。広葉樹林に発生する。食用かどうか情報が少なく、観察対象とする。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Hygrophorus_chrysodon_448823870.jpg", "credit": "Matej Frančeškin / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "シロヌメリガサ", "note": "全体が白く、強いぬめりで覆われる。ブナ科の林に発生する。白い毒種との区別が難しく、食用にはしない。", "latin": "Hygrophorus eburneus", "long": "全体が白く、強いぬめりで覆われる。ブナ科の林に発生する。白い毒種との区別が難しく、食用にはしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Elfenbeinschneckling_Hygrophorus_eburneus.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "シモフリシメジ", "note": "灰色の傘に霜降り状の模様がある食用菌として知られる。マツや広葉樹の混生林に発生する。似た毒種があるため慎重に同定する。", "latin": "Tricholoma portentosum", "long": "灰色の傘に霜降り状の模様がある食用菌として知られる。マツや広葉樹の混生林に発生する。似た毒種があるため慎重に同定する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Tricholoma_portentosum_G5_(1).jpg", "credit": "Jerzy Opioła / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ホテイシメジ", "note": "傘は灰褐色で柄の根元が膨らむ。アルコールと一緒に摂ると中毒する毒種。林床に群生することが多い。", "latin": "Clitocybe clavipes", "long": "傘は灰褐色で柄の根元が膨らむ。アルコールと一緒に摂ると中毒する毒種。林床に群生することが多い。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/hayashi-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Keulenfuß-Trichterling_(Ampulloclitocybe_clavipes)_Bruderwald-20251101-RM-155209.jpg", "credit": "Reinhold Möller Ermell / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}], "photos": [{"vi": 0, "file": "assets/photos/hayashi.webp", "label": "サクラシメジ", "src": "https://commons.wikimedia.org/wiki/File:2011-10-09_Hygrophorus_russula_(Schaeff.)_Kauffman_175022.jpg", "credit": "This image was created by user Matt Sherman (Shermanii) at M / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}]}, {"id": "saruno", "name": "木のきのこ（サルノコシカケ類）", "kana": "きのきのこ", "latin": "Polypores", "family": "サルノコシカケ科ほか", "shade": "通年（多年生が多い）", "light": "枯れ木・立ち枯れ・生木の幹", "water": "木の種類と生え方（棚状・半円形）を見る", "cold": "食用にはしない硬質菌が中心", "feature": "木の幹に棚のように張り付く硬いきのこたち。何年も生き続ける多年生の種も多く、森の分解者として重要な存在です。多くは硬くて食用にはなりませんが、マンネンタケ（レイシ）のように薬用に使われてきた種もあります。", "wiki": "https://ja.wikipedia.org/wiki/マンネンタケ", "kw": "サルノコシカケ カワラタケ", "season": {"spring": ["多年生の子実体は一年中観察できる", "新しい成長部分（白い縁）が出始める", "生えている木の種類を記録する"], "summer": ["一年生の種が新しく発生する", "雨のあとは色が鮮やかに見える", "裏面の管孔の色を確認する"], "autumn": ["多くの種が見頃。マスタケなど一年生種も出る", "胞子を飛ばす時期で裏面が粉っぽくなることがある", "写真は上面・裏面・断面を撮る"], "winter": ["落葉で幹が見やすく、高い場所の子実体も見つけやすい", "多年生種は年輪のような模様で年数が推測できる", "雪の前に観察記録をまとめる"]}, "varieties": [{"name": "マンネンタケ（レイシ）", "note": "赤褐色で漆のような光沢のある傘を持つ霊芝。広葉樹の根元や切り株に発生する。薬用に栽培もされ、苦味が強い。", "latin": "Ganoderma lucidum", "long": "赤褐色で漆のような光沢のある傘を持つ霊芝。広葉樹の根元や切り株に発生する。薬用に栽培もされ、苦味が強い。", "photo": {"file": "assets/photos/var/saruno-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Ganoderma_lucidum_87631147.jpg", "credit": "Floris Vanderhaeghe / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "コフキサルノコシカケ", "note": "平らで大きな半円形の傘を持ち、裏面に絵が描けるほど滑らか。多年生で年々大きくなる。広葉樹の幹に棚状に付く。", "latin": "Ganoderma applanatum", "long": "平らで大きな半円形の傘を持ち、裏面に絵が描けるほど滑らか。多年生で年々大きくなる。広葉樹の幹に棚状に付く。", "photo": {"file": "assets/photos/var/saruno-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Ganoderma_applanatum_2010_G1.jpg", "credit": "George Chernilevsky / Public domain", "license": "Public domain"}}, {"name": "ツガサルノコシカケ", "note": "縁が赤褐色の帯になるのが特徴で、針葉樹に多い。傘は馬のひづめ形で硬い。松ヤニのようなにおいがすることもある。", "latin": "Fomitopsis pinicola", "long": "縁が赤褐色の帯になるのが特徴で、針葉樹に多い。傘は馬のひづめ形で硬い。松ヤニのようなにおいがすることもある。", "photo": {"file": "assets/photos/var/saruno-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Fomitopsis_pinicola_2023_G1.jpg", "credit": "George Chernilevsky / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "カワラタケ", "note": "薄い傘に色の違う帯模様が何重にもある小型種。枯れ木にびっしりと群生する。色の変異が多く、コレクション性が高い。", "latin": "Trametes versicolor", "long": "薄い傘に色の違う帯模様が何重にもある小型種。枯れ木にびっしりと群生する。色の変異が多く、コレクション性が高い。", "photo": {"file": "assets/photos/var/saruno-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Trametes_versicolor_2025_G1.jpg", "credit": "George Chernilevsky / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "アラゲカワラタケ", "note": "カワラタケに似るが表面に粗い毛が密生する。帯模様は地味で、枯れ枝によく付く。", "latin": "Trametes hirsuta", "long": "カワラタケに似るが表面に粗い毛が密生する。帯模様は地味で、枯れ枝によく付く。", "photo": {"file": "assets/photos/var/saruno-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Trametes_hirsuta_-_Baumpilz_080210_1.jpg", "credit": "Aconcagua / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ヤケイロタケ", "note": "傘は薄く、裏面の管孔が灰黒色なのが特徴。傷つけると黒く変色する。枯れ木に重なり合って生える。", "latin": "Bjerkandera adusta", "long": "傘は薄く、裏面の管孔が灰黒色なのが特徴。傷つけると黒く変色する。枯れ木に重なり合って生える。", "photo": {"file": "assets/photos/var/saruno-05.webp", "src": "https://commons.wikimedia.org/wiki/File:2026-02-26_Z5-1400_Achim-Lammerts_Bjerkandera-adusta.jpg", "credit": "Achim Lammerts (Syntaxys) / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ヒイロタケ", "note": "緋色（オレンジ赤）の鮮やかな傘を持つ小型種。暖かい地方の枯れ木に多く、色がよく目立つ。", "latin": "Pycnoporus coccineus", "long": "緋色（オレンジ赤）の鮮やかな傘を持つ小型種。暖かい地方の枯れ木に多く、色がよく目立つ。", "photo": {"file": "assets/photos/var/saruno-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Pycnoporus_coccineus_(southern_cinnabar_polypore),_Bunya_Mountains_July_1956.jpg", "credit": "Jack Bain / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "エゴノキタケ", "note": "薄く扇形の傘を多数重ねる。表面は黄褐色で放射状の模様がある。傘の裏は管孔もひだもない滑らかな面。", "latin": "Stereum ostrea", "long": "薄く扇形の傘を多数重ねる。表面は黄褐色で放射状の模様がある。傘の裏は管孔もひだもない滑らかな面。", "photo": {"file": "assets/photos/var/saruno-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Stereum_ostrea_51466.jpg", "credit": "Dan Molter (shroomydan) / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "マスタケ", "note": "硫黄色〜橙色の鮮やかな肉厚の傘を持つ。生木にも発生し、木を弱らせる。若いものは食用にされる地域もあるが生食は厳禁で、本図鑑では食用非推奨。", "latin": "Laetiporus sulphureus", "long": "硫黄色〜橙色の鮮やかな肉厚の傘を持つ。生木にも発生し、木を弱らせる。若いものは食用にされる地域もあるが生食は厳禁で、本図鑑では食用非推奨。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/saruno-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Laetiporus_sulphureus_dish_2010_G1.jpg", "credit": "George Chernilevsky / Public domain", "license": "Public domain"}}, {"name": "スエヒロタケ", "note": "末広がりの小さな傘が枯れ枝に群生する。ひだが縦に裂けているのが大きな特徴。乾燥すると縮み、雨で元に戻る。", "latin": "Schizophyllum commune", "long": "末広がりの小さな傘が枯れ枝に群生する。ひだが縦に裂けているのが大きな特徴。乾燥すると縮み、雨で元に戻る。", "photo": {"file": "assets/photos/var/saruno-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Gemeiner_Spaltblättling,_Schizophyllum_commune-20191216-RM-152856.jpg", "credit": "Ermell / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ホウロクタケ", "note": "裏面の管孔が迷路状〜ひだ状に伸びるのが特徴。ヤナギなどの枯れ木に付く半円形の傘を持つ。", "latin": "Daedaleopsis confragosa", "long": "裏面の管孔が迷路状〜ひだ状に伸びるのが特徴。ヤナギなどの枯れ木に付く半円形の傘を持つ。", "photo": {"file": "assets/photos/var/saruno-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Daedaleopsis_confragosa_20100919wb.JPG", "credit": "Strobilomyces / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ツヤウチワタケ", "note": "薄いうちわ形の傘に同心円の模様があり、表面にツヤがある。暖地の枯れ枝に発生する小型種。", "latin": "Microporus xanthopus", "long": "薄いうちわ形の傘に同心円の模様があり、表面にツヤがある。暖地の枯れ枝に発生する小型種。", "photo": {"file": "assets/photos/var/saruno-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Microporus_xanthopus_7375.jpg", "credit": "Vengolis / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}], "photos": [{"vi": 0, "file": "assets/photos/saruno.webp", "label": "マンネンタケ（レイシ）", "src": "https://commons.wikimedia.org/wiki/File:Ganoderma_lucidum_78526803.jpg", "credit": "Nina Filippova / CC BY 4.0", "license": "CC BY 4.0"}]}, {"id": "haru", "name": "春のきのこ", "kana": "はるのきのこ", "latin": "Spring Fungi", "family": "春生菌", "shade": "春（3〜5月）", "light": "林床・河川敷・果樹園・竹林", "water": "桜の開花や気温の上昇が目安", "cold": "毒種を含む。生食厳禁の種も", "feature": "桜の季節に出てくる春のきのこたち。アミガサタケ（モリーユ）は世界中で珍重される春の味覚です。一方で猛毒のシャグマアミガサタケなど危険な種も同じ季節に出るため、春こそ慎重な同定が求められます。", "wiki": "https://ja.wikipedia.org/wiki/アミガサタケ", "kw": "アミガサタケ モリーユ 春 きのこ", "season": {"spring": ["最盛期。イチョウやサクラの木の下、河川敷を探す", "アミガサタケは中空かどうか縦に割って確認する", "毒種のシャグマアミガサタケとの違いを覚える"], "summer": ["春の種はほぼ終わる。発生場所を記録しておく", "梅雨時期に出る別種との混同に注意", "写真の整理と同定の答え合わせをする"], "autumn": ["一部の種は秋にも発生することがある", "春の記録と比較して発生条件を学ぶ", "来春の観察ポイントを増やす"], "winter": ["発生はない。図鑑で春の種を予習する", "発生場所の環境（樹種・土壌）を調べておく", "観察道具（ルーペ・ナイフ）を整える"]}, "varieties": [{"name": "アミガサタケ", "note": "蜂の巣状の傘を持つ春の高級食材（モリーユ）。中は空洞で、縦に割ると傘から柄まで一つの空洞になるのが決め手。生食は毒性があるため必ず加熱する。", "latin": "Morchella esculenta", "long": "蜂の巣状の傘を持つ春の高級食材（モリーユ）。中は空洞で、縦に割ると傘から柄まで一つの空洞になるのが決め手。生食は毒性があるため必ず加熱する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-00.webp", "src": "https://commons.wikimedia.org/wiki/File:2026-04-05_Z5-3990E_Achim-Lammerts_Morchella-esculenta.jpg", "credit": "Achim Lammerts (Syntaxys) / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "トガリアミガサタケ", "note": "アミガサタケより傘が細長く尖り、縦の畝が黒っぽい。針葉樹林や果樹園に発生する。同じく必ず加熱して使う。", "latin": "Morchella angusticeps", "long": "アミガサタケより傘が細長く尖り、縦の畝が黒っぽい。針葉樹林や果樹園に発生する。同じく必ず加熱して使う。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Morchella_angusticeps_Peck_742492_crop.jpg", "credit": "This image was created by user Erlon (Herbert Baker) at Mush / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "シャグマアミガサタケ", "note": "脳のようにしわしわの茶色い傘を持つ猛毒種。マツ林などに春に発生する。アミガサタケと間違えやすく、絶対に食べない。", "latin": "Gyromitra esculenta", "long": "脳のようにしわしわの茶色い傘を持つ猛毒種。マツ林などに春に発生する。アミガサタケと間違えやすく、絶対に食べない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Gyromitra_esculenta01.jpg", "credit": "Kruczy89 / CC0", "license": "CC0"}}, {"name": "ノボリリュウタケ", "note": "灰黒色の鞍形の傘と、溝のある柄を持つ。毒性が指摘されており食用にはしない。林床に単生する姿は独特。", "latin": "Helvella lacunosa", "long": "灰黒色の鞍形の傘と、溝のある柄を持つ。毒性が指摘されており食用にはしない。林床に単生する姿は独特。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-03.webp", "src": "https://commons.wikimedia.org/wiki/File:Gruben_lorchel_Helvella_lacunosa.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ハルシメジ", "note": "梅の木などのバラ科の樹下に春に発生する。傘は灰褐色で、ひだは熟すとピンク色になる。同属の毒種との区別が難しい。", "latin": "Entoloma clypeatum", "long": "梅の木などのバラ科の樹下に春に発生する。傘は灰褐色で、ひだは熟すとピンク色になる。同属の毒種との区別が難しい。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Entoloma_clypeatum.jpg", "credit": "Alan Rockefeller / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "イッポンシメジ", "note": "大型でクリーム色の傘を持つ毒きのこ。ひだは黄色みを帯びてからピンク色になる。ハルシメジやウラベニホテイシメジとの誤認に注意。", "latin": "Entoloma sinuatum", "long": "大型でクリーム色の傘を持つ毒きのこ。ひだは黄色みを帯びてからピンク色になる。ハルシメジやウラベニホテイシメジとの誤認に注意。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Riesen-Rötling_Entoloma_sinuatum.JPG", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ウラベニイッポンシメジ", "note": "秋に広葉樹林に発生する毒種だが、春のハルシメジの仲間として注意が必要。ひだがピンク色になるイッポンシメジ属の代表的な毒種。", "latin": "Entoloma rhodopolium", "long": "秋に広葉樹林に発生する毒種だが、春のハルシメジの仲間として注意が必要。ひだがピンク色になるイッポンシメジ属の代表的な毒種。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Entoloma_rhodopolium_20121111w.JPG", "credit": "Strobilomyces / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ベニチャワンタケ", "note": "冬〜早春に枯れ枝に付く、鮮やかな赤いお椀形の小型菌。雪解けの林でよく目立つ。観賞価値が高い。", "latin": "Sarcoscypha coccinea", "long": "冬〜早春に枯れ枝に付く、鮮やかな赤いお椀形の小型菌。雪解けの林でよく目立つ。観賞価値が高い。", "photo": {"file": "assets/photos/var/haru-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarcoscypha_coccinea_74716.jpg", "credit": "This image was created by user Ryane Snow (snowman) at Mushr / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "キンチャワンタケ", "note": "橙色のお椀形で、道端や庭の土から出てくる。色が鮮やかで見つけやすい春〜秋の種。", "latin": "Aleuria aurantia", "long": "橙色のお椀形で、道端や庭の土から出てくる。色が鮮やかで見つけやすい春〜秋の種。", "photo": {"file": "assets/photos/var/haru-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Aleuria_aurantia_fungus_orange_peel_(second_view).jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "チャワンタケ", "note": "茶色いお椀形で、堆肥や肥えた土に発生する。チャワンタケ類は顕微鏡なしでは同定が難しいグループ。観察のみが無難。", "latin": "Peziza vesiculosa", "long": "茶色いお椀形で、堆肥や肥えた土に発生する。チャワンタケ類は顕微鏡なしでは同定が難しいグループ。観察のみが無難。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Blasenbecherling_Peziza_vesiculosa.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "オオチャワンタケ", "note": "大きな茶色のお椀形の毒種とされる。林道脇などに発生する。チャワンタケ類の食用判断はしない。", "latin": "Peziza badia", "long": "大きな茶色のお椀形の毒種とされる。林道脇などに発生する。チャワンタケ類の食用判断はしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/haru-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Peziza_badia_BW46.JPG", "credit": "Jerzy Opioła / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ウスベニチャワンタケ", "note": "ベニチャワンタケによく似た赤いお椀形の菌。顕微鏡レベルで区別される近縁種で、枯れ枝に付く。", "latin": "Sarcoscypha austriaca", "long": "ベニチャワンタケによく似た赤いお椀形の菌。顕微鏡レベルで区別される近縁種で、枯れ枝に付く。", "photo": {"file": "assets/photos/var/haru-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Sarcoscypha_austriaca_2.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}], "photos": [{"vi": 0, "file": "assets/photos/haru.webp", "label": "アミガサタケ", "src": "https://commons.wikimedia.org/wiki/File:Speise_Morchel_Morchella_esculenta.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}]}, {"id": "mushi", "name": "冬虫夏草・寄生菌", "kana": "とうちゅうかそう", "latin": "Cordyceps & Allies", "family": "バッカクキン科ほか", "shade": "初夏〜秋（宿主による）", "light": "林床の落ち葉の間・朽ち木", "water": "小さく目立たない。落ち葉をそっと探す", "cold": "食用・薬用とされる種もあるが採取は慎重に", "feature": "昆虫やクモに寄生して育つ、ふしぎなきのこたち。セミやガの幼虫から子実体を伸ばす姿は、森の生態系の奥深さを感じさせます。多くは小さく見つけにくいため、観察できたときの喜びは格別です。", "wiki": "https://ja.wikipedia.org/wiki/冬虫夏草", "kw": "冬虫夏草 セミタケ サナギタケ", "season": {"spring": ["越冬した宿主から発生が始まる種もある", "落ち葉の下を探すが、生態系保護のため掘り返しすぎない", "宿主の昆虫の発生時期を学ぶ"], "summer": ["セミタケ類の最盛期。セミの多い林の地面を探す", "サナギタケは朽ち木の周りの土に注意", "見つけたら宿主ごと写真に収める"], "autumn": ["カメムシタケなど秋の種が出る", "小さな子実体はルーペで観察する", "採取は最小限にし、観察を基本とする"], "winter": ["発生は少ない。記録と写真を整理する", "宿主昆虫の生態を調べると来季の発見につながる", "標本は乾燥させて保存する人もいる"]}, "varieties": [{"name": "サナギタケ", "note": "ガのサナギから橙色の棍棒状の子実体を伸ばす代表種。栽培もされ、薬膳に使われる。林の土中にあるサナギから発生する。", "latin": "Cordyceps militaris", "long": "ガのサナギから橙色の棍棒状の子実体を伸ばす代表種。栽培もされ、薬膳に使われる。林の土中にあるサナギから発生する。", "photo": {"file": "assets/photos/var/mushi-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Puppen-Kernkeule_Cordyceps_militaris.jpg", "credit": "Holger Krisp / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ハナサナギタケ", "note": "白〜淡黄色の花のような子実体をサナギや幼虫から出す。朽ち木や落ち葉の間で見つかることがある。", "latin": "Samsoniella japonica", "long": "白〜淡黄色の花のような子実体をサナギや幼虫から出す。朽ち木や落ち葉の間で見つかることがある。"}, {"name": "ウスキサナギタケ", "note": "淡黄色の細い子実体を出す冬虫夏草。高尾山で発見されたことで知られる。サナギに寄生する。", "latin": "Cordyceps takaomontana", "long": "淡黄色の細い子実体を出す冬虫夏草。高尾山で発見されたことで知られる。サナギに寄生する。", "photo": {"file": "assets/photos/var/mushi-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Isaria_tenuipes_Peck_551572.jpg", "credit": "This image was created by user Matt Welter (mattfungus) at M / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "セミタケ", "note": "セミの幼虫から黄褐色の子実体を伸ばす。夏のセミの多い林で、地面から小さな棒が立っていたら要注意。", "latin": "Ophiocordyceps sobolifera", "long": "セミの幼虫から黄褐色の子実体を伸ばす。夏のセミの多い林で、地面から小さな棒が立っていたら要注意。", "photo": {"file": "assets/photos/var/mushi-03.webp", "src": "https://commons.wikimedia.org/wiki/File:2017-08-17_Ophiocordyceps_sobolifera_(Hill_ex_Watson)_G.H._Sung,_J.M._Sung,_Hywel-Jones_&_Spatafora_773113.jpg", "credit": "This image was created by user lxjfx at Mushroom Observer, a / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ツクツクボウシタケ", "note": "ツクツクボウシの幼虫に寄生し、白っぽい子実体を出す。セミタケより遅い季節に見つかることがある。", "latin": "Cordyceps heteropoda", "long": "ツクツクボウシの幼虫に寄生し、白っぽい子実体を出す。セミタケより遅い季節に見つかることがある。"}, {"name": "カメムシタケ", "note": "カメムシに寄生し、赤い頭部を持つ子実体を出す。色が鮮やかで冬虫夏草の中では見つけやすい。", "latin": "Ophiocordyceps nutans", "long": "カメムシに寄生し、赤い頭部を持つ子実体を出す。色が鮮やかで冬虫夏草の中では見つけやすい。", "photo": {"file": "assets/photos/var/mushi-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Ophiocordyceps_nutans_228162342.jpg", "credit": "Atsushi Nakajima / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "クモタケ", "note": "クモに寄生し、白い綿のような菌糸に覆われた姿になる。葉の裏などを探すと見つかることがある。", "latin": "Gibellula pulchra", "long": "クモに寄生し、白い綿のような菌糸に覆われた姿になる。葉の裏などを探すと見つかることがある。", "photo": {"file": "assets/photos/var/mushi-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Gibellula_pulchra_(New_York,_USA)_2.jpg", "credit": "D. Newman &amp; P. Kaishian / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "オサムシタケ", "note": "オサムシの幼虫などに寄生する小型の冬虫夏草。細い柄と小さな頭部が特徴。", "latin": "Cordyceps gracilis", "long": "オサムシの幼虫などに寄生する小型の冬虫夏草。細い柄と小さな頭部が特徴。", "photo": {"file": "assets/photos/var/mushi-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Image_from_page_156_of_\"The_American_entomologist\"_(1868).jpg", "credit": "Internet Archive Book Images / CC0", "license": "CC0"}}, {"name": "アワフキムシタケ", "note": "アワフキムシに寄生する珍しい種。宿主が小さいため、見つけるのは難しい。", "latin": "Ophiocordyceps tricentri", "long": "アワフキムシに寄生する珍しい種。宿主が小さいため、見つけるのは難しい。"}, {"name": "ミミカキタケ", "note": "ハチに寄生し、耳かきのような細長い子実体を出す。名前の通りの姿が面白い。", "latin": "Ophiocordyceps sphecocephala", "long": "ハチに寄生し、耳かきのような細長い子実体を出す。名前の通りの姿が面白い。", "photo": {"file": "assets/photos/var/mushi-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Ophiocordyceps_sphecocephala_group_(593563).jpg", "credit": "This image was created by user Susanne Sourell (suse) at Mus / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "ヤンマタケ", "note": "トンボ（ヤンマ類）に寄生する冬虫夏草。水辺の林で見つかることがある珍種。", "latin": "Ophiocordyceps odonatae", "long": "トンボ（ヤンマ類）に寄生する冬虫夏草。水辺の林で見つかることがある珍種。", "photo": {"file": "assets/photos/var/mushi-10.webp", "src": "https://commons.wikimedia.org/wiki/File:2016-07-27_Ophiocordyceps_sphecocephala_group_660551.jpg", "credit": "This image was created by user Steve Axford (steveaxford) at / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "トウチュウカソウ（冬虫夏草）", "note": "コウモリガの幼虫に寄生し、チベット高原などに産する有名な薬用菌。日本では採れないが、冬虫夏草の名の由来となった種。", "latin": "Ophiocordyceps sinensis", "long": "コウモリガの幼虫に寄生し、チベット高原などに産する有名な薬用菌。日本では採れないが、冬虫夏草の名の由来となった種。", "photo": {"file": "assets/photos/var/mushi-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Cordyceps_sinensis.jpg", "credit": "Nicolas Merky / CC BY-SA 3.0 de", "license": "CC BY-SA 3.0 de"}}], "photos": [{"vi": 0, "file": "assets/photos/mushi.webp", "label": "サナギタケ", "src": "https://commons.wikimedia.org/wiki/File:Rupsendoder_(Cordyceps_militaris)._Locatie,_Hortus_(Haren,_Groningen).JPG", "credit": "Dominicus Johannes Bergsma / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}]}, {"id": "doku", "name": "危険な毒きのこ（注意）", "kana": "きけんなどくきのこ", "latin": "Poisonous Mushrooms", "family": "要注意", "shade": "春〜秋", "light": "林床・草地・木材上などさまざま", "water": "まず姿を覚えることが最大の予防", "cold": "猛毒・毒。絶対に食べない", "feature": "命に関わる中毒を起こす危険なきのこを集めたグループです。食用種と間違えやすいものばかりで、毎年のように事故が起きています。「知らないきのこは採らない・食べない・人にあげない」がきのこ狩りの大原則です。", "wiki": "https://ja.wikipedia.org/wiki/毒キノコ", "kw": "毒きのこ 中毒 注意", "season": {"spring": ["シャグマアミガサタケなど春の毒種も出る", "山菜と間違える事故が多い季節", "知らないものは採らないを徹底する"], "summer": ["ツキヨタケやオオシロカラカサタケの季節", "夜に光るツキヨタケの観察は安全な楽しみ方", "子供やペットが触らないよう注意する"], "autumn": ["毒種も最盛期。事故が最も多い季節", "食用種との混生に注意し、一本ずつ確認する", "少しでも迷ったら全て捨てる勇気を持つ"], "winter": ["中毒事例を学んで来季に備える", "図鑑で毒種の特徴を復習する", "観察会や専門家の講座に参加するのもよい"]}, "varieties": [{"name": "ツキヨタケ", "note": "ブナの枯れ木に重なって生え、ひだが暗闇で青白く光る毒きのこ。ムキタケやヒラタケ、シイタケと間違えやすく、誤食事故が多い。縦に割ると柄の根元に黒いシミがある。", "latin": "Omphalotus japonicus", "long": "ブナの枯れ木に重なって生え、ひだが暗闇で青白く光る毒きのこ。ムキタケやヒラタケ、シイタケと間違えやすく、誤食事故が多い。縦に割ると柄の根元に黒いシミがある。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-00.webp", "src": "https://commons.wikimedia.org/wiki/File:Lampteromyces_japonicus_1999_1022_3.jpg", "credit": "Japonica / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ドクササコ", "note": "竹林やササ薮に発生する猛毒種。食べて数日後に手足の先が赤く腫れて激しく痛む特殊な中毒を起こす。回復に時間がかかる。", "latin": "Paralepistopsis acromelalga", "long": "竹林やササ薮に発生する猛毒種。食べて数日後に手足の先が赤く腫れて激しく痛む特殊な中毒を起こす。回復に時間がかかる。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-01.webp", "src": "https://commons.wikimedia.org/wiki/File:Clitocybe_acromelalga_99_11_2_0002.jpg", "credit": "Japonica / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "カエンタケ", "note": "炎やサンゴのような赤い突起状の猛毒種。触れるだけでも皮膚に炎症を起こすとされ、絶対に素手で触らない。枯れ木の根元に出る。", "latin": "Podostroma cornu-damae", "long": "炎やサンゴのような赤い突起状の猛毒種。触れるだけでも皮膚に炎症を起こすとされ、絶対に素手で触らない。枯れ木の根元に出る。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-02.webp", "src": "https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg", "credit": "Kouchan / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}, {"name": "コレラタケ", "note": "枯れ木に生える小型の茶色い毒種で、タマゴテングタケと同じ毒成分を持つ猛毒種。エノキタケやナメコ、クリタケとの誤認が危険。", "latin": "Galerina marginata", "long": "枯れ木に生える小型の茶色い毒種で、タマゴテングタケと同じ毒成分を持つ猛毒種。エノキタケやナメコ、クリタケとの誤認が危険。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-03.webp", "src": "https://commons.wikimedia.org/wiki/File:GalrinaMarginata.jpg", "credit": "Matej Frančeškin / CC BY 4.0", "license": "CC BY 4.0"}}, {"name": "センボンイチメガサ", "note": "芝生や草地に出る小さな円錐形の毒種。庭先にも発生するため、子供やペットが口にしないよう注意する。", "latin": "Conocybe apala", "long": "芝生や草地に出る小さな円錐形の毒種。庭先にも発生するため、子供やペットが口にしないよう注意する。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-04.webp", "src": "https://commons.wikimedia.org/wiki/File:Conocybe_apala_gill_edge.jpg", "credit": "Alan Rockefeller / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "スギヒラタケ", "note": "スギの切り株に白い傘を重ねて出す。かつて食用とされたが、腎臓に障害のある人で重い中毒事例が報告され、現在は食用にしない。", "latin": "Pleurocybella porrigens", "long": "スギの切り株に白い傘を重ねて出す。かつて食用とされたが、腎臓に障害のある人で重い中毒事例が報告され、現在は食用にしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-05.webp", "src": "https://commons.wikimedia.org/wiki/File:Pleurocybella_porrigens_238082722.jpg", "credit": "Shane Johnson / CC0", "license": "CC0"}}, {"name": "ニガクリタケ", "note": "硫黄色の傘と強い苦味を持つ毒種。切り株に束生し、クリタケとよく間違えられる。ひだは緑色を帯びる。", "latin": "Hypholoma fasciculare", "long": "硫黄色の傘と強い苦味を持つ毒種。切り株に束生し、クリタケとよく間違えられる。ひだは緑色を帯びる。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-06.webp", "src": "https://commons.wikimedia.org/wiki/File:Grünblättriger_Schwefelkopf_(Hypholoma_fasciculare)_Bruderwald-20251031-RM-153709.jpg", "credit": "Reinhold Möller Ermell / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "オオワライタケ", "note": "橙色の大型の傘を持ち、木の根元や切り株に束生する毒種。噛むと苦い。庭木の根元にも出ることがある。", "latin": "Gymnopilus junonius", "long": "橙色の大型の傘を持ち、木の根元や切り株に束生する毒種。噛むと苦い。庭木の根元にも出ることがある。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-07.webp", "src": "https://commons.wikimedia.org/wiki/File:Gymnopilus_junonius-02.jpg", "credit": "Tony Wills / CC BY 2.5", "license": "CC BY 2.5"}}, {"name": "ワライタケ", "note": "草地や堆肥に生える小型の毒種。傘は灰褐色で釣鐘形。小型の草地生種は同定が難しく、食用にしない。", "latin": "Panaeolus papilionaceus", "long": "草地や堆肥に生える小型の毒種。傘は灰褐色で釣鐘形。小型の草地生種は同定が難しく、食用にしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-08.webp", "src": "https://commons.wikimedia.org/wiki/File:Panaeolus_papilionaceus,_Hartelholz,_Múnich,_Alemania,_2020-11-29,_DD_001-055_FS.jpg", "credit": "Diego Delso / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "ドクフウセンタケ", "note": "腎臓を傷める猛毒成分オレラニンを持つ。症状が出るまで数日かかることがあり、気づきにくい。フウセンタケ類の食用判断はしない。", "latin": "Cortinarius rubellus", "long": "腎臓を傷める猛毒成分オレラニンを持つ。症状が出るまで数日かかることがあり、気づきにくい。フウセンタケ類の食用判断はしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-09.webp", "src": "https://commons.wikimedia.org/wiki/File:Cortinarius_rubellus_with_Craterellus_tubaeformis.jpg", "credit": "Wkee4ager / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}}, {"name": "シロテングタケ", "note": "全体が白い大型のテングタケ類の毒種。つばとつぼを持ち、白い食用菌との誤認が危険。根元まで確認する習慣を。", "latin": "Amanita virgineoides", "long": "全体が白い大型のテングタケ類の毒種。つばとつぼを持ち、白い食用菌との誤認が危険。根元まで確認する習慣を。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-10.webp", "src": "https://commons.wikimedia.org/wiki/File:Amanita_virgineoides_08.jpg", "credit": "Σ64 / CC BY 3.0", "license": "CC BY 3.0"}}, {"name": "ドクアセタケ", "note": "麦わら色の傘が放射状に裂ける小型の毒種。林床や公園に発生する。アセタケ類は毒種が多く、小型茶色のきのこは食用にしない。", "latin": "Inocybe rimosa", "long": "麦わら色の傘が放射状に裂ける小型の毒種。林床や公園に発生する。アセタケ類は毒種が多く、小型茶色のきのこは食用にしない。", "warn": "⚠ 注意：野生のきのこの食用判断は自己責任です。本図鑑は同定を保証するものではありません。少しでも迷ったら絶対に食べず、専門家に確認してください。", "photo": {"file": "assets/photos/var/doku-11.webp", "src": "https://commons.wikimedia.org/wiki/File:Inocybe_rimosa_130831w.JPG", "credit": "Strobilomyces / CC BY-SA 3.0", "license": "CC BY-SA 3.0"}}], "photos": [{"vi": 0, "file": "assets/photos/doku.webp", "label": "ツキヨタケ", "src": "https://commons.wikimedia.org/wiki/File:Lampteromyces_japonicus_1999_1022.jpg", "credit": "Japonica / CC BY-SA 4.0", "license": "CC BY-SA 4.0"}]}];</script>
+<script>/* ===========================================================
+   きのこ図鑑  app.js
+   =========================================================== */
+(function () {
+  "use strict";
+
+  var BASE = window.__MUSHROOM_DATA__ || [];
+  var LS_CUSTOM = "mushroom-zukan-user-v1";
+  var LS_PATCH = "mushroom-zukan-patch-v1";
+  var LS_POS = "mushroom-zukan-pos-v1";
+
+  var ROWS = [
+    ["あ", "あいうえお"], ["か", "かきくけこがぎぐげご"], ["さ", "さしすせそざじずぜぞ"],
+    ["た", "たちつてとだぢづでど"], ["な", "なにぬねの"], ["は", "はひふへほばびぶべぼぱぴぷぺぽ"],
+    ["ま", "まみむめも"], ["や", "やゆよ"], ["ら", "らりるれろ"], ["わ", "わをん"], ["他", ""]
+  ];
+
+  var SHOPS = [
+    { id: "amazon", name: "Amazon", sub: "Amazon.co.jp", ico: "🛒",
+      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k); } },
+    { id: "rakuten", name: "楽天市場", sub: "楽天グループ", ico: "🛍️",
+      url: function (k) { return "https://search.rakuten.co.jp/search/mall/" + encodeURIComponent(k) + "/"; } }
+  ];
+
+  var SEASON = [["spring", "春", "🌼"], ["summer", "夏", "☀️"], ["autumn", "秋", "🍂"], ["winter", "冬", "❄️"]];
+
+  /* ---------------- utils ---------------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function kataToHira(s) {
+    return String(s || "").replace(/[\u30a1-\u30f6]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0x60);
+    });
+  }
+  function rowOf(kana, name) {
+    var src = kataToHira(kana || "") || kataToHira(name || "");
+    var c = src.charAt(0);
+    for (var i = 0; i < ROWS.length; i++) {
+      if (ROWS[i][1] && ROWS[i][1].indexOf(c) >= 0) return ROWS[i][0];
+    }
+    return "他";
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function q(sel, root) { return (root || document).querySelector(sel); }
+  function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function pick(o) {
+    for (var i = 1; i < arguments.length; i++) {
+      var k = arguments[i];
+      if (o[k] != null && o[k] !== "") return o[k];
+    }
+    return "";
+  }
+  function toArr(v) {
+    if (v == null) return [];
+    if (Array.isArray(v)) return v.map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean);
+    return String(v).split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function isUrl(s) { return /^(https?:)?\/\//i.test(String(s || "")) || /^data:/i.test(String(s || "")); }
+
+  function svgPh(name) {
+    var t = String(name || "").replace(/[<>&"]/g, "");
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#f2ece0"/><stop offset="1" stop-color="#d9e0c9"/></linearGradient></defs>' +
+      '<rect width="480" height="360" fill="url(#g)"/>' +
+      '<g fill="none" stroke="#8a9d6f" stroke-opacity=".65" stroke-width="2.4" stroke-linecap="round">' +
+      '<path d="M240 322c0-70 1-124 1-186"/>' +
+      '<path d="M241 208c-52-6-80-38-86-84 50 4 78 30 86 84z"/>' +
+      '<path d="M241 246c50-8 78-42 80-88-50 6-76 34-80 88z"/>' +
+      '<path d="M241 268c-34-4-52-24-56-54 32 2 50 20 56 54z"/>' +
+      '</g><text x="240" y="346" text-anchor="middle" font-family="serif" font-size="22" fill="#6b7d55">' + t + "</text></svg>";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  /* ---------------- storage ---------------- */
+  function readJSON(key, def) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; }
+    catch (e) { return def; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { toast("保存できませんでした（容量不足の可能性）", true); return false; }
+  }
+  var custom = readJSON(LS_CUSTOM, []);
+  var patches = readJSON(LS_PATCH, {});
+
+  /* ---------------- normalize ---------------- */
+  var JP_SEASON = { spring: "春", summer: "夏", autumn: "秋", winter: "冬" };
+
+  function normalize(o, forceId) {
+    if (!o || typeof o !== "object") return null;
+    var name = pick(o, "name", "n", "名前", "きのこの名前", "group");
+    if (!name) return null;
+    var g = {
+      id: forceId || String(o.id || ("u" + Math.random().toString(36).slice(2, 8))),
+      n: String(name),
+      k: o.k ? String(o.k) : kataToHira(String(pick(o, "kana", "よみ", "読み", "ふりがな") || "")),
+      latin: String(pick(o, "latin", "学名") || ""),
+      fam: String(pick(o, "fam", "family", "科名", "科") || ""),
+      shade: String(pick(o, "shade", "耐陰性", "tolerance") || ""),
+      light: String(pick(o, "light", "日照", "sunlight", "place") || ""),
+      water: String(pick(o, "water", "水やり", "水やり目安", "watering") || ""),
+      cold: String(pick(o, "cold", "耐寒温度", "耐寒", "hardiness") || ""),
+      f: String(pick(o, "f", "feature", "intro", "特徴", "説明", "summary") || ""),
+      wiki: String(pick(o, "wiki", "imagePage", "出典", "ページ", "url") || ""),
+      care: { spring: [], summer: [], autumn: [], winter: [] },
+      items: [],
+      photos: [],
+      kw: String(pick(o, "kw", "searchKeyword", "検索キーワード", "keyword") || name),
+      custom: !!forceId ? false : true
+    };
+    if (forceId && !o.custom) g.custom = false;
+
+    var care = o.care || {};
+    var season = o.season || o.s || {};
+    SEASON.forEach(function (s) {
+      var v = care[s[0]] || season[s[0]] || season[JP_SEASON[s[0]]] || "";
+      g.care[s[0]] = toArr(v);
+    });
+
+    var items = o.items || o.varieties || o.vars || o["品種"] || [];
+    if (Array.isArray(items)) {
+      items.forEach(function (it) {
+        if (!it) return;
+        if (Array.isArray(it)) {
+          g.items.push({ n: String(it[0] || ""), d: String(it[2] || it[1] || ""), q: String(it[0] || "") });
+          return;
+        }
+        if (typeof it === "string") {
+          g.items.push({ n: it, d: "", q: it });
+          return;
+        }
+        var vn = pick(it, "name", "n", "品種名", "名前");
+        if (!vn) return;
+        var vph = it.photo && typeof it.photo === "object" ? it.photo : null;
+        g.items.push({
+          n: String(vn),
+          d: String(pick(it, "note", "d", "desc", "feature", "特徴", "説明") || ""),
+          q: String(pick(it, "q", "検索語") || vn),
+          latin: String(pick(it, "latin", "学名") || ""),
+          long: String(pick(it, "long", "detail") || ""),
+          warn: String(pick(it, "warn") || ""),
+          engei: String(pick(it, "engei") || ""),
+          engeicat: String(pick(it, "engeicat") || ""),
+          photo: vph ? { file: String(vph.file || ""), src: String(vph.src || ""),
+                         credit: String(vph.credit || ""), license: String(vph.license || "") } : null
+        });
+      });
+    }
+    g.items = g.items.filter(function (it) { return it.n; });
+
+    if (Array.isArray(o.photos) && o.photos.length) {
+      o.photos.forEach(function (ph) {
+        if (!ph) return;
+        if (typeof ph === "string") { g.photos.push({ file: ph, label: "", src: "", credit: "", license: "" }); return; }
+        var file = String(ph.file || ph.url || "");
+        if (!file) return;
+        g.photos.push({
+          file: file,
+          label: String(ph.label || ""),
+          src: String(ph.src || ""),
+          credit: String(ph.credit || ""),
+          license: String(ph.license || "")
+        });
+      });
+    } else {
+      var img = String(pick(o, "image", "img", "画像", "画像URL") || "");
+      if (img) g.photos.push({ file: img, label: "", src: g.wiki, credit: "", license: "" });
+    }
+    g.r = rowOf(g.k, g.n);
+    return g;
+  }
+
+  function loadAll() {
+    var base = BASE.map(function (b) {
+      var e = normalize(b, b.id);
+      if (patches[b.id] && patches[b.id].vars) {
+        var known = {};
+        e.items.forEach(function (v) { known[v.n] = 1; });
+        patches[b.id].vars.forEach(function (v) {
+          if (v && v[0] && !known[v[0]]) {
+            e.items.push({ n: v[0], d: v[1] || "", q: v[0] });
+          }
+        });
+      }
+      return e;
+    });
+    var extra = custom.map(function (c) { return normalize(c, c.id); }).filter(Boolean);
+    var all = base.concat(extra);
+    all.sort(function (a, b) {
+      var ra = ROWS.findIndex(function (r) { return r[0] === a.r; });
+      var rb = ROWS.findIndex(function (r) { return r[0] === b.r; });
+      if (ra !== rb) return ra - rb;
+      return (a.k || a.n).localeCompare(b.k || b.n, "ja");
+    });
+    all.forEach(function (e, i) { e._i = i; });
+    return all;
+  }
+
+  var ENTRIES = loadAll();
+  var state = { i: -2, filter: "" };
+
+  /* ---------------- image fallback ---------------- */
+  window.imgErr = function (img) {
+    if (img.dataset.fb === "2") return;
+    img.dataset.fb = "2";
+    img.src = svgPh(img.getAttribute("data-name") || "");
+  };
+
+  /* ---------------- rendering ---------------- */
+  var stage;
+
+  function counts() {
+    var vc = 0, pc = 0;
+    ENTRIES.forEach(function (e) { vc += (e.items || []).length; pc += (e.photos || []).length;
+      (e.items || []).forEach(function (v) { if (v.photo && v.photo.file && v.photo.file.indexOf('/var/') >= 0) pc += 1; }); });
+    return { v: vc, p: pc };
+  }
+
+  function coverHTML() {
+    var c = counts();
+    return '' +
+      '<div class="cover" id="coverTap">' +
+      '<div class="cover-inner">' +
+      '<img class="cover-art" src="assets/cover.webp" alt="きのこ図鑑の表紙写真" onerror="this.style.display=\'none\'">' +
+      '<div class="cover-veil"></div>' +
+      '<div class="cover-text">' +
+      '<div class="cover-kicker">MUSHROOM GUIDE</div>' +
+      '<h1 class="cover-title">きのこ図鑑<small>森の恵みと観察の記録 ' + ENTRIES.length + 'グループ</small></h1>' +
+      '<div class="cover-rule"></div>' +
+      '<div class="cover-count">' + ENTRIES.length + 'グループ ・ 品種' + c.v + ' ・ 写真' + c.p + '枚</div>' +
+      '<button class="cover-btn" id="coverOpen" type="button">目次をひらく</button>' +
+      '<div class="cover-hint">タップして めくる</div>' +
+      '</div>' +
+      '<div class="cover-credit">表紙写真：Holger Krisp（CC BY 3.0）</div>' +
+      '</div></div>';
+  }
+
+  function tocHTML() {
+    var rows = ROWS.map(function (r) {
+      var list = ENTRIES.filter(function (e) { return e.r === r[0]; });
+      if (r[0] === "他" && !list.length) return "";
+      var chips = list.length
+        ? list.map(function (e) {
+            return '<button class="chip" data-jump="' + e._i + '" title="' + esc(e.n + (e.latin ? "（" + e.latin + "）" : "")) + '" data-s="' +
+              esc((e.n + " " + e.k + " " + (e.items || []).map(function (v) { return v.n; }).join(" ")).toLowerCase()) + '">' +
+              '<span class="no">' + pad2(e._i + 1) + '</span>' +
+              '<span class="nm">' + esc(e.n) + '</span>' +
+              (e.k ? '<span class="kn">' + esc(e.k) + (e.items.length ? '・品種' + e.items.length : "") + '</span>' : "") +
+              (e.custom ? '<span class="new">追加</span>' : "") +
+              '</button>';
+          }).join("")
+        : '<span class="chip empty">—</span>';
+      return '<div class="row-block" data-row="' + r[0] + '">' +
+        '<div class="row-key">' + r[0] + '</div><div class="row-list">' + chips + '</div></div>';
+    }).join("");
+
+    return '<div class="toc">' +
+      '<div class="toc-head">' +
+      '<div class="toc-title"><h1>もくじ</h1><span>五十音順 ・ 全' + ENTRIES.length + 'グループ</span></div>' +
+      '<div class="toc-search"><span class="ic">🔍</span>' +
+      '<input id="tocSearch" type="search" placeholder="きのこの名前・よみ・品種でしぼりこむ" value="' + esc(state.filter) + '"></div>' +
+      '</div>' +
+      '<div class="toc-body" id="tocBody">' + rows + '</div>' +
+      '<div class="toc-foot">' +
+      '・きのこの名前をタップすると、その見開きページへ移ります。<br>' +
+      '・画面を左右にスワイプ（PCはドラッグ／←→キー）でページをめくれます。<br>' +
+      '・「＋ きのこを追加」から、ピクルに自動取得を頼んだり、JSONを取り込んで種類を増やせます。' +
+      '</div></div>';
+  }
+
+  function groupKeyword(e) {
+    return String(e.kw || e.n || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+  }
+  function groupShopQuery(e, shopId) {
+    var kw = groupKeyword(e) || String(e.n || "");
+    return shopId === "amazon" ? kw + " きのこ" : kw;
+  }
+  function shopHTML(e) {
+    return SHOPS.map(function (s) {
+      return '<a class="shop" href="' + esc(s.url(groupShopQuery(e, s.id))) + '" target="_blank" rel="noopener">' +
+        '<span class="ico">' + s.ico + '</span><b>' + esc(s.name) + '</b><small>' + esc(s.sub) + '</small></a>';
+    }).join("");
+  }
+
+  /* ---- 品種ごとのお店リンク ---- */
+  function plantNameOf(e) {
+    return String((e && e.n) || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+  }
+  function varShopQuery(item, shopId) {
+    var vn = String(item.n || "").trim();
+    return shopId === "amazon" ? vn + " きのこ" : vn;
+  }
+  function varLinks(item) {
+    return SHOPS.map(function (s) {
+      return { shop: s, url: s.url(varShopQuery(item, s.id)) };
+    });
+  }
+
+  function photoHTML(e) {
+    var phs = e.photos || [];
+    var main = phs[0];
+    var file = main ? main.file : svgPh(e.n);
+    var cap = main && main.label ? main.label : "";
+    var src = main && main.src ? main.src : "";
+    var credit = main && main.credit ? main.credit : "";
+    var lic = main && main.license ? main.license : "";
+    var creditLine = "";
+    if (credit || src) {
+      creditLine = '<div class="photo-credit">写真：' +
+        (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(credit || "Wikimedia Commons") + '</a>'
+             : esc(credit)) +
+        (lic ? '（' + esc(lic) + '）' : '') + '</div>';
+    }
+    return '<div class="photo">' +
+      '<img id="mainPhoto" src="' + esc(file) + '" alt="' + esc(e.n + "の写真") + '" ' +
+      'data-name="' + esc(cap || e.n) + '" onerror="imgErr(this)">' +
+      (cap ? '<span class="cap" id="photoCap">' + esc(cap) + "</span>" : '<span class="cap" id="photoCap"></span>') +
+      (src ? '<a class="src" id="photoSrc" href="' + esc(src) + '" target="_blank" rel="noopener">Wikimedia</a>' : '<a class="src" id="photoSrc" style="display:none"></a>') +
+      '</div>' + creditLine;
+  }
+
+  function factsHTML(e) {
+    var rows = [
+      ["発生時期", e.shade], ["発生環境", e.light], ["観察のコツ", e.water], ["毒性・食用", e.cold]
+    ].filter(function (r) { return r[1]; });
+    if (!rows.length) return "";
+    return '<dl class="facts">' + rows.map(function (r) {
+      return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join("") + '</dl>';
+  }
+
+  function spreadHTML(e) {
+    var isC = !!e.custom;
+    var items = e.items || [];
+    var vars = items.length
+      ? items.map(function (v, vi) {
+          var note = v.d || "";
+          return '<li><button type="button" class="vbtn" ' +
+            'data-vi="' + vi + '" aria-label="' + esc(v.n + " の詳細を見る") + '" title="' + esc(v.n + " の詳細") + '">' +
+            '<b>' + esc(v.n) + '</b><span' + (note ? ' class="hv"' : '') + '>' + esc(note) + '</span></button></li>';
+        }).join("")
+      : '<li><b>—</b><span>品種情報はまだありません</span></li>';
+
+    var seasons = SEASON.map(function (r) {
+      var arr = (e.care && e.care[r[0]]) || [];
+      if (!arr.length) return "";
+      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
+        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("");
+
+    var shadeShort = String(e.shade || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+    var meta = [
+      (e.fam ? '<span class="pill fam">' + esc(e.fam) + '</span>' : ""),
+      (shadeShort ? '<span class="pill shade">耐陰性 ' + esc(shadeShort) + '</span>' : ""),
+      (items.length ? '<span class="pill">品種・仲間 ' + items.length + '</span>' : "")
+    ].join("");
+
+    var wiki = e.wiki
+      ? '<a class="wiki-more" id="wikiMore" href="' + esc(e.wiki) + '" target="_blank" rel="noopener">' +
+        '<span class="wico">📖</span>Wikipediaで詳しく見る<span class="arr">↗</span></a>'
+      : "";
+
+    /* ---- 左ページ ---- */
+    var left = '<div class="page left">' +
+      '<div class="pgno">No.' + pad2(e._i + 1) + '</div>' +
+      photoHTML(e) +
+      '<h1 class="vegname">' + esc(e.n) + (e.k ? '<span class="kana">' + esc(e.k) + '</span>' : "") + '</h1>' +
+      (e.latin ? '<div class="subnames">' + esc(e.latin) + '</div>' : "") +
+      '<div class="meta">' + meta + '</div>' +
+      factsHTML(e) +
+      wiki +
+      '<h2 class="sec">特徴 <span class="en">PROFILE</span></h2>' +
+      '<p class="feature">' + (e.f ? esc(e.f) : "—（特徴はまだ登録されていません）") + '</p>' +
+      '</div>';
+
+    /* ---- 右ページ ---- */
+    var right = '<div class="page right">' +
+      '<h2 class="sec">品種・仲間 <span class="en">VARIETIES</span></h2>' +
+      '<ul class="vars">' + vars + '</ul>' +
+      '<div class="note">品種名をタップすると、写真・特徴・季節ごとの観察ポイントと、Amazon・楽天市場へのリンクが見られます。' +
+      (isC ? ' <a href="#" class="wiki-link" id="editEntry">このページを編集</a> ・ <a href="#" class="wiki-link" id="delEntry">削除</a>' : "") +
+      '</div>' +
+      '</div>';
+
+    return '<div class="spread"><div class="book" id="book">' + left + right + '</div></div>';
+  }
+
+  /* ---------------- 品種 → お店へ ---------------- */
+  var popEl = null;
+
+  function within(root, node) {
+    var n = node;
+    while (n) { if (n === root) return true; n = n.parentNode; }
+    return false;
+  }
+
+  function ensurePop() {
+    if (popEl) return popEl;
+    popEl = document.createElement("div");
+    popEl.id = "vpop";
+    popEl.className = "vpop";
+    popEl.innerHTML = '<div class="vpop-bg"></div><div class="vpop-in" role="dialog" aria-modal="true" aria-labelledby="vpopName"></div>';
+    document.body.appendChild(popEl);
+    popEl.addEventListener("click", function (ev) {
+      var inner = q(".vpop-in", popEl);
+      if (!inner || !within(inner, ev.target)) closeVarPop();
+    });
+    return popEl;
+  }
+
+  function docClickVar(ev) {
+    if (!popEl || !popEl.classList.contains("open")) return;
+    if (within(popEl, ev.target)) return;
+    closeVarPop();
+  }
+
+  function openVarPop(e, vi, anchor) {
+    var v = (e.items || [])[vi];
+    if (!v) return;
+    var el = ensurePop();
+    var inner = q(".vpop-in", el);
+    var links = varLinks(v);
+    var rows = links.map(function (L) {
+      return '<a class="vshop" href="' + esc(L.url) + '" target="_blank" rel="noopener">' +
+        '<span class="ico">' + L.shop.ico + '</span>' +
+        '<span class="nm">' + esc(L.shop.name) + '<span class="sub">' + esc(varShopQuery(v, L.shop.id)) + '</span></span>' +
+        '<span class="tag search">検索</span></a>';
+    }).join("");
+    if (v.engei) {
+      rows += '<a class="vshop" href="' + esc(v.engei) + '" target="_blank" rel="noopener">' +
+        '<span class="ico">🌿</span>' +
+        '<span class="nm">園芸ネット<span class="sub">' + esc(v.engeicat || "カテゴリ") + 'で探す</span></span>' +
+        '<span class="tag">カテゴリ</span></a>';
+    }
+    var ph = v.photo && v.photo.file ? v.photo : null;
+    var photoBlock = ph
+      ? '<div class="vpop-photo"><img src="' + esc(ph.file) + '" alt="' + esc(v.n + "の写真") + '" onerror="imgErr(this)"></div>' +
+        ((ph.credit || ph.src)
+          ? '<div class="photo-credit vpop-credit">写真：' +
+            (ph.src ? '<a href="' + esc(ph.src) + '" target="_blank" rel="noopener">' + esc(ph.credit || "Wikimedia Commons") + '</a>' : esc(ph.credit)) +
+            (ph.license ? '（' + esc(ph.license) + '）' : '') + '</div>'
+          : '')
+      : '';
+    var seasons = SEASON.map(function (r) {
+      var arr = (e.care && e.care[r[0]]) || [];
+      if (!arr.length) return "";
+      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
+        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("");
+    inner.innerHTML =
+      '<div class="vpop-head"><b id="vpopName">' + esc(v.n) + '</b><span class="veg">' + esc(plantNameOf(e)) + '</span>' +
+      '<button class="xbtn" id="vpopClose" type="button" aria-label="閉じる">✕</button></div>' +
+      photoBlock +
+      (v.latin ? '<div class="vpop-latin">' + esc(v.latin) + '</div>' : '') +
+      '<h2 class="sec vpop-sec">特徴 <span class="en">PROFILE</span></h2>' +
+      '<p class="vpop-desc">' + esc(v.long || v.d || "—") + '</p>' +
+      (v.warn ? '<div style="background:#fdf3e3;border:1px solid #e0a83c;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.65;color:#7a4d00;margin:2px 0 8px">' + esc(v.warn) + '</div>' : '') +
+      (seasons
+        ? '<h2 class="sec vpop-sec">季節ごとの観察ポイント <span class="en">SEASON</span></h2>' +
+          '<div class="seasons vpop-seasons">' + seasons + '</div>'
+        : '') +
+      '<h2 class="sec vpop-sec">きのこを探す <span class="en">SHOP</span></h2>' +
+      '<div class="vpop-list">' + rows + '</div>' +
+      '<div class="vpop-foot">2社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
+
+    inner.classList.remove("anchor");
+    inner.style.left = "";
+    inner.style.top = "";
+    inner.style.width = "";
+    inner.scrollTop = 0;
+    el.classList.add("open");
+
+    var cb = q("#vpopClose", el);
+    if (cb) cb.addEventListener("click", closeVarPop);
+    setTimeout(function () { document.addEventListener("click", docClickVar); }, 0);
+  }
+
+  function closeVarPop() {
+    if (!popEl) return;
+    popEl.classList.remove("open");
+    var inner = q(".vpop-in", popEl);
+    if (inner) {
+      inner.classList.remove("anchor");
+      inner.style.left = "";
+      inner.style.top = "";
+      inner.style.width = "";
+    }
+    document.removeEventListener("click", docClickVar);
+  }
+
+  function render(anim) {
+    closeVarPop();
+    var html;
+    if (state.i === -2) html = coverHTML();
+    else if (state.i === -1) html = tocHTML();
+    else html = spreadHTML(ENTRIES[state.i]);
+
+    var mode = state.i === -2 ? "cover" : state.i === -1 ? "toc" : "spread";
+    stage.innerHTML = '<section class="screen ' + mode + '">' + html + '</section>';
+
+    if (anim) {
+      stage.classList.remove("anim-f", "anim-b");
+      void stage.offsetWidth;
+      stage.classList.add(anim > 0 ? "anim-f" : "anim-b");
+    }
+    updateNav();
+
+    if (state.i === -1) {
+      var inp = q("#tocSearch");
+      if (inp) {
+        inp.addEventListener("input", function () {
+          state.filter = inp.value;
+          applyFilter();
+        });
+        applyFilter();
+      }
+      qa(".chip[data-jump]").forEach(function (c) {
+        c.addEventListener("click", function () { go(parseInt(c.getAttribute("data-jump"), 10)); });
+      });
+    }
+    if (state.i === -2) {
+      var cv = q("#coverTap");
+      if (cv) cv.addEventListener("click", function () { go(-1); });
+    }
+    if (state.i >= 0) {
+      var e = ENTRIES[state.i];
+      var ed = q("#editEntry"), dl = q("#delEntry");
+      if (ed) ed.addEventListener("click", function (ev) { ev.preventDefault(); openModal("edit", e); });
+      if (dl) dl.addEventListener("click", function (ev) { ev.preventDefault(); deleteEntry(e); });
+      qa(".vbtn[data-vi]").forEach(function (b) {
+        b.addEventListener("click", function (ev) {
+          if (ev.preventDefault) ev.preventDefault();
+          if (ev.stopPropagation) ev.stopPropagation();
+          openVarPop(e, parseInt(b.getAttribute("data-vi"), 10), b);
+        });
+      });
+      var book = q("#book");
+      if (book) book.scrollTop = 0;
+    }
+    try { localStorage.setItem(LS_POS, String(state.i)); } catch (e2) {}
+  }
+
+  function applyFilter() {
+    var f = kataToHira((state.filter || "").trim().toLowerCase());
+    qa(".row-block").forEach(function (blk) {
+      var any = false;
+      qa(".chip[data-jump]", blk).forEach(function (c) {
+        var hit = !f || kataToHira(c.getAttribute("data-s") || "").indexOf(f) >= 0;
+        c.style.display = hit ? "" : "none";
+        if (hit) any = true;
+      });
+      blk.style.display = (any || !f) ? "" : "none";
+    });
+    var body = q("#tocBody");
+    if (body) {
+      var empty = q("#tocEmpty");
+      var visible = qa(".chip[data-jump]").some(function (c) { return c.style.display !== "none"; });
+      if (!visible && f) {
+        if (!empty) {
+          empty = document.createElement("div");
+          empty.id = "tocEmpty";
+          empty.className = "toc-empty";
+          body.appendChild(empty);
+        }
+        empty.textContent = "「" + f + "」に一致するきのこはありません。＋ きのこを追加 から登録できます。";
+      } else if (empty) { empty.remove(); }
+    }
+  }
+
+  function updateNav() {
+    var total = ENTRIES.length;
+    var pos = q("#posText"), bar = q("#posBar"), prev = q("#btnPrev"), next = q("#btnNext");
+    if (state.i === -2) {
+      if (pos) pos.innerHTML = "表紙";
+      if (bar) bar.style.width = "0%";
+    } else if (state.i === -1) {
+      if (pos) pos.innerHTML = "もくじ <b>" + total + "</b> グループ";
+      if (bar) bar.style.width = "0%";
+    } else {
+      if (pos) pos.innerHTML = "<b>" + (state.i + 1) + "</b> / " + total + " ・ " + esc(ENTRIES[state.i].n);
+      if (bar) bar.style.width = ((state.i + 1) / total * 100).toFixed(1) + "%";
+    }
+    if (prev) prev.disabled = state.i === -2;
+    if (next) next.disabled = state.i >= total - 1;
+    if (next && state.i >= total - 1) next.textContent = "完";
+    else if (next) next.textContent = "›";
+  }
+
+  function go(idx, silent) {
+    if (idx < -2) idx = -2;
+    if (idx > ENTRIES.length - 1) idx = ENTRIES.length - 1;
+    if (idx === state.i) return;
+    var dir = idx > state.i ? 1 : -1;
+    state.i = idx;
+    render(dir);
+    if (!silent) setHash();
+  }
+
+  function setHash() {
+    var h = state.i === -2 ? "" : (state.i === -1 ? "mokuji" : ENTRIES[state.i].id);
+    try {
+      if (h) history.replaceState(null, "", "#" + h);
+      else history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {
+      try { location.hash = h ? h : "cover"; } catch (e2) {}
+    }
+  }
+
+  function fromHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (!h) return -2;
+    if (h === "mokuji" || h === "toc") return -1;
+    if (h === "cover") return -2;
+    var i = ENTRIES.findIndex(function (e) { return e.id === h; });
+    if (i >= 0) return i;
+    var d = decodeURIComponent(h);
+    i = ENTRIES.findIndex(function (e) { return e.id === d; });
+    return i >= 0 ? i : -2;
+  }
+  function next() { go(state.i === -2 ? -1 : state.i + 1); }
+  function prev() { go(state.i - 1); }
+
+  /* ---------------- gestures ---------------- */
+  var tx = 0, ty = 0, dx = 0, dy = 0, tracking = false, mouseX = null, mouseY = null;
+
+  function onTouchStart(e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; dx = 0; dy = 0; tracking = true;
+  }
+  function onTouchMove(e) {
+    if (!tracking || e.touches.length !== 1) return;
+    dx = e.touches[0].clientX - tx;
+    dy = e.touches[0].clientY - ty;
+  }
+  function onTouchEnd() {
+    if (!tracking) return;
+    tracking = false;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      if (dx < 0) next(); else prev();
+    }
+    dx = dy = 0;
+  }
+
+  function onMouseDown(e) {
+    if (e.button !== 0) return;
+    if (e.target.closest("a,button,input,textarea,select,summary,label")) { mouseX = null; return; }
+    mouseX = e.clientX; mouseY = e.clientY;
+  }
+  function onMouseUp(e) {
+    if (mouseX === null) return;
+    var d = e.clientX - mouseX, v = e.clientY - mouseY;
+    mouseX = null;
+    if (Math.abs(d) > 64 && Math.abs(d) > Math.abs(v) * 1.2) { if (d < 0) next(); else prev(); }
+  }
+
+  function onKey(e) {
+    if (popEl && popEl.classList.contains("open") && e.key === "Escape") { closeVarPop(); return; }
+    if (q("#modal.open") || q("#verModal.open")) {
+      if (e.key === "Escape") { if (q("#modal.open")) closeModal(); }
+      return;
+    }
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { e.preventDefault(); go(-2); }
+    else if (e.key === "t" || e.key === "T") { e.preventDefault(); go(-1); }
+  }
+
+  /* ---------------- modal ---------------- */
+  var modalMode = "group", editingId = null;
+
+  function fillGroupSelect(sel) {
+    sel.innerHTML = ENTRIES.map(function (e) {
+      return '<option value="' + esc(e.id) + '">' + esc(e.n) + '</option>';
+    }).join("");
+  }
+  function openModal(mode, entry) {
+    var m = q("#modal");
+    m.classList.add("open");
+    document.body.style.overflow = "hidden";
+    editingId = entry && entry.custom ? entry.id : null;
+    setMode(entry && !entry.custom ? "variety" : (mode === "edit" ? "group" : mode));
+    clearMsg();
+    ["fName", "fKana", "fFam", "fLatin", "fShade", "fLight", "fWater", "fCold",
+      "fFeature", "fImg", "fWiki", "fKw", "fVars",
+      "fS1", "fS2", "fS3", "fS4", "vName", "vNote", "jsonText"].forEach(function (id) {
+        var el = q("#" + id); if (el) el.value = "";
+      });
+    var gs = q("#vGroup"); fillGroupSelect(gs);
+    if (entry) {
+      gs.value = entry.id;
+      if (mode === "edit" || entry.custom) fillForm(entry);
+    } else if (state.i >= 0) {
+      gs.value = ENTRIES[state.i].id;
+    }
+    q("#modalTitle").textContent = mode === "edit" ? "きのこページを編集" : "きのこを追加";
+    setTimeout(function () { var n = q("#fName"); if (n && mode !== "variety") n.focus(); }, 120);
+  }
+  function closeModal() {
+    q("#modal").classList.remove("open");
+    document.body.style.overflow = "";
+    editingId = null;
+  }
+  function setMode(mode) {
+    modalMode = mode;
+    qa("#modal .seg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === mode); });
+    q("#groupFields").style.display = mode === "group" ? "" : "none";
+    q("#varietyFields").style.display = mode === "variety" ? "" : "none";
+  }
+  function fillForm(e) {
+    q("#fName").value = e.n || "";
+    q("#fKana").value = e.k || "";
+    q("#fFam").value = e.fam || "";
+    q("#fLatin").value = e.latin || "";
+    q("#fShade").value = e.shade || "";
+    q("#fLight").value = e.light || "";
+    q("#fWater").value = e.water || "";
+    q("#fCold").value = e.cold || "";
+    q("#fFeature").value = e.f || "";
+    q("#fImg").value = (e.photos && e.photos[0] && isUrl(e.photos[0].file)) ? e.photos[0].file : "";
+    q("#fWiki").value = e.wiki || "";
+    q("#fKw").value = e.kw || "";
+    q("#fS1").value = (e.care && e.care.spring || []).join("\n");
+    q("#fS2").value = (e.care && e.care.summer || []).join("\n");
+    q("#fS3").value = (e.care && e.care.autumn || []).join("\n");
+    q("#fS4").value = (e.care && e.care.winter || []).join("\n");
+    q("#fVars").value = (e.items || []).map(function (v) {
+      return v.n + (v.d ? "：" + v.d : "");
+    }).join("\n");
+  }
+
+  function msg(t, ok) {
+    var m = q("#msg");
+    if (!m) return;
+    m.textContent = t || "";
+    m.className = "msg" + (ok ? " ok" : "");
+  }
+  function clearMsg() { msg(""); }
+  function toast(t, bad) {
+    var el = q("#toast");
+    if (!el) return;
+    el.textContent = t;
+    el.className = "toast show" + (bad ? " bad" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.className = "toast"; }, 2600);
+  }
+
+  function collectForm() {
+    var vars = q("#fVars").value.split(/\n+/).map(function (line) {
+      line = line.trim(); if (!line) return null;
+      var m = line.split(/[:：]/);
+      if (m.length > 2) return [m[0].trim(), "", m.slice(1).join("：").trim()];
+      if (m.length === 2) return [m[0].trim(), "", m[1].trim()];
+      return [line, "", ""];
+    }).filter(Boolean);
+    return normalize({
+      name: q("#fName").value.trim(),
+      kana: q("#fKana").value.trim(),
+      family: q("#fFam").value.trim(),
+      latin: q("#fLatin").value.trim(),
+      shade: q("#fShade").value.trim(),
+      light: q("#fLight").value.trim(),
+      water: q("#fWater").value.trim(),
+      cold: q("#fCold").value.trim(),
+      feature: q("#fFeature").value.trim(),
+      image: q("#fImg").value.trim(),
+      wiki: q("#fWiki").value.trim(),
+      searchKeyword: q("#fKw").value.trim() || q("#fName").value.trim(),
+      season: {
+        spring: q("#fS1").value.trim(), summer: q("#fS2").value.trim(),
+        autumn: q("#fS3").value.trim(), winter: q("#fS4").value.trim()
+      },
+      varieties: vars.map(function (v) { return { name: v[0], note: v[2] }; }),
+      custom: true
+    });
+  }
+
+  function saveEntry() {
+    if (modalMode === "variety") {
+      var gid = q("#vGroup").value;
+      var vn = q("#vName").value.trim();
+      if (!vn) { msg("品種・仲間の名前を入力してください"); return; }
+      var target = ENTRIES.find(function (e) { return e.id === gid; });
+      if (!target) { msg("きのこが見つかりません"); return; }
+      var note = q("#vNote").value.trim();
+      if (target.custom) {
+        var c = custom.find(function (x) { return x.id === gid; });
+        if (c) {
+          c.items = (c.items || []).concat([{ n: vn, note: note }]);
+          writeJSON(LS_CUSTOM, custom);
+        }
+      } else {
+        patches[gid] = patches[gid] || {};
+        patches[gid].vars = (target.items || []).map(function (v) { return [v.n, v.d || ""]; })
+          .concat([[vn, note]]);
+        if (!writeJSON(LS_PATCH, patches)) return;
+      }
+      reload(gid);
+      closeModal();
+      toast("「" + vn + "」を" + target.n + "に追加しました");
+      return;
+    }
+    var entry = collectForm();
+    if (!entry) { msg("きのこの名前を入力してください"); return; }
+    if (editingId) {
+      entry.id = editingId;
+      entry.custom = true;
+      var idx = custom.findIndex(function (x) { return x.id === editingId; });
+      if (idx >= 0) custom[idx] = entry; else custom.push(entry);
+    } else {
+      entry.id = "u" + Date.now().toString(36);
+      custom.push(entry);
+    }
+    if (!writeJSON(LS_CUSTOM, custom)) return;
+    reload(entry.id);
+    closeModal();
+    toast("「" + entry.n + "」を図鑑に追加しました");
+  }
+
+  function deleteEntry(e) {
+    if (!e.custom) return;
+    if (!confirm("「" + e.n + "」を図鑑から削除しますか？")) return;
+    custom = custom.filter(function (x) { return x.id !== e.id; });
+    writeJSON(LS_CUSTOM, custom);
+    reload(null, -1);
+    toast("削除しました");
+  }
+
+  function reload(gotoId, goTo) {
+    ENTRIES = loadAll();
+    if (goTo != null) state.i = goTo;
+    else if (gotoId) {
+      var i = ENTRIES.findIndex(function (e) { return e.id === gotoId; });
+      state.i = i >= 0 ? i : state.i;
+    }
+    if (state.i >= ENTRIES.length) state.i = ENTRIES.length - 1;
+    render(0);
+  }
+
+  /* ---------------- wikipedia draft ---------------- */
+  function fetchWiki() {
+    var name = q("#fName").value.trim() || (modalMode === "variety" && q("#vName").value.trim());
+    if (!name) { msg("先にきのこの名前（または品種名）を入力してください"); return; }
+    msg("Wikipediaから取得中…");
+    var api = "https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1" +
+      "&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1" +
+      "&titles=" + encodeURIComponent(name);
+    fetch(api).then(function (r) { return r.json(); }).then(function (j) {
+      var pages = (j.query && j.query.pages) || {};
+      var key = Object.keys(pages)[0];
+      var p = pages[key];
+      if (!p || p.missing != null) { msg("Wikipediaにページが見つかりませんでした。手入力してください。"); return; }
+      if (p.thumbnail && p.thumbnail.source) q("#fImg").value = p.thumbnail.source.split("?")[0];
+      q("#fWiki").value = "https://ja.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_"));
+      var ex = (p.extract || "").replace(/\s+/g, " ").trim();
+      if (ex) q("#fFeature").value = ex.length > 320 ? ex.slice(0, 320) + "…" : ex;
+      if (!q("#fKw").value) q("#fKw").value = name;
+      msg("下書きを入れました。特徴や品種を確認して保存してください。", true);
+    }).catch(function () {
+      msg("取得できませんでした（オフラインか通信エラー）。手入力で続けられます。");
+    });
+  }
+
+  /* ---------------- request text / json ---------------- */
+  var SCHEMA = {
+    name: "きのこの名前",
+    kana: "よみがな（ひらがな）",
+    family: "科名",
+    latin: "学名",
+    shade: "耐陰性（例：強い（日陰でも育つ）／中程度／弱い）",
+    light: "日照（例：明るい日陰〜半日陰）",
+    water: "水やり目安（例：土の表面が乾いたら週1〜2回）",
+    cold: "耐寒温度（例：10℃以上）",
+    feature: "特徴（2〜3文）",
+    varieties: [{ name: "品種・仲間の名前", note: "ひとこと特徴" }],
+    season: {
+      spring: ["春の管理・作業"], summer: ["夏の管理・作業"],
+      autumn: ["秋の管理・作業"], winter: ["冬の管理・作業"]
+    },
+    image: "https://upload.wikimedia.org/…（実在する画像URL）",
+    imagePage: "https://ja.wikipedia.org/wiki/…",
+    searchKeyword: "園芸店で検索するキーワード"
+  };
+
+  function requestText() {
+    var name = q("#fName").value.trim() || q("#vName").value.trim() || "〇〇";
+    return "きのこ図鑑に「" + name + "」を追加したい。次のJSON形式で、各項目を埋めて返してください。\n" +
+      "・image は Wikimedia Commons（upload.wikimedia.org）の実在する植物の写真URL\n" +
+      "・shade / light / water / cold は、この図鑑でのきのこの目安\n" +
+      "・varieties は代表的な品種・近縁種を5〜15個、短い特徴つき\n" +
+      "・season は春・夏・秋・冬の管理（水やり・日照・植え替え・夏越し/冬越し）を各2〜3行\n" +
+      "出力はJSONのみ（説明文やマークダウン記号なし）。アプリの「きのこを追加 → JSONを取り込む」に貼れば反映されます。\n\n" +
+      JSON.stringify(SCHEMA, null, 2).replace(/"きのこの名前"/, '"' + name + '"');
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
+    }
+    return Promise.resolve(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function importJSON(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { msg("JSONの形式が正しくありません。"); return; }
+    var list = Array.isArray(data) ? data
+      : (data.items || data.entries || data.houseplants || data.plants || data.groups || [data]);
+    var added = 0, updated = 0, firstId = null;
+    list.forEach(function (o) {
+      var e = normalize(o);
+      if (!e) return;
+      var same = custom.find(function (c) { return c.n === e.n; });
+      e.custom = true;
+      if (same) { e.id = same.id; custom[custom.indexOf(same)] = e; updated++; }
+      else { e.id = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); custom.push(e); added++; }
+      if (!firstId) firstId = e.id;
+    });
+    if (!added && !updated) { msg("取り込めるデータが見つかりませんでした。"); return; }
+    if (!writeJSON(LS_CUSTOM, custom)) return;
+    reload(firstId);
+    msg(added + "件を追加、" + updated + "件を更新しました。", true);
+    toast("JSONを取り込みました");
+  }
+
+  function stripInternal(e) {
+    return {
+      id: e.id, name: e.n, kana: e.k, latin: e.latin, family: e.fam,
+      shade: e.shade, light: e.light, water: e.water, cold: e.cold,
+      feature: e.f, wiki: e.wiki,
+      season: e.care,
+      varieties: (e.items || []).map(function (v) { return { name: v.n, note: v.d }; }),
+      photos: e.photos, searchKeyword: e.kw
+    };
+  }
+  function exportJSON(all) {
+    var data = all ? ENTRIES.map(stripInternal) : custom.map(function (c) { return normalize(c, c.id); }).map(stripInternal);
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = all ? "mushroom-zukan-all.json" : "mushroom-zukan-added.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    stage = q("#stage");
+    stage.addEventListener("touchstart", onTouchStart, { passive: true });
+    stage.addEventListener("touchmove", onTouchMove, { passive: true });
+    stage.addEventListener("touchend", onTouchEnd, { passive: true });
+    stage.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+    stage.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mouseup", onMouseUp);
+    document.addEventListener("keydown", onKey);
+
+    q("#btnPrev").addEventListener("click", prev);
+    q("#btnNext").addEventListener("click", next);
+    q("#btnToc").addEventListener("click", function () { go(-1); });
+    q("#btnHome").addEventListener("click", function () { go(-2); });
+    q("#btnAdd").addEventListener("click", function () { openModal("group", null); });
+    q("#modalClose").addEventListener("click", closeModal);
+    q("#modal").addEventListener("click", function (e) { if (e.target.id === "modal") closeModal(); });
+    qa("#modal .seg button").forEach(function (b) {
+      b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+    });
+    q("#btnWiki").addEventListener("click", fetchWiki);
+    q("#btnCopyReq").addEventListener("click", function () {
+      var t = requestText();
+      copyText(t).then(function (ok) {
+        msg(ok ? "依頼文をコピーしました。ピクルとのチャットに貼り付けてください。" : "コピーできませんでした。下の依頼文を長押しで選択してください。", ok);
+        var rp = q("#reqPreview");
+        rp.value = t; rp.textContent = t;
+        var rb = q("#reqBox"); if (rb) rb.style.display = "";
+      });
+    });
+    q("#btnSave").addEventListener("click", saveEntry);
+    q("#btnImport").addEventListener("click", function () { q("#fileInput").click(); });
+    q("#fileInput").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () { importJSON(String(fr.result)); };
+      fr.readAsText(f);
+      ev.target.value = "";
+    });
+    q("#btnImportJson").addEventListener("click", function () {
+      var t = q("#jsonText").value.trim();
+      if (!t) { msg("JSONを貼り付けてください。"); return; }
+      importJSON(t);
+    });
+    q("#btnExportCustom").addEventListener("click", function () { exportJSON(false); });
+    q("#btnExportAll").addEventListener("click", function () { exportJSON(true); });
+
+    if (location.hash) state.i = fromHash();
+    else state.i = -2;
+    render(0);
+    window.addEventListener("hashchange", function () {
+      var i = fromHash();
+      if (i !== state.i) { state.i = i; render(0); }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+/* ===========================================================
+   バージョン情報（Ver.1.00）  ─  バッジ押下で更新履歴を開く
+   =========================================================== */
+(function () {
+  "use strict";
+  var modal = document.getElementById("verModal");
+  if (!modal) return;
+  var triggeredBy = null;
+  function open(e) {
+    if (e) { e.preventDefault(); triggeredBy = e.currentTarget; }
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var c = document.getElementById("verOk");
+    if (c) setTimeout(function () { c.focus(); }, 30);
+  }
+  function close() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (triggeredBy && triggeredBy.focus) triggeredBy.focus();
+  }
+  var btns = document.querySelectorAll("[data-ver-open]");
+  Array.prototype.forEach.call(btns, function (b) { b.addEventListener("click", open); });
+  var closeBtn = document.getElementById("verClose");
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  var okBtn = document.getElementById("verOk");
+  if (okBtn) okBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === " " ||
+        e.key === "PageDown" || e.key === "PageUp" || e.key === "Home") {
+      e.stopPropagation();
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

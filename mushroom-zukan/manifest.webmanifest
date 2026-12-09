@@ -1,0 +1,22 @@
+{
+ "name": "きのこ図鑑",
+ "short_name": "きのこ図鑑",
+ "description": "きのこ図鑑12グループ・144品種・写真152枚。品種ごとの写真・特徴・季節ごとの観察ポイントを紹介。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f1e6",
+ "theme_color": "#7a4a21",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1108,7 +1108,12 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 
   function counts() {
     var vc = 0, pc = 0;
-    ENTRIES.forEach(function (e) { vc += (e.items || []).length; pc += (e.photos || []).length; });
+    ENTRIES.forEach(function (e) {
+      var items = e.items || [];
+      vc += items.length;
+      pc += (e.photos || []).length;
+      items.forEach(function (it) { if (it.photo && it.photo.file) pc++; });
+    });
     return { v: vc, p: pc };
   }
   function favCount() { return ENTRIES.filter(function (e) { return isFav(e.id); }).length; }

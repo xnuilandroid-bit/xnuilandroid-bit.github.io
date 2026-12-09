@@ -1,0 +1,41 @@
+{
+  "id": "/fern-moss-zukan/",
+  "name": "シダ・苔図鑑",
+  "short_name": "シダ・苔図鑑",
+  "description": "シダ・苔36グループ・120品種・写真138枚。品種ごとの写真・特徴・湿度や用土・季節ごとの育て方を紹介。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/fern-moss-zukan/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/fern-moss-zukan/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4ecd9",
+  "theme_color": "#22401f",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -83,54 +83,85 @@ button{font-family:inherit;color:inherit}
   100%{opacity:1;transform:none}
 }
 
-/* ---------- 表紙 ---------- */
+/* ---------- 表紙（明るいフォトブック風） ---------- */
 .cover{
-  min-height:100%;height:100%;
-  display:flex;align-items:center;justify-content:center;
-  padding:16px;background:linear-gradient(160deg,#2c4b2d,#1d3721 55%,#16291a);
-  cursor:pointer;
+  height:100%;min-height:100%;
+  display:flex;flex-direction:column;
+  background:#dbe3d2;cursor:pointer;overflow:hidden;
 }
-.cover-inner{
-  position:relative;width:min(520px,calc(100vw - 34px));max-width:100%;flex:none;
-  aspect-ratio:3/4.05;max-height:94%;
-  border:1px solid rgba(226,206,158,.5);border-radius:6px;overflow:hidden;
-  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(226,206,158,.12);
-  display:flex;align-items:center;justify-content:center;
-  background:#efe6cf;
+.pb-photo{position:relative;flex:1 1 auto;min-height:196px;overflow:hidden;background:#cfd8c4}
+.pb-photo img{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:cover;object-position:50% 42%;
+  filter:saturate(1.16) contrast(1.05) brightness(1.03);
 }
-.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.cover-veil{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(252,248,238,.82) 0%,rgba(252,248,238,.55) 34%,rgba(252,248,238,.42) 62%,rgba(252,248,238,.78) 100%);
+.pb-photo:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 20%);
 }
-.cover-inner:after{
-  content:"";position:absolute;inset:13px;border:1px solid rgba(96,74,38,.28);border-radius:3px;pointer-events:none;
+.pb-mosaic{
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);
+  gap:2px;background:#fff;padding-top:2px;
+  flex:1 1 auto;min-height:150px;overflow:hidden;
 }
-.cover-text{
-  position:relative;padding:8% 6%;text-align:center;width:100%;
-  background:radial-gradient(ellipse 78% 62% at 50% 50%,rgba(253,250,242,.86) 0%,rgba(253,250,242,.55) 52%,rgba(253,250,242,0) 76%);
+.pb-mosaic span{display:block;overflow:hidden;background:#e8ead9;min-height:0}
+.pb-mosaic img{
+  width:100%;height:100%;display:block;object-fit:cover;
+  filter:saturate(1.12) contrast(1.04) brightness(1.02);
 }
-.cover-kicker{font-size:10.5px;letter-spacing:.36em;color:#5c6f45;margin-bottom:10px}
-.cover-title{
-  font-family:var(--serif);font-weight:700;color:#26402a;
-  font-size:clamp(34px,9vw,50px);line-height:1.22;letter-spacing:.14em;margin:0;
-  text-shadow:0 1px 0 rgba(255,255,255,.6);
+.pb-sheet{
+  position:relative;z-index:2;flex:0 0 auto;background:#fff;
+  border-radius:30px 30px 0 0;
+  box-shadow:0 -12px 34px rgba(12,38,20,.18);
+  padding:20px 22px calc(14px + env(safe-area-inset-bottom,0px));
 }
-.cover-title small{display:block;font-size:.3em;letter-spacing:.22em;margin-top:12px;color:#5d6b48;font-weight:500}
-.cover-rule{width:54px;height:1px;background:#9b8a5e;margin:16px auto 14px}
-.cover-count{
-  display:inline-block;background:rgba(255,253,244,.85);border:1px solid rgba(96,74,38,.3);
-  color:#3d4f2c;padding:.4em 1.1em;border-radius:999px;font-weight:600;font-size:12.5px;
-  letter-spacing:.04em;
+.pb-inner{width:100%;max-width:560px;margin:0 auto}
+.pb-kicker{
+  display:flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:700;letter-spacing:.14em;color:#6f8464;
+  margin:0 0 8px;
 }
-.cover-btn{
-  display:block;margin:20px auto 0;border:1.5px solid #2f5230;background:#2f5230;color:#f7f0dd;
-  font-size:14px;font-weight:600;letter-spacing:.08em;padding:.6em 1.6em;border-radius:999px;cursor:pointer;
-  box-shadow:0 6px 18px rgba(20,40,20,.28);
+.pb-kicker svg{width:15px;height:15px;display:block;flex:none;color:#7fa06a}
+.pb-title{
+  font-size:clamp(31px,9.6vw,44px);font-weight:900;line-height:1.14;
+  letter-spacing:.02em;color:#12251a;margin:0;
 }
-.cover-btn:active{transform:scale(.98)}
-.cover-hint{margin-top:16px;font-size:11px;letter-spacing:.24em;color:#3f5632;text-shadow:0 1px 0 rgba(255,255,255,.75)}
-.cover-credit{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:9px;color:#4c5c3a;letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.pb-title .pb-dot{color:#8aa878;font-weight:400;font-size:.62em;vertical-align:.14em;letter-spacing:0}
+.pb-title.long{font-size:clamp(26px,7.8vw,38px)}
+.pb-title small{display:block;font-size:.4em;font-weight:700;letter-spacing:.5em;color:#7a8c6d;margin-top:6px}
+.pb-meta{margin:11px 0 0;font-size:12.5px;font-weight:400;color:#5f6f61;letter-spacing:.02em;line-height:1.5}
+.pb-meta b{font-weight:700;color:#1d3324;font-variant-numeric:tabular-nums;font-size:15px}
+.pb-sep{color:#c3cebd;font-weight:400;margin:0 7px;font-size:11px;vertical-align:.08em}
+.pb-cta{
+  margin:16px 0 0;width:100%;height:54px;border:0;border-radius:999px;
+  background:#17553a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;
+  letter-spacing:.08em;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 20px rgba(23,85,58,.24);cursor:pointer;
+}
+.pb-cta:active{transform:translateY(1px)}
+.pb-arw{
+  width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.pb-arw svg{width:10px;height:10px;display:block}
+.pb-foot{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pb-ver{
+  font-size:10.5px;font-weight:700;color:#7f8d7c;letter-spacing:.05em;
+  font-variant-numeric:tabular-nums;flex:none;
+}
+.pb-credit{font-size:8.5px;color:#7c887b;letter-spacing:.01em;text-align:right;line-height:1.4}
+@media (max-width:359px){
+  .pb-foot{flex-direction:column;align-items:flex-start;gap:3px}
+  .pb-credit{text-align:left}
+}
+@media (min-width:700px){
+  .pb-sheet{padding:26px 34px calc(20px + env(safe-area-inset-bottom,0px));border-radius:34px 34px 0 0}
+  .pb-photo img{object-position:50% 45%}
+}
+@media (min-width:1180px){
+  .pb-title{font-size:46px}
+  .pb-title.long{font-size:40px}
+}
 
 /* ---------- 目次 ---------- */
 .toc{min-height:100%;background:var(--paper);padding:0 0 84px}
@@ -609,7 +640,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.20</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.21</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -741,12 +772,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.20</span>
+        <span class="verNum">Ver.1.21</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.20</span><span class="d">品種ごとに、実在する植物の写真33枚を追加（一覧のサムネイルと写真の詳細表示・Wikimedia Commons。写真のない品種は同じ仲間の写真を表示）</span></li>
+        <li class="now"><span class="v">Ver.1.21</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
+        <li><span class="v">Ver.1.20</span><span class="d">品種ごとに、実在する植物の写真33枚を追加（一覧のサムネイルと写真の詳細表示・Wikimedia Commons。写真のない品種は同じ仲間の写真を表示）</span></li>
         <li><span class="v">Ver.1.13</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
@@ -989,19 +1021,17 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     var c = counts();
     return '' +
       '<div class="cover" id="coverTap">' +
-      '<div class="cover-inner">' +
-      '<img class="cover-art" src="assets/cover.webp" alt="山野草図鑑の表紙絵" onerror="this.style.display=\'none\'">' +
-      '<div class="cover-veil"></div>' +
-      '<div class="cover-text">' +
-      '<div class="cover-kicker">WILDFLOWER GUIDE</div>' +
-      '<h1 class="cover-title">山野草図鑑<small>日本の山野草 ' + ENTRIES.length + '種</small></h1>' +
-      '<div class="cover-rule"></div>' +
-      '<div class="cover-count">' + ENTRIES.length + '種 ・ 仲間' + c.v + ' ・ 写真' + c.p + '枚</div>' +
-      '<button class="cover-btn" id="coverOpen" type="button">目次をひらく</button>' +
-      '<div class="cover-hint">タップして めくる</div>' +
+      '<div class="pb-photo">' +
+      '<img class="pb-img" src="assets/cover.webp" alt="山野草図鑑の表紙絵" onerror="this.style.display=\'none\'">' +
       '</div>' +
-      '<div class="cover-credit">表紙絵：オリジナル</div>' +
-      '</div></div>';
+      '<div class="pb-sheet"><div class="pb-inner">' +
+      '<p class="pb-kicker"><svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-8 5-14 16-16-1 11-7 16-16 16Z" fill="currentColor" opacity=".85"/><path d="M4 20c3.5-4.5 7-7.5 11.5-9.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></svg>日本の山野草</p>' +
+      '<h1 class="pb-title">山野草図鑑</h1>' +
+      '<p class="pb-meta"><b>' + ENTRIES.length + '</b>種<span class="pb-sep">・</span>仲間<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
+      '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.21</span><span class="pb-credit">表紙絵：オリジナル</span></div>' +
+      '</div></div>' +
+      '</div>';
   }
 
   function tocHTML() {
@@ -1862,7 +1892,7 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.20）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.21）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

@@ -1,4 +1,4 @@
-# アプリ置き場
+# AIと作った図鑑＆アプリ置き場。
 
 スマホで使う小さなWebアプリの置き場です。
 
@@ -9,10 +9,18 @@
 - **日本の山野草図鑑** — https://xnuilandroid-bit.github.io/wildflower-zukan/
 - **日本の野草図鑑** — https://xnuilandroid-bit.github.io/yasou-zukan/
 - **多肉・サボテン図鑑** — https://xnuilandroid-bit.github.io/succulent-zukan/
+- **蘭図鑑** — https://xnuilandroid-bit.github.io/orchid-zukan/
 - **バラ図鑑** — https://xnuilandroid-bit.github.io/rose-zukan/
 - **花図鑑** — https://xnuilandroid-bit.github.io/flower-zukan/
+- **食虫植物図鑑** — https://xnuilandroid-bit.github.io/carnivorous-zukan/
+- **庭木・花木・樹木図鑑** — https://xnuilandroid-bit.github.io/tree-zukan/
+- **水草図鑑** — https://xnuilandroid-bit.github.io/aquatic-zukan/
+- **きのこ図鑑** — https://xnuilandroid-bit.github.io/mushroom-zukan/
 - **100均 買い物リスト** — https://xnuilandroid-bit.github.io/100yen-list/
+- **買い忘れ防止リスト** — https://xnuilandroid-bit.github.io/shopping-list/
 - **ぽってりプランツ（テスト中）** — https://xnuilandroid-bit.github.io/caudex-game/
+
+検索エンジン向けに `sitemap.xml` と `robots.txt` を置いています（https://xnuilandroid-bit.github.io/sitemap.xml）。
 
 どれも単体の `index.html`（+ 図鑑の写真）だけで動きます（外部CSS・JSなし）。スマホはブラウザの「ホーム画面に追加」でアプリのように使えます。
 

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EAF1FB">
+<meta name="description" content="自分専用のテレビ番組表（地デジ愛知・BS・ABEMA無料）。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>マイ番組表</title>
+<style>
+  :root {
+    --bg: #EFF3F9;
+    --surface: #FFFFFF;
+    --surface-2: #F6F9FD;
+    --text: #15202B;
+    --sub: #5B6880;
+    --border: #DCE3EF;
+    --grid: #E7EDF6;
+    --accent: #2563EB;
+    --accent-soft: #E8F0FE;
+    --fav: #D97706;
+    --fav-bg: #FFF7E3;
+    --fav-line: #F0A500;
+    --shadow: 0 2px 12px rgba(20, 34, 60, 0.07);
+    --col-w: 124px;
+    --hour-h: 96px;
+    --head-h: 38px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151D2A;
+      --surface: #1E2839;
+      --surface-2: #243044;
+      --text: #EAF0FA;
+      --sub: #9DABC4;
+      --border: #33415A;
+      --grid: #2B374C;
+      --accent: #7BA8FF;
+      --accent-soft: #23304A;
+      --fav: #FBBF24;
+      --fav-bg: #3A2F16;
+      --fav-line: #D9A21B;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    flex: none;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    z-index: 30;
+    padding-top: env(safe-area-inset-top);
+  }
+  .head-inner { padding: 8px 12px 6px; }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .updated { font-size: 10.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 7px 0 6px; }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+  }
+  .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dates { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+  .dates::-webkit-scrollbar { display: none; }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .right-ctrls { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+  .search {
+    width: 128px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+  }
+  .search:focus { border-color: var(--accent); background: var(--surface); width: 150px; }
+  .fav-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .fav-btn.on {
+    background: var(--fav-bg);
+    border-color: var(--fav-line);
+    color: var(--fav);
+  }
+
+  .legend {
+    display: flex;
+    gap: 11px;
+    overflow-x: auto;
+    padding: 0 12px 7px;
+    font-size: 10.5px;
+    color: var(--sub);
+    scrollbar-width: none;
+  }
+  .legend::-webkit-scrollbar { display: none; }
+  .lg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-weight: 700; }
+  .lg i { width: 13px; height: 4px; border-radius: 2px; display: inline-block; }
+
+  /* ---------- station strip ---------- */
+  .strip {
+    flex: none;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 7px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1.5px solid var(--sc, var(--border));
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sc, var(--accent)); }
+  .chip.active { background: var(--sc, var(--accent)); color: #fff; }
+  .chip.active .dot { background: #fff; }
+
+  /* ---------- timetable ---------- */
+  main { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .tt { display: flex; min-width: max-content; align-items: flex-start; }
+  .time-col { position: sticky; left: 0; z-index: 8; flex: none; width: 44px; background: var(--surface-2); border-right: 1px solid var(--border); }
+  .corner {
+    position: sticky; top: 0; z-index: 9;
+    height: var(--head-h);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--sub);
+  }
+  .hour {
+    height: var(--hour-h);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sub);
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid var(--grid);
+  }
+  .hour.past { opacity: 0.55; }
+  .ch { flex: none; width: var(--col-w); border-right: 1px solid var(--border); position: relative; }
+  .ch-head {
+    position: sticky; top: 0; z-index: 6;
+    height: var(--head-h);
+    background: var(--sc);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+    padding: 0 5px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+    overflow: hidden;
+  }
+  .ch-body {
+    position: relative;
+    height: calc(var(--hour-h) * 24);
+    background-color: color-mix(in srgb, var(--sc) 10%, var(--surface));
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--hour-h) - 1px),
+      var(--grid) calc(var(--hour-h) - 1px),
+      var(--grid) var(--hour-h)
+    );
+  }
+  @media (prefers-color-scheme: dark) {
+    .ch-body { background-color: color-mix(in srgb, var(--sc) 17%, var(--surface)); }
+  }
+  .slot {
+    position: absolute;
+    left: 2px; right: 2px;
+    border-radius: 6px;
+    padding: 2px 4px 0;
+    overflow: hidden;
+    cursor: pointer;
+    background: color-mix(in srgb, var(--surface) 90%, var(--sc));
+    border: 1px solid color-mix(in srgb, var(--sc) 26%, var(--border));
+    border-top: 3.5px solid var(--gc, #94A3B8);
+    box-shadow: 0 1px 2px rgba(20, 34, 60, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    .slot { background: color-mix(in srgb, var(--surface) 86%, var(--sc)); }
+  }
+  .slot .t {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--sc);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .slot .n { font-size: 10.5px; font-weight: 600; color: var(--text); line-height: 1.22; word-break: break-all; }
+  .slot.tiny { display: flex; align-items: center; gap: 3px; padding: 0 4px; }
+  .slot.tiny .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+  .slot.tiny .t { flex: none; }
+  .slot.bar {
+    padding: 0;
+    border-radius: 3px;
+    border-top-width: 3px;
+    background: color-mix(in srgb, var(--sc) 34%, var(--surface));
+    border-color: color-mix(in srgb, var(--sc) 45%, var(--surface));
+    opacity: 0.85;
+  }
+  .slot.fav.bar {
+    background: var(--fav-bg);
+    border-color: var(--fav-line);
+    opacity: 1;
+  }
+  .slot.fav {
+    background: var(--fav-bg);
+    border-color: var(--fav-line);
+    box-shadow: inset 0 0 0 1.5px var(--fav-line), 0 1px 3px rgba(217, 119, 6, 0.18);
+  }
+  .star { color: var(--fav-line); font-size: 10px; line-height: 1; }
+  .slot .row { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+
+  .nowline {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: #EF4444;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .nowline::before {
+    content: "";
+    position: absolute; left: 0; top: -3px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #EF4444;
+  }
+
+  .status {
+    margin: 14px;
+    padding: 34px 16px;
+    text-align: center;
+    color: var(--sub);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* ---------- modal ---------- */
+  .backdrop {
+    position: fixed; inset: 0;
+    background: rgba(12, 20, 33, 0.5);
+    z-index: 60;
+    display: none;
+  }
+  .backdrop.open { display: flex; align-items: flex-end; }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.25);
+    border-top: 5px solid var(--gc, var(--accent));
+    animation: rise 0.16s ease-out;
+  }
+  @keyframes rise { from { transform: translateY(18px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .badge-st {
+    background: var(--sc, var(--accent)); color: #fff;
+    font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  }
+  .badge-gc {
+    background: color-mix(in srgb, var(--gc) 15%, var(--surface));
+    color: var(--gc);
+    border: 1px solid var(--gc);
+    font-size: 10.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+  }
+  .m-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; line-height: 1.35; }
+  .m-time { font-size: 13px; font-weight: 800; color: var(--sc, var(--accent)); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+  .m-desc { font-size: 13px; color: var(--sub); margin-bottom: 14px; white-space: pre-wrap; max-height: 34vh; overflow: auto; }
+  .m-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .m-actions .btn { width: 100%; }
+  .m-actions .btn.primary { grid-column: 1 / -1; order: -1; }
+  .m-actions .btn.close { order: 2; }
+  .btn {
+    font-family: inherit;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 13px;
+    border-radius: 11px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 42px;
+  }
+  .btn.primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+    flex: 1 1 auto;
+  }
+  .btn.favbtn.on { background: var(--fav-bg); border-color: var(--fav-line); color: var(--fav); }
+  .btn.close { flex: 0 0 auto; }</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="title-row">
+      <div class="title">📺 マイ番組表</div>
+      <div class="updated" id="updated"></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="td">地デジ（愛知）</button>
+      <button class="tab" data-tab="bs">BS</button>
+      <button class="tab" data-tab="abema">ABEMA無料</button>
+    </div>
+    <div class="controls">
+      <div class="dates" id="dates"></div>
+      <div class="right-ctrls">
+        <input class="search" id="search" type="search" placeholder="番組名で絞り込み" enterkeyhint="search">
+        <button class="fav-btn" id="favBtn">★ お気に入り</button>
+      </div>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+</header>
+
+<div class="strip" id="strip"></div>
+<main id="scroll"></main>
+
+<div class="backdrop" id="backdrop">
+  <div class="card" id="card">
+    <div class="badges">
+      <span class="badge-st" id="mSt"></span>
+      <span class="badge-gc" id="mGc"></span>
+    </div>
+    <h2 class="m-title" id="mTitle"></h2>
+    <div class="m-time" id="mTime"></div>
+    <div class="m-desc" id="mDesc"></div>
+    <div class="m-actions">
+      <button class="btn favbtn" id="mFav">☆ お気に入りに追加</button>
+      <a class="btn primary" id="mLink" href="https://bangumi.org/" target="_blank" rel="noopener noreferrer">番組情報ページへ ↗</a>
+      <button class="btn close" id="mClose">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const PX_PER_MIN = 96 / 60;        // 96px / 60min
+  const TOTAL_MIN = 24 * 60;         // 04:00 → 翌04:00
+
+  const GENRES = [
+    { key: "sports", label: "スポーツ",           color: "#0EA5E9" },
+    { key: "drama",  label: "ドラマ",             color: "#EC4899" },
+    { key: "movie",  label: "映画",               color: "#8B5CF6" },
+    { key: "anime",  label: "アニメ",             color: "#F97316" },
+    { key: "music",  label: "音楽",               color: "#10B981" },
+    { key: "other",  label: "報道・バラエティ等", color: "#64748B" },
+  ];
+  const GENRE_BY_KEY = Object.fromEntries(GENRES.map(g => [g.key, g]));
+  const GENRE_BY_G = {
+    "gc-sports": GENRE_BY_KEY.sports,
+    "gc-drama":  GENRE_BY_KEY.drama,
+    "gc-movie":  GENRE_BY_KEY.movie,
+    "gc-anime":  GENRE_BY_KEY.anime,
+    "gc-music":  GENRE_BY_KEY.music,
+  };
+  const RE_ANIME = /アニメ|ポケモン|コナン|ちいかわ|ワンピース|ONE PIECE|プリキュア|鬼滅|呪術|ドラえもん|クレヨンしんちゃん|ガンダム|ナルト|おはスタ|しまじろう|トーマス|ジブリ|ディズニー|アニマックス/i;
+  const RE_SPORTS = /野球|サッカー|Jリーグ|プロ野球|ゴルフ|相撲|大相撲|バスケ|バレー|フィギュア|陸上|ボクシング|格闘|テニス|ラグビー|オリンピック|パラリンピック|競馬|ボートレース|スポーツ|F1|ATP|MLB|NBA/i;
+  const RE_MOVIE = /映画|シネマ|ロードショー|劇場版|名作|洋画|邦画/i;
+  const RE_MUSIC = /音楽|ミュージック|MUSIC|ライブ|フェス|演歌|歌謡|カラオケ|ヒットチャート|Billboard|MTV|スペースシャワー|ジャズ|クラシック/i;
+  const RE_DRAMA = /ドラマ|連続テレビ小説|大河|韓国|アジア|時代劇|刑事|サスペンス/i;
+
+  const state = {
+    tab: "td",
+    date: "",
+    dates: [],
+    cache: {},
+    query: "",
+    onlyFav: false,
+    station: "all",
+    modal: null,
+    gen: "",
+    loading: {},
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------------- favorites ---------------- */
+  const favKey = (p) => `fav:${p.t}`;
+  const isFav = (p) => { try { return localStorage.getItem(favKey(p)) === "1"; } catch { return false; } };
+  const toggleFav = (p) => {
+    try {
+      if (isFav(p)) localStorage.removeItem(favKey(p));
+      else localStorage.setItem(favKey(p), "1");
+    } catch {}
+  };
+
+  /* ---------------- dates / time ---------------- */
+  function localDates() {
+    const now = new Date();
+    const jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+    const base = new Date(jst.getFullYear(), jst.getMonth(), jst.getDate());
+    if (jst.getHours() < 4) base.setDate(base.getDate() - 1);
+    const wd = "日月火水木金土";
+    const labels = ["今日", "明日", "あさって"];
+    return labels.map((lb, i) => {
+      const d = new Date(base.getTime());
+      d.setDate(d.getDate() + i);
+      const code = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      return { code, label: `${lb} (${d.getMonth() + 1}/${d.getDate()} ${wd[d.getDay()]})` };
+    });
+  }
+
+  function jstNow() {
+    const now = new Date();
+    const jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+    const code = `${jst.getFullYear()}${String(jst.getMonth() + 1).padStart(2, "0")}${String(jst.getDate()).padStart(2, "0")}`;
+    const mins = jst.getHours() * 60 + jst.getMinutes();
+    return { code, hh: jst.getHours(), mm: jst.getMinutes(), minFrom4: mins - 240 };
+  }
+
+  const fmt = (hhmm) => (hhmm && hhmm.length === 4 ? `${hhmm.slice(0, 2)}:${hhmm.slice(2)}` : hhmm || "");
+
+  function minFrom4(hhmm, sd, base) {
+    let h = parseInt(hhmm.slice(0, 2), 10);
+    const m = parseInt(hhmm.slice(2, 4), 10);
+    if (sd && base && sd > base) h += 24;
+    else if (h < 4) h += 24;
+    return (h - 4) * 60 + m;
+  }
+
+  /* ---------------- genre ---------------- */
+  function genreOf(ch, p) {
+    if (p.g && GENRE_BY_G[p.g]) return GENRE_BY_G[p.g];
+    const cn = ch.name || "";
+    if (ch.id.startsWith("abema_")) {
+      if (/アニメ|ANIME|コナン|ポケモン|ワンピース|ONE PIECE|ちびまる子|あたしンち|ジャンプ/i.test(cn)) return GENRE_BY_KEY.anime;
+      if (/NEWS|ニュース|報道/i.test(cn)) return GENRE_BY_KEY.other;
+      if (/ドラマ|韓国|アジア|時代劇/i.test(cn)) return GENRE_BY_KEY.drama;
+      if (/麻雀|将棋|囲碁|格闘|スポーツ/i.test(cn)) return GENRE_BY_KEY.sports;
+      if (/音楽|ライブ|K-POP|ミュージック/i.test(cn)) return GENRE_BY_KEY.music;
+      if (/映画|シネマ/i.test(cn)) return GENRE_BY_KEY.movie;
+    }
+    const t = p.t || "";
+    if (RE_ANIME.test(t)) return GENRE_BY_KEY.anime;
+    if (RE_SPORTS.test(t)) return GENRE_BY_KEY.sports;
+    if (RE_MOVIE.test(t)) return GENRE_BY_KEY.movie;
+    if (RE_MUSIC.test(t)) return GENRE_BY_KEY.music;
+    if (RE_DRAMA.test(t)) return GENRE_BY_KEY.drama;
+    return GENRE_BY_KEY.other;
+  }
+
+  /* ---------------- data ---------------- */
+  function dataUrl(tab, date) {
+    const v = state.gen ? `?v=${encodeURIComponent(state.gen)}` : "";
+    return `data/${tab}_${date}.json${v}`;
+  }
+
+  async function loadSchedule(tab, date) {
+    const key = `${tab}:${date}`;
+    if (state.cache[key]) return state.cache[key];
+    if (state.loading[key]) return state.loading[key];
+    state.loading[key] = (async () => {
+      try {
+        const res = await fetch(dataUrl(tab, date), { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        state.cache[key] = json.channels || [];
+        return state.cache[key];
+      } catch (e) {
+        state.cache[key] = null;   // null = 取得失敗（空配列と区別）
+        return null;
+      } finally {
+        delete state.loading[key];
+      }
+    })();
+    return state.loading[key];
+  }
+
+  /* ---------------- render: header parts ---------------- */
+  function renderDates() {
+    const el = $("dates");
+    el.innerHTML = "";
+    state.dates.forEach(d => {
+      const b = document.createElement("button");
+      b.className = "pill" + (d.code === state.date ? " active" : "");
+      b.textContent = d.label;
+      b.onclick = () => { state.date = d.code; state.station = "all"; renderDates(); render(); };
+      el.appendChild(b);
+    });
+  }
+
+  function renderLegend() {
+    $("legend").innerHTML = GENRES.map(g =>
+      `<span class="lg"><i style="background:${g.color}"></i>${g.label}</span>`
+    ).join("");
+  }
+
+  function renderStrip(channels) {
+    const el = $("strip");
+    el.innerHTML = "";
+    if (!channels || !channels.length) return;
+    const all = document.createElement("button");
+    all.className = "chip" + (state.station === "all" ? " active" : "");
+    all.style.setProperty("--sc", "#2563EB");
+    all.innerHTML = `<span class="dot"></span>すべて (${channels.length})`;
+    all.onclick = () => { state.station = "all"; render(); };
+    el.appendChild(all);
+    channels.forEach(ch => {
+      const b = document.createElement("button");
+      b.className = "chip" + (state.station === ch.id ? " active" : "");
+      b.style.setProperty("--sc", ch.color);
+      b.innerHTML = `<span class="dot"></span>${escapeHtml(ch.name)}`;
+      b.onclick = () => {
+        state.station = state.station === ch.id ? "all" : ch.id;
+        render();
+      };
+      el.appendChild(b);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function matches(ch, p) {
+    const q = state.query.trim().toLowerCase();
+    if (q) {
+      const hay = `${p.t} ${p.d || ""} ${ch.name}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    if (state.onlyFav && !isFav(p)) return false;
+    return true;
+  }
+
+  /* ---------------- render: grid ---------------- */
+  function renderGrid(channels) {
+    const scroll = $("scroll");
+    const now = jstNow();
+    const isToday = state.dates[0] && state.dates[0].code === state.date;
+
+    const tt = document.createElement("div");
+    tt.className = "tt";
+
+    const timeCol = document.createElement("div");
+    timeCol.className = "time-col";
+    const corner = document.createElement("div");
+    corner.className = "corner";
+    corner.textContent = "時刻";
+    timeCol.appendChild(corner);
+    for (let i = 0; i < 24; i++) {
+      const h = (4 + i) % 24;
+      const cell = document.createElement("div");
+      cell.className = "hour" + (isToday && i * 60 < now.minFrom4 - 60 ? " past" : "");
+      cell.textContent = String(h).padStart(2, "0");
+      timeCol.appendChild(cell);
+    }
+    tt.appendChild(timeCol);
+
+    let shown = 0;
+    channels.forEach(ch => {
+      if (state.station !== "all" && ch.id !== state.station) return;
+      const progs = ch.programs.filter(p => matches(ch, p));
+      if (state.query.trim() && !progs.length) return;
+      shown++;
+
+      const col = document.createElement("div");
+      col.className = "ch";
+      col.style.setProperty("--sc", ch.color);
+
+      const head = document.createElement("div");
+      head.className = "ch-head";
+      head.textContent = ch.name;
+      col.appendChild(head);
+
+      const body = document.createElement("div");
+      body.className = "ch-body";
+
+      const laid = progs.map(p => {
+        const sMin = Math.max(0, minFrom4(p.s, p.sd, state.date));
+        let eMin = minFrom4(p.e, p.sd, state.date);
+        if (eMin <= sMin) eMin += 24 * 60;
+        eMin = Math.min(TOTAL_MIN, eMin);
+        const dur = Math.max(5, eMin - sMin);
+        const top = sMin * PX_PER_MIN;
+        return { p, top, height: Math.max(10, dur * PX_PER_MIN - 2) };
+      });
+      // 短い番組でも次の番組に食い込まないよう高さを縮める
+      laid.forEach((it, i) => {
+        const nextTop = i + 1 < laid.length ? laid[i + 1].top : TOTAL_MIN * PX_PER_MIN;
+        it.height = Math.min(it.height, Math.max(2, nextTop - it.top - 1));
+      });
+
+      laid.forEach(({ p, top, height }) => {
+        const gc = genreOf(ch, p);
+        const fav = isFav(p);
+
+        const slot = document.createElement("div");
+        slot.className = "slot" + (fav ? " fav" : "") + (height < 14 ? " bar" : height < 32 ? " tiny" : "");
+        slot.style.cssText = `top:${top}px;height:${height}px;--gc:${gc.color}`;
+        slot.setAttribute("role", "button");
+        slot.setAttribute("tabindex", "0");
+        slot.title = `${fmt(p.s)}〜${fmt(p.e)} ${p.t}`;
+        const star = fav ? '<span class="star">★</span>' : "";
+        if (height < 14) {
+          slot.innerHTML = "";
+        } else if (height < 32) {
+          slot.innerHTML = `<span class="t">${fmt(p.s)}</span>${star}<span class="n">${escapeHtml(p.t)}</span>`;
+        } else {
+          const LH = 12.81;
+          const lines = Math.max(1, Math.floor((height - 20) / LH));
+          slot.innerHTML =
+            `<div class="row"><span class="t">${fmt(p.s)}</span>${star || '<span class="star" style="visibility:hidden">★</span>'}</div>` +
+            `<div class="n" style="height:${(lines * LH).toFixed(2)}px;line-height:${LH}px;` +
+            `-webkit-line-clamp:${lines};display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden">${escapeHtml(p.t)}</div>`;
+        }
+        slot.onclick = () => openModal(ch, p);
+        slot.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openModal(ch, p); } };
+        body.appendChild(slot);
+      });
+
+      col.appendChild(body);
+      tt.appendChild(col);
+    });
+
+    scroll.innerHTML = "";
+    if (!shown) {
+      const d = document.createElement("div");
+      d.className = "status";
+      d.innerHTML = state.onlyFav
+        ? "この条件のお気に入り番組はありません。<br>番組をタップして ★ を付けると、ここに集まります。"
+        : "該当する番組がありません。";
+      scroll.appendChild(d);
+      return;
+    }
+    scroll.appendChild(tt);
+
+    if (isToday && now.minFrom4 >= 0 && now.minFrom4 <= TOTAL_MIN) {
+      const line = document.createElement("div");
+      line.className = "nowline";
+      line.style.top = `${38 + now.minFrom4 * PX_PER_MIN}px`;
+      line.style.position = "absolute";
+      line.style.width = "100%";
+      line.style.left = "0";
+      const holder = document.createElement("div");
+      holder.style.position = "relative";
+      holder.appendChild(tt);
+      holder.appendChild(line);
+      scroll.innerHTML = "";
+      scroll.appendChild(holder);
+      scroll.scrollTop = Math.max(0, (now.minFrom4 - 40) * PX_PER_MIN);
+    }
+  }
+
+  /* ---------------- render: whole ---------------- */
+  async function render() {
+    const key = `${state.tab}:${state.date}`;
+    if (!state.cache[key]) {
+      $("strip").innerHTML = "";
+      $("scroll").innerHTML = '<div class="status">番組表を読み込んでいます…</div>';
+      const chs = await loadSchedule(state.tab, state.date);
+      if (state.cache[key] === null) {
+        $("scroll").innerHTML =
+          `<div class="status">この日の番組表はまだ用意できていません。<br>` +
+          `データは1時間ごとに自動更新されます（次回の更新後にこの画面を再読み込みしてください）。</div>`;
+        $("strip").innerHTML = "";
+        return;
+      }
+      if (chs) {
+        renderStrip(chs);
+        renderGrid(chs);
+        return;
+      }
+    }
+    const chs = state.cache[key] || [];
+    renderStrip(chs);
+    renderGrid(chs);
+  }
+
+  /* ---------------- modal ---------------- */
+  function programLink(ch, p) {
+    if (ch.id.startsWith("abema_")) {
+      const cid = ch.id.replace("abema_", "");
+      return `https://abema.tv/channels/${encodeURIComponent(cid)}`;
+    }
+    if (p.u) {
+      const area = state.tab === "td" ? "?overwrite_area=73" : "";
+      return `https://bangumi.org/tv_events/${encodeURIComponent(p.u)}${area}`;
+    }
+    return "https://bangumi.org/";
+  }
+
+  function openModal(ch, p) {
+    state.modal = { ch, p };
+    const gc = genreOf(ch, p);
+    const card = $("card");
+    card.style.setProperty("--sc", ch.color);
+    card.style.setProperty("--gc", gc.color);
+    $("mSt").textContent = ch.name;
+    $("mGc").textContent = gc.label;
+    $("mTitle").textContent = p.t;
+    const dayTag = p.sd && p.sd !== state.date ? "（翌日）" : "";
+    $("mTime").textContent = `${fmt(p.s)} 〜 ${fmt(p.e)}${dayTag}`;
+    $("mDesc").textContent = p.d || "詳しい内容は番組情報ページでご確認いただけます。";
+    const link = $("mLink");
+    link.href = programLink(ch, p);
+    link.textContent = ch.id.startsWith("abema_") ? "ABEMAで見る ↗" : "番組情報ページへ ↗";
+    updateModalFav();
+    $("backdrop").classList.add("open");
+  }
+
+  function updateModalFav() {
+    if (!state.modal) return;
+    const on = isFav(state.modal.p);
+    const b = $("mFav");
+    b.textContent = on ? "★ お気に入り解除" : "☆ お気に入りに追加";
+    b.classList.toggle("on", on);
+  }
+
+  function closeModal() {
+    $("backdrop").classList.remove("open");
+    state.modal = null;
+  }
+
+  /* ---------------- events ---------------- */
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.onclick = () => {
+      if (state.tab === btn.dataset.tab) return;
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.tab = btn.dataset.tab;
+      state.station = "all";
+      render();
+    };
+  });
+
+  $("search").addEventListener("input", (e) => {
+    state.query = e.target.value;
+    render();
+  });
+
+  $("favBtn").onclick = (e) => {
+    state.onlyFav = !state.onlyFav;
+    e.currentTarget.classList.toggle("on", state.onlyFav);
+    render();
+  };
+
+  $("mFav").onclick = () => {
+    if (!state.modal) return;
+    toggleFav(state.modal.p);
+    updateModalFav();
+    render();
+  };
+  $("mClose").onclick = closeModal;
+  $("backdrop").onclick = (e) => { if (e.target.id === "backdrop") closeModal(); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  /* ---------------- boot ---------------- */
+  async function boot() {
+    renderLegend();
+    let man = null;
+    try {
+      const r = await fetch("data/manifest.json", { cache: "no-store" });
+      if (r.ok) man = await r.json();
+    } catch {}
+    if (man && Array.isArray(man.dates) && man.dates.length) {
+      state.dates = man.dates;
+      state.gen = man.generated || "";
+      if (state.gen) {
+        const t = new Date(state.gen);
+        const hh = t.getHours(), mm = String(t.getMinutes()).padStart(2, "0");
+        $("updated").textContent = `最終更新 ${String(hh).padStart(2, "0")}:${mm}`;
+      }
+    } else {
+      state.dates = localDates();
+    }
+    state.date = state.dates[0].code;
+    renderDates();
+    render();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "/tv-guide/",
+  "name": "マイ番組表",
+  "short_name": "番組表",
+  "description": "自分専用のテレビ番組表（地デジ愛知・BS・ABEMA無料）。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/tv-guide/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/tv-guide/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EFF3F9",
+  "theme_color": "#EAF1FB",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

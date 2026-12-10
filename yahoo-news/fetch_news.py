@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -71,7 +72,8 @@ def item_id(link: str, title: str) -> str:
     m = PICKUP_ID.search(link)
     if m:
         return m.group(1)
-    return str(abs(hash(link + title)) % (10**12))
+    # 拾い上げ記事以外は URL から安定した ID を作る（毎回同じ値になるように）
+    return hashlib.sha1((link + "\n" + title).encode("utf-8")).hexdigest()[:12]
 
 
 def parse_feed(xml_bytes: bytes) -> list[dict]:

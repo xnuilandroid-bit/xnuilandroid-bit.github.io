@@ -1,0 +1,41 @@
+name: Update Yahoo! News headlines
+
+on:
+  schedule:
+    # 15分ごと（UTC の cron 指定。実行は数分遅れることがあります）
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-yahoo-news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch Yahoo! News RSS
+        run: python3 yahoo-news/fetch_news.py
+
+      - name: Commit news.json if changed
+        run: |
+          if git diff --quiet -- yahoo-news/news.json; then
+            echo "変更なし。コミットしません。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yahoo-news/news.json
+          git commit -m "Yahoo!ニュース見出しを更新（$(TZ=Asia/Tokyo date '+%m/%d %H:%M')）"
+          git push

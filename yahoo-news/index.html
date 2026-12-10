@@ -149,9 +149,20 @@
 
       /* ---- category bar ---- */
       .tabsbar {
+        position: relative;
         background: var(--biscuit);
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
+      }
+      .tabsbar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 26px;
+        background: linear-gradient(to right, rgba(245, 234, 214, 0), var(--biscuit) 72%);
+        pointer-events: none;
       }
       .tabs {
         display: flex;
@@ -782,6 +793,15 @@
             s.className = 'stale';
             s.textContent = ' オフライン表示';
             updatedEl.appendChild(s);
+          }
+          if (!stale && data.updated_at) {
+            var age = Date.now() - Date.parse(data.updated_at);
+            if (age > 90 * 60 * 1000) {
+              var stop = document.createElement('span');
+              stop.className = 'stale';
+              stop.textContent = ' 自動更新が止まっています';
+              updatedEl.appendChild(stop);
+            }
           }
           var c = countUnread();
           unreadEl.textContent = '全' + c.total + '件・未読' + c.unread + '件';

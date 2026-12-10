@@ -72,7 +72,7 @@
     padding-top: env(safe-area-inset-top);
   }
   .head-inner { padding: 8px 12px 6px; }
-  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .title {
     font-size: 16px;
     font-weight: 800;
@@ -152,6 +152,37 @@
     border-color: var(--fav-line);
     color: var(--fav);
   }
+
+  /* ---------- remote ---------- */
+  .head-right { display: flex; align-items: center; gap: 6px; margin-left: auto; min-width: 0; }
+  .updated { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rmt-btn {
+    flex: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.35;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    -webkit-user-select: none; user-select: none;
+  }
+  .rmt-btn:active { transform: scale(0.96); }
+  .rmt-btn[disabled] { opacity: 0.5; }
+  .rmt-btn.power.on {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    color: var(--accent);
+  }
+  .rmt-btn.gear { padding: 4px 8px; font-size: 12.5px; }
+  .rmt-btn.gear.on { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 
   .legend {
     display: flex;
@@ -242,6 +273,22 @@
     text-shadow: 0 1px 2px rgba(0,0,0,0.18);
     overflow: hidden;
   }
+  .ch-head .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ch-head .ch-no {
+    flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 17px; height: 15px; padding: 0 3px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--sc);
+    font-size: 8.5px; font-weight: 900;
+    letter-spacing: -0.02em;
+    text-shadow: none;
+  }
+  .ch-head.tappable { cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .ch-head.tappable:active { filter: brightness(0.86); }
+  .ch-head.tappable:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
   .ch-body {
     position: relative;
     height: calc(var(--hour-h) * 24);
@@ -389,14 +436,87 @@
     flex: 1 1 auto;
   }
   .btn.favbtn.on { background: var(--fav-bg); border-color: var(--fav-line); color: var(--fav); }
-  .btn.close { flex: 0 0 auto; }</style>
+  .btn.close { flex: 0 0 auto; }
+
+  /* ---------- toast ---------- */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 10px);
+    max-width: min(88vw, 420px);
+    background: rgba(21, 32, 43, 0.95);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    padding: 9px 14px;
+    border-radius: 12px;
+    box-shadow: 0 8px 26px rgba(10, 18, 30, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 90;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.err { background: rgba(190, 18, 60, 0.95); }
+  #toast.busy { background: rgba(37, 99, 235, 0.95); }
+
+  /* ---------- remote settings ---------- */
+  .rmt-note { font-size: 11.5px; color: var(--sub); line-height: 1.6; margin: 0 0 12px; }
+  .fld { display: block; margin-bottom: 10px; }
+  .fld > span { display: block; font-size: 11px; font-weight: 800; color: var(--sub); margin-bottom: 4px; }
+  .fld input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    min-height: 42px;
+  }
+  .fld input:focus { border-color: var(--accent); background: var(--surface); }
+  .fld input[type="password"]:not(:placeholder-shown) { letter-spacing: 0.22em; font-weight: 800; }
+  .rmt-hint {
+    font-size: 11.5px; font-weight: 800; line-height: 1.5;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin: 0 0 10px;
+    display: none;
+  }
+  .rmt-hint.on { display: block; }
+  #rmtCard { max-height: calc(100vh - 24px); overflow-y: auto; }
+  .rmt-err { font-size: 11.5px; font-weight: 700; color: #DC2626; margin: -2px 0 8px; display: none; }
+  .rmt-err.on { display: block; }
+  .rmt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .rmt-actions .btn { width: 100%; }
+  .rmt-actions .span2 { grid-column: 1 / -1; }
+  .rmt-state {
+    font-size: 10.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--sub);
+  }
+  .rmt-state.on {
+    color: #0E9F6E; border-color: currentColor;
+    background: color-mix(in srgb, #0E9F6E 12%, var(--surface));
+  }</style>
 </head>
 <body>
 <header>
   <div class="head-inner">
     <div class="title-row">
       <div class="title">📺 マイ番組表</div>
-      <div class="updated" id="updated"></div>
+      <div class="head-right">
+        <div class="updated" id="updated"></div>
+        <button class="rmt-btn power" id="powerBtn" type="button" aria-label="テレビの電源を入／切" title="テレビの電源">⏻ 電源</button>
+        <button class="rmt-btn gear" id="rmtSetBtn" type="button" aria-label="リモコン設定" title="リモコン設定">⚙️</button>
+      </div>
     </div>
     <div class="tabs" id="tabs">
       <button class="tab active" data-tab="td">地デジ（愛知）</button>
@@ -416,6 +536,37 @@
 
 <div class="strip" id="strip"></div>
 <main id="scroll"></main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="backdrop" id="rmtBackdrop">
+  <div class="card" id="rmtCard">
+    <div class="badges">
+      <span class="badge-st" style="--sc:#2563EB">リモコン</span>
+      <span class="rmt-state" id="rmtState">未設定</span>
+    </div>
+    <h2 class="m-title">⚙️ リモコン設定</h2>
+    <p class="rmt-note">
+      GAS（中継）のWebアプリURLとPINを、この端末のブラウザにだけ保存します。番組表のコードには URL・PIN・トークンは入りません。<br>
+      ヘッダーの「⏻ 電源」で電源、地デジの局名タップでチャンネルを切り替えます。
+    </p>
+    <div class="rmt-hint" id="rmtHint">まず URL と PIN を保存してください。</div>
+    <label class="fld">
+      <span>GASのWebアプリURL（またはデプロイID）</span>
+      <input id="rmtUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+    </label>
+    <label class="fld">
+      <span>PIN</span>
+      <input id="rmtPin" type="password" inputmode="numeric" autocomplete="off" placeholder="4桁のPIN">
+    </label>
+    <div class="rmt-err" id="rmtErr"></div>
+    <div class="rmt-actions">
+      <button class="btn primary span2" id="rmtSave" type="button">保存する</button>
+      <button class="btn" id="rmtClear" type="button">設定を削除</button>
+      <button class="btn" id="rmtClose" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
 
 <div class="backdrop" id="backdrop">
   <div class="card" id="card">
@@ -487,6 +638,138 @@
       else localStorage.setItem(favKey(p), "1");
     } catch {}
   };
+
+  /* ---------------- remote (GAS relay → SwitchBot) ---------------- */
+  // URL・PINはコードに書かず、この端末の localStorage にだけ保存する
+  const GAS_URL_KEY = "tv_guide_gas_url";
+  const GAS_PIN_KEY = "tv_guide_gas_pin";
+
+  const TD_REMOTE = {
+    td_1: { no: "1",  cmd: "1" },     // 東海テレビ
+    td_2: { no: "2",  cmd: "2" },     // NHK Eテレ
+    td_3: { no: "3",  cmd: "3" },     // NHK総合
+    td_4: { no: "4",  cmd: "4" },     // 中京テレビ
+    td_5: { no: "5",  cmd: "5" },     // CBCテレビ
+    td_6: { no: "6",  cmd: "6" },     // メ〜テレ
+    td_7: { no: "10", cmd: "10/0" },  // テレビ愛知
+  };
+  const TD_REMOTE_BY_NAME = {
+    "東海テレビ": "td_1", "NHK Eテレ": "td_2", "NHK総合": "td_3",
+    "中京テレビ": "td_4", "CBCテレビ": "td_5", "メ〜テレ": "td_6", "テレビ愛知": "td_7",
+  };
+
+  // 地デジのタブのときだけ、局→リモコンのボタンを返す（BSは未学習のため対象外）
+  function tdRemoteOf(ch) {
+    if (state.tab !== "td") return null;
+    if (TD_REMOTE[ch.id]) return TD_REMOTE[ch.id];
+    const key = TD_REMOTE_BY_NAME[String(ch.name || "").replace(/\s+/g, " ").trim()];
+    return key ? TD_REMOTE[key] : null;
+  }
+
+  const lsGet = (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+  const lsDel = (k) => { try { localStorage.removeItem(k); } catch {} };
+
+  function getRemoteCfg() {
+    return { url: lsGet(GAS_URL_KEY).trim(), pin: lsGet(GAS_PIN_KEY).trim() };
+  }
+
+  // デプロイIDだけを貼っても https://script.google.com/macros/s/<ID>/exec に補完する
+  function normalizeGasUrl(raw) {
+    let v = String(raw || "").replace(/\s+/g, "");
+    if (!v) return "";
+    if (!/^https?:\/\//i.test(v)) {
+      if (!/^[A-Za-z0-9_-]{20,}$/.test(v)) return "";
+      v = `https://script.google.com/macros/s/${v}/exec`;
+    }
+    if (!/^https:\/\//i.test(v)) return "";
+    const m = v.match(/^(https:\/\/[^\s?#]+?\/exec)/i);
+    return m ? m[1] : v;
+  }
+
+  function updateRemoteUI() {
+    const { url, pin } = getRemoteCfg();
+    const on = !!(url && pin);
+    $("powerBtn").classList.toggle("on", on);
+    $("rmtSetBtn").classList.toggle("on", on);
+  }
+
+  function openRemoteSettings(hint) {
+    const { url, pin } = getRemoteCfg();
+    $("rmtUrl").value = url;
+    $("rmtPin").value = pin;
+    const st = $("rmtState");
+    st.textContent = (url && pin) ? "設定済み" : "未設定";
+    st.classList.toggle("on", !!(url && pin));
+    const err = $("rmtErr");
+    err.textContent = "";
+    err.classList.remove("on");
+    $("rmtHint").classList.toggle("on", !!hint && !(url && pin));
+    $("rmtBackdrop").classList.add("open");
+  }
+
+  function closeRemoteSettings() {
+    $("rmtBackdrop").classList.remove("open");
+  }
+
+  let toastTimer = 0;
+  function toast(msg, kind = "ok", ms = 2400) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.className = "show" + (kind === "ok" ? "" : " " + kind);
+    clearTimeout(toastTimer);
+    if (ms > 0) toastTimer = setTimeout(() => { el.className = ""; }, ms);
+  }
+
+  let rmtSending = false;
+  let rmtLast = { cmd: "", at: 0 };
+
+  async function sendRemote(cmd, label, okMsg) {
+    const { url, pin } = getRemoteCfg();
+    if (!url || !pin) {
+      openRemoteSettings(true);   // 未設定ならその場で設定モーダルを開く
+      return false;
+    }
+    if (rmtSending) return false;                         // 電源の二度押しでON→OFFになるのを防ぐ
+    const now = Date.now();
+    if (rmtLast.cmd === cmd && now - rmtLast.at < 1500) return false;
+    rmtSending = true;
+    rmtLast = { cmd, at: now };
+
+    const pbtn = $("powerBtn");
+    pbtn.disabled = true;
+    toast(`📡 ${label} を送信中…`, "busy", 0);
+    let ok = false;
+    try {
+      const init = {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },   // CORSプリフライトを避ける
+        body: JSON.stringify({ pin, command: cmd, commandType: "customize", parameter: "default" }),
+        redirect: "follow",
+        cache: "no-store",
+      };
+      if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(15000);
+      const res = await fetch(url, init);
+      let j = null;
+      try { j = await res.json(); } catch {}
+      if (j && j.ok) {
+        ok = true;
+        toast(`📡 ${okMsg}`, "ok");
+      } else if (j && /PIN/i.test(String(j.error || ""))) {
+        toast("PINが違います。リモコン設定を確認してください", "err", 4500);
+      } else if (j && j.error) {
+        toast(`送信できませんでした（${String(j.error).slice(0, 40)}）`, "err", 4500);
+      } else {
+        toast("送信できませんでした。設定を確認してください", "err", 4500);
+      }
+    } catch (e) {
+      toast("通信できませんでした。URLか電波を確認してください", "err", 4500);
+    } finally {
+      rmtSending = false;
+      pbtn.disabled = false;
+    }
+    return ok;
+  }
 
   /* ---------------- dates / time ---------------- */
   function localDates() {
@@ -670,7 +953,19 @@
 
       const head = document.createElement("div");
       head.className = "ch-head";
-      head.textContent = ch.name;
+      const rmt = tdRemoteOf(ch);
+      if (rmt) {
+        head.classList.add("tappable");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        head.title = `タップで${rmt.no}ch（${ch.name}）に切り替え`;
+        head.innerHTML = `<span class="ch-no">${rmt.no}ch</span><span class="nm">${escapeHtml(ch.name)}</span>`;
+        const fire = () => sendRemote(rmt.cmd, `${rmt.no}ch（${ch.name}）`, `${rmt.no}ch（${ch.name}）に切り替えを送信しました`);
+        head.onclick = fire;
+        head.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fire(); } };
+      } else {
+        head.innerHTML = `<span class="nm">${escapeHtml(ch.name)}</span>`;
+      }
       col.appendChild(head);
 
       const body = document.createElement("div");
@@ -855,11 +1150,56 @@
   };
   $("mClose").onclick = closeModal;
   $("backdrop").onclick = (e) => { if (e.target.id === "backdrop") closeModal(); };
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeModal(); closeRemoteSettings(); }
+  });
+
+  /* ---------------- remote events ---------------- */
+  $("powerBtn").onclick = () => sendRemote("電源", "テレビの電源", "テレビの電源を送信しました");
+  $("rmtSetBtn").onclick = () => openRemoteSettings();
+  $("rmtClose").onclick = closeRemoteSettings;
+  $("rmtBackdrop").onclick = (e) => { if (e.target.id === "rmtBackdrop") closeRemoteSettings(); };
+
+  $("rmtSave").onclick = () => {
+    const url = normalizeGasUrl($("rmtUrl").value);
+    const pin = $("rmtPin").value.trim();
+    const err = $("rmtErr");
+    const fail = (m) => { err.textContent = m; err.classList.add("on"); };
+    if (!url) return fail("URLかデプロイIDを入れてください（https://script.google.com/macros/s/…/exec）");
+    if (!pin) return fail("PINを入れてください");
+    if (!lsSet(GAS_URL_KEY, url)) return fail("このブラウザに保存できませんでした（プライベートモード等）");
+    lsSet(GAS_PIN_KEY, pin);
+    err.textContent = "";
+    err.classList.remove("on");
+    $("rmtHint").classList.remove("on");
+    $("rmtUrl").value = url;
+    const st = $("rmtState");
+    st.textContent = "設定済み";
+    st.classList.add("on");
+    updateRemoteUI();
+    closeRemoteSettings();
+    toast("✅ リモコン設定を保存しました", "ok", 2600);
+  };
+
+  $("rmtClear").onclick = () => {
+    lsDel(GAS_URL_KEY);
+    lsDel(GAS_PIN_KEY);
+    $("rmtUrl").value = "";
+    $("rmtPin").value = "";
+    const st = $("rmtState");
+    st.textContent = "未設定";
+    st.classList.remove("on");
+    const err = $("rmtErr");
+    err.textContent = "";
+    err.classList.remove("on");
+    updateRemoteUI();
+    toast("リモコン設定を削除しました", "ok", 2400);
+  };
 
   /* ---------------- boot ---------------- */
   async function boot() {
     renderLegend();
+    updateRemoteUI();
     let man = null;
     try {
       const r = await fetch("data/manifest.json", { cache: "no-store" });

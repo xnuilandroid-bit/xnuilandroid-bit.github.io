@@ -508,8 +508,10 @@
     const now = new Date();
     const jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
     const code = `${jst.getFullYear()}${String(jst.getMonth() + 1).padStart(2, "0")}${String(jst.getDate()).padStart(2, "0")}`;
-    const mins = jst.getHours() * 60 + jst.getMinutes();
-    return { code, hh: jst.getHours(), mm: jst.getMinutes(), minFrom4: mins - 240 };
+    const hh = jst.getHours();
+    const mm = jst.getMinutes();
+    const mins = (hh < 4 ? hh + 24 : hh) * 60 + mm;
+    return { code, hh, mm, minFrom4: mins - 240 };
   }
 
   const fmt = (hhmm) => (hhmm && hhmm.length === 4 ? `${hhmm.slice(0, 2)}:${hhmm.slice(2)}` : hhmm || "");

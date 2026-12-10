@@ -1,0 +1,41 @@
+name: Update TV guide data
+
+on:
+  schedule:
+    # 1時間おき（UTC の cron 指定。日本時間の毎時 07 分ごろ実行・数分遅れることがあります）
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tv-guide
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch TV schedules (地デジ愛知・BS・ABEMA無料)
+        run: python3 tv-guide/fetch_tv.py
+
+      - name: Commit tv-guide/data if changed
+        run: |
+          if git diff --quiet -- tv-guide/data; then
+            echo "変更なし。コミットしません。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tv-guide/data
+          git commit -m "番組表データを更新（$(TZ=Asia/Tokyo date '+%m/%d %H:%M')）"
+          git push

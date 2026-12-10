@@ -1,0 +1,41 @@
+{
+  "id": "/yahoo-news/",
+  "name": "Yahoo!ニュース 見出し",
+  "short_name": "ニュース見出し",
+  "description": "Yahoo!ニュースの見出しだけを読む、広告なしの個人用リーダー。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/yahoo-news/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/yahoo-news/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfaf7",
+  "theme_color": "#fbfaf7",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

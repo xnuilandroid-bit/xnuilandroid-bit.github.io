@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Yahoo!ニュースの見出しだけを読む、広告なしの個人用リーダー。" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
+    <title>Yahoo!ニュース 見出し</title>
+    <style>
+      :root {
+        --bg: #fbfaf7;
+        --paper: #ffffff;
+        --ink: #17150f;
+        --ink-soft: #6b655a;
+        --line: #e4dfd3;
+        --accent: #c8102e;
+        --accent-soft: rgba(200, 16, 46, 0.07);
+        --sans: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN",
+          "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+        --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Times New Roman",
+          serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14130f;
+          --paper: #1e1c17;
+          --ink: #f2eee6;
+          --ink-soft: #a49c8e;
+          --line: #322e26;
+          --accent: #ff5a68;
+          --accent-soft: rgba(255, 90, 104, 0.1);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .wrap {
+        max-width: 660px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      /* ---- masthead ---- */
+      .mast {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .mast-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: calc(12px + env(safe-area-inset-top));
+      }
+      .kicker {
+        display: block;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--accent);
+        margin-bottom: 1px;
+      }
+      h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
+      }
+      h1 .sub {
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-left: 7px;
+        letter-spacing: 0.01em;
+      }
+      .refresh {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 38px;
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .refresh:active {
+        background: var(--accent-soft);
+      }
+      .refresh[aria-busy="true"] {
+        color: var(--ink-soft);
+      }
+      .refresh .spin {
+        display: inline-block;
+        font-size: 14px;
+        line-height: 1;
+      }
+      .refresh[aria-busy="true"] .spin {
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin: 3px 0 0;
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .status .sep {
+        opacity: 0.45;
+      }
+      .status .stale {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 1px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        margin: 2px -16px 0;
+        padding: 0 16px;
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab {
+        flex: 0 0 auto;
+        position: relative;
+        min-height: 44px;
+        padding: 10px 9px 9px;
+        border: 0;
+        background: none;
+        color: var(--ink-soft);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+      }
+      .tab[aria-selected="true"] {
+        color: var(--ink);
+      }
+      .tab[aria-selected="true"]::after {
+        content: "";
+        position: absolute;
+        left: 7px;
+        right: 7px;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+      .tab:focus-visible,
+      .refresh:focus-visible,
+      .head a:focus-visible,
+      .linkbtn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* ---- list ---- */
+      main {
+        padding-bottom: 8px;
+      }
+      .listhead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 16px 0 8px;
+        border-bottom: 2px solid var(--ink);
+      }
+      .listhead h2 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .listhead .n {
+        font-size: 11px;
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+      }
+      ul.heads {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul.heads > li {
+        border-bottom: 1px solid var(--line);
+      }
+      .head a {
+        display: grid;
+        grid-template-columns: 5px 42px 1fr 10px;
+        gap: 9px;
+        align-items: start;
+        padding: 13px 2px 13px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .head a:active {
+        background: var(--accent-soft);
+      }
+      .mark {
+        width: 5px;
+        height: 5px;
+        margin-top: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .head.is-read .mark {
+        background: transparent;
+      }
+      .when {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+        padding-top: 1px;
+      }
+      .when .d {
+        font-size: 9.5px;
+        color: var(--ink-soft);
+        letter-spacing: 0.02em;
+      }
+      .when .h {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .ttl {
+        font-size: 15.5px;
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: 0.005em;
+        overflow-wrap: anywhere;
+      }
+      .head.is-read .ttl {
+        font-weight: 500;
+        color: var(--ink-soft);
+        opacity: 0.8;
+      }
+      .chev {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--line);
+        text-align: right;
+      }
+
+      .note {
+        margin: 0;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: var(--accent-soft);
+        font-size: 12px;
+        color: var(--ink-soft);
+      }
+      .empty {
+        padding: 40px 0;
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+
+      /* skeleton */
+      .skel a {
+        display: grid;
+        grid-template-columns: 5px 42px 1fr 10px;
+        gap: 9px;
+        padding: 15px 2px 15px 0;
+      }
+      .bar {
+        display: block;
+        height: 12px;
+        border-radius: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--line) 25%,
+          color-mix(in srgb, var(--line) 45%, var(--bg)) 50%,
+          var(--line) 75%
+        );
+        background-size: 300% 100%;
+        animation: shimmer 1.4s linear infinite;
+      }
+      .bar.short {
+        width: 60%;
+      }
+      .bar.tall {
+        height: 15px;
+      }
+      @keyframes shimmer {
+        from {
+          background-position: 100% 0;
+        }
+        to {
+          background-position: 0 0;
+        }
+      }
+
+      /* ---- footer ---- */
+      footer {
+        padding: 22px 0 calc(28px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        margin-top: 14px;
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        line-height: 1.75;
+      }
+      footer p {
+        margin: 0 0 6px;
+      }
+      footer .src {
+        opacity: 0.85;
+      }
+      .linkbtn {
+        margin-top: 8px;
+        min-height: 40px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--ink-soft);
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .linkbtn:active {
+        background: var(--accent-soft);
+      }
+      .fade-in {
+        animation: fade 0.22s ease-out both;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(3px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      @media (max-width: 360px) {
+        .head a,
+        .skel a {
+          grid-template-columns: 5px 36px 1fr 8px;
+          gap: 7px;
+        }
+        .ttl {
+          font-size: 15px;
+        }
+      }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1 では読み込まない -->
+    <script>
+      (function () {
+        if (navigator.webdriver) return;
+        if (location.hostname !== 'xnuilandroid-bit.github.io') return;
+        if (/[?&]no_ga=1/.test(location.search)) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B';
+        (document.head || document.documentElement).appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-W3WQ7QD21B');
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap">
+        <div class="mast-top">
+          <div>
+            <span class="kicker">HEADLINES / AD-FREE</span>
+            <h1>Yahoo!ニュース<span class="sub">見出し</span></h1>
+          </div>
+          <button type="button" class="refresh" id="refreshBtn" aria-label="見出しを更新">
+            <span class="spin" aria-hidden="true">↻</span><span>更新</span>
+          </button>
+        </div>
+        <p class="status" id="status">
+          <span id="updatedAt">読み込み中…</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span id="unreadInfo">広告なし・見出しのみ</span>
+        </p>
+        <nav class="tabs" id="tabs" role="tablist" aria-label="ニュースのカテゴリ"></nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="listhead">
+        <h2 id="catLabel">主要</h2>
+        <span class="n" id="catCount"></span>
+      </div>
+      <ul class="heads" id="heads" role="tabpanel" aria-labelledby="tab-top-picks" tabindex="0">
+        <li class="skel"><a href="#" tabindex="-1"><i class="bar" style="height:5px;margin-top:9px;border-radius:50%"></i><i class="bar"></i><i class="bar tall"></i><i class="bar short tall"></i></a></li>
+        <li class="skel"><a href="#" tabindex="-1"><i class="bar" style="height:5px;margin-top:9px;border-radius:50%"></i><i class="bar"></i><i class="bar tall"></i><i class="bar tall"></i></a></li>
+        <li class="skel"><a href="#" tabindex="-1"><i class="bar" style="height:5px;margin-top:9px;border-radius:50%"></i><i class="bar"></i><i class="bar tall short"></i><i class="bar tall"></i></a></li>
+        <li class="skel"><a href="#" tabindex="-1"><i class="bar" style="height:5px;margin-top:9px;border-radius:50%"></i><i class="bar"></i><i class="bar tall"></i><i class="bar tall short"></i></a></li>
+        <li class="skel"><a href="#" tabindex="-1"><i class="bar" style="height:5px;margin-top:9px;border-radius:50%"></i><i class="bar"></i><i class="bar tall short"></i><i class="bar tall"></i></a></li>
+        <li class="skel"><a href="#" tabindex="-1"><i class="bar" style="height:5px;margin-top:9px;border-radius:50%"></i><i class="bar"></i><i class="bar tall"></i><i class="bar short tall"></i></a></li>
+      </ul>
+      <p class="note" id="catNote" hidden></p>
+      <div class="empty" id="empty" hidden></div>
+    </main>
+
+    <footer class="wrap">
+      <p>見出しをタップすると Yahoo!ニュース の記事が開きます（Chrome で AdGuard が効いた状態）。</p>
+      <p class="src">
+        出典: Yahoo!ニュース トピックス（RSS）。見出しとリンクだけを表示しています。広告はありません。約15分ごとに自動更新。
+      </p>
+      <button type="button" class="linkbtn" id="resetRead">既読をすべてリセット</button>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var CATS = [
+          ['top-picks', '主要'],
+          ['domestic', '国内'],
+          ['world', '国際'],
+          ['business', '経済'],
+          ['entertainment', 'エンタメ'],
+          ['sports', 'スポーツ'],
+          ['it', 'IT'],
+          ['science', '科学'],
+          ['local', '地域']
+        ];
+        var READ_PREFIX = 'read:';
+        var CACHE_KEY = 'yahoonews:cache:v1';
+        var TAB_KEY = 'yahoonews:tab';
+        var AUTO_REFRESH_MS = 10 * 60 * 1000;
+
+        var tabsEl = document.getElementById('tabs');
+        var headsEl = document.getElementById('heads');
+        var catLabel = document.getElementById('catLabel');
+        var catCount = document.getElementById('catCount');
+        var catNote = document.getElementById('catNote');
+        var emptyEl = document.getElementById('empty');
+        var updatedEl = document.getElementById('updatedAt');
+        var unreadEl = document.getElementById('unreadInfo');
+        var refreshBtn = document.getElementById('refreshBtn');
+        var resetBtn = document.getElementById('resetRead');
+
+        var data = null;
+        var stale = false;
+        var lastFetch = 0;
+        var loading = false;
+        var active = pickInitialTab();
+
+        /* ---------- storage helpers ---------- */
+        function safeGet(k) {
+          try {
+            return localStorage.getItem(k);
+          } catch (e) {
+            return null;
+          }
+        }
+        function safeSet(k, v) {
+          try {
+            localStorage.setItem(k, v);
+          } catch (e) {}
+        }
+        function isRead(id) {
+          return safeGet(READ_PREFIX + id) === '1';
+        }
+        function markRead(id) {
+          safeSet(READ_PREFIX + id, '1');
+        }
+
+        /* ---------- tabs ---------- */
+        function pickInitialTab() {
+          var ids = CATS.map(function (c) {
+            return c[0];
+          });
+          var fromHash = (location.hash || '').replace('#', '');
+          if (ids.indexOf(fromHash) !== -1) return fromHash;
+          var saved = safeGet(TAB_KEY);
+          if (saved && ids.indexOf(saved) !== -1) return saved;
+          return CATS[0][0];
+        }
+        function labelOf(id) {
+          for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === id) return CATS[i][1];
+          return '';
+        }
+        function buildTabs() {
+          var frag = document.createDocumentFragment();
+          CATS.forEach(function (c) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tab';
+            b.id = 'tab-' + c[0];
+            b.setAttribute('role', 'tab');
+            b.setAttribute('aria-selected', c[0] === active ? 'true' : 'false');
+            b.setAttribute('aria-controls', 'heads');
+            b.tabIndex = c[0] === active ? 0 : -1;
+            b.dataset.cat = c[0];
+            b.textContent = c[1];
+            frag.appendChild(b);
+          });
+          tabsEl.appendChild(frag);
+        }
+        function selectTab(id, opts) {
+          if (!labelOf(id)) return;
+          active = id;
+          safeSet(TAB_KEY, id);
+          var buttons = tabsEl.querySelectorAll('.tab');
+          Array.prototype.forEach.call(buttons, function (b) {
+            var on = b.dataset.cat === id;
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+            b.tabIndex = on ? 0 : -1;
+            if (on && opts && opts.center) centerTab(b);
+          });
+          headsEl.setAttribute('aria-labelledby', 'tab-' + id);
+          render();
+        }
+        function centerTab(btn) {
+          var p = tabsEl.getBoundingClientRect();
+          var r = btn.getBoundingClientRect();
+          var left = tabsEl.scrollLeft + r.left - p.left - (p.width - r.width) / 2;
+          try {
+            tabsEl.scrollTo({ left: left, behavior: 'smooth' });
+          } catch (e) {
+            tabsEl.scrollLeft = left;
+          }
+        }
+        tabsEl.addEventListener('click', function (e) {
+          var btn = e.target.closest('.tab');
+          if (!btn) return;
+          if (btn.dataset.cat === active) return;
+          history.replaceState(null, '', '#' + btn.dataset.cat);
+          selectTab(btn.dataset.cat, { center: true });
+        });
+        tabsEl.addEventListener('keydown', function (e) {
+          var i = CATS.findIndex(function (c) {
+            return c[0] === active;
+          });
+          if (e.key === 'ArrowRight') i = (i + 1) % CATS.length;
+          else if (e.key === 'ArrowLeft') i = (i - 1 + CATS.length) % CATS.length;
+          else if (e.key === 'Home') i = 0;
+          else if (e.key === 'End') i = CATS.length - 1;
+          else return;
+          e.preventDefault();
+          var next = CATS[i][0];
+          history.replaceState(null, '', '#' + next);
+          selectTab(next, { center: true });
+          var b = document.getElementById('tab-' + next);
+          if (b) b.focus();
+        });
+        window.addEventListener('hashchange', function () {
+          var id = (location.hash || '').replace('#', '');
+          if (id && id !== active && labelOf(id)) selectTab(id);
+        });
+
+        /* ---------- data ---------- */
+        function readCache() {
+          var raw = safeGet(CACHE_KEY);
+          if (!raw) return null;
+          try {
+            var j = JSON.parse(raw);
+            return j && j.categories ? j : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function setBusy(on) {
+          loading = on;
+          refreshBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+          refreshBtn.disabled = on;
+        }
+
+        function load(opts) {
+          if (loading) return Promise.resolve();
+          setBusy(true);
+          var url = './news.json?t=' + Date.now();
+          return fetch(url, { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (json) {
+              if (!json || !Array.isArray(json.categories)) {
+                throw new Error('unexpected data');
+              }
+              data = json;
+              stale = false;
+              lastFetch = Date.now();
+              safeSet(CACHE_KEY, JSON.stringify(json));
+            })
+            .catch(function (err) {
+              var cached = readCache();
+              if (cached) {
+                data = cached;
+                stale = true;
+              } else if (!data) {
+                showError();
+                return;
+              }
+            })
+            .then(function () {
+              setBusy(false);
+              if (data) render(opts && opts.keepScroll);
+            });
+        }
+
+        function showError() {
+          setBusy(false);
+          headsEl.innerHTML = '';
+          emptyEl.hidden = false;
+          emptyEl.textContent =
+            '見出しを読み込めませんでした。通信を確かめて「更新」を押してください。';
+          updatedEl.textContent = '読み込み失敗';
+          unreadEl.textContent = '';
+        }
+
+        function categoryOf(id) {
+          if (!data) return null;
+          for (var i = 0; i < data.categories.length; i++) {
+            if (data.categories[i].id === id) return data.categories[i];
+          }
+          return null;
+        }
+
+        function countUnread() {
+          if (!data) return { unread: 0, total: 0 };
+          var unread = 0;
+          var total = 0;
+          data.categories.forEach(function (c) {
+            (c.items || []).forEach(function (it) {
+              total++;
+              if (!isRead(it.id)) unread++;
+            });
+          });
+          return { unread: unread, total: total };
+        }
+
+        function splitWhen(published) {
+          var s = String(published || '').trim();
+          var parts = s.split(/\s+/);
+          if (parts.length >= 2) return { d: parts[0], h: parts[1] };
+          return { d: '', h: s };
+        }
+
+        function makeRow(item) {
+          var li = document.createElement('li');
+          li.className = 'head' + (isRead(item.id) ? ' is-read' : '');
+          var a = document.createElement('a');
+          a.href = item.link;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.dataset.id = item.id;
+          a.dataset.cat = active;
+
+          var mark = document.createElement('span');
+          mark.className = 'mark';
+          mark.setAttribute('aria-hidden', 'true');
+
+          var w = splitWhen(item.published);
+          var when = document.createElement('span');
+          when.className = 'when';
+          var d = document.createElement('span');
+          d.className = 'd';
+          d.textContent = w.d;
+          var h = document.createElement('span');
+          h.className = 'h';
+          h.textContent = w.h;
+          when.appendChild(d);
+          when.appendChild(h);
+
+          var ttl = document.createElement('span');
+          ttl.className = 'ttl';
+          ttl.textContent = item.title;
+
+          var chev = document.createElement('span');
+          chev.className = 'chev';
+          chev.setAttribute('aria-hidden', 'true');
+          chev.textContent = '›';
+
+          a.appendChild(mark);
+          a.appendChild(when);
+          a.appendChild(ttl);
+          a.appendChild(chev);
+          li.appendChild(a);
+          return li;
+        }
+
+        function updateStatus() {
+          if (!data) return;
+          var when = data.updated_at_display || '';
+          updatedEl.textContent = when ? '最終更新 ' + when : '最終更新 —';
+          if (stale) {
+            var s = document.createElement('span');
+            s.className = 'stale';
+            s.textContent = ' オフライン表示';
+            updatedEl.appendChild(s);
+          }
+          var c = countUnread();
+          unreadEl.textContent = '全' + c.total + '件・未読' + c.unread + '件';
+        }
+
+        function render(keepScroll) {
+          if (!data) return;
+          var y = keepScroll ? window.scrollY : 0;
+          var cat = categoryOf(active) || { items: [] };
+          var items = cat.items || [];
+
+          catLabel.textContent = labelOf(active);
+          catCount.textContent = items.length ? items.length + '件' : '';
+
+          if (cat.note) {
+            catNote.hidden = false;
+            catNote.textContent = cat.note;
+          } else {
+            catNote.hidden = true;
+            catNote.textContent = '';
+          }
+
+          headsEl.innerHTML = '';
+          if (!items.length) {
+            emptyEl.hidden = false;
+            emptyEl.textContent = 'このカテゴリの見出しはまだありません。';
+          } else {
+            emptyEl.hidden = true;
+            var frag = document.createDocumentFragment();
+            items.forEach(function (it) {
+              frag.appendChild(makeRow(it));
+            });
+            headsEl.appendChild(frag);
+            headsEl.classList.remove('fade-in');
+            void headsEl.offsetWidth;
+            headsEl.classList.add('fade-in');
+          }
+          updateStatus();
+          if (keepScroll) window.scrollTo(0, y);
+        }
+
+        /* read state on tap / on open in new tab */
+        function onHeadClick(e) {
+          var a = e.target.closest('.head a');
+          if (!a) return;
+          var id = a.dataset.id;
+          if (!id) return;
+          if (!isRead(id)) {
+            markRead(id);
+            var li = a.parentElement;
+            li.classList.add('is-read');
+            updateStatus();
+          }
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'open_headline', {
+              category: a.dataset.cat || active,
+              item_id: id
+            });
+          }
+        }
+        headsEl.addEventListener('click', onHeadClick);
+        headsEl.addEventListener('auxclick', onHeadClick);
+        headsEl.addEventListener('contextmenu', onHeadClick);
+
+        resetBtn.addEventListener('click', function () {
+          try {
+            var keys = [];
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              if (k && k.indexOf(READ_PREFIX) === 0) keys.push(k);
+            }
+            keys.forEach(function (k) {
+              localStorage.removeItem(k);
+            });
+          } catch (e) {}
+          render(true);
+        });
+
+        refreshBtn.addEventListener('click', function () {
+          load({ keepScroll: true });
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible' && Date.now() - lastFetch > AUTO_REFRESH_MS) {
+            load({ keepScroll: true });
+          }
+        });
+        window.addEventListener('online', function () {
+          if (stale) load({ keepScroll: true });
+        });
+
+        buildTabs();
+        var startBtn = document.getElementById('tab-' + active);
+        if (startBtn) startBtn.setAttribute('aria-selected', 'true');
+        headsEl.setAttribute('aria-labelledby', 'tab-' + active);
+
+        var cached = readCache();
+        if (cached) {
+          data = cached;
+          stale = true;
+          render();
+        }
+        load({ keepScroll: false });
+      })();
+    </script>
+  </body>
+</html>

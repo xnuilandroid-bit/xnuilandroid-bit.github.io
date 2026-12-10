@@ -75,7 +75,12 @@ ABEMA_PALETTE = [
 ]
 
 TD_EXCLUDE_KEYWORDS = ("三重テレビ", "ぎふチャン", "放送大学")
-BS_EXCLUDE_KEYWORDS = ("放送大学", "よしもと")
+BS_EXCLUDE_KEYWORDS = (
+    "放送大学", "よしもと",
+    "WOWOW", "プレミアム", "グリーン", "アニマックス",
+    "J SPORTS", "釣りビジョン", "時代劇", "ディズニー",
+    "日本映画", "スター", "スカパー", "衛星劇場",
+)
 
 # ABEMAの除外指定（チャンネルIDとチャンネル名の両方で判定する）
 ABEMA_EXCLUDE_IDS = {
@@ -83,6 +88,8 @@ ABEMA_EXCLUDE_IDS = {
     "news-plus",
     "chibimaruko",
     "atashinchi",
+    "conan",
+    "onepiece",
 }
 ABEMA_EXCLUDE_ID_PREFIXES = ("pokemon",)
 ABEMA_EXCLUDE_NAME_KEYWORDS = (
@@ -91,6 +98,9 @@ ABEMA_EXCLUDE_NAME_KEYWORDS = (
     "あたしンち",
     "ポケモン",             # ポケットモンスター
     "ポケットモンスター",
+    "コナン",               # 名探偵コナン
+    "ONE PIECE",
+    "ワンピース",
 )
 
 ABEMA_SECRET = (
@@ -401,9 +411,11 @@ def build_abema(ds: dict, date_str: str):
     ts_end = int(day_end.timestamp())
 
     ch_map = {}
-    for ch in ds.get("channels", []):
+    for ch in sorted(ds.get("channels", []), key=lambda x: x.get("order", 999)):
         cid = ch["id"]
         cname = unicodedata.normalize("NFKC", ch.get("name", cid)).replace("チャンネル", "")
+        if cid.lower() == "mahjong" or "麻雀" in cname:
+            break
         if abema_excluded(cid, cname) or abema_excluded(cid, ch.get("name", "")):
             continue
         ch_map[cid] = {

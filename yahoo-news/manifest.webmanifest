@@ -9,8 +9,8 @@
   "scope": "/yahoo-news/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fbfaf7",
-  "theme_color": "#fbfaf7",
+  "background_color": "#FAF5EB",
+  "theme_color": "#F5EAD6",
   "prefer_related_applications": false,
   "icons": [
     {

@@ -495,13 +495,18 @@
     const base = new Date(jst.getFullYear(), jst.getMonth(), jst.getDate());
     if (jst.getHours() < 4) base.setDate(base.getDate() - 1);
     const wd = "日月火水木金土";
-    const labels = ["今日", "明日", "あさって"];
-    return labels.map((lb, i) => {
+    const prefixes = ["今日", "明日", "あさって"];
+    const out = [];
+    for (let i = 0; i < 7; i++) {
       const d = new Date(base.getTime());
       d.setDate(d.getDate() + i);
       const code = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-      return { code, label: `${lb} (${d.getMonth() + 1}/${d.getDate()} ${wd[d.getDay()]})` };
-    });
+      const label = i < prefixes.length
+        ? `${prefixes[i]} (${d.getMonth() + 1}/${d.getDate()} ${wd[d.getDay()]})`
+        : `${d.getMonth() + 1}/${d.getDate()} (${wd[d.getDay()]})`;
+      out.push({ code, label });
+    }
+    return out;
   }
 
   function jstNow() {

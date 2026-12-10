@@ -473,14 +473,18 @@ def build_abema(ds: dict, date_str: str):
 def get_dates():
     now = datetime.now(JST)
     base = (now - timedelta(days=1)).date() if now.hour < 4 else now.date()
-    labels = ["今日", "明日", "あさって"]
+    prefixes = ["今日", "明日", "あさって"]
     out = []
-    for i, lbl in enumerate(labels):
+    for i in range(7):
         d = base + timedelta(days=i)
         wd = "月火水木金土日"[d.weekday()]
+        if i < len(prefixes):
+            label = f"{prefixes[i]} ({d.month}/{d.day} {wd})"
+        else:
+            label = f"{d.month}/{d.day} ({wd})"
         out.append({
             "code": d.strftime("%Y%m%d"),
-            "label": f"{lbl} ({d.month}/{d.day} {wd})",
+            "label": label,
         })
     return out
 
@@ -546,6 +550,18 @@ def main() -> int:
         "failed": failures,
     }
     write_json(os.path.join(DATA_DIR, "manifest.json"), manifest)
+
+    keep_codes = {d["code"] for d in dates}
+    for fname in os.listdir(DATA_DIR):
+        if fname == "manifest.json" or not fname.endswith(".json"):
+            continue
+        m = re.match(r"^(?:td|bs|abema)_(\d{8})\.json$", fname)
+        if m and m.group(1) not in keep_codes:
+            try:
+                os.remove(os.path.join(DATA_DIR, fname))
+            except OSError:
+                pass
+
     print(f"manifest.json 更新（{wrote} ファイル / 失敗 {len(failures)} 件）")
 
     if wrote == 0:

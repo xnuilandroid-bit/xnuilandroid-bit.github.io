@@ -644,14 +644,19 @@
   const GAS_URL_KEY = "tv_guide_gas_url";
   const GAS_PIN_KEY = "tv_guide_gas_pin";
 
+  // SwitchBot API v1.1 の標準テレビコマンド（commandType: "command"）で送る。
+  // 「ハイセンステレビ」は remoteType: "DIY TV" のため、customize（ボタン名）では 3005 invalid value になる。
+  const POWER_CMD = { command: "turnOn", commandType: "command", parameter: "default" };
+  const chCmd = (chNo) => ({ command: "SetChannel", commandType: "command", parameter: String(chNo) });
+
   const TD_REMOTE = {
-    td_1: { no: "1",  cmd: "1" },     // 東海テレビ
-    td_2: { no: "2",  cmd: "2" },     // NHK Eテレ
-    td_3: { no: "3",  cmd: "3" },     // NHK総合
-    td_4: { no: "4",  cmd: "4" },     // 中京テレビ
-    td_5: { no: "5",  cmd: "5" },     // CBCテレビ
-    td_6: { no: "6",  cmd: "6" },     // メ〜テレ
-    td_7: { no: "10", cmd: "10/0" },  // テレビ愛知
+    td_1: { no: "1",  ch: "1" },     // 東海テレビ
+    td_2: { no: "2",  ch: "2" },     // NHK Eテレ
+    td_3: { no: "3",  ch: "3" },     // NHK総合
+    td_4: { no: "4",  ch: "4" },     // 中京テレビ
+    td_5: { no: "5",  ch: "5" },     // CBCテレビ
+    td_6: { no: "6",  ch: "6" },     // メ〜テレ
+    td_7: { no: "10", ch: "10" },    // テレビ愛知（10ch）
   };
   const TD_REMOTE_BY_NAME = {
     "東海テレビ": "td_1", "NHK Eテレ": "td_2", "NHK総合": "td_3",
@@ -722,7 +727,7 @@
   }
 
   let rmtSending = false;
-  let rmtLast = { cmd: "", at: 0 };
+  let rmtLast = { key: "", at: 0 };
 
   async function sendRemote(cmd, label, okMsg) {
     const { url, pin } = getRemoteCfg();
@@ -730,11 +735,12 @@
       openRemoteSettings(true);   // 未設定ならその場で設定モーダルを開く
       return false;
     }
-    if (rmtSending) return false;                         // 電源の二度押しでON→OFFになるのを防ぐ
+    if (rmtSending) return false;                         // 同じコマンドの連打を防ぐ
     const now = Date.now();
-    if (rmtLast.cmd === cmd && now - rmtLast.at < 1500) return false;
+    const key = `${cmd.commandType}:${cmd.command}:${cmd.parameter}`;
+    if (rmtLast.key === key && now - rmtLast.at < 1500) return false;
     rmtSending = true;
-    rmtLast = { cmd, at: now };
+    rmtLast = { key, at: now };
 
     const pbtn = $("powerBtn");
     pbtn.disabled = true;
@@ -744,7 +750,7 @@
       const init = {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },   // CORSプリフライトを避ける
-        body: JSON.stringify({ pin, command: cmd, commandType: "customize", parameter: "default" }),
+        body: JSON.stringify({ pin, command: cmd.command, commandType: cmd.commandType, parameter: cmd.parameter }),
         redirect: "follow",
         cache: "no-store",
       };
@@ -752,11 +758,16 @@
       const res = await fetch(url, init);
       let j = null;
       try { j = await res.json(); } catch {}
-      if (j && j.ok) {
+      const sb = j && j.switchbot;
+      if (j && j.ok && sb && sb.statusCode === 100) {
         ok = true;
         toast(`📡 ${okMsg}`, "ok");
       } else if (j && /PIN/i.test(String(j.error || ""))) {
         toast("PINが違います。リモコン設定を確認してください", "err", 4500);
+      } else if (sb && sb.statusCode !== undefined && sb.statusCode !== null && sb.statusCode !== 100) {
+        // SwitchBot側がエラー（例: 3005 invalid value）なら成功として扱わない
+        const detail = sb.message ? ` ${sb.message}` : "";
+        toast(`送信できませんでした（SwitchBotコード: ${sb.statusCode}${detail}）`, "err", 5000);
       } else if (j && j.error) {
         toast(`送信できませんでした（${String(j.error).slice(0, 40)}）`, "err", 4500);
       } else {
@@ -960,7 +971,7 @@
         head.setAttribute("tabindex", "0");
         head.title = `タップで${rmt.no}ch（${ch.name}）に切り替え`;
         head.innerHTML = `<span class="ch-no">${rmt.no}ch</span><span class="nm">${escapeHtml(ch.name)}</span>`;
-        const fire = () => sendRemote(rmt.cmd, `${rmt.no}ch（${ch.name}）`, `${rmt.no}ch（${ch.name}）に切り替えを送信しました`);
+        const fire = () => sendRemote(chCmd(rmt.ch), `${rmt.no}ch（${ch.name}）`, `${rmt.no}ch（${ch.name}）に切り替えを送信しました`);
         head.onclick = fire;
         head.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fire(); } };
       } else {
@@ -1155,7 +1166,7 @@
   });
 
   /* ---------------- remote events ---------------- */
-  $("powerBtn").onclick = () => sendRemote("電源", "テレビの電源", "テレビの電源を送信しました");
+  $("powerBtn").onclick = () => sendRemote(POWER_CMD, "テレビの電源", "テレビの電源を送信しました");
   $("rmtSetBtn").onclick = () => openRemoteSettings();
   $("rmtClose").onclick = closeRemoteSettings;
   $("rmtBackdrop").onclick = (e) => { if (e.target.id === "rmtBackdrop") closeRemoteSettings(); };

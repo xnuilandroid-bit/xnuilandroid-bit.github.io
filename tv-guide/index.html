@@ -737,6 +737,8 @@
       line.style.left = "0";
       const holder = document.createElement("div");
       holder.style.position = "relative";
+      holder.style.width = "max-content";
+      holder.style.minWidth = "100%";
       holder.appendChild(tt);
       holder.appendChild(line);
       scroll.innerHTML = "";

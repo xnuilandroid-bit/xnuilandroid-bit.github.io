@@ -267,10 +267,16 @@
       .manage-row:last-child { border-bottom: none; }
       .manage-row .m-name { flex: 1; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
       [hidden] { display: none !important; }
+    
+      /* ---------- 図鑑＆アプリ置き場への戻りリンク ---------- */
+      .shelf-link { display: inline-block; margin: 0 0 6px; font-size: .82rem; font-weight: 600;
+        color: var(--accent-strong); text-decoration: none; }
+      .shelf-link:active { opacity: .65; }
     </style>
   </head>
   <body>
     <div class="app" id="app">
+      <a class="shelf-link" href="../">← AIと作った図鑑＆アプリ置き場。へ戻る</a>
 
       <!-- ================= リスト ================= -->
       <section id="view-list">

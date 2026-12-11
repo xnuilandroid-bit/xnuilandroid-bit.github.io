@@ -357,6 +357,11 @@
         background: var(--ink); color: var(--bg); font-weight: 700; cursor: pointer;
       }
 
+    
+      /* ---------- 図鑑＆アプリ置き場への戻りリンク ---------- */
+      .shelf-link { display: inline-block; margin: 0 0 4px; font-size: .82rem; font-weight: 600;
+        color: var(--accent); text-decoration: none; }
+      .shelf-link:active { opacity: .65; }
     </style>
     <!-- Google tag (gtag.js) -->
     <!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1 では読み込まない -->
@@ -378,9 +383,10 @@
   </head>
   <body>
     <main class="wrap">
+      <a class="shelf-link" href="../">← AIと作った図鑑＆アプリ置き場。へ戻る</a>
       <h1>100均 買い物リスト</h1>
       <p class="sub">買いたい物を入れて、お店で買えたらチェックするだけのシンプル版です。リストはこのブラウザに自動保存され、閉じても残ります。</p>
-      <div class="ver-row"><button type="button" class="ver-chip" id="btnVer" aria-expanded="false" aria-haspopup="dialog" aria-label="バージョン情報と更新履歴を開く">Ver.1.11<span class="sub">更新履歴を見る</span></button></div>
+      <div class="ver-row"><button type="button" class="ver-chip" id="btnVer" aria-expanded="false" aria-haspopup="dialog" aria-label="バージョン情報と更新履歴を開く">Ver.1.12<span class="sub">更新履歴を見る</span></button></div>
 
       <section class="add-card" aria-label="物を追加">
         <form id="addForm">
@@ -444,12 +450,12 @@
         </div>
         <div class="vbody">
           <div class="vnow">
-            <span class="n">Ver.1.11</span>
+            <span class="n">Ver.1.12</span>
             <span class="l">いま公開しているバージョン</span>
           </div>
           <p class="vabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
           <ol class="vhist">
-          <li class="now"><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
+          <li class="now"><span class="v">Ver.1.12</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
           <li><span class="v">Ver.1.10</span><span class="d">GA4・ホーム画面追加対応</span></li>
           <li><span class="v">Ver.1.00</span><span class="d">シンプル版 初回公開</span></li>
           </ol>
@@ -711,7 +717,7 @@
     </script>
 
     <script>
-      /* バージョン情報（Ver.1.11）  ─  バッジ押下で更新履歴を開く */
+      /* バージョン情報（Ver.1.12）  ─  バッジ押下で更新履歴を開く */
       (function () {
         "use strict";
         var modal = document.getElementById("verModal");

@@ -651,6 +651,20 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 .vpop-note.memo{color:#7c6a45;font-size:10.8px;border-left:2px solid #e4d5b3;padding-left:8px;margin-top:6px}
 .vpop-photo .cap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--ink-faint)}
 @media (max-width:359px){.vthumb{flex-basis:36px;width:36px;height:36px}}
+
+/* ---------- 図鑑＆アプリ置き場への戻りリンク ---------- */
+.shelfbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;text-decoration:none;
+  padding:calc(env(safe-area-inset-top,0px) + 9px) 14px 9px;
+  background:linear-gradient(#2b4a2c,#203a22);color:#e9e3cf;
+  border-bottom:1px solid #16301a;
+  font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1.25;
+  font-family:var(--sans,system-ui,sans-serif)}
+.shelfbar-ar{font-size:13px;line-height:1;color:#d9c68d}
+.shelfbar-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shelfbar-r{color:#b6c4a6;font-weight:500}
+.shelfbar:active{background:#1b311c}
+.shelfbar + .topbar{padding-top:8px}
+@media print{.shelfbar{display:none!important}}
 </style>
 <!-- Google tag (gtag.js) -->
 <!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1 では読み込まない -->
@@ -672,6 +686,8 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 </head>
 <body>
 <div id="app">
+  <a class="shelfbar" href="../" aria-label="AIと作った図鑑＆アプリ置き場。へ戻る"><span class="shelfbar-ar" aria-hidden="true">←</span><span class="shelfbar-t">AIと作った図鑑＆アプリ置き場。<span class="shelfbar-r">へ戻る</span></span></a>
+
 
   <header class="topbar">
     <div class="brand">
@@ -692,7 +708,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.22</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.23</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -829,12 +845,12 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.22</span>
+        <span class="verNum">Ver.1.23</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.22</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
+        <li class="now"><span class="v">Ver.1.23</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.22</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.21</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
         <li><span class="v">Ver.1.20</span><span class="d">他の図鑑と同じ「濃緑×生成りの見開き図鑑」形式に組み替え。16グループ・260品種・写真191枚を引き継ぎ、品種をタップすると写真・学名・別名・季節ごとの管理と4社の通販リンクを表示。追加・削除・お気に入りも継続</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">グループ・品種の追加機能と、追加した品種・グループの削除機能を追加</span></li>
@@ -1133,7 +1149,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<h1 class="pb-title long">多肉<span class="pb-dot">・</span>サボテン図鑑</h1>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>グループ<span class="pb-sep">・</span>品種<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.22</span><span class="pb-credit">表紙絵：オリジナル</span></div>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.23</span><span class="pb-credit">表紙絵：オリジナル</span></div>' +
       '</div></div>' +
       '</div>';
   }
@@ -2074,7 +2090,7 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.22）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.23）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

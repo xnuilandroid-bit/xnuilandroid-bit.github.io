@@ -376,6 +376,20 @@ details.abox .inner{padding:2px 0 8px;border-top:1px dashed var(--line-soft)}
   opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:86vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+
+/* ---------- 図鑑＆アプリ置き場への戻りリンク ---------- */
+.shelfbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;text-decoration:none;
+  padding:calc(env(safe-area-inset-top,0px) + 9px) 14px 9px;
+  background:linear-gradient(#2b4a2c,#203a22);color:#e9e3cf;
+  border-bottom:1px solid #16301a;
+  font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1.25;
+  font-family:var(--sans,system-ui,sans-serif)}
+.shelfbar-ar{font-size:13px;line-height:1;color:#d9c68d}
+.shelfbar-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shelfbar-r{color:#b6c4a6;font-weight:500}
+.shelfbar:active{background:#1b311c}
+.shelfbar + .topbar{padding-top:8px}
+@media print{.shelfbar{display:none!important}}
 </style>
 <!-- Google tag (gtag.js) -->
 <!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1 では読み込まない -->
@@ -397,6 +411,8 @@ details.abox .inner{padding:2px 0 8px;border-top:1px dashed var(--line-soft)}
 </head>
 <body>
 <div id="book">
+  <a class="shelfbar" href="../" aria-label="AIと作った図鑑＆アプリ置き場。へ戻る"><span class="shelfbar-ar" aria-hidden="true">←</span><span class="shelfbar-t">AIと作った図鑑＆アプリ置き場。<span class="shelfbar-r">へ戻る</span></span></a>
+
   <main id="stage"><div class="page" id="page" tabindex="-1"></div></main>
   <nav>
     <button type="button" id="prev" aria-label="前のページ">← 前へ</button>
@@ -741,7 +757,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
           '<h1 class="pb-title">塊根植物図鑑</h1>' +
           '<p class="pb-meta"><b>' + n + '</b>種<span class="pb-sep">／</span><b>' + gn + '</b>グループ</p>' +
           '<button type="button" class="pb-cta" data-go="' + TOC + '">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-          '<div class="pb-foot"><span class="pb-ver">Ver.1.14</span><span class="pb-credit">表紙イラスト：温室で育つ塊根植物</span></div>' +
+          '<div class="pb-foot"><span class="pb-ver">Ver.1.15</span><span class="pb-credit">表紙イラスト：温室で育つ塊根植物</span></div>' +
         '</div></div>' +
       '</section>' +
       '<section class="body">' +
@@ -749,7 +765,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
         '<p class="lead">塊根植物（コーデックス）は、乾燥地で生き抜くために根や幹に水を蓄えた植物たちです。この図鑑では、品種ごとに姿の特徴と季節ごとの育て方を、1ページにまとめました。</p>' +
         '<p class="lead">名前・産地・写真に続けて、特徴・育て方と、種苗や株を探せるショップへのリンクを縦に並べています。ページはスワイプか下のボタンでめくれます。</p>' +
         '<button type="button" class="bigbtn" data-go="' + TOC + '">目次を開く</button>' +
-        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.14</span><span class="t">更新履歴を見る</span></button></div>' +
+        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.15</span><span class="t">更新履歴を見る</span></button></div>' +
         (skipped.length ? '<p class="note">情報が見つからず収録を見送った品種：' + esc(skipped.join('、')) + '</p>' : '') +
         '<p class="note">表紙イラスト：温室で育つ塊根植物。各品種の写真と出典は各ページに記載しています。</p>' +
       '</section>';
@@ -890,8 +906,8 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
       '</div>' +
       '<div class="block"><h2 style="font-size:15px">この公開版について</h2>' +
         '<p class="small">図鑑の内容をそのまま静的ページにして公開しています。ページはスワイプ、キーボードの左右キー、下のボタンでめくれます。品種やグループの追加・削除は「＋ 追加」から行え、追加した内容はこの端末（ブラウザ）に保存されます。</p>' +
-        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.14</span><span class="t">更新履歴を見る</span></button></div>' +
-      '<a class="back" href="../">← アプリ置き場へ</a>' +
+        '<div class="verline"><button type="button" class="ver-chip" data-ver-open aria-label="バージョン情報と更新履歴を開く"><span class="k">Ver.1.15</span><span class="t">更新履歴を見る</span></button></div>' +
+      '<a class="back" href="../">← AIと作った図鑑＆アプリ置き場。へ戻る</a>' +
       '</div>' +
       '<div class="block"><p class="mincho" style="font-size:14px;color:#262a20">塊根植物図鑑</p>' +
         '<p class="small">写真：Wikimedia Commons / Wikipedia（各ページに出典）　表紙イラスト：温室で育つ塊根植物</p>' +
@@ -1091,12 +1107,12 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
     </div>
     <div class="vbody">
       <div class="vnow">
-        <span class="n">Ver.1.14</span>
+        <span class="n">Ver.1.15</span>
         <span class="l">いま公開しているバージョン</span>
       </div>
       <p class="vabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="vhist">
-        <li class="now"><span class="v">Ver.1.14</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
+        <li class="now"><span class="v">Ver.1.15</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.14</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.13</span><span class="d">各種ページの通販リンクに園芸ネット（塊根植物カテゴリ）を追加</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">追加機能と個別・ページ削除機能を追加</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">バージョン表示と更新履歴を追加</span></li>
@@ -1111,7 +1127,7 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
   </div>
 </div>
 <script>
-/* バージョン情報（Ver.1.14）  ─  バッジ押下で更新履歴を開く */
+/* バージョン情報（Ver.1.15）  ─  バッジ押下で更新履歴を開く */
 (function(){
   var modal = document.getElementById('verModal');
   if (!modal) return;

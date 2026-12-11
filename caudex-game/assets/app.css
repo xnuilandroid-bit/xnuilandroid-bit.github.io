@@ -31,3 +31,28 @@
 .pk-plant-photo{position:relative;overflow:hidden;border-radius:22px;background:#fbf4e8;box-shadow:0 10px 24px rgba(96,72,34,.16),0 2px 6px rgba(96,72,34,.10),inset 0 0 0 1px rgba(180,150,110,.22)}
 .pk-plant-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5}
 @media (prefers-color-scheme:dark){.pk-plant-photo{box-shadow:0 12px 26px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.12)}.pk-plant-photo img{filter:brightness(.92) saturate(.97)}}
+
+/* ---- 温室: 3棟の横スライド（Ver.1.42） ----------------------------------
+   1ページ＝1棟（5段）。横スクロール＋スナップでスワイプ、ピルタブと矢印で
+   ジャンプできる。ページは必ず表示幅ぴったりにして、横はみ出しを作らない。 */
+.pk-rack-pager{
+  display:flex;
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  padding-block:4px 6px;
+}
+.pk-rack-pager::-webkit-scrollbar{display:none}
+.pk-rack-page{
+  flex:0 0 100%;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding-inline:0;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}

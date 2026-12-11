@@ -1,0 +1,41 @@
+{
+  "id": "/herb-zukan/",
+  "name": "ハーブ・薬草図鑑",
+  "short_name": "ハーブ図鑑",
+  "description": "ハーブ・薬草8カテゴリ・32グループ・98品種・写真122枚。科名・学名・原産地・利用部位・香り・花期・収穫期と四季の育て方を写真で紹介。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/herb-zukan/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/herb-zukan/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fcf8ee",
+  "theme_color": "#1f3d2b",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

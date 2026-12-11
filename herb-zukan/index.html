@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#1f3d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="ハーブ・薬草8カテゴリ・32グループ・98品種を「見開き1ページ＝1グループ」でめくれる図鑑。科名・学名・原産地・利用部位・香り・花期・収穫期と四季の育て方を写真とともに。品種をタップすると写真・特徴とAmazon・楽天市場・園芸ネットの検索結果へ。">
+<title>ハーブ・薬草図鑑</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>/* ============ ハーブ・薬草図鑑 ============ */
+:root{
+  --paper:#fcf8ee;
+  --paper-2:#f4ecd9;
+  --paper-3:#efe5cd;
+  --ink:#2e2a22;
+  --ink-soft:#6a6151;
+  --ink-faint:#9a907c;
+  --green:#3d6b3a;
+  --green-deep:#26472a;
+  --green-soft:#e6efe0;
+  --earth:#a4562a;
+  --gold:#b28a44;
+  --line:#ded2b7;
+  --line-soft:#eee3cd;
+  --shadow:0 10px 30px rgba(60,48,30,.14);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--sans);color:var(--ink);background:#ded7c4;
+  background-image:radial-gradient(circle at 20% 10%,#e9e3d1,#d9d2be 60%,#cec6b0);
+  display:flex;justify-content:center;line-height:1.6;
+}
+button{font-family:inherit;color:inherit}
+#app{
+  position:relative;width:100%;max-width:1220px;height:100dvh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper-2);
+  box-shadow:0 0 60px rgba(0,0,0,.18);
+}
+
+/* ---------- 上部バー ---------- */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+  background:linear-gradient(#2b4a2c,#203a22);
+  color:#f6efdc;border-bottom:1px solid #16301a;
+}
+.brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;overflow:hidden}
+.brand .mark{font-size:16px;line-height:1}
+.brand .t{
+  font-family:var(--serif);font-size:14.5px;letter-spacing:.06em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.brand .sub{font-size:10px;color:#c8d6b6;letter-spacing:.12em;white-space:nowrap}
+.tbtn{
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  border:1px solid rgba(246,239,220,.35);background:rgba(255,255,255,.08);
+  color:#f6efdc;border-radius:999px;padding:6px 11px;font-size:12px;white-space:nowrap;
+  transition:background .15s;
+}
+.tbtn:hover{background:rgba(255,255,255,.18)}
+.tbtn.primary{background:#e8dcb6;color:#22401f;border-color:#e8dcb6;font-weight:600}
+.tbtn:active{transform:translateY(1px)}
+
+/* ---------- ステージ ---------- */
+#stage{position:relative;flex:1 1 auto;overflow:hidden;background:var(--paper-3)}
+.screen{position:absolute;inset:0;overflow:hidden}
+.screen.toc,.screen.cover{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#stage.anim-f .screen{animation:turnF .42s cubic-bezier(.22,.7,.28,1)}
+#stage.anim-b .screen{animation:turnB .42s cubic-bezier(.22,.7,.28,1)}
+@keyframes turnF{
+  0%{opacity:.15;transform:perspective(1500px) rotateY(-11deg) translateX(3.5%) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+@keyframes turnB{
+  0%{opacity:.15;transform:perspective(1500px) rotateY(11deg) translateX(-3.5%) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 表紙（明るいフォトブック風） ---------- */
+.cover{
+  height:100%;min-height:100%;
+  display:flex;flex-direction:column;
+  background:#dbe3d2;cursor:pointer;overflow:hidden;
+}
+.pb-photo{position:relative;flex:1 1 auto;min-height:196px;overflow:hidden;background:#cfd8c4}
+.pb-photo img{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:cover;object-position:50% 42%;
+  filter:saturate(1.16) contrast(1.05) brightness(1.03);
+}
+.pb-photo:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 20%);
+}
+.pb-mosaic{
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);
+  gap:2px;background:#fff;padding-top:2px;
+  flex:1 1 auto;min-height:150px;overflow:hidden;
+}
+.pb-mosaic span{display:block;overflow:hidden;background:#e8ead9;min-height:0}
+.pb-mosaic img{
+  width:100%;height:100%;display:block;object-fit:cover;
+  filter:saturate(1.12) contrast(1.04) brightness(1.02);
+}
+.pb-sheet{
+  position:relative;z-index:2;flex:0 0 auto;background:#fff;
+  border-radius:30px 30px 0 0;
+  box-shadow:0 -12px 34px rgba(12,38,20,.18);
+  padding:20px 22px calc(14px + env(safe-area-inset-bottom,0px));
+}
+.pb-inner{width:100%;max-width:560px;margin:0 auto}
+.pb-kicker{
+  display:flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:700;letter-spacing:.14em;color:#6f8464;
+  margin:0 0 8px;
+}
+.pb-kicker svg{width:15px;height:15px;display:block;flex:none;color:#7fa06a}
+.pb-title{
+  font-size:clamp(31px,9.6vw,44px);font-weight:900;line-height:1.14;
+  letter-spacing:.02em;color:#12251a;margin:0;
+}
+.pb-title .pb-dot{color:#8aa878;font-weight:400;font-size:.62em;vertical-align:.14em;letter-spacing:0}
+.pb-title.long{font-size:clamp(26px,7.8vw,38px)}
+.pb-title small{display:block;font-size:.4em;font-weight:700;letter-spacing:.5em;color:#7a8c6d;margin-top:6px}
+.pb-meta{margin:11px 0 0;font-size:12.5px;font-weight:400;color:#5f6f61;letter-spacing:.02em;line-height:1.5}
+.pb-meta b{font-weight:700;color:#1d3324;font-variant-numeric:tabular-nums;font-size:15px}
+.pb-sep{color:#c3cebd;font-weight:400;margin:0 7px;font-size:11px;vertical-align:.08em}
+.pb-cta{
+  margin:16px 0 0;width:100%;height:54px;border:0;border-radius:999px;
+  background:#17553a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;
+  letter-spacing:.08em;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 20px rgba(23,85,58,.24);cursor:pointer;
+}
+.pb-cta:active{transform:translateY(1px)}
+.pb-arw{
+  width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.pb-arw svg{width:10px;height:10px;display:block}
+.pb-foot{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pb-ver{
+  font-size:10.5px;font-weight:700;color:#7f8d7c;letter-spacing:.05em;
+  font-variant-numeric:tabular-nums;flex:none;
+}
+.pb-credit{font-size:8.5px;color:#7c887b;letter-spacing:.01em;text-align:right;line-height:1.4}
+@media (max-width:359px){
+  .pb-foot{flex-direction:column;align-items:flex-start;gap:3px}
+  .pb-credit{text-align:left}
+}
+@media (min-width:700px){
+  .pb-sheet{padding:26px 34px calc(20px + env(safe-area-inset-bottom,0px));border-radius:34px 34px 0 0}
+  .pb-photo img{object-position:50% 45%}
+}
+@media (min-width:1180px){
+  .pb-title{font-size:46px}
+  .pb-title.long{font-size:40px}
+}
+
+/* ---------- 目次 ---------- */
+.toc{min-height:100%;background:var(--paper);padding:0 0 84px}
+.toc-head{
+  position:sticky;top:0;z-index:3;background:linear-gradient(var(--paper) 70%,rgba(252,248,238,.86));
+  padding:14px 16px 10px;border-bottom:1px solid var(--line-soft);
+}
+.toc-title{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.toc-title h1{font-family:var(--serif);font-size:22px;letter-spacing:.24em;margin:0;font-weight:600}
+.toc-title span{font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
+.toc-search{position:relative}
+.toc-search input{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:9px 12px 9px 32px;font-size:14px;outline:none;color:var(--ink);
+}
+.toc-search input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,107,58,.12)}
+.toc-search .ic{position:absolute;left:10px;top:9px;opacity:.45;font-size:14px}
+.toc-body{padding:8px 14px 0}
+.row-block{display:flex;gap:10px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.row-block:last-child{border-bottom:0}
+.row-key{
+  flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:15px;color:#f7f0dd;background:var(--green);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
+}
+.row-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  gap:6px;flex:1;min-width:0;
+}
+.chip{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;
+  column-gap:7px;align-items:center;cursor:pointer;text-align:left;
+  border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:6px 9px;font-size:13px;line-height:1.3;color:var(--ink);min-width:0;
+  transition:border-color .12s,background .12s,transform .12s;
+}
+.chip:hover{border-color:var(--green);background:var(--green-soft)}
+.chip:active{transform:scale(.97)}
+.chip .no{grid-row:1/3;font-size:9px;color:var(--ink-faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.chip .nm{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .kn{font-size:9.5px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.chip .new{grid-row:1/3;font-size:9px;background:var(--earth);color:#fff;border-radius:4px;padding:2px 4px;align-self:center}
+.chip.empty{display:flex;align-items:center;justify-content:center;opacity:.42;cursor:default;font-size:12px}
+.toc-empty{padding:40px 10px;text-align:center;color:var(--ink-faint);font-size:13px}
+.toc-foot{padding:18px 6px 6px;font-size:11px;color:var(--ink-faint);line-height:1.9}
+
+/* ---------- 見開き ---------- */
+.spread{background:var(--paper-3)}
+.screen>.spread{height:100%;min-height:0}
+.book{
+  display:flex;flex-direction:column;height:100%;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+}
+.page{
+  position:relative;background:var(--paper);
+  padding:16px 16px 20px;
+}
+.page.left{border-bottom:1px solid var(--line)}
+.page.right{background:linear-gradient(#fffdf7,var(--paper))}
+.pgno{
+  position:absolute;top:6px;left:16px;z-index:2;font-size:10px;letter-spacing:.14em;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+.photo{
+  position:relative;margin:2px 0 8px;border-radius:12px;overflow:hidden;background:#e9e2cf;
+  box-shadow:0 4px 16px rgba(60,48,30,.16);aspect-ratio:4/3;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .src{
+  position:absolute;right:6px;bottom:6px;font-size:8.5px;color:#fff;background:rgba(30,28,20,.5);
+  padding:2px 6px;border-radius:999px;text-decoration:none;backdrop-filter:blur(2px);
+}
+.photo .cap{
+  position:absolute;left:0;bottom:0;max-width:70%;font-size:10px;color:#fff;
+  background:linear-gradient(90deg,rgba(28,26,18,.62),rgba(28,26,18,0));
+  padding:6px 22px 5px 9px;letter-spacing:.04em;
+}
+.thumbs{display:flex;gap:5px;overflow-x:auto;padding:0 0 6px;scrollbar-width:thin}
+.thumb{
+  flex:0 0 auto;width:52px;height:42px;border-radius:7px;overflow:hidden;padding:0;cursor:pointer;
+  border:2px solid transparent;background:#e9e2cf;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.on{border-color:var(--earth);box-shadow:0 0 0 2px rgba(164,86,42,.18)}
+.vegname{margin:0;font-family:var(--serif);font-size:clamp(24px,6.4vw,34px);letter-spacing:.06em;line-height:1.25;font-weight:600}
+.vegname .kana{font-family:var(--sans);font-size:11px;color:var(--ink-faint);letter-spacing:.16em;margin-left:8px;vertical-align:middle;font-weight:400}
+.subnames{font-size:11px;color:var(--ink-soft);letter-spacing:.03em;margin:3px 0 0;line-height:1.5;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.pill{
+  font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink-soft);
+  background:#fffdf6;
+}
+.pill.fam{background:var(--green-soft);border-color:#cfe0c4;color:#335c2f}
+.pill.bloom{background:#faf1dc;border-color:#e8d6b0;color:#7d6329}
+.facts{display:grid;grid-template-columns:1fr;gap:3px;margin:0 0 4px;padding:8px 10px;
+  border:1px solid var(--line-soft);border-radius:9px;background:#fffdf7}
+.facts div{display:flex;gap:8px;font-size:11.2px;line-height:1.55;min-width:0}
+.facts dt{flex:0 0 72px;white-space:nowrap;color:var(--green-deep);font-weight:600;letter-spacing:.06em}
+.facts dd{margin:0;color:var(--ink-soft);min-width:0}
+.photo-credit{font-size:9px;color:var(--ink-faint);margin:-2px 0 8px;line-height:1.45;word-break:break-word}
+.photo-credit a{color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green)}
+.tbtn .narrow{display:none}
+h2.sec{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:13.5px;letter-spacing:.14em;margin:14px 0 7px;color:var(--green-deep);font-weight:600;
+}
+h2.sec:before{content:"";width:3px;height:13px;background:var(--green);border-radius:2px}
+h2.sec .en{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(--ink-faint);font-weight:400}
+.vars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.vars li{background:#fffdf7;border:1px solid var(--line-soft);border-radius:9px;padding:0;overflow:hidden}
+.vars li:hover{border-color:#cfe0c4}
+.vbtn{display:block;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;
+  font-family:inherit;color:inherit;padding:6px 9px;line-height:1.4}
+.vbtn:hover{background:var(--green-soft)}
+.vbtn:active{transform:scale(.98)}
+.vbtn b{display:block;font-size:12.8px;color:var(--earth);letter-spacing:0;font-weight:700;overflow-wrap:anywhere}
+.vbtn b:after{content:"↗";font-size:9.5px;color:var(--gold);margin-left:3px;vertical-align:.5px}
+.vbtn span{font-size:10.5px;color:var(--ink-soft);line-height:1.4;display:block}
+.vbtn .hv{color:#8a6a2c}
+.feature{font-size:13px;line-height:1.9;margin:0 0 4px}
+.photo-credit{font-size:9.5px;color:var(--ink-faint);margin:2px 0 6px;line-height:1.5}
+.photo-credit a{color:inherit}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.season{border:1px solid var(--line-soft);border-radius:9px;padding:7px 9px;background:#fffdf7}
+.season h3{margin:0 0 3px;font-size:11.5px;letter-spacing:.1em;color:var(--green-deep);display:flex;align-items:center;gap:5px;font-weight:600}
+.season h3 i{font-style:normal;font-size:12px}
+.season ul{margin:0;padding:0 0 0 12px;list-style:none}
+.season li{position:relative;font-size:11px;line-height:1.55;color:var(--ink-soft);margin:0 0 2px;padding-left:8px}
+.season li:before{content:"・";position:absolute;left:-2px;color:var(--gold)}
+.hvlist{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:0;padding:0;list-style:none}
+.hvlist li{display:flex;gap:6px;justify-content:space-between;align-items:baseline;font-size:11.2px;
+  border-bottom:1px dotted var(--line-soft);padding:4px 0;min-width:0}
+.hvlist .hn{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hvlist .hh{color:#8a6a2c;white-space:nowrap;font-size:10px}
+.shops{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:2px}
+.shop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;
+  border:1px solid var(--line);border-radius:9px;padding:7px 3px;background:#fffdf7;color:var(--ink);
+  font-size:10.5px;text-align:center;transition:border-color .12s,background .12s;min-width:0;
+}
+.shop:hover{border-color:var(--green);background:var(--green-soft)}
+.shop .ico{font-size:15px}
+.shop b{font-size:10.5px;font-weight:600;line-height:1.3}
+.shop small{font-size:8.5px;color:var(--ink-faint);display:block;line-height:1.2}
+.note{font-size:10px;color:var(--ink-faint);margin-top:5px;line-height:1.6}
+.wiki-link{font-size:10px;color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green)}
+
+/* ---------- 品種からお店へ（ポップオーバー） ---------- */
+.vpop{position:fixed;inset:0;z-index:70;display:none}
+.vpop.open{display:block}
+.vpop-bg{position:absolute;inset:0;background:rgba(28,24,18,.42)}
+.vpop-in{
+  position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:540px;
+  max-height:84dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:18px 18px 0 0;
+  box-shadow:0 -12px 40px rgba(0,0,0,.32);
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 12px);
+  animation:sheetUp .24s cubic-bezier(.2,.8,.3,1);
+}
+.vpop-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:12px 14px 9px;background:linear-gradient(var(--paper),rgba(252,248,238,.94));
+  border-bottom:1px solid var(--line-soft)}
+.vpop-head b{font-family:var(--serif);font-size:16.5px;letter-spacing:.04em}
+.vpop-head .veg{flex:1;font-size:10.5px;color:var(--ink-faint);letter-spacing:.06em}
+.vpop-meta{margin:9px 14px 0;display:flex;flex-wrap:wrap;gap:5px}
+.vpop-meta span{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink-soft);background:#fffdf6}
+.vpop-note{margin:8px 14px 0;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+.vpop-list{display:grid;gap:7px;padding:10px 14px 2px}
+.vshop{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);background:#fffdf7;border-radius:11px;padding:9px 11px;
+  transition:border-color .12s,background .12s}
+.vshop:hover{border-color:var(--green);background:var(--green-soft)}
+.vshop .ico{font-size:16px;line-height:1}
+.vshop .nm{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.3}
+.vshop .nm .sub{display:block;font-weight:400;font-size:9.5px;color:var(--ink-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vshop .tag{flex:0 0 auto;font-size:9.5px;border-radius:5px;padding:2px 6px;border:1px solid;letter-spacing:.02em}
+.vshop .tag.search{background:#faf3e4;border-color:#e6d6b4;color:#8a6a2c}
+.vpop-foot{padding:8px 15px 2px;font-size:10px;color:var(--ink-faint);line-height:1.7}
+
+.bloomcal{margin:0 0 12px;border:1px solid var(--line-soft);border-radius:10px;background:#fffdf7;padding:8px 10px 9px}
+.bc-head{display:flex;align-items:baseline;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.bc-head span{font-family:var(--serif);font-size:12px;letter-spacing:.12em;color:var(--green-deep);font-weight:600}
+.bc-head small{font-size:8.5px;letter-spacing:.14em;color:var(--ink-faint)}
+.bc-head em{margin-left:auto;font-style:normal;font-size:10px;color:#8a6a2c;background:#faf1dc;border:1px solid #e8d6b0;border-radius:999px;padding:1px 8px}
+.bc-months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.bc-m{display:flex;align-items:center;justify-content:center;height:22px;border-radius:5px;background:#f1ead9;color:var(--ink-faint);font-size:9.5px;font-variant-numeric:tabular-nums}
+.bc-m.on{background:var(--green);color:#f7f0dd;font-weight:600}
+@media (min-width:1180px){.bc-m{height:24px;font-size:10px}}
+
+
+/* ---------- 品種詳細シート ---------- */
+.vpop-photo{margin:0}
+.vpop-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e2cf}
+.vpop-credit{margin:4px 14px 0}
+.vpop-latin{margin:8px 14px 0;font-size:11.5px;font-style:italic;color:var(--ink-faint);letter-spacing:.03em}
+.vpop-sec{margin:14px 14px 6px}
+.vpop-desc{margin:0 14px;font-size:13px;line-height:1.85;color:var(--ink)}
+.vpop-seasons{margin:0 14px}
+
+/* ---------- 下部バー ---------- */
+.navbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);
+  background:linear-gradient(#f6efdc,#efe4cb);border-top:1px solid var(--line);
+}
+.nbtn{
+  flex:0 0 auto;width:44px;height:40px;border-radius:10px;border:1px solid var(--line);
+  background:#fffdf7;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;
+  color:var(--green-deep);
+}
+.nbtn:disabled{opacity:.35;cursor:default}
+.nbtn:active:not(:disabled){background:var(--green-soft)}
+.pos{flex:1;text-align:center;font-size:11px;color:var(--ink-soft);letter-spacing:.08em}
+.pos b{font-family:var(--serif);font-size:13px;color:var(--ink)}
+.pos .bar{height:2px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+.pos .bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+
+/* ---------- 追加モーダル ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(28,24,18,.55);backdrop-filter:blur(2px)}
+.modal.open{display:flex}
+.sheet{
+  width:100%;max-width:620px;max-height:94dvh;overflow-y:auto;background:var(--paper);
+  border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.3);
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 14px);
+  animation:sheetUp .3s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:12px 16px;background:linear-gradient(var(--paper),rgba(252,248,238,.92));border-bottom:1px solid var(--line-soft)}
+.sheet-head h2{margin:0;flex:1;font-family:var(--serif);font-size:16px;letter-spacing:.1em;font-weight:600}
+.xbtn{border:0;background:#eee3cd;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;color:var(--ink-soft)}
+.sheet-body{padding:12px 16px 0}
+.seg{display:flex;gap:6px;margin-bottom:14px;background:#efe5cd;padding:3px;border-radius:10px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-size:12.5px;cursor:pointer;color:var(--ink-soft)}
+.seg button.on{background:#fffdf7;color:var(--green-deep);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:4px;letter-spacing:.04em}
+.fld input[type=text],.fld input[type=url],.fld textarea,.fld select{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;
+  font-size:13.5px;font-family:inherit;color:var(--ink);outline:none;
+}
+.fld textarea{resize:vertical;line-height:1.6}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,107,58,.1)}
+.fld .hint{font-size:10px;color:var(--ink-faint);margin-top:3px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.abtn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:9px;
+  padding:8px 12px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.abtn.ghost{background:#fffdf7;color:var(--green-deep)}
+.abtn.earth{background:var(--earth);border-color:var(--earth)}
+.abtn:disabled{opacity:.5}
+details.box{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#fffdf7;overflow:hidden}
+details.box>summary{cursor:pointer;padding:9px 12px;font-size:12.5px;color:var(--green-deep);font-weight:600;letter-spacing:.04em;list-style:none}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:before{content:"＋ ";color:var(--gold)}
+details.box[open]>summary:before{content:"－ "}
+details.box .inner{padding:2px 12px 12px;border-top:1px dashed var(--line-soft)}
+.sheet-foot{position:sticky;bottom:0;background:linear-gradient(rgba(252,248,238,.7),var(--paper));padding:10px 16px;display:flex;gap:8px}
+.sheet-foot .abtn{flex:1;justify-content:center;padding:11px}
+.msg{font-size:11px;color:var(--earth);min-height:16px;margin:4px 0 0}
+.msg.ok{color:var(--green)}
+textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;min-height:90px}
+.dropzone{border:1px dashed var(--line);border-radius:9px;padding:10px;text-align:center;font-size:11px;color:var(--ink-faint)}
+
+/* ---------- デスクトップ／横画面：左右見開き ---------- */
+@media (min-width:820px) and (min-height:560px){
+  .spread{overflow:hidden}
+  .book{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);
+    overflow:hidden;height:100%;
+    padding:16px 16px 10px;gap:0;background:var(--paper-3);
+  }
+  .book>.page{
+    height:100%;overflow-y:auto;padding:18px 28px 16px;
+    border:1px solid var(--line);border-radius:4px 0 0 4px;box-shadow:var(--shadow);
+    background:linear-gradient(90deg,#fffdf7,#fcf8ee 22%,#faf5e8);
+  }
+  .book>.page.right{
+    border-radius:0 4px 4px 0;border-left:0;
+    background:linear-gradient(270deg,#fffdf7,#fcf8ee 22%,#f7f1e2);
+    box-shadow:var(--shadow);
+  }
+  .book>.page.left{padding-right:32px;padding-top:28px}
+  .book>.page.right{padding-left:32px;padding-right:28px;padding-top:18px}
+  .book>.page.left:after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:26px;
+    background:linear-gradient(90deg,rgba(90,70,40,.10),rgba(90,70,40,0));pointer-events:none;
+  }
+  .book>.page.right:after{
+    content:"";display:block;position:sticky;bottom:-16px;height:16px;margin:0 -28px -16px;
+    background:linear-gradient(rgba(252,248,238,0),rgba(252,248,238,.85));pointer-events:none;
+  }
+  .book>.page.right:before{
+    content:"";position:absolute;top:0;left:0;bottom:0;width:22px;
+    background:linear-gradient(270deg,rgba(90,70,40,.10),rgba(90,70,40,0));pointer-events:none;
+  }
+  .photo{aspect-ratio:auto;height:212px;max-height:none;width:100%}
+  .thumb{width:46px;height:36px}
+  .vegname{font-size:26.5px}
+  .seasons{grid-template-columns:1fr 1fr}
+  .feature{font-size:12px;line-height:1.7}
+  h2.sec{margin:8px 0 5px}
+  .season{padding:8px 10px}
+  .season li{font-size:11.3px;line-height:1.62;margin-bottom:3px}
+  .care div{padding:5px 8px;font-size:11px}
+  .shop{padding:9px 3px}
+  .shops{grid-template-columns:repeat(2,1fr)}
+  .vbtn{padding:3px 8px;line-height:1.3}
+  .vbtn b{font-size:12.4px}
+  .vbtn span{font-size:10px;line-height:1.3}
+  .vpop{background:transparent}
+  .vpop-bg{background:transparent}
+  .vpop-in{bottom:auto;right:auto;margin:0;border-radius:13px;
+    border:1px solid var(--line);box-shadow:0 16px 44px rgba(30,24,14,.3);max-height:70dvh;
+    animation:vpopIn .18s ease-out}
+  @keyframes vpopIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .modal{align-items:center;padding:20px}
+  .sheet{border-radius:16px;max-height:88dvh}
+  .toc{padding-left:0;padding-right:0}
+  .toc-body{padding:10px 28px 0;column-gap:20px}
+  .toc-head{padding:18px 28px 12px}
+}
+@media (min-width:1180px){
+  .book{padding:22px 26px 12px}
+  .photo{height:206px}
+  .book>.page{padding:34px 44px 40px}
+}
+/* 横長スマホは左右見開き・コンパクト */
+@media (orientation:landscape) and (max-height:540px){
+  .book{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:100%}
+  .book>.page{overflow-y:auto;height:100%;border-radius:0;padding:10px 14px 18px}
+  .book>.page.left{padding-top:22px}
+  .photo{aspect-ratio:auto;height:92px;max-height:none;width:100%;margin-bottom:4px}
+  .thumb{width:38px;height:30px}
+  .vegname{font-size:18px}
+  .meta{margin:3px 0 4px;gap:3px}
+  .meta .pill{font-size:9px;padding:1px 7px}
+  .vars{grid-template-columns:1fr 1fr;gap:3px}
+  .vbtn{padding:2px 6px}
+  .vbtn b{font-size:11px}
+  .vbtn span{font-size:9px}
+  h2.sec{margin:6px 0 3px;font-size:12px}
+  .feature{font-size:10.5px;line-height:1.55}
+  .seasons{grid-template-columns:1fr 1fr;gap:5px}
+  .season{padding:5px 7px}
+  .season li{font-size:9.5px;line-height:1.45;margin-bottom:2px}
+  .hvlist li{font-size:9.5px;padding:2px 0}
+  .shop{padding:5px 2px}
+  .shop small{display:none}
+  .cover-inner{aspect-ratio:16/10;max-height:96%;width:auto;height:100%}
+  .cover-title{font-size:clamp(22px,4.2vw,34px)}
+  .cover-kicker{font-size:9px;margin-bottom:4px}
+  .cover-btn{margin-top:10px;font-size:12px}
+  .cover-hint{margin-top:8px}
+  .cover-count{font-size:10.5px}
+}
+@media (max-width:819px) and (orientation:landscape) and (min-height:541px){
+  .book{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;height:100%}
+  .book>.page{overflow-y:auto;height:100%;border-radius:0;padding:14px 16px 24px}
+  .photo{aspect-ratio:16/9;max-height:180px}
+  .vegname{font-size:22px}
+  .cover-inner{aspect-ratio:16/10;max-height:96%}
+}
+@media (max-width:819px){
+  .book>.page{padding-top:26px;padding-bottom:26px}
+  .photo{aspect-ratio:16/11}
+  .vars{grid-template-columns:1fr 1fr;gap:5px}
+  .hvlist{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .brand .t{font-size:13px}
+  .brand .sub{display:none}
+  #btnHome{display:none}
+  .tbtn{padding:6px 10px;font-size:11.5px}
+  .tbtn .wide{display:none}
+  .tbtn .narrow{display:inline}
+  .cover-inner{aspect-ratio:3/4.2;max-height:96%}
+}
+@media (max-width:359px){
+  .vars{grid-template-columns:1fr}
+  .brand .t{font-size:12px;letter-spacing:0}
+  .tbtn{padding:6px 8px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  #stage.anim-f .screen,#stage.anim-b .screen,.cover-hint,.sheet{animation:none!important}
+}
+/* 印刷 */
+@media print{
+  .topbar,.navbar,.modal{display:none!important}
+  .book{display:block;overflow:visible}
+  .page{page-break-inside:avoid;border:0;box-shadow:none}
+  body{background:#fff}
+}
+
+/* ---------- トースト ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);
+  transform:translate(-50%,14px);background:#2f3a2b;color:#f6efdc;
+  padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.02em;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:90;
+  max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#8a3b26}
+
+/* ---------- バージョン表示・更新履歴 ---------- */
+.nbtn.ver{width:auto;height:34px;border-radius:999px;padding:0 10px;font-size:10.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--green-deep);background:#fffdf7}
+.nbtn.ver:hover{background:var(--green-soft)}
+.nbtn.ver:active{background:var(--green-soft)}
+.vernow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:2px 0 12px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf7}
+.vernow .verNum{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--green-deep)}
+.vernow .verLabel{font-size:11px;color:var(--ink-soft);line-height:1.6}
+.verabout{margin:0 0 12px;font-size:11px;line-height:1.7;color:var(--ink-faint)}
+.verhist{list-style:none;margin:0 0 4px;padding:0}
+.verhist li{position:relative;padding:0 0 14px 18px;border-left:2px solid var(--line-soft)}
+.verhist li:last-child{padding-bottom:2px;border-left-color:transparent}
+.verhist li::before{content:"";position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px var(--paper)}
+.verhist li.now::before{background:var(--green)}
+.verhist .v{display:block;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--green-deep)}
+.verhist .d{display:block;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+.verfoot{margin:10px 0 4px;font-size:10.5px;line-height:1.6;color:var(--ink-faint)}
+@media (max-width:359px){.nbtn.ver{padding:0 7px;font-size:10px;letter-spacing:0}}
+
+/* ---------- ハーブ図鑑：追加スタイル ---------- */
+.pill.shade{background:#eef4e6;border-color:#d5e3c6;color:#3f6136}
+.facts dt{flex:0 0 62px}
+.wiki-more{
+  display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px;
+  border:1px solid #cfe0c4;background:#f4f9ee;color:var(--green-deep);
+  border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;
+  text-decoration:none;letter-spacing:.03em;
+}
+.wiki-more:hover{background:var(--green-soft);border-color:var(--green)}
+.wiki-more .wico{font-size:12px;line-height:1}
+.wiki-more .arr{color:var(--gold);font-size:10px}
+.shops{grid-template-columns:repeat(2,1fr)}
+.shop b{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+@media (max-width:359px){.facts dt{flex-basis:56px;font-size:10.5px}}
+  /* ---- 追加した品種の削除ボタン ---- */
+  .vars li{position:relative}
+  .vars li.has-del .vbtn{padding-right:26px}
+  .vars li.has-del .vh{padding-right:22px}
+  .vdel{position:absolute;top:3px;right:3px;z-index:2;width:19px;height:19px;padding:0;margin:0;
+    border:1px solid #e3cdc7;border-radius:50%;background:#fffdf9;color:#b4645a;
+    font-family:inherit;font-size:10px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+  .vdel:hover{background:#fbe9e6;border-color:#d9a79e;color:#9c463c}
+  .vdel:active{transform:scale(.94)}
+  .vdel:focus-visible{outline:2px solid #c9a227;outline-offset:1px}
+
+  /* ---------- ハーブ図鑑：品種サムネイル・写真 ---------- */
+  .pill.diff{background:#f3eee2;border-color:#e3d8bf;color:#7b6636}
+  .facts dt{flex:0 0 56px}
+  .vars li{position:relative}
+  .vbtn{display:flex;gap:7px;align-items:flex-start}
+  .vbtn .vbtext{flex:1;min-width:0;display:block}
+  .vthumb{
+    flex:0 0 40px;width:40px;height:40px;border-radius:7px;overflow:hidden;
+    background:#e9e2cf;border:1px solid var(--line-soft);display:block;
+  }
+  .vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .vthumb.ph{opacity:.72}
+  .vtag{display:inline-block;margin-top:2px;font-size:8.5px;font-style:normal;letter-spacing:.04em;
+    color:#8a8069;border:1px solid #e0d6c0;border-radius:999px;padding:0 6px;background:#fbf7ec;line-height:1.5}
+  .vthumb.ph img{object-fit:cover;filter:saturate(.85)}
+  .vpop-photo{position:relative}
+  .vpop-photo .cap{
+    display:block;padding:4px 10px 5px;font-size:9.5px;color:var(--ink-faint);
+    background:#fffdf7;line-height:1.45;
+  }
+  .vpop-credit{margin:3px 14px 0;font-size:9.5px;color:var(--ink-faint);line-height:1.5;word-break:break-word}
+  .vpop-credit a{color:inherit}
+  @media (max-width:359px){.vthumb{flex-basis:34px;width:34px;height:34px}.facts dt{flex-basis:50px;font-size:10px}}
+
+/* ---------- ハーブ図鑑：追加スタイル ---------- */
+.facts dt{flex:0 0 68px}
+.usewrap{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.use{font-size:11px;border:1px solid #dfd3b8;border-radius:999px;padding:2px 9px;background:#fbf5e6;color:#7a5a2c}
+.care{border:1px solid var(--line-soft);border-radius:9px;padding:8px 10px;background:#fffdf7;font-size:12px;line-height:1.8;color:var(--ink-soft);margin:0 0 6px}
+.warn{border:1px solid #e7c4b6;background:#fdf3ee;border-radius:9px;padding:8px 10px;font-size:11.8px;line-height:1.75;color:#8a4a32;margin:0}
+.warn b{color:#9e3a24}
+.catbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:thin}
+.cat{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--ink-soft);cursor:pointer;font-family:inherit;white-space:nowrap}
+.cat.on{background:var(--green);border-color:var(--green);color:#f7f0dd;font-weight:600}
+.catdesc{font-size:10.5px;color:var(--ink-faint);margin:-3px 0 9px;line-height:1.5;min-height:1.5em}
+@media (max-width:359px){.facts dt{flex-basis:58px;font-size:10px}}
+
+/* ---------- 図鑑＆アプリ置き場への戻りリンク ---------- */
+.shelfbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;text-decoration:none;
+  padding:calc(env(safe-area-inset-top,0px) + 9px) 14px 9px;
+  background:linear-gradient(#2b4a2c,#203a22);color:#e9e3cf;
+  border-bottom:1px solid #16301a;
+  font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1.25;
+  font-family:var(--sans,system-ui,sans-serif)}
+.shelfbar-ar{font-size:13px;line-height:1;color:#d9c68d}
+.shelfbar-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shelfbar-r{color:#b6c4a6;font-weight:500}
+.shelfbar:active{background:#1b311c}
+.shelfbar + .topbar{padding-top:8px}
+@media print{.shelfbar{display:none!important}}
+</style>
+<!-- Google tag (gtag.js) -->
+<!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1 では読み込まない -->
+<script>
+  (function () {
+    if (navigator.webdriver) return;
+    if (location.hostname !== 'xnuilandroid-bit.github.io') return;
+    if (/[?&]no_ga=1/.test(location.search)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B';
+    (document.head || document.documentElement).appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-W3WQ7QD21B');
+  })();
+</script>
+</head>
+<body>
+<div id="app">
+  <a class="shelfbar" href="../" aria-label="AIと作った図鑑＆アプリ置き場。へ戻る"><span class="shelfbar-ar" aria-hidden="true">←</span><span class="shelfbar-t">AIと作った図鑑＆アプリ置き場。<span class="shelfbar-r">へ戻る</span></span></a>
+
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">🌿</span>
+      <span class="t">ハーブ・薬草図鑑</span>
+      <span class="sub">HERBS &amp; MEDICINAL PLANTS</span>
+    </div>
+    <button class="tbtn" id="btnHome" type="button" aria-label="表紙へ">表紙</button>
+    <button class="tbtn" id="btnToc" type="button">目次</button>
+    <button class="tbtn primary" id="btnAdd" type="button"><span class="wide">＋ ハーブを追加</span><span class="narrow">＋ 追加</span></button>
+  </header>
+
+  <main id="stage" aria-live="polite"><noscript><p style="padding:24px;font-family:sans-serif">この図鑑はJavaScriptを使ってページをめくります。ブラウザのJavaScriptを有効にしてください。</p></noscript></main>
+
+  <footer class="navbar">
+    <button class="nbtn" id="btnPrev" type="button" aria-label="前のページ">‹</button>
+    <div class="pos">
+      <div id="posText">表紙</div>
+      <div class="bar"><i id="posBar" style="width:0%"></i></div>
+    </div>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.00</button>
+    <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ 追加モーダル ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="modalTitle">ハーブを追加</h2>
+      <button class="xbtn" id="modalClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+
+    <div class="sheet-body">
+
+      <div class="seg">
+        <button type="button" data-mode="group" class="on">ハーブを追加</button>
+        <button type="button" data-mode="variety">品種・仲間を追加</button>
+      </div>
+
+      <!-- 依頼文 -->
+      <div class="act">
+        <button class="abtn earth" id="btnCopyReq" type="button">📋 ピクルに自動取得を頼む用テキストをコピー</button>
+      </div>
+      <div class="fld">
+        <div class="hint">ボタンを押すと、チャットにそのまま貼れる依頼文（JSON形式の指定つき）をコピーします。ピクルが返したJSONは、下の「JSONを取り込む」に貼れば即反映されます。</div>
+      </div>
+      <div class="fld" id="reqBox" style="display:none">
+        <label for="reqPreview">依頼文（コピーできないときは長押しで選択）</label>
+        <textarea id="reqPreview" readonly rows="4" style="font-size:11px;background:#fbf7ec"></textarea>
+      </div>
+
+      <!-- 品種モード -->
+      <div id="varietyFields" style="display:none">
+        <div class="fld">
+          <label for="vGroup">追加先のグループ</label>
+          <select id="vGroup"></select>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="vName">品種・仲間の名前</label><input type="text" id="vName" placeholder="例：ジェノヴェーゼ"></div>
+          <div class="fld"><label for="vNote">ひとこと特徴</label><input type="text" id="vNote" placeholder="例：大葉で香りが強く、ジェノベーゼ向き"></div>
+        </div>
+        <div class="act">
+          <button class="abtn" id="btnWikiV" type="button" onclick="document.getElementById('btnWiki').click()">🔎 Wikipediaから下書き</button>
+        </div>
+      </div>
+
+      <!-- グループモード -->
+      <div id="groupFields">
+        <div class="grid2">
+          <div class="fld"><label for="fName">ハーブの名前<span style="color:#b4462b">*</span></label><input type="text" id="fName" placeholder="例：スイートバジル"></div>
+          <div class="fld"><label for="fKana">よみがな</label><input type="text" id="fKana" placeholder="例：すいーとばじる"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fFam">科名</label><input type="text" id="fFam" placeholder="例：シソ科"></div>
+          <div class="fld"><label for="fLatin">学名</label><input type="text" id="fLatin" placeholder="例：Ocimum basilicum"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fShade">分類</label><input type="text" id="fShade" placeholder="例：一年草／多年草／常緑低木"></div>
+          <div class="fld"><label for="fLight">原産地</label><input type="text" id="fLight" placeholder="例：地中海沿岸"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fWater">利用部位</label><input type="text" id="fWater" placeholder="例：葉・花穂"></div>
+          <div class="fld"><label for="fCold">花期</label><input type="text" id="fCold" placeholder="例：7〜9月"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fHumidity">香り</label><input type="text" id="fHumidity" placeholder="例：甘く爽やかなスパイシー香"></div>
+          <div class="fld"><label for="fSoil">収穫期</label><input type="text" id="fSoil" placeholder="例：5〜10月"></div>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label for="fDiff">育てやすさ</label><input type="text" id="fDiff" placeholder="例：育てやすい／ふつう"></div>
+          <div class="fld"><label for="fKw">検索キーワード</label><input type="text" id="fKw" placeholder="例：スイートバジル 苗"></div>
+        </div>
+        <div class="fld"><label for="fFeature">特徴</label>
+          <textarea id="fFeature" rows="3" placeholder="例：「ハーブの王様」と呼ばれるキッチンハーブの代表格。"></textarea>
+        </div>
+        <div class="fld"><label for="fImg">画像URL</label>
+          <input type="url" id="fImg" placeholder="https://upload.wikimedia.org/…">
+        </div>
+        <div class="fld"><div class="hint">画像URLは空のままでも、きれいな挿絵（SVG）で表示されます。</div></div>
+        <div class="act">
+          <button class="abtn" id="btnWiki" type="button">🔎 Wikipediaから下書きを取得</button>
+        </div>
+
+        <details class="box">
+          <summary>品種・季節ごとの管理（くわしく入力）</summary>
+          <div class="inner">
+            <div class="fld"><label for="fUses">使い方（カンマ区切り）</label><input type="text" id="fUses" placeholder="例：ハーブティー, 肉料理, ポプリ"></div>
+            <div class="fld"><label for="fTips">栽培のポイント</label><textarea id="fTips" rows="2"></textarea></div>
+            <div class="fld"><label for="fCaution">注意点（安全性）</label><textarea id="fCaution" rows="2"></textarea></div>
+            <div class="fld"><label for="fVars">品種・仲間（1行に「名前：ひとこと特徴」）</label>
+              <textarea id="fVars" rows="4" placeholder="ジェノヴェーゼ：大葉で香りが強く、ジェノベーゼ向き&#10;タイバジル：茎が紫で香りが強い"></textarea>
+            </div>
+            <div class="fld"><label for="fS1">春の管理（1行に1つ）</label><textarea id="fS1" rows="2"></textarea></div>
+            <div class="fld"><label for="fS2">夏の管理（1行に1つ）</label><textarea id="fS2" rows="2"></textarea></div>
+            <div class="fld"><label for="fS3">秋の管理（1行に1つ）</label><textarea id="fS3" rows="2"></textarea></div>
+            <div class="fld"><label for="fS4">冬の管理（1行に1つ）</label><textarea id="fS4" rows="2"></textarea></div>
+            <div class="fld"><label for="fWiki">出典ページ（Wikipediaなど）</label><input type="url" id="fWiki"></div>
+          </div>
+        </details>
+
+        <details class="box">
+          <summary>JSONを取り込む／書き出す</summary>
+          <div class="inner">
+            <div class="fld"><label for="jsonText">ピクルが返したJSONを貼り付け</label>
+              <textarea id="jsonText" class="json" rows="5" placeholder='{"name":"スイートバジル","kana":"すいーとばじる","family":"シソ科", …}'></textarea>
+            </div>
+            <div class="act">
+              <button class="abtn" id="btnImportJson" type="button">📥 このJSONを取り込む</button>
+              <button class="abtn ghost" id="btnImport" type="button">ファイルを選ぶ</button>
+              <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+            </div>
+            <div class="dropzone">複数件は配列 [ ] でも、{"items":[ … ]} でも取り込めます。</div>
+            <div class="act" style="margin-top:10px">
+              <button class="abtn ghost" id="btnExportCustom" type="button">⬇ 追加分を書き出す</button>
+              <button class="abtn ghost" id="btnExportAll" type="button">⬇ 全件を書き出す</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="abtn ghost" id="btnCancel" type="button" onclick="document.getElementById('modalClose').click()">キャンセル</button>
+      <button class="abtn" id="btnSave" type="button">保存する</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ バージョン情報モーダル ============ -->
+<div class="modal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="verTitle">バージョン情報</h2>
+      <button class="xbtn" id="verClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="vernow">
+        <span class="verNum">Ver.1.00</span>
+        <span class="verLabel">いま公開しているバージョン</span>
+      </div>
+      <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
+      <ol class="verhist">
+        <li class="now"><span class="v">Ver.1.00</span><span class="d">2026.12.11 初版公開（8カテゴリ・32グループ・98品種・写真122枚）</span></li>
+      </ol>
+      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="abtn" id="verOk" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>window.__HERB_DATA__ = [{"id":"basil","cat":"kitchen","name":"スイートバジル","kana":"すいーとばじる","latin":"Ocimum basilicum","family":"シソ科","cycle":"一年草","origin":"熱帯アジア・インド","parts":"葉・花穂","aroma":"甘く爽やかなスパイシー香（リナロール・オイゲノール系）","difficulty":"育てやすい","uses":["イタリアン料理","ジェノベーゼ","ハーブティー","コンパニオンプランツ"],"bloom":"7〜9月","harvest":"5〜10月","feature":"「ハーブの王様」とも呼ばれるキッチンハーブの代表格。肉厚で光沢のある柔らかい葉を持ち、トマトやチーズとの相性が抜群です。摘心（芽先を摘むこと）を繰り返すと脇芽が増えてこんもりと茂ります。","tips":"アブラムシやナメクジに注意。トマトの近くに植えると害虫忌避や風味向上の相乗効果があります。","caution":"乾燥や冷えに弱く、10℃を下回ると葉が黒変します。精油の大量摂取は妊娠中控えるのが無難ですが、通常の料理利用は安全です。","season":{"spring":"4〜5月に種まき・苗の植え付け。20℃以上で発芽が安定します。","summer":"日当たりと水やりを十分に。花穂が上がったら早めに摘み取ると葉が硬くなりません。","autumn":"9月頃まで収穫可能。寒くなると枯れる一年草のため種を採るか保存食に。","winter":"屋外では枯死。乾燥バジルやバジルオイルにして冬の間も楽しめます。"},"kw":"スイートバジル 苗","wiki":"https://ja.wikipedia.org/wiki/バジル","photos":[{"file":"assets/photos/basil.webp","label":"","src":"","credit":"","license":""}],"varieties":[{"name":"ジェノヴェーゼ","note":"大葉で香りが強く、ジェノベーゼの定番品種。","latin":"Ocimum basilicum 'Genovese'","photo":{"file":"assets/photos/var/basil-00.webp","src":"https://commons.wikimedia.org/wiki/File:Basil_(Ocimum_basilicum).jpg","credit":"Cliff Hutson","license":"CC BY 2.0"}},{"name":"タイバジル","note":"茎が紫で香りが強く、タイ料理の薬味に。","latin":"Ocimum basilicum var. thyrsiflora","photo":{"file":"assets/photos/var/basil-01.webp","src":"https://commons.wikimedia.org/wiki/File:9268-Horapa_Flower.jpg","credit":"Sven.petersen","license":"CC BY-SA 4.0"}},{"name":"レッドルビン","note":"葉が赤紫色に色づく、香り高い品種。","latin":"Ocimum basilicum 'Red Rubin'","photo":{"file":"assets/photos/var/basil-02.webp","src":"https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_Red_Rubin.jpg","credit":"Dinkum","license":"CC BY-SA 3.0"}},{"name":"ブッシュバジル","note":"小さくこんもり茂り、摘み取りに便利。","latin":"Ocimum basilicum 'Bush'","photo":{"file":"assets/photos/var/basil-03.webp","src":"https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_Minette_3zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}}]},{"id":"thyme","cat":"kitchen","name":"タイム","kana":"たいむ","latin":"Thymus vulgaris","family":"シソ科","cycle":"常緑小低木（多年草）","origin":"地中海沿岸・西アジア","parts":"葉・茎・花","aroma":"薬品感のある爽やかな芳香（チモール・カルバクロール）","difficulty":"育てやすい（乾燥を好む）","uses":["肉・魚のハーブソルト","煮込み料理・スープ","ハーブティー","グラウンドカバー"],"bloom":"5〜7月","harvest":"4〜10月","feature":"小さな楕円形の葉をびっしりつける、高さ20〜30cmほどの常緑小低木。強い香りと殺菌力から、古代ギリシャでは沐浴や神殿の香として使われ、ヨーロッパでは「勇気のハーブ」とも呼ばれました。這うように広がるクリーピングタイムは、踏むと香るグラウンドカバーとして人気です。","tips":"乾燥と日当たりを好むので、水はけのよい土で乾かし気味に育てます。蒸れに弱いため、梅雨前と花後に風通しをよくしておくと夏越しが楽になります。","caution":"チモールを多く含むため、精油の原液を皮膚に塗るのは避けてください。妊娠中の高濃度の摂取や、甲状腺の持病がある方は医師に相談を。","season":{"spring":["新芽が動き出し、花芽も上がってくる","植え付け・株分けは3〜5月が適期","花を楽しんだら花がらを切り、蒸れを防ぐ"],"summer":["高温多湿が苦手。風通しのよい場所で乾かし気味に","水は朝に、鉢底から流れるくらい与えて乾かす","株元が蒸れないよう下葉をすっきりさせる"],"autumn":["生育が戻り、香りもよくなる","伸びた枝を切り戻して形を整える","挿し木・株分けは9〜10月も可能"],"winter":["常緑で越冬。霜と凍結を避ける","水やりは控えめに、乾かし気味に管理","寒さで葉が赤紫色に変わる品種もある"]},"kw":"タイム 苗","wiki":"https://ja.wikipedia.org/wiki/タチジャコウソウ","photos":[{"file":"assets/photos/thyme.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Thymus_vulgaris_at_Stevenston_Beach.JPG","credit":"Rosser1954","license":"CC BY-SA 4.0"}],"varieties":[{"name":"コモンタイム","note":"基本種。料理に使いやすい小型の立ち性。","latin":"Thymus vulgaris","photo":{"file":"assets/photos/var/thyme-00.webp","src":"https://commons.wikimedia.org/wiki/File:Thymus_vulgaris_54555.jpg","credit":"Стелиян Касабов / Stelian Kasabov","license":"Public domain"}},{"name":"レモンタイム","note":"レモンのような香りで、魚料理や茶に。","latin":"Thymus x citriodorus","photo":{"file":"assets/photos/var/thyme-01.webp","src":"https://commons.wikimedia.org/wiki/File:Thymus_x_citriodorus_Macierzanka_cytrynowa_2015_02.jpg","credit":"Agnieszka Kwiecień, Nova","license":"CC BY-SA 4.0"}},{"name":"クリーピングタイム","note":"地面を這うように広がり、踏むと香る。","latin":"Thymus serpyllum","photo":{"file":"assets/photos/var/thyme-02.webp","src":"https://commons.wikimedia.org/wiki/File:Thymus_serpyllum_in_Cardaillac_(2).jpg","credit":"Krzysztof Golik","license":"CC BY-SA 4.0"}},{"name":"シルバータイム","note":"葉が白く縁取られ、香りも穏やか。","latin":"Thymus vulgaris 'Silver Posie'"}]},{"id":"parsley","cat":"kitchen","name":"パセリ","kana":"ぱせり","latin":"Petroselinum crispum","family":"セリ科","cycle":"一年草（寒冷地では二年草）","origin":"地中海沿岸","parts":"葉・茎・根","aroma":"青々とした爽やかな香り（アピオール）","difficulty":"育てやすい","uses":["付け合わせ・飾り","パセリソース・ジェノベーゼ風","スープ・煮込み","パセリ茶"],"bloom":"5〜7月（二年目）","harvest":"6〜11月","feature":"縮れた葉がなじみ深いセリ科の一年草。ビタミンA・Cや鉄分を多く含み、古くから薬草としても食べられてきました。縮葉種のほか、平葉で香りの強いイタリアンパセリ、根を食べる根パセリもあり、それぞれ料理の使い道が異なります。","tips":"種からの発芽に時間がかかるので、種まきは浅くうすく覆土し、乾かさないようにします。株が大きくなると葉が固くなるため、外側の葉から順に収穫すると長く使えます。","caution":"セリ科アレルギーのある方は注意してください。妊娠中の大量の種子・精油の摂取は避け、料理に使う葉の範囲にとどめます。","season":{"spring":["種まき・苗の植え付けは3〜5月","乾燥を嫌うので、土の表面が乾いたら水やり","本葉が出たら込み合った株を間引く"],"summer":["生育が盛ん。外葉から順に収穫する","水切れさせないよう朝夕に様子を見る","直射日光で葉が固くなるので半日陰が安心"],"autumn":["収穫の最盛期。株ごと長く楽しめる","花芽が出たら早めに摘むと葉がやわらかい","寒くなる前に株元へ追肥をしておく"],"winter":["霜に当たると傷むので、鉢は軒下か室内へ","水やりは控えめに、乾かしすぎない程度","二年目は花が咲いて種を残せる"]},"kw":"パセリ 苗","wiki":"https://ja.wikipedia.org/wiki/パセリ","photos":[{"file":"assets/photos/parsley.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_003.JPG","credit":"H. Zell","license":"CC BY-SA 3.0"}],"varieties":[{"name":"パラマウント","note":"縮葉が密な定番種。付け合わせに。","latin":"Petroselinum crispum 'Paramount'","photo":{"file":"assets/photos/var/parsley-00.webp","src":"https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_(parsley),_curly_parsley_forming_a_dense_clump_of_bright_green,_crinkled_leaves_(SaatPilot).jpg","credit":"Steffen Bauer (www.saatpilot.de)","license":"CC BY 4.0"}},{"name":"モスカールド","note":"葉が細かく縮れ、盛り付けが華やぐ。","latin":"Petroselinum crispum 'Moss Curled'","photo":{"file":"assets/photos/var/parsley-01.webp","src":"https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_002.JPG","credit":"H. Zell","license":"CC BY-SA 3.0"}},{"name":"チャンピオン","note":"株が大きく育ち、収量の多い品種。","latin":"Petroselinum crispum 'Champion'","photo":{"file":"assets/photos/var/parsley-02.webp","src":"https://commons.wikimedia.org/wiki/File:Starr_070308-5408_Petroselinum_crispum.jpg","credit":"Forest & Kim Starr","license":"CC BY 3.0"}},{"name":"イタリアンパセリ","note":"平葉で香りが強く、料理に使いやすい。","latin":"Petroselinum neapolitanum","photo":{"file":"assets/photos/var/parsley-03.webp","src":"https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_003.JPG","credit":"H. Zell","license":"CC BY-SA 3.0"}}]},{"id":"rosemary","cat":"kitchen","name":"ローズマリー","kana":"ろーずまりー","latin":"Salvia rosmarinus","family":"シソ科","cycle":"常緑低木（多年草）","origin":"地中海沿岸","parts":"葉・枝先","aroma":"松や樟脳を思わせる、清涼感のある強い樹脂香（カンファー・1,8-シネオール）","difficulty":"ふつう（過湿に注意）","uses":["肉料理の香りづけ","フォカッチャ・焼き菓子","ハーブバス・入浴剤","ドライハーブ・リース"],"bloom":"11〜5月（品種により春秋）","harvest":"通年（新芽は春〜秋）","feature":"細い松葉のような葉を密につける常緑の低木で、地中海地方の乾いた岩場が原産です。肉料理の臭み消しとして欠かせない存在ですが、抗菌・抗酸化作用が強いことから古くは魔除けや記念の枝としても使われてきました。立性と匍匐性があり、鉢植えなら樹形を整えながら長く楽しめます。","tips":"乾燥を好み、過湿で根腐れしやすいので水はけのよい土と風通しのよい場所が鉄則です。剪定は花後に行い、木質化した茎だけになるまで切り戻さないようにします。","caution":"精油は高濃度で血圧を上げたり痙攣を誘発することがあるため、妊娠中・てんかんのある方の多量使用は避けます。食品としての利用は問題ありません。","season":{"spring":["新芽が伸びる時期。摘心して枝数を増やす","植え替え・挿し木は4〜6月が適期","開花後は花がらを切り、風通しを確保する"],"summer":["高温多湿が苦手。鉢は風通しのよい半日陰へ","水は朝に、鉢底から流れるくらい与えて乾かす","梅雨時は株元に敷きわらをして泥はねを防ぐ"],"autumn":["生育が戻る時期。伸びた枝を切り戻して形を整える","挿し木で増やすなら9〜10月もねらえる","花芽が動き出す品種は肥料を控えめに"],"winter":["常緑で越冬。霜と凍結を避けて軒下か室内へ","水やりは控えめに、乾かし気味に管理","暖房の風が直接当たらない明るい場所に置く"]},"kw":"ローズマリー 苗","wiki":"https://ja.wikipedia.org/wiki/ローズマリー","photos":[{"file":"assets/photos/rosemary.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis_kz03.jpg","credit":"Krzysztof Ziarnek, Kenraiz","license":"CC BY-SA 4.0"}],"varieties":[{"name":"マリンブルー","note":"立性で青みが強く、花つきもよい。","latin":"Salvia rosmarinus 'Marine Blue'"},{"name":"プロストレイト","note":"這うように広がり、ハンギングにも向く。","latin":"Salvia rosmarinus 'Prostratus'","photo":{"file":"assets/photos/var/rosemary-01.webp","src":"https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis_prostratus_0zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}},{"name":"セブンシーズ","note":"香りがよく、料理使いしやすい定番種。","latin":"Salvia rosmarinus 'Seven Seas'"},{"name":"トスカナブルー","note":"葉が長く直立し、存在感のある姿になる。","latin":"Salvia rosmarinus 'Tuscan Blue'","photo":{"file":"assets/photos/var/rosemary-03.webp","src":"https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis_%27Tuscan_Blue%27_kz6.jpg","credit":"Krzysztof Ziarnek, Kenraiz","license":"CC BY-SA 4.0"}}]},{"id":"applemint","cat":"mint","name":"アップルミント","kana":"あっぷるみんと","latin":"Mentha suaveolens","family":"シソ科","cycle":"多年草","origin":"南ヨーロッパ・地中海沿岸","parts":"葉・茎","aroma":"りんごのように甘くフルーティーな香り（穏やかな清涼感）","difficulty":"育てやすい（非常に強健）","uses":["ハーブティー","ジャム・ゼリー","フルーツサラダ","ポプリ・入浴剤"],"bloom":"7〜9月","harvest":"4〜11月","feature":"丸く産毛のある葉を持ち、りんごのような甘い香りがするミントの仲間。ペパーミントやスペアミントより香りがやさしく、子どもやお年寄りでも飲みやすいハーブティーになります。斑入りのパイナップルミントも同じ仲間です。","tips":"非常に強健で、地下茎から勢いよく広がります。庭植えにするなら株の広がりを想定して場所を選び、管理するなら鉢植えが安心です。","caution":"精油の多量摂取は避けます。葉に細かい毛があるため、ほこりがつきやすい場所では収穫前に軽く洗ってください。","season":{"spring":["新芽が動き出す。植え替え・株分けの適期","鉢の縁まで根が回ったら一回り大きい鉢へ","薄い液肥を月1回程度"],"summer":["生育が盛ん。葉が込み合ったら収穫を兼ねて間引く","水切れに弱いので、朝にたっぷり与える","花が上がったら摘み取ると葉がやわらかい"],"autumn":["二番芽が出て、香りもよくなる","株分けは9〜10月も可能","広がりすぎた地下茎を整理する"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"アップルミント 苗","wiki":"https://ja.wikipedia.org/wiki/マルバハッカ","photos":[{"file":"assets/photos/applemint.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Starr-120613-9696-Mentha_suaveolens-leaves-Lowes_Nursery_Kahului-Maui_(25027304422).jpg","credit":"Forest and Kim Starr","license":"CC BY 3.0 us"}],"varieties":[{"name":"アップルミント","note":"基本種。丸い産毛のある葉とりんご香。","latin":"Mentha suaveolens","photo":{"file":"assets/photos/var/applemint-00.webp","src":"https://commons.wikimedia.org/wiki/File:Mentha_suaveolens_leaves_-_CO2v01-22471521.jpg","credit":"CosyCobra","license":"CC BY-SA 4.0"}},{"name":"パイナップルミント","note":"白い斑入りの葉で、甘い香りがする。","latin":"Mentha suaveolens 'Variegata'","photo":{"file":"assets/photos/var/applemint-01.webp","src":"https://commons.wikimedia.org/wiki/File:Mentha_suaveolens_variegata_02.JPG","credit":"Kor!An (Андрей Корзун)","license":"CC BY-SA 3.0"}},{"name":"ウーリーミント","note":"葉が白い毛で覆われ、柔らかな香り。","latin":"Mentha suaveolens 'Woolly'","photo":{"file":"assets/photos/var/applemint-02.webp","src":"https://commons.wikimedia.org/wiki/File:Mentha_suaveolens_3zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}}]},{"id":"spearmint","cat":"mint","name":"スペアミント","kana":"すぺあみんと","latin":"Mentha spicata","family":"シソ科","cycle":"多年草","origin":"ヨーロッパ〜西アジア","parts":"葉・茎","aroma":"甘くやわらかな清涼感（l-カルボン）。ペパーミントよりマイルド","difficulty":"育てやすい（鉢植え向き）","uses":["ハーブティー","モヒート・ミントソーダ","ミントソース・サラダ","入浴剤・虫除け"],"bloom":"7〜9月","harvest":"4〜11月","feature":"ペパーミントより角のない、甘く穏やかな香りが特徴の多年草。メントールが少ないため食用に向き、ミントソースやモヒート、サラダの風味づけに重宝されます。料理に使いやすいミントとして、家庭菜園でも最もよく育てられています。","tips":"地下茎でよく広がるので、庭に植えるなら鉢ごと埋めるか鉢植えで管理します。花が咲くと葉が固くなるため、茶葉用ならつぼみのうちに摘み取ります。","caution":"メントールによる強い冷感はないものの、乳幼児への精油使用は避けます。他のミントと交雑しやすいので、香りを保ちたい品種は離して植えます。","season":{"spring":["新芽が一斉に動き出す。植え替え・株分けの適期","地下茎が伸びるので、鉢の縁まで広がったら植え替え","薄い液肥を月1回程度"],"summer":["生育が最も盛ん。葉が込み合ったら収穫を兼ねて間引く","水切れに弱いので、朝にたっぷり与える","花が上がったら摘み取り、葉をやわらかく保つ"],"autumn":["二番芽が出て、香りもよくなる","株分けは9〜10月も可能","伸びすぎた茎は根元から切って風通しを確保"],"winter":["地上部が枯れて休眠する。根は生きている","鉢植えは凍結しない場所に置く","水やりは控えめに、乾かしすぎない程度"]},"kw":"スペアミント 苗","wiki":"https://ja.wikipedia.org/wiki/スペアミント","photos":[{"file":"assets/photos/spearmint.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg","credit":"Commonists","license":"CC BY-SA 4.0"}],"varieties":[{"name":"グリーンミント","note":"基本種。料理に使いやすい穏やかな香り。","latin":"Mentha spicata","photo":{"file":"assets/photos/var/spearmint-00.webp","src":"https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg","credit":"Commonists","license":"CC BY-SA 4.0"}},{"name":"カーリーミント","note":"葉が縮れ、香りがソフトで食べやすい。","latin":"Mentha spicata var. crispa","photo":{"file":"assets/photos/var/spearmint-01.webp","src":"https://commons.wikimedia.org/wiki/File:Mentha_spicata_var._crispa_%27Moroccan%27.jpg","credit":"Dennis Lamczak","license":"CC BY-SA 2.0"}},{"name":"モロッカンミント","note":"香りが強く、ミントティーに最適。","latin":"Mentha spicata 'Moroccan'","photo":{"file":"assets/photos/var/spearmint-02.webp","src":"https://commons.wikimedia.org/wiki/File:Mentha_spicata_var._crispa_%27Moroccan%27.jpg","credit":"Dennis Lamczak","license":"CC BY-SA 2.0"}},{"name":"ジャパニーズミント","note":"日本の在来種。爽やかで清涼感がある。","latin":"Mentha spicata var. crispata"}]},{"id":"peppermint","cat":"mint","name":"ペパーミント","kana":"ぺぱーみんと","latin":"Mentha × piperita","family":"シソ科","cycle":"耐寒性多年草","origin":"ヨーロッパ（自然交雑種）","parts":"葉・茎","aroma":"シャープで突き抜ける清涼感（l-メントール主成分）","difficulty":"育てやすい（非常に強健）","uses":["ハーブティー","デザート添え","虫除け","入浴剤"],"bloom":"7〜9月","harvest":"4〜11月","feature":"ウォーターミントとスペアミントの交雑種で、濃い緑の葉と少し赤紫を帯びた茎が特徴です。メントール含有量が高く、食後のリフレッシュティーや胃腸をすっきりさせたいときに重宝されます。","tips":"地下茎（ランナー）で爆発的に増え、他のミントと交雑しやすいため、必ず鉢植えで管理するのが鉄則です。","caution":"メントールによる強い冷却作用があるため、乳幼児への精油使用や、授乳中の過剰摂取（母乳分泌抑制の懸念）には注意が必要です。","season":{"spring":"地下茎から新芽が勢いよく伸びます。株分けや挿し芽の適期。","summer":"葉がよく茂ります。蒸れを防ぐため風通しを良くし、適宜切り戻します。","autumn":"花後に半分ほど切り戻すと、秋にも柔らかい新葉が楽しめます。","winter":"地上部は枯れますが地下茎で越冬し、春に再び芽吹きます。"},"kw":"ペパーミント 苗","wiki":"https://ja.wikipedia.org/wiki/ペパーミント","photos":[{"file":"assets/photos/peppermint.webp","label":"","src":"","credit":"","license":""}],"varieties":[{"name":"ブラックペパーミント","note":"茎が黒紫で香りが強く、茶葉向き。","latin":"Mentha x piperita 'Nigra'","photo":{"file":"assets/photos/var/peppermint-00.webp","src":"https://commons.wikimedia.org/wiki/File:Mentha_%C3%97_piperita_%27Nigra%27_kz02.jpg","credit":"Krzysztof Ziarnek, Kenraiz","license":"CC BY-SA 4.0"}},{"name":"ホワイトペパーミント","note":"茎が緑で香りがやわらかい。","latin":"Mentha x piperita var. officinalis","photo":{"file":"assets/photos/var/peppermint-01.webp","src":"https://commons.wikimedia.org/wiki/File:Mentha_x_piperita_officinalis_0zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}},{"name":"チョコレートミント","note":"ほのかにチョコレートの香りがする。","latin":"Mentha x piperita 'Chocolate'","photo":{"file":"assets/photos/var/peppermint-02.webp","src":"https://commons.wikimedia.org/wiki/File:Mentha_%C3%97_piperita_%27Chocolate_Mint%27.JPG","credit":"Broly0","license":"CC0"}},{"name":"キャンディミント","note":"葉に白い斑が入り、香りが甘い。","latin":"Mentha x piperita 'Variegata'"}]},{"id":"lemonbalm","cat":"mint","name":"レモンバーム","kana":"れもんばーむ","latin":"Melissa officinalis","family":"シソ科","cycle":"多年草","origin":"南ヨーロッパ・地中海沿岸","parts":"葉・茎・花","aroma":"レモンに似た爽やかな甘い香り（シトラール・シトロネラール）","difficulty":"育てやすい（半日陰でも育つ）","uses":["ハーブティー","デザート・果物の風味づけ","サラダ・ソース","ミツバチ誘引植物"],"bloom":"6〜8月","harvest":"5〜10月","feature":"触れるとレモンのような香りが広がる、やわらかな葉の多年草。学名の「メリッサ」はギリシャ語でミツバチを意味し、花に蜂が集まることから名づけられました。鎮静作用があるとされ、欧州では「心を明るくするハーブ」として親しまれています。","tips":"日当たりを好みますが半日陰でもよく育ちます。こぼれ種でも増えるほど丈夫なので、広がりすぎたら株を整理します。夏の乾燥時は葉が硬くなる前に収穫します。","caution":"甲状腺機能の低下を招く可能性が指摘されており、甲状腺の持病がある方やその薬を服用中の方は多量摂取を避けてください。","season":{"spring":["新芽が動き出す。植え付け・株分けの適期","こぼれ種からも芽が出るので、込み合ったら間引く","薄い液肥を月1回程度"],"summer":["生育が盛ん。花が咲く前の葉が香り高い","乾燥すると葉が硬くなるので水を切らさない","花を残すとミツバチが集まる"],"autumn":["二番芽が出る。収穫してドライにすると冬も使える","株分けは9〜10月も可能","伸びすぎた茎を切り戻して姿を整える"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"レモンバーム 苗","wiki":"https://ja.wikipedia.org/wiki/セイヨウヤマハッカ","photos":[{"file":"assets/photos/lemonbalm.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Melissa_Officinalis5328.jpg","credit":"יעקב","license":"CC0"}],"varieties":[{"name":"レモンバーム","note":"基本種。レモン香のやわらかい葉。","latin":"Melissa officinalis","photo":{"file":"assets/photos/var/lemonbalm-00.webp","src":"https://commons.wikimedia.org/wiki/File:Starr-081031-0414-Melissa_officinalis-leaves-Makawao-Maui_(24808759002).jpg","credit":"Forest and Kim Starr","license":"CC BY 3.0 us"}},{"name":"ゴールデンレモンバーム","note":"葉が黄金色に色づく斑入り品種。","latin":"Melissa officinalis 'Aurea'"},{"name":"ライムバーム","note":"レモンより青い香りで、茶に向く。","latin":"Melissa officinalis 'Lime'","photo":{"file":"assets/photos/var/lemonbalm-02.webp","src":"https://commons.wikimedia.org/wiki/File:Melissa_officinalis_Lime_0zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}}]},{"id":"elderflower","cat":"tea","name":"エルダーフラワー","kana":"えるだーふらわー","latin":"Sambucus nigra","family":"レンプクソウ科（旧スイカズラ科）","cycle":"落葉低木","origin":"ヨーロッパ・西アジア・北アフリカ","parts":"花・実","aroma":"はちみつと麝香を思わせる甘い白花香","difficulty":"育てやすい（強健）","uses":["ハーブティー","エルダーフラワーコーディアル","シロップ・ジャム","化粧水・スキンケア"],"bloom":"5〜6月","harvest":"5〜6月（花）／8〜9月（実）","feature":"初夏に白い小花を房状に咲かせる落葉低木。花には甘く華やかな香りがあり、欧州では「エルダーフラワーコーディアル」というシロップにして炭酸で割る飲み方が定番です。実もジャムや果実酒に使われます。","tips":"日当たりを好みますが、半日陰でも育つ丈夫な木です。花は満開の朝に摘むと香りがよく、収穫後はすぐに乾燥させるかシロップにします。","caution":"実や葉、茎には青酸配糖体を含むため、生の実をそのまま食べるのは避け、必ず加熱してください。花と完熟した実以外は利用しません。","season":{"spring":["新芽が伸び、5〜6月に花房をつける","花は満開の朝に摘み、すぐ乾燥かシロップに","樹形を整える剪定は花後に行う"],"summer":["花が終わったら枝を切り戻して風通しを確保","実が色づき始める。水切れに注意","アブラムシがつきやすいので早めに除く"],"autumn":["完熟した黒い実を収穫（加熱して使う）","伸びた枝を軽く剪定しておく","肥料はほとんど不要"],"winter":["落葉して休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"エルダーフラワー 苗","wiki":"https://ja.wikipedia.org/wiki/セイヨウニワトコ","photos":[{"file":"assets/photos/elderflower.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Inflorescence_of_Sambucus_nigra.jpg","credit":"Ввласенко","license":"CC BY-SA 3.0"}],"varieties":[{"name":"セイヨウニワトコ","note":"基本種。白い花房と黒い実がなる。","latin":"Sambucus nigra","photo":{"file":"assets/photos/var/elderflower-00.webp","src":"https://commons.wikimedia.org/wiki/File:00_3775_Schwarzer_Hollunder_(Sambucus_nigra).jpg","credit":"W. Bulach","license":"CC BY-SA 4.0"}},{"name":"ブラックエルダー","note":"葉が黒紫色で、花とのコントラストが美しい。","latin":"Sambucus nigra 'Black Beauty'","photo":{"file":"assets/photos/var/elderflower-01.webp","src":"https://commons.wikimedia.org/wiki/File:Sambucus_nigra_Black_Beauty_%27Gerda%27_Leaves_2800px.jpg","credit":"Photo by and (c)2006 Derek Ramsey (Ram-Man). Location credit to the Chanticleer Garden.","license":"CC BY-SA 3.0"}},{"name":"ゴールデンエルダー","note":"黄金葉の園芸品種。花は控えめ。","latin":"Sambucus nigra 'Aurea'","photo":{"file":"assets/photos/var/elderflower-02.webp","src":"https://commons.wikimedia.org/wiki/File:Sambucus_nigra_%27Aurea%27_kz04.jpg","credit":"Krzysztof Ziarnek, Kenraiz","license":"CC BY-SA 4.0"}}]},{"id":"chamomile","cat":"tea","name":"ジャーマンカモミール","kana":"じゃーまんかもみーる","latin":"Matricaria chamomilla","family":"キク科","cycle":"一年草","origin":"ヨーロッパ・西アジア","parts":"花（頭花）","aroma":"青リンゴのような甘く優しいフローラル香","difficulty":"育てやすい（こぼれ種でも増える）","uses":["安眠ハーブティー","スキンケア","ハーブバス","植物のお医者さん"],"bloom":"4〜6月","harvest":"4〜6月","feature":"白い花びらと黄色い盛り上がった花芯が愛らしい定番ハーブ。乾燥させた花をお湯で蒸らすと、リンゴに似た甘い香りが広がります。「植物のお医者さん」とも呼ばれ、弱った周囲の植物を元気にするといわれます。","tips":"開花期の春はアブラムシがつきやすいため、風通しを確保し、早めに収穫してドライ保存しておくと便利です。","caution":"キク科アレルギー（ブタクサやヨモギ等に反応する方）はアレルギー症状が出る場合があるため注意してください。","season":{"spring":"次々と開花する最盛期。花びらが少し反り返った頃が収穫のベストタイミング。","summer":"花後に枯れます。種を採っておくか、そのままこぼれ種を待ちます。","autumn":"9〜10月が秋まきの適期。好光性種子のため覆土は薄くします。","winter":"ロゼット状で冬を越し、春に向けて根を張ります。"},"kw":"ジャーマンカモミール 苗","wiki":"https://ja.wikipedia.org/wiki/カモミール","photos":[{"file":"assets/photos/chamomile.webp","label":"","src":"","credit":"","license":""}],"varieties":[{"name":"ローマンカモミール","note":"多年草で這うように広がり、香りが濃い。","latin":"Chamaemelum nobile","photo":{"file":"assets/photos/var/chamomile-00.webp","src":"https://commons.wikimedia.org/wiki/File:Chamaemelum_nobile_flower.JPG","credit":"Petruss","license":"CC BY-SA 3.0"}},{"name":"ダイヤーズカモミール","note":"黄色い花を染料やドライフラワーに。","latin":"Cota tinctoria","photo":{"file":"assets/photos/var/chamomile-01.webp","src":"https://commons.wikimedia.org/wiki/File:Bloem_van_een_gele_kamille_(Cota_tinctoria)_24-06-2026._(actm.).jpg","credit":"Agnes Monkelbaan","license":"CC BY-SA 4.0"}},{"name":"ノースカモミール","note":"香りは弱いが、大ぶりの花を楽しめる。","latin":"Tripleurospermum inodorum","photo":{"file":"assets/photos/var/chamomile-02.webp","src":"https://commons.wikimedia.org/wiki/File:Tripleurospermum_inodorum_kz12.jpg","credit":"Krzysztof Ziarnek, Kenraiz","license":"CC BY-SA 4.0"}}]},{"id":"hibiscus","cat":"tea","name":"ハイビスカス（ローゼル）","kana":"はいびすかす","latin":"Hibiscus sabdariffa","family":"アオイ科","cycle":"一年草（暖地では多年草）","origin":"西アフリカ〜熱帯アジア","parts":"萼（ガク）・花","aroma":"酸味のあるベリーのような香り（クエン酸・ハイビスカス酸）","difficulty":"ふつう（寒さに弱い）","uses":["ハイビスカスティー","ジャム・ソース","ハーブビネガー","ドライフラワー"],"bloom":"8〜10月","harvest":"9〜11月（萼）","feature":"鮮やかな赤い萼が目を引くアオイ科の一年草。花びらではなく、花のあとに膨らむ萼（ローゼル）を乾燥させてハーブティーにします。酸味が強く、ビタミンCやアントシアニンを含むことから、美容と健康の飲み物として世界中で親しまれています。","tips":"暑さと日当たりを好みますが、寒さには弱いので種まきは遅霜のあとに行います。萼がふっくらと赤く膨らんだら、種ごと切り取って乾燥させます。","caution":"酸味が強く胃を刺激するため、胃酸過多や胃潰瘍のある方は控えめに。血圧を下げる作用が指摘されており、降圧剤を使用中の方は医師に相談を。","season":{"spring":["種まきは5月（遅霜のあと）","発芽までは乾かさないよう水やり","本葉が出たら鉢や畑に植え付ける"],"summer":["生育が盛ん。支柱を立てて倒れないように","水切れに弱いので、朝にたっぷり与える","花が咲き始めたら摘んで長く楽しむ"],"autumn":["萼が赤く膨らんだら収穫の適期","収穫後は風通しのよい日陰で乾燥させる","種を採っておけば翌年も育てられる"],"winter":["寒さで枯れる一年草。種で越冬する","鉢植えは室内へ取り込めば数年楽しめる","水やりは控えめに、乾かし気味に"]},"kw":"ローゼル 苗","wiki":"https://ja.wikipedia.org/wiki/ローゼル","photos":[{"file":"assets/photos/hibiscus.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Roselle_flower_(Hibiscus_Sabdariffa)_in_Capiov%C3%AD.jpg","credit":"Horacio Cambeiro","license":"CC BY-SA 3.0"}],"varieties":[{"name":"ローゼル","note":"赤い萼をハーブティーに使う基本種。","latin":"Hibiscus sabdariffa","photo":{"file":"assets/photos/var/hibiscus-00.webp","src":"https://commons.wikimedia.org/wiki/File:Hibiscus_Sabdariffa_calyxes.jpg","credit":"Earl Benton","license":"CC BY-SA 4.0"}},{"name":"ホワイトローゼル","note":"萼が黄緑〜白で、酸味はやや穏やか。","latin":"Hibiscus sabdariffa 'White'","photo":{"file":"assets/photos/var/hibiscus-01.webp","src":"https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Man_poseert_bij_Roselle_(Hibiscus_sabdariffa_var._altissima)_TMnr_10013297.jpg","credit":"Unknown authorUnknown author","license":"CC BY-SA 3.0"}},{"name":"ブッソウゲ","note":"観賞用のハイビスカス。花を楽しむ。","latin":"Hibiscus rosa-sinensis","photo":{"file":"assets/photos/var/hibiscus-02.webp","src":"https://commons.wikimedia.org/wiki/File:Hibiscus_petal.jpg","credit":"Nvineeth","license":"CC BY-SA 3.0"}}]},{"id":"lemonverbena","cat":"tea","name":"レモンバーベナ","kana":"れもんばーべな","latin":"Aloysia citrodora","family":"クマツヅラ科","cycle":"落葉低木（寒冷地では一年草扱い）","origin":"南アメリカ（チリ・アルゼンチン）","parts":"葉・枝先","aroma":"レモンより甘く華やかなシトラス香（シトラール・ゲラニオール）","difficulty":"ふつう（寒さに弱い）","uses":["ハーブティー","レモネード・炭酸割り","デザート・焼き菓子","ポプリ・サシェ"],"bloom":"8〜9月（淡い白紫の小花）","harvest":"6〜10月","feature":"細長い葉を触ると、レモンよりも甘く上品な香りが手に残る落葉低木。南米原産で寒さには弱いものの、暖地では庭木のように育ちます。乾燥させても香りが残るため、ハーブティーやポプリの材料として重宝されます。","tips":"日当たりと水はけのよい場所を好みます。寒さに弱いので、鉢植えにして冬は室内へ取り込むと翌年も楽しめます。伸びすぎた枝は春に切り戻します。","caution":"精油は皮膚刺激が強いため原液を塗らないでください。妊娠中の高濃度摂取は避けます。","season":{"spring":["新芽が動き出す。植え替え・剪定の適期","寒さで傷んだ枝を切り戻して形を整える","薄い液肥を月1回程度"],"summer":["生育が盛ん。葉を摘んで香りを楽しむ","乾燥すると葉が落ちるので水を切らさない","花が咲くと香りが弱まるので茶葉用は摘む"],"autumn":["葉の香りが最も高まる時期。収穫してドライに","鉢植えは霜が降りる前に室内へ","伸びた枝を軽く切り戻す"],"winter":["寒さに弱い。室内の明るい窓辺で越冬","水やりは控えめに、乾かし気味に","落葉しても枝は生きているので枯らさない"]},"kw":"レモンバーベナ 苗","wiki":"https://ja.wikipedia.org/wiki/レモンバーベナ","photos":[{"file":"assets/photos/lemonverbena.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Starr-110307-2764-Aloysia_citrodora-leaves-Kula_Botanical_Garden-Maui_(24960604982).jpg","credit":"Forest and Kim Starr","license":"CC BY 3.0 us"}],"varieties":[{"name":"レモンバーベナ","note":"基本種。甘く華やかなレモン香。","latin":"Aloysia citrodora","photo":{"file":"assets/photos/var/lemonverbena-00.webp","src":"https://commons.wikimedia.org/wiki/File:Leaves_of_Aloysia_citrodora.jpg","credit":"ViajeroExtraviado","license":"CC BY-SA 4.0"}},{"name":"ゴールデンバーベナ","note":"葉が黄金色に色づく園芸品種。","latin":"Aloysia citrodora 'Golden'"}]},{"id":"kaffirlime","cat":"ethnic","name":"コブミカン（カフィアライム）","kana":"こぶみかん","latin":"Citrus hystrix","family":"ミカン科","cycle":"常緑低木","origin":"東南アジア","parts":"葉・果皮","aroma":"ライムより強く華やかな柑橘香（シトラール）","difficulty":"ふつう（寒さに弱い）","uses":["トムヤムクン・グリーンカレー","エスニックの香りづけ","ハーブティー","果皮の香辛料"],"bloom":"5〜6月（白い小花）","harvest":"通年（葉は新芽を随時）","feature":"タイ料理の香りに欠かせない柑橘の木。葉が「ひょうたん」のように二つに分かれた形をしているのが特徴で、ちぎると爽やかな香りが広がります。果実はでこぼことした皮で、果汁より果皮を香りづけに使います。","tips":"日当たりと水はけのよい場所を好み、寒さには弱いので暖地以外は鉢植えで管理します。枝が混んできたら剪定して風通しをよくし、実をならせると葉の香りも強くなります。","caution":"柑橘類にアレルギーのある方は注意してください。果皮の精油は光毒性があるため、皮膚に原液を塗らないようにします。","season":{"spring":["新芽が動き出す。植え替えは5〜6月","寒さで傷んだ枝を切り戻す","開花中は肥料を切らさない"],"summer":["生育が盛ん。水切れに注意","葉を摘んで香りを楽しむ","西日で葉焼けするので鉢は半日陰へ"],"autumn":["実がつき、葉の香りも強くなる","収穫した葉は冷凍保存できる","霜が降りる前に室内へ取り込む"],"winter":["寒さに弱い。室内の明るい窓辺で越冬","水やりは控えめに、乾かし気味に","暖房の風を直接当てない"]},"kw":"コブミカン 苗","wiki":"https://ja.wikipedia.org/wiki/コブミカン","photos":[{"file":"assets/photos/kaffirlime.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Citrus_hystrix_1DS-II_2-6145.jpg","credit":"SAplants","license":"CC BY-SA 4.0"}],"varieties":[{"name":"コブミカン","note":"基本種。二つに分かれた葉が特徴。","latin":"Citrus hystrix","photo":{"file":"assets/photos/var/kaffirlime-00.webp","src":"https://commons.wikimedia.org/wiki/File:Citrus_hystrix_(Leaves).JPG","credit":"Eric Chan W.C.","license":"CC BY-SA 3.0"}},{"name":"コブミカン（果実）","note":"でこぼこした果皮を香りづけに使う。","latin":"Citrus hystrix","photo":{"file":"assets/photos/var/kaffirlime-01.webp","src":"https://commons.wikimedia.org/wiki/File:Kaffir_lime_(Citrus_hystrix).jpg","credit":"Susan Slater","license":"CC BY-SA 4.0"}}]},{"id":"coriander","cat":"ethnic","name":"パクチー（コリアンダー）","kana":"ぱくちー","latin":"Coriandrum sativum","family":"セリ科","cycle":"一年草","origin":"地中海沿岸〜西アジア","parts":"葉・茎・種子","aroma":"葉は独特の青臭さ、種子は柑橘とスパイスを合わせた甘い香り","difficulty":"育てやすい","uses":["エスニック料理の薬味","サラダ・生春巻き","カレーのスパイス（種子）","コリアンダーパウダー"],"bloom":"5〜7月","harvest":"5〜9月（葉）／8〜10月（種子）","feature":"タイ料理やベトナム料理に欠かせない香草で、葉は「パクチー」、乾燥した種子は「コリアンダー」と呼ばれます。葉と種子で香りがまったく変わり、種子はカレーやピクルスのスパイスとして使われます。暑さでとう立ちしやすいので、収穫は若いうちが勝負です。","tips":"冷涼な気候を好むため、春まきは早めに、夏まきは涼しい場所で。花芽が出ると葉が硬くなるので、葉を長く使いたいときは花茎を早めに摘みます。","caution":"セリ科アレルギーのある方は注意してください。妊娠中の大量の種子摂取は避け、料理の範囲にとどめます。","season":{"spring":["種まきは3〜5月。乾かさないよう水やり","本葉が出たら間引いて株間をとる","葉の収穫は外側から順に"],"summer":["暑さでとう立ちしやすい。花芽は早めに摘む","水切れに弱いので朝夕に様子を見る","涼しい半日陰で育てると葉が長持ち"],"autumn":["種子を採るなら花を咲かせて完熟させる","種子は乾燥させて保存","こぼれ種から翌春も芽が出る"],"winter":["寒さで枯れる一年草","鉢植えは霜を避けて室内へ","種子を採っておけば翌年も育てられる"]},"kw":"パクチー 種","wiki":"https://ja.wikipedia.org/wiki/コエンドロ","photos":[{"file":"assets/photos/coriander.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Coriandrum_sativum-1-yercaud-salem-India.JPG","credit":"Yercaud-elango","license":"CC BY-SA 4.0"}],"varieties":[{"name":"コリアンダー","note":"基本種。葉はパクチー、種はスパイスに。","latin":"Coriandrum sativum","photo":{"file":"assets/photos/var/coriander-00.webp","src":"https://commons.wikimedia.org/wiki/File:(MHNT)_Coriandrum_sativum_-_inflorescence.jpg","credit":"Didier Descouens","license":"CC BY-SA 4.0"}},{"name":"スローセレブレーション","note":"とう立ちが遅く、葉を長く収穫できる。","latin":"Coriandrum sativum 'Slow Bolt'","photo":{"file":"assets/photos/var/coriander-01.webp","src":"https://commons.wikimedia.org/wiki/File:Coriandrum_sativum_Santo_0zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}},{"name":"ベトナムコリアンダー","note":"別種の香草。パクチーより香りが穏やか。","latin":"Persicaria odorata","photo":{"file":"assets/photos/var/coriander-02.webp","src":"https://commons.wikimedia.org/wiki/File:Persicaria_odorata_Flower_x10.jpg","credit":"Graeme Bartlett","license":"CC BY-SA 3.0"}}]},{"id":"holybasil","cat":"ethnic","name":"ホーリーバジル（トゥルシー）","kana":"ほーりーばじる","latin":"Ocimum tenuiflorum","family":"シソ科","cycle":"一年草（暖地では多年草）","origin":"インド・東南アジア","parts":"葉・茎・花穂","aroma":"クローブとユーカリを思わせる、甘くスパイシーな香り（オイゲノール）","difficulty":"育てやすい","uses":["ハーブティー","アーユルヴェーダのハーブ","タイ料理の薬味（タイバジル）","ドライフラワー"],"bloom":"7〜10月","harvest":"6〜10月","feature":"インドで「聖なるハーブ」として古くから崇められてきたシソ科の一年草。強いクローブのような香りがあり、ハーブティーやアーユルヴェーダの健康管理に使われます。葉が紫色になるクリシュナ種と、緑のラマ種、料理に使うタイバジルなどがあります。","tips":"暑さと日当たりを好むので、よく日の当たる場所で育てます。摘心を繰り返すと枝分かれして葉が増え、花穂は香りがよいので摘んでお茶にします。","caution":"血液を固まりにくくする作用が指摘されているため、手術前や抗凝固薬を使用中の方は摂取を控え、医師に相談してください。妊娠中の多量摂取も避けます。","season":{"spring":["種まきは5月（暖かくなってから）","本葉が出たら間引いて株間をとる","摘心して枝数を増やす"],"summer":["生育が盛ん。葉を収穫しながら摘心する","水切れに弱いので、朝にたっぷり与える","花穂は摘んでお茶やドライに"],"autumn":["花が咲き、香りが最も強くなる","種を採るなら花をそのまま咲かせる","寒くなる前に鉢は室内へ"],"winter":["寒さで枯れる一年草。種で越冬","鉢植えは室内の明るい場所へ","水やりは控えめに、乾かし気味に"]},"kw":"ホーリーバジル 種","wiki":"https://ja.wikipedia.org/wiki/ホーリーバジル","photos":[{"file":"assets/photos/holybasil.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Thulasi2.jpg","credit":"Challiyan at Malayalam Wikipedia","license":"CC BY-SA 2.5"}],"varieties":[{"name":"ラマトゥルシー","note":"緑葉の基本種。ハーブティーに。","latin":"Ocimum tenuiflorum 'Rama'","photo":{"file":"assets/photos/var/holybasil-00.webp","src":"https://commons.wikimedia.org/wiki/File:Ocimum_sanctum_%27Holy_Red%27_(red_holy_basil,_tulsi)_(SaatPilot).jpg","credit":"Steffen Bauer (www.saatpilot.de)","license":"CC BY 4.0"}},{"name":"クリシュナトゥルシー","note":"紫葉で香りが強く、観賞価値も高い。","latin":"Ocimum tenuiflorum 'Krishna'","photo":{"file":"assets/photos/var/holybasil-01.webp","src":"https://commons.wikimedia.org/wiki/File:Holy_Basil(Krishna;Ocimum_tenuiflorum).jpg","credit":"Diamante Phi","license":"CC BY-SA 4.0"}},{"name":"タイバジル","note":"タイ料理の定番。茎が紫で香りが強い。","latin":"Ocimum basilicum var. thyrsiflora","photo":{"file":"assets/photos/var/holybasil-02.webp","src":"https://commons.wikimedia.org/wiki/File:Ocimum_tenuiflorum_5725.jpg","credit":"Vengolis","license":"CC BY-SA 4.0"}}]},{"id":"lemongrass","cat":"ethnic","name":"レモングラス","kana":"れもんぐらす","latin":"Cymbopogon citratus","family":"イネ科","cycle":"非耐寒性多年草","origin":"インド・東南アジア","parts":"葉・茎元（鱗茎部）","aroma":"レモンのように鮮烈で爽やかなシトラス香（シトラール）","difficulty":"ふつう（冬越しに工夫）","uses":["トムヤムクン","ハーブティー","防虫スプレー","しめ縄クラフト"],"bloom":"","harvest":"6〜10月","feature":"ススキのように細長い葉を茂らせるイネ科のハーブ。葉を揉むとレモンそっくりの強い香りが立ち上ります。タイ料理のスープには柔らかい白い茎元を使い、葉はお茶やクラフトに活用できます。","tips":"葉の縁が鋭利で手が切れやすいため、収穫や手入れの際は軍手を着用すると安全です。","caution":"子宮収縮作用が示唆されることがあるため、妊娠中は高濃度の飲用を控えるのが一般的です。","season":{"spring":"気温が15℃以上になったら屋外の日向へ。株分けで増やせます。","summer":"高温と日光が大好き。水切れに注意するとぐんぐん大株に育ちます。","autumn":"10月頃に根元を残して刈り取り、乾燥保存します。","winter":"耐寒性が弱いため（5℃以上で管理）、鉢上げして室内の日当たりの良い窓辺へ。"},"kw":"レモングラス 苗","wiki":"https://ja.wikipedia.org/wiki/レモングラス","photos":[{"file":"assets/photos/lemongrass.webp","label":"","src":"","credit":"","license":""}],"varieties":[{"name":"レモングラス","note":"基本種。白い茎元を料理に使う。","latin":"Cymbopogon citratus","photo":{"file":"assets/photos/var/lemongrass-00.webp","src":"https://commons.wikimedia.org/wiki/File:Cymbopogon_citratus_leaves.jpg","credit":"Obsidian Soul","license":"CC BY-SA 3.0"}},{"name":"イーストインディアンレモングラス","note":"香りが強く、精油の原料にもなる。","latin":"Cymbopogon flexuosus","photo":{"file":"assets/photos/var/lemongrass-01.webp","src":"https://commons.wikimedia.org/wiki/File:Cymbopogon_flexuosus_(East_Indian_lemongrass),_clump_(SaatPilot).jpg","credit":"Steffen Bauer (www.saatpilot.de)","license":"CC BY 4.0"}},{"name":"シトロネラ","note":"虫除けに使われる近縁種。食用には不向き。","latin":"Cymbopogon nardus","photo":{"file":"assets/photos/var/lemongrass-02.webp","src":"https://commons.wikimedia.org/wiki/File:Cymbopogon_nardus_(DITSL).JPG","credit":"James Steakley","license":"CC BY-SA 3.0"}}]},{"id":"gennoshoko","cat":"wakan","name":"ゲンノショウコ","kana":"げんのしょうこ","latin":"Geranium thunbergii","family":"フウロソウ科","cycle":"多年草","origin":"日本・東アジア","parts":"地上部全草（葉・茎・花）","aroma":"ほぼ無香。乾燥すると渋い茶香","difficulty":"育てやすい（強健）","uses":["ゲンノショウコ茶","民間薬（整腸）","山野草の観賞","ドライハーブ"],"bloom":"7〜9月","harvest":"7〜10月","feature":"道端や田のあぜに自生する、日本を代表する民間薬草。白または淡い紅紫色の小さな五弁花を咲かせ、名前は「実際に効き目が現れる証拠」に由来するといわれます。乾燥した全草は生薬「現の証拠」として、整腸薬や下痢止めに使われてきました。","tips":"日当たりと水はけのよい場所を好み、こぼれ種でも増える丈夫さがあります。薬草として使うなら花の盛りの頃に地上部を刈り取り、風通しのよい日陰で乾燥させます。","caution":"収斂作用が強いため、便秘気味の方は飲みすぎに注意してください。妊娠中の使用や、他の薬を服用中の方は医師・薬剤師に相談を。","season":{"spring":["新芽が動き出す。植え付け・株分けの適期","日当たりのよい場所に植える","肥料はほとんど不要"],"summer":["7〜9月に開花。花の盛りが収穫の適期","乾燥に強く、地植えなら雨で足りる","茎が倒れたら軽く支柱を立てる"],"autumn":["地上部を刈り取って乾燥させる","こぼれ種で翌年も芽が出る","株分けは9〜10月も可能"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"ゲンノショウコ 苗","wiki":"https://ja.wikipedia.org/wiki/ゲンノショウコ","photos":[{"file":"assets/photos/gennoshoko.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Geranium_thunbergii_kz03.jpg","credit":"Krzysztof Ziarnek, Kenraiz","license":"CC BY-SA 4.0"}],"varieties":[{"name":"ゲンノショウコ","note":"基本種。白〜淡紅の小花を咲かせる。","latin":"Geranium thunbergii","photo":{"file":"assets/photos/var/gennoshoko-00.webp","src":"https://commons.wikimedia.org/wiki/File:Geranium_thunbergii_(flower).JPG","credit":"Alpsdake","license":"CC BY-SA 4.0"}},{"name":"ベニバナゲンノショウコ","note":"紅紫色の花をつける型。","latin":"Geranium thunbergii f. roseum"}]},{"id":"senburi","cat":"wakan","name":"センブリ","kana":"せんぶり","latin":"Swertia japonica","family":"リンドウ科","cycle":"二年草","origin":"日本・朝鮮半島","parts":"全草","aroma":"乾燥すると強い苦味（苦味配糖体）","difficulty":"ふつう（発芽が難しい）","uses":["センブリ茶（健胃）","生薬「当薬」","山野草の観賞","苦味健胃薬"],"bloom":"9〜11月","harvest":"10〜11月","feature":"「千回振り出しても苦い」といわれるほど強い苦味を持つ、日本原産の二年草。胃腸薬の生薬「当薬（とうやく）」として知られ、秋に白い筋のある小花を咲かせます。近年は自生地が減り、山野草としても大切にされています。","tips":"種子が非常に小さく発芽が難しいため、山野草店の苗から育てるのが確実です。日当たりと水はけのよい場所を好み、夏の乾燥と蒸れを避けます。","caution":"苦味が強く胃を刺激するため、胃の弱い方は薄めて少量に。妊娠中・授乳中の使用は避け、医師に相談してください。","season":{"spring":["二年草のため、一年目は葉を育てる","苗の植え付けは3〜4月","乾燥を避け、風通しのよい場所で管理"],"summer":["高温多湿が苦手。風通しを確保する","水は朝に、鉢底から流れるくらい","直射日光で葉焼けするので半日陰へ"],"autumn":["9〜11月に開花。花後に全草を収穫","風通しのよい日陰で乾燥させる","こぼれ種で翌年も芽が出る"],"winter":["結実後に枯れる二年草","種を採っておけば翌年も育てられる","鉢植えは凍結しない場所へ"]},"kw":"センブリ 苗","wiki":"https://ja.wikipedia.org/wiki/センブリ","photos":[{"file":"assets/photos/senburi.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Swertia_japonica_flower.JPG","credit":"Alpsdake","license":"CC BY-SA 3.0"}],"varieties":[{"name":"センブリ","note":"基本種。白い筋のある小花と強い苦味。","latin":"Swertia japonica","photo":{"file":"assets/photos/var/senburi-00.webp","src":"https://commons.wikimedia.org/wiki/File:Swertia_japonica.JPG","credit":"Alpsdake","license":"CC BY-SA 3.0"}},{"name":"ムラサキセンブリ","note":"紫花の近縁種。より大型で観賞向き。","latin":"Swertia pseudochinensis","photo":{"file":"assets/photos/var/senburi-01.webp","src":"https://commons.wikimedia.org/wiki/File:Swertia_pseudochinensis_(flower).jpg","credit":"Alpsdake","license":"CC BY-SA 4.0"}}]},{"id":"dokudami","cat":"wakan","name":"ドクダミ（十薬）","kana":"どくだみ","latin":"Houttuynia cordata","family":"ドクダミ科","cycle":"耐寒性多年草","origin":"日本・東アジア","parts":"地上部全草（葉・茎・花）","aroma":"生葉は独特の強い青臭さ（乾燥させると香ばしく変化）","difficulty":"育てやすい（半日陰で放任でも育つ）","uses":["ドクダミ茶（十薬）","ドクダミ化粧水","虫刺され外用","天ぷら"],"bloom":"5〜7月","harvest":"5〜9月","feature":"日本の身近な伝統薬草の代表。「十薬（じゅうやく）」という生薬名を持ち、古くから健康茶や外用薬として親しまれてきました。白い花びらのように見えるのは「総苞（そうほう）」で、中央の黄色い穂が本来の花です。","tips":"非常に繁殖力が強いため、庭植えにすると一面を覆います。管理する場合は鉢植えが安心です。","caution":"カリウムを多く含むため、腎機能に制限がある方の多量飲用は医師に相談を。また湿疹など皮膚が敏感な場合は外用前にパッチテストを推奨します。","season":{"spring":"地下茎から赤みを帯びた新芽が芽吹きます。","summer":"開花期（5〜6月）は薬効成分が最も高まるとされ、収穫と乾燥のベストシーズン。","autumn":"地上部が少しずつ色づき、栄養を地下茎に蓄えます。","winter":"地上部は枯れて休眠。地下茎は寒さに強く屋外で越冬します。"},"kw":"ドクダミ 苗","wiki":"https://ja.wikipedia.org/wiki/ドクダミ","photos":[{"file":"assets/photos/dokudami.webp","label":"","src":"","credit":"","license":""}],"varieties":[{"name":"ドクダミ","note":"基本種。白い総苞と黄色い花穂。","latin":"Houttuynia cordata","photo":{"file":"assets/photos/var/dokudami-00.webp","src":"https://commons.wikimedia.org/wiki/File:Houttuynia-cordata-1.jpg","credit":"些細な日常","license":"CC BY-SA 4.0"}},{"name":"斑入りドクダミ","note":"葉に白や黄色の斑が入る園芸品種。","latin":"Houttuynia cordata 'Variegata'","photo":{"file":"assets/photos/var/dokudami-01.webp","src":"https://commons.wikimedia.org/wiki/File:Houttuynia_cordata_%27Chameleon%27_J1.jpg","credit":"Jamain","license":"CC BY-SA 3.0"}},{"name":"八重咲きドクダミ","note":"総苞が八重になり、花のように見える。","latin":"Houttuynia cordata 'Plena'","photo":{"file":"assets/photos/var/dokudami-02.webp","src":"https://commons.wikimedia.org/wiki/File:Houttuynia_cordata_%27Flore_Pleno%27_kz05.jpg","credit":"Krzysztof Ziarnek, Kenraiz","license":"CC BY-SA 4.0"}}]},{"id":"yomogi","cat":"wakan","name":"ヨモギ","kana":"よもぎ","latin":"Artemisia indica var. maximowiczii","family":"キク科","cycle":"多年草","origin":"日本・東アジア","parts":"葉・若芽","aroma":"青く爽やかな薬草の香り（シネオールなど）","difficulty":"育てやすい（強健）","uses":["よもぎ餅・草団子","よもぎ茶","お灸・艾（もぐさ）","入浴剤・虫除け"],"bloom":"8〜10月","harvest":"3〜5月（若芽）／7〜9月（葉）","feature":"春の若芽を草餅や草団子に使う、日本で最も身近な薬草のひとつ。裏面に白い綿毛があり、独特の爽やかな香りを持ちます。乾燥させた葉は「艾（もぐさ）」としてお灸に使われ、葉を煎じた茶は冷えや婦人科の不調に親しまれてきました。","tips":"日当たりを好み、地下茎でよく広がるので庭植えなら範囲を決めて管理します。若芽は10cmほどで摘むとやわらかく、大きくなりすぎると硬くなります。","caution":"キク科アレルギーのある方は注意してください。妊娠中の多量摂取や長期の内服は避け、医師に相談を。","season":{"spring":["若芽の収穫期。10cmほどで摘むとやわらかい","株分け・植え付けは3〜4月","広がりすぎないよう範囲を決めて管理"],"summer":["生育が盛ん。葉は随時収穫できる","乾燥に強く、地植えなら雨で足りる","花芽が上がると葉が硬くなる"],"autumn":["8〜10月に開花。薬草用は開花前に刈る","風通しのよい日陰で乾燥させる","地下茎を整理して広がりを抑える"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"ヨモギ 苗","wiki":"https://ja.wikipedia.org/wiki/ヨモギ","photos":[{"file":"assets/photos/yomogi.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Mugwort_imported_from_iNaturalist_photo_180771010_on_26_August_2024.jpg","credit":"(c) chiuluan, some rights reserved (CC BY)","license":"CC BY 4.0"}],"varieties":[{"name":"ヨモギ","note":"基本種。春の若芽を草餅に。","latin":"Artemisia indica var. maximowiczii","photo":{"file":"assets/photos/var/yomogi-00.webp","src":"https://commons.wikimedia.org/wiki/File:Artamisa_(Mugwort).jpg","credit":"MarvinBikolano","license":"CC BY-SA 4.0"}},{"name":"オオヨモギ","note":"大型で香りが強く、薬草向き。","latin":"Artemisia montana","photo":{"file":"assets/photos/var/yomogi-01.webp","src":"https://commons.wikimedia.org/wiki/File:Artemisia_cana_ssp._cana_in_NE_Montana.jpg","credit":"Thayne Tuason, user name:Biscuitroot","license":"CC BY-SA 4.0"}},{"name":"ハハコヨモギ","note":"小型で這うように広がる高山性の仲間。","latin":"Artemisia glomerata","photo":{"file":"assets/photos/var/yomogi-02.webp","src":"https://commons.wikimedia.org/wiki/File:Artemisia_glomerata_01.jpg","credit":"Σ64","license":"CC BY-SA 3.0"}}]},{"id":"echinacea","cat":"medical","name":"エキナセア","kana":"えきなせあ","latin":"Echinacea purpurea","family":"キク科","cycle":"耐寒性多年草","origin":"北アメリカ","parts":"根・花・葉","aroma":"かすかに土っぽさと草の香り（花はほのかな甘み）","difficulty":"育てやすい（暑さ寒さに強い）","uses":["冬の健康管理ティー","チンキ剤","ガーデン観賞","ドライフラワー"],"bloom":"6〜9月","harvest":"6〜10月","feature":"北米の先住民が古くから重宝してきたメディカルハーブ。濃いピンク〜紫色の花びらが下向きに反り返り、中央のイガグリ状の花芯がオレンジ色に輝く姿は、ハーブガーデンでも強い存在感を放ちます。","tips":"過湿を嫌うため、梅雨時期は水はけを意識し、株元が蒸れないように管理します。","caution":"免疫系に働きかけるとされるため、自己免疫疾患の方や免疫抑制剤を使用中の方、キク科アレルギーのある方は使用を避けるか専門家へ相談してください。","season":{"spring":"新芽が伸び始めます。日当たりと水はけの良い土に植え付け。","summer":"真夏でも元気に咲き続けます。花がらを摘むと長く楽しめます。","autumn":"根を薬用にする場合は秋〜冬に掘り上げて乾燥させます。","winter":"耐寒性が非常に高く、地上部が枯れてもそのまま冬越しします。"},"kw":"エキナセア 苗","wiki":"https://ja.wikipedia.org/wiki/ムラサキバレンギク","photos":[{"file":"assets/photos/echinacea.webp","label":"","src":"","credit":"","license":""}],"varieties":[{"name":"プルプレア","note":"基本種。紫ピンクの花びらが下に反る。","latin":"Echinacea purpurea","photo":{"file":"assets/photos/var/echinacea-00.webp","src":"https://commons.wikimedia.org/wiki/File:Echinacea_purpurea,_Jard%C3%ADn_Bot%C3%A1nico,_M%C3%BAnich,_Alemania,_2013-09-08,_DD_01.jpg","credit":"Diego Delso","license":"CC BY-SA 3.0"}},{"name":"アングスティフォリア","note":"細い花びらの耐寒性種。香りが強い。","latin":"Echinacea angustifolia","photo":{"file":"assets/photos/var/echinacea-01.webp","src":"https://commons.wikimedia.org/wiki/File:American_lady_on_purple_coneflower_(74770).jpg","credit":"Rhododendrites","license":"CC BY-SA 4.0"}},{"name":"パリダ","note":"淡黄色の花。北米の草原原産。","latin":"Echinacea pallida","photo":{"file":"assets/photos/var/echinacea-02.webp","src":"https://commons.wikimedia.org/wiki/File:Echinacea_pallida_butterfly_MN_2007.JPG","credit":"SEWilco","license":"CC BY-SA 3.0"}},{"name":"マグヌス","note":"花びらが水平に大きく開く、人気の園芸品種。","latin":"Echinacea purpurea 'Magnus'","photo":{"file":"assets/photos/var/echinacea-03.webp","src":"https://commons.wikimedia.org/wiki/File:Purple_Coneflower_NBG_LR.jpg","credit":"PumpkinSky","license":"CC BY-SA 4.0"}}]},{"id":"stjohnswort","cat":"medical","name":"セントジョーンズワート","kana":"せんとじょーんずわーと","latin":"Hypericum perforatum","family":"オトギリソウ科","cycle":"多年草","origin":"ヨーロッパ・西アジア","parts":"花・葉・茎","aroma":"樹脂と草を混ぜたような、ほのかに甘い香り","difficulty":"育てやすい（強健）","uses":["ハーブティー（気分の落ち込みに）","セントジョーンズワートオイル","観賞用","ドライフラワー"],"bloom":"6〜8月","harvest":"6〜8月（開花時）","feature":"夏至の頃（聖ヨハネの日）に黄金色の花を咲かせることから名づけられた多年草。葉に光を透かすと小さな穴が無数に見える「 perforatum（穴あき）」が学名の由来です。欧州では古くから気分を明るくするハーブとして使われ、花をオリーブオイルに漬けた「赤いオイル」も親しまれています。","tips":"日当たりと水はけのよい場所を好み、こぼれ種でも増える丈夫さがあります。花は開花の盛りに摘み、乾燥させるかオイルに漬けます。","caution":"薬物代謝に影響し、経口避妊薬・抗凝固薬・免疫抑制剤などの効き目を弱めることがあります。服用中の方は必ず医師・薬剤師に相談し、自己判断で飲まないでください。光線過敏症を起こすこともあります。","season":{"spring":["新芽が伸びる。植え付け・株分けの適期","日当たりのよい場所に植える","肥料はほとんど不要"],"summer":["6〜8月に開花。開花の盛りが収穫期","乾燥に強く、地植えなら雨で足りる","花を摘んだらすぐ乾燥させる"],"autumn":["花後に茎を切り戻して姿を整える","こぼれ種で翌年も芽が出る","株分けは9〜10月も可能"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"セントジョーンズワート 苗","wiki":"https://ja.wikipedia.org/wiki/セイヨウオトギリ","photos":[{"file":"assets/photos/stjohnswort.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Millepertuis_perfor%C3%A9_(Hypericum_perforatum).jpg","credit":"JackyM59","license":"CC BY-SA 4.0"}],"varieties":[{"name":"セイヨウオトギリ","note":"基本種。黄金色の五弁花を咲かせる。","latin":"Hypericum perforatum","photo":{"file":"assets/photos/var/stjohnswort-00.webp","src":"https://commons.wikimedia.org/wiki/File:Hypericum_perforatum_Flowers_Closeup_DehesaBoyalPuertollano.jpg","credit":"Javier martin","license":"Public domain"}},{"name":"オトギリソウ","note":"日本の近縁種。小ぶりで山野草向き。","latin":"Hypericum erectum","photo":{"file":"assets/photos/var/stjohnswort-01.webp","src":"https://commons.wikimedia.org/wiki/File:Hypericum_erectum_02.jpg","credit":"Σ64","license":"CC BY 3.0"}}]},{"id":"nettle","cat":"medical","name":"ネトル（セイヨウイラクサ）","kana":"ねとる","latin":"Urtica dioica","family":"イラクサ科","cycle":"多年草","origin":"ヨーロッパ・アジア・北米","parts":"葉・茎・種子","aroma":"青々とした草の香り（乾燥するとほうれん草茶に近い）","difficulty":"育てやすい（ただしトゲに注意）","uses":["ネトルティー","スープ・パスタ","ハーブバス","堆肥・液肥の材料"],"bloom":"7〜9月","harvest":"4〜6月（若葉）","feature":"葉や茎に細かい刺毛を持ち、触れるとピリッと痛むことで知られる多年草。鉄分・カルシウム・ビタミンAを多く含む「スーパーフード」として、欧州では春の若葉をスープやお茶にします。乾燥や加熱で刺毛の刺激は失われます。","tips":"肥沃で湿り気のある土を好み、地下茎で広がるため鉢植えか区画を決めて育てます。若葉の収穫は手袋を着用し、花が咲く前の柔らかい時期に行います。","caution":"刺毛に触れると痛みやかゆみが出るので必ず手袋を使います。乾燥・加熱すれば食べられますが、腎機能に制限のある方や利尿剤を使用中の方は多量摂取を避けてください。","season":{"spring":["若葉の収穫期。手袋をして摘む","植え付け・株分けは3〜4月","広がりすぎないよう範囲を決めて管理"],"summer":["生育が盛ん。花が咲くと葉が硬くなる","乾燥すると刺毛が強くなるので水を切らさない","刈り取った茎は液肥の材料にできる"],"autumn":["種子を採るなら花を咲かせる","地下茎を整理して広がりを抑える","株分けは9〜10月も可能"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"ネトル 種","wiki":"https://ja.wikipedia.org/wiki/セイヨウイラクサ","photos":[{"file":"assets/photos/nettle.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Brandnetel,_Urtica_dioica,_Locatie,_Famberhorst.jpg","credit":"Dominicus Johannes Bergsma","license":"CC BY-SA 4.0"}],"varieties":[{"name":"セイヨウイラクサ","note":"基本種。若葉を茶やスープに。","latin":"Urtica dioica","photo":{"file":"assets/photos/var/nettle-00.webp","src":"https://commons.wikimedia.org/wiki/File:Brennnessel_1.JPG","credit":"","license":"CC BY-SA 3.0"}},{"name":"イラクサ","note":"日本の近縁種。山菜としても親しまれる。","latin":"Urtica thunbergiana","photo":{"file":"assets/photos/var/nettle-01.webp","src":"https://commons.wikimedia.org/wiki/File:Urtica_thunbergiana02.jpg","credit":"Loasa","license":"Public domain"}}]},{"id":"valerian","cat":"medical","name":"バレリアン（カノコソウ）","kana":"ばれりあん","latin":"Valeriana officinalis","family":"スイカズラ科（旧オミナエシ科）","cycle":"多年草","origin":"ヨーロッパ・西アジア","parts":"根・根茎","aroma":"根は独特の土臭さ（猫が好む香りとしても知られる）","difficulty":"育てやすい","uses":["バレリアンティー（安眠）","チンキ剤","入浴剤","観賞用（淡いピンクの花）"],"bloom":"5〜7月","harvest":"10〜11月（根）","feature":"淡いピンクの小花を傘状に咲かせる多年草で、鎮静・安眠のハーブとして欧米で広く使われています。薬用にするのは主に根で、乾燥させた根は独特の強い香りを持ちます。日本では近縁のカノコソウが同じ目的で親しまれてきました。","tips":"湿り気のある肥沃な土を好み、半日陰でもよく育ちます。根を収穫するのは秋、地上部が枯れ始めた頃が適期です。","caution":"鎮静作用が強いため、睡眠薬や抗不安薬を使用中の方は併用を避け、医師に相談してください。車の運転前や妊娠中の使用も控えます。","season":{"spring":["新芽が動き出す。植え付け・株分けの適期","湿り気を保ち、乾燥させない","薄い液肥を月1回程度"],"summer":["5〜7月に開花。花を楽しんだら花がらを切る","乾燥すると葉が傷むので水を切らさない","風通しをよくして蒸れを防ぐ"],"autumn":["地上部が枯れ始めたら根を収穫","根は洗って乾燥させる","株分けは9〜10月も可能"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"バレリアン 苗","wiki":"https://ja.wikipedia.org/wiki/セイヨウカノコソウ","photos":[{"file":"assets/photos/valerian.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg","credit":"Ivar Leidus","license":"CC BY-SA 4.0"}],"varieties":[{"name":"セイヨウカノコソウ","note":"基本種。淡いピンクの小花を傘状に。","latin":"Valeriana officinalis","photo":{"file":"assets/photos/var/valerian-00.webp","src":"https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_(valerian),_flowering_plant_(SaatPilot).jpg","credit":"Steffen Bauer (www.saatpilot.de)","license":"CC BY 4.0"}},{"name":"カノコソウ","note":"日本の近縁種。同じく鎮静に使われる。","latin":"Valeriana fauriei","photo":{"file":"assets/photos/var/valerian-01.webp","src":"https://commons.wikimedia.org/wiki/File:Valeriana_fauriei_2.JPG","credit":"Dalgial","license":"CC BY-SA 3.0"}}]},{"id":"turmeric","cat":"spice","name":"ウコン（ターメリック）","kana":"うこん","latin":"Curcuma longa","family":"ショウガ科","cycle":"非耐寒性多年草","origin":"熱帯アジア","parts":"根茎（こんけい）","aroma":"土っぽく温かみのあるスパイシー香（クルクミン色素）","difficulty":"ふつう（夏は放任、冬は室内保護）","uses":["カレー・スパイス","ウコン茶","天然染料","アーユルヴェーダ"],"bloom":"8〜9月","harvest":"11〜12月","feature":"カレーの鮮やかな黄色のもとになる「ターメリック」の正体。広くてツヤのある南国風の葉を伸ばし、秋に葉が枯れたあと土の中から鮮やかなオレンジ色の根茎を収穫します。","tips":"秋ウコン（クルクミン豊富）と春ウコン（精油成分豊富）で特徴が異なります。水切れさせないのが大きく育てるコツ。","caution":"胆道閉塞・胆石症のある方、鉄分制限のある方は過剰摂取を避けてください。衣類やまな板に色移りしやすいため扱いにも注意。","season":{"spring":"4〜5月に種芋（根茎）を植え付け。芽が出るまで少し時間がかかります。","summer":"高温多湿を好み、大きな葉を広げて旺盛に育ちます。","autumn":"10〜11月に葉が黄色く枯れてきたら収穫のサイン。","winter":"掘り上げた根茎は湿らせたおがくずや新聞紙に包み、10℃以上の室内で保存。"},"kw":"ウコン 苗","wiki":"https://ja.wikipedia.org/wiki/ウコン","photos":[{"file":"assets/photos/turmeric.webp","label":"","src":"","credit":"","license":""}],"varieties":[{"name":"秋ウコン","note":"クルクミンが豊富でカレー向き。","latin":"Curcuma longa","photo":{"file":"assets/photos/var/turmeric-00.webp","src":"https://commons.wikimedia.org/wiki/File:Curcuma_longa_roots.jpg","credit":"Simon A. Eugster","license":"CC BY-SA 3.0"}},{"name":"春ウコン","note":"精油成分が豊富で、苦味が強い。","latin":"Curcuma aromatica","photo":{"file":"assets/photos/var/turmeric-01.webp","src":"https://commons.wikimedia.org/wiki/File:Curcuma_aromatica_.jpg","credit":"Amara Bharathy","license":"CC BY-SA 4.0"}},{"name":"紫ウコン","note":"断面が紫で、沖縄で親しまれる。","latin":"Curcuma zedoaria","photo":{"file":"assets/photos/var/turmeric-02.webp","src":"https://commons.wikimedia.org/wiki/File:Curcuma_zedoaria_3zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}}]},{"id":"cinnamon","cat":"spice","name":"シナモン（セイロンシナモン）","kana":"しなもん","latin":"Cinnamomum verum","family":"クスノキ科","cycle":"常緑高木","origin":"スリランカ・南インド","parts":"樹皮・葉","aroma":"甘くまろやかな樹皮の香り（シンナムアルデヒド）","difficulty":"ふつう（寒さに弱い）","uses":["焼き菓子・シナモンロール","チャイ・コーヒー","カレー・スパイス","シナモンスティックのクラフト"],"bloom":"3〜5月（淡い黄色の小花）","harvest":"通年（樹皮は2〜3年目の枝から）","feature":"スリランカ原産の常緑高木で、樹皮を剥いで乾燥させたものがシナモンです。セイロンシナモンは薄い樹皮が幾重にも巻かれた繊細な巻き型で、香りがやわらかく上品です。同じ「シナモン」でも樹皮が厚く辛みのあるカシアとは別種で、こちらは加熱調理向きです。","tips":"暖かく湿り気のある気候を好み、寒さには弱いので日本では鉢植えの観葉として育てます。枝を切り戻すとよく分枝し、2〜3年目の枝の樹皮を収穫できます。","caution":"カシアにはクマリンが多く含まれ、大量・長期の摂取は肝臓への負担が指摘されています。日常的に使うならセイロンシナモンを選ぶと安心です。","season":{"spring":["新芽が動き出す。植え替えは5〜6月","剪定して枝数を増やす","薄い液肥を月1回程度"],"summer":["生育が盛ん。水切れに注意","直射日光で葉焼けするので半日陰へ","葉を摘むと香りを楽しめる"],"autumn":["2〜3年目の枝の樹皮を収穫できる","霜が降りる前に室内へ取り込む","伸びた枝を軽く切り戻す"],"winter":["寒さに弱い。室内の明るい窓辺で越冬","水やりは控えめに、乾かし気味に","暖房の風を直接当てない"]},"kw":"シナモン 苗木","wiki":"https://ja.wikipedia.org/wiki/セイロンニッケイ","photos":[{"file":"assets/photos/cinnamon.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg","credit":"Simon A. Eugster","license":"CC BY-SA 3.0"}],"varieties":[{"name":"セイロンシナモン","note":"薄い樹皮が巻かれた繊細な巻き型。","latin":"Cinnamomum verum","photo":{"file":"assets/photos/var/cinnamon-00.webp","src":"https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_vs_Cinnamomum_burmanni.jpg","credit":"Antti Vähä-Sipilä","license":"CC BY-SA 1.0 fi"}},{"name":"カシア","note":"樹皮が厚く辛みがある。加熱調理向き。","latin":"Cinnamomum cassia","photo":{"file":"assets/photos/var/cinnamon-01.webp","src":"https://commons.wikimedia.org/wiki/File:Cinnamomum_cassia_003.jpg","credit":"H. Zell","license":"CC BY-SA 3.0"}},{"name":"サイゴンシナモン","note":"香りが強く、菓子やチャイに。","latin":"Cinnamomum loureiroi","photo":{"file":"assets/photos/var/cinnamon-02.webp","src":"https://commons.wikimedia.org/wiki/File:Cinnamomum_loureirii_Nees_(AM_AK276468).jpg","credit":"Sykes, Bill","license":"CC BY 4.0"}}]},{"id":"ginger","cat":"spice","name":"ショウガ","kana":"しょうが","latin":"Zingiber officinale","family":"ショウガ科","cycle":"多年草（日本では一年草扱い）","origin":"熱帯アジア","parts":"根茎・葉","aroma":"爽やかで辛みのあるスパイシー香（ジンゲロール・ショウガオール）","difficulty":"育てやすい（暖地向き）","uses":["薬味・甘酢漬け","ジンジャーティー","ショウガシロップ","葉ショウガの塩漬け"],"bloom":"8〜9月（めったに咲かない）","harvest":"10〜11月（根茎）／7〜8月（葉ショウガ）","feature":"独特の辛みと香りを持つ根茎を食用にする、ショウガ科の多年草。日本では春に種ショウガを植え、秋に新ショウガを掘り上げる一年草的な栽培が一般的です。若いうちの茎を「葉ショウガ」として、秋の根茎を「新ショウガ」として楽しめます。","tips":"高温と多湿を好むので、種ショウガは地温が上がる5月以降に植え付けます。乾燥に弱く、夏場の水やりと敷きわらでの保湿が大きく育つコツです。","caution":"辛みが強く胃を刺激するため、胃の弱い方は控えめに。血液を固まりにくくする作用があるため、抗凝固薬を使用中の方は多量摂取を避けてください。","season":{"spring":["種ショウガの植え付けは5月以降","乾燥を防ぐため敷きわらをする","芽が出るまでは水を切らさない"],"summer":["生育が盛ん。乾燥に注意して水やり","葉ショウガを収穫するなら7〜8月","強い日差しで葉が傷むので半日陰が安心"],"autumn":["10〜11月に根茎を収穫","収穫後は乾燥させずに保存する","来年の種ショウガを選んで保管"],"winter":["寒さで枯れるため、種は室内で保存","鉢植えは凍結しない場所へ","水やりは控えめに、乾かし気味に"]},"kw":"ショウガ 種","wiki":"https://ja.wikipedia.org/wiki/ショウガ","photos":[{"file":"assets/photos/ginger.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Ginger_Plant_vs.jpg","credit":"Venkatx5","license":"CC BY-SA 3.0"}],"varieties":[{"name":"大身生姜","note":"大ぶりで辛みが強く、加工向き。","latin":"Zingiber officinale 'Omi'","photo":{"file":"assets/photos/var/ginger-00.webp","src":"https://commons.wikimedia.org/wiki/File:Zingiber_officinale_001.JPG","credit":"H. Zell","license":"CC BY-SA 3.0"}},{"name":"金時生姜","note":"小型で香りが高く、薬味に最適。","latin":"Zingiber officinale 'Kintoki'","photo":{"file":"assets/photos/var/ginger-01.webp","src":"https://commons.wikimedia.org/wiki/File:Ingwer_(Zingiber_officinale)_B%C3%A4tter_24_cm_lang-Josef_Schlaghecken.jpg","credit":"Schlaghecken Josef","license":"CC BY-SA 4.0"}},{"name":"三州生姜","note":"辛みが強く、愛知の在来種。","latin":"Zingiber officinale 'Sanshu'","photo":{"file":"assets/photos/var/ginger-02.webp","src":"https://commons.wikimedia.org/wiki/File:Zingiber_officinale_flower_2.jpg","credit":"Marcin Konsek","license":"CC BY-SA 4.0"}},{"name":"葉ショウガ","note":"若い茎を塩漬けや薬味に。","latin":"Zingiber officinale","photo":{"file":"assets/photos/var/ginger-03.webp","src":"https://commons.wikimedia.org/wiki/File:Etlin_hemisph_091229-0349_tdp.jpg","credit":"Wibowo Djatmiko (Wie146)","license":"CC BY-SA 3.0"}}]},{"id":"garlic","cat":"spice","name":"ニンニク","kana":"にんにく","latin":"Allium sativum","family":"ヒガンバナ科（旧ユリ科）","cycle":"多年草（秋まき一年草扱い）","origin":"中央アジア","parts":"鱗茎（球）・芽","aroma":"強い硫黄系の刺激香（アリシン）","difficulty":"育てやすい","uses":["料理の香味づけ","黒ニンニク","ガーリックオイル","ニンニク卵黄"],"bloom":"5〜6月（坊主（花芽））","harvest":"5〜6月（球）／4〜5月（芽）","feature":"球状の鱗茎を食用にする、秋植えの一年草的な多年草。生育期に伸びる「坊主（花芽）」はニンニクの芽として食べられ、初夏に球を掘り上げます。辛みと香りのもとになるアリシンは、刻んだり潰したりすると生成されます。","tips":"日当たりと水はけのよい土を好み、秋に植え付けて冬越しさせます。球を大きくするには花芽を早めに摘み、収穫前の2週間は水を控えて乾かします。","caution":"食べすぎると胃を刺激し、口臭の原因になります。血液を固まりにくくする作用があるため、手術前や抗凝固薬を使用中の方は摂取量に注意してください。","season":{"spring":["4〜5月に坊主（花芽）が出たら摘む","乾燥気味に管理し、追肥は控えめに","アブラムシやさび病に注意"],"summer":["5〜6月に球を収穫。葉が黄ばんだら掘る","収穫後は風通しのよい日陰で乾燥させる","種球は涼しい場所で保存する"],"autumn":["植え付けは9〜11月が適期","植え付け前に堆肥をよく混ぜる","芽が出たら水やりを始める"],"winter":["寒さに強く、露地で越冬できる","乾燥気味に管理する","凍結が厳しい地域は敷きわらをする"]},"kw":"ニンニク 種球","wiki":"https://ja.wikipedia.org/wiki/ニンニク","photos":[{"file":"assets/photos/garlic.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg","credit":"Ivar Leidus","license":"CC BY-SA 4.0"}],"varieties":[{"name":"ホワイト六片","note":"粒が大きく、日本で最も普及する品種。","latin":"Allium sativum 'White Six'","photo":{"file":"assets/photos/var/garlic-00.webp","src":"https://commons.wikimedia.org/wiki/File:Opened_garlic_bulb_with_garlic_clove.jpg","credit":"Dubravko Sorić SoraZG on Flickr","license":"CC BY 2.0"}},{"name":"紫にんにく","note":"皮が紫がかり、香りが強い。","latin":"Allium sativum 'Purple'","photo":{"file":"assets/photos/var/garlic-01.webp","src":"https://commons.wikimedia.org/wiki/File:Garlic-618400.jpg","credit":"Adriano Gadini","license":"CC0"}},{"name":"ジャンボニンニク","note":"巨大な球で、辛みが穏やか。","latin":"Allium ampeloprasum","photo":{"file":"assets/photos/var/garlic-02.webp","src":"https://commons.wikimedia.org/wiki/File:Elephant_Garlic_(Allium_ampeloprasum)_2.jpg","credit":"Dave Whitinger","license":"CC BY-SA 3.0"}}]},{"id":"lavender","cat":"craft","name":"イングリッシュラベンダー","kana":"いんぐりっしゅらべんだー","latin":"Lavandula angustifolia","family":"シソ科","cycle":"耐寒性常緑小低木","origin":"地中海沿岸","parts":"花穂・葉","aroma":"気品ある甘く清らかなフローラル香（酢酸リナリル）","difficulty":"ふつう（日本の夏の蒸れ対策が鍵）","uses":["ポプリ・サシェ","ラベンダーバンドルズ","アロマ・入浴剤","ハーブティー"],"bloom":"5〜7月","harvest":"5〜7月","feature":"「ハーブの女王」と呼ばれる代表的な芳香植物。なかでもイングリッシュラベンダー（コモンラベンダー）は香りが最も繊細で上品とされ、ポプリやクラフト、リラックス目的のハーブティーや入浴剤に広く使われます。","tips":"酸性土壌と過湿を嫌います。鉢植えでは軽石やパーライトを多めに混ぜた水はけの良い用土が向いています。","caution":"精油は比較的安全ですが、猫などのペットがいる環境での高濃度芳香浴や、低血圧の方の過剰なリラックス利用には配慮が必要です。","season":{"spring":"花芽が立ち上がります。開花直前〜3分咲きが最も香りが高く収穫適期。","summer":"日本の梅雨〜夏の高温多湿が苦手。花後に思い切って強剪定し風通しを確保。","autumn":"涼しくなると再び生育します。挿し木で増やす好機。","winter":"寒さには強く、雪が降る地域でも屋外で元気に冬を越します。"},"kw":"イングリッシュラベンダー 苗","wiki":"https://ja.wikipedia.org/wiki/ラベンダー","photos":[{"file":"assets/photos/lavender.webp","label":"","src":"","credit":"","license":""}],"varieties":[{"name":"ヒドコート","note":"香りが最も上品とされる定番品種。","latin":"Lavandula angustifolia 'Hidcote'","photo":{"file":"assets/photos/var/lavender-00.webp","src":"https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_Hidcote_1zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}},{"name":"ラバンディン","note":"大ぶりで香りが強く、丈夫な交雑種。","latin":"Lavandula x intermedia","photo":{"file":"assets/photos/var/lavender-01.webp","src":"https://commons.wikimedia.org/wiki/File:Lavand%C3%AD_2012.JPG","credit":"Victor M. Vicente Selvas","license":"CC BY-SA 3.0"}},{"name":"フレンチラベンダー","note":"花穂の先に兎の耳のような苞がつく。","latin":"Lavandula stoechas","photo":{"file":"assets/photos/var/lavender-02.webp","src":"https://commons.wikimedia.org/wiki/File:Lavandula_stoechas_kz05.jpg","credit":"Krzysztof Ziarnek, Kenraiz","license":"CC BY-SA 4.0"}},{"name":"スパイクラベンダー","note":"葉が細く、スパイシーな香り。","latin":"Lavandula latifolia","photo":{"file":"assets/photos/var/lavender-03.webp","src":"https://commons.wikimedia.org/wiki/File:Lavandula_latifolia_(Vaucluse)_(1).jpg","credit":"Ji-Elle","license":"CC BY-SA 3.0"}}]},{"id":"wormwood","cat":"craft","name":"ニガヨモギ","kana":"にがよもぎ","latin":"Artemisia absinthium","family":"キク科","cycle":"多年草","origin":"ヨーロッパ・西アジア・北アフリカ","parts":"葉・茎","aroma":"強くほろ苦い、樟脳を思わせる薬草香（ツジョン）","difficulty":"育てやすい（強健・要注意種）","uses":["ポプリ・虫除けサシェ","ドライフラワー","リキュールの香りづけ（自己責任で）","観賞用"],"bloom":"7〜9月","harvest":"6〜8月（葉）","feature":"銀灰色の細かい葉を持ち、強い苦味と香りで知られる多年草。学名の「absinthium」はアブサンの原料になったことに由来し、かつては魔除けや虫除けのハーブとして玄関に吊るされました。観賞用やクラフト向きで、食用・薬用としては扱いに注意が必要です。","tips":"日当たりと水はけのよい場所を好み、やせ地でもよく育ちます。地下茎で広がるため、庭植えなら範囲を決めて管理し、込み合ったら株分けします。","caution":"ツジョン（チュジョン）を含み、多量摂取で痙攣や神経症状を起こすおそれがあります。飲用・食用は避け、妊娠中・授乳中・小児・てんかんのある方は特に触れないようにしてください。精油の使用も避けます。","season":{"spring":["新芽が動き出す。植え付け・株分けの適期","日当たりのよい場所に植える","広がりすぎないよう範囲を決めて管理"],"summer":["生育が盛ん。葉はクラフト用に収穫できる","乾燥に強く、地植えなら雨で足りる","花芽が上がったらドライ用に刈る"],"autumn":["花後に茎を切り戻して姿を整える","風通しのよい日陰で乾燥させる","株分けは9〜10月も可能"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"ニガヨモギ 苗","wiki":"https://ja.wikipedia.org/wiki/ニガヨモギ","photos":[{"file":"assets/photos/wormwood.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Artemisia_absinthium_in_Aveyron_(2).jpg","credit":"Tournasol7","license":"CC BY 4.0"}],"varieties":[{"name":"ニガヨモギ","note":"基本種。銀灰色の葉と強い苦味。","latin":"Artemisia absinthium","photo":{"file":"assets/photos/var/wormwood-00.webp","src":"https://commons.wikimedia.org/wiki/File:Artemisia_absinthium_Bylica_pio%C5%82un_2021-05-14_02.jpg","credit":"Agnieszka Kwiecień, Nova","license":"CC BY-SA 4.0"}},{"name":"オオニガヨモギ","note":"大型で香りが強く、クラフト向き。","latin":"Artemisia absinthium 'Lambrook Silver'","photo":{"file":"assets/photos/var/wormwood-01.webp","src":"https://commons.wikimedia.org/wiki/File:Artemisia_absinthium_Lambrook_Silver_2zz.jpg","credit":"Photo by David J. Stang","license":"CC BY-SA 4.0"}},{"name":"ミブヨモギ","note":"中東原産。甘い香りで知られる近縁種。","latin":"Artemisia judaica","photo":{"file":"assets/photos/var/wormwood-02.webp","src":"https://commons.wikimedia.org/wiki/File:Botanique._1._Artemisia_monosperma;_2._Artemisia_inculta;_3._Artemisia_judaica_(NYPL_b14212718-1268675).jpg","credit":"Scan by NYPL","license":"Public domain"}}]},{"id":"yarrow","cat":"craft","name":"ヤロウ（セイヨウノコギリソウ）","kana":"やろう","latin":"Achillea millefolium","family":"キク科","cycle":"多年草","origin":"ヨーロッパ・西アジア","parts":"花・葉","aroma":"薬草らしいほろ苦い香り（乾燥すると甘さが出る）","difficulty":"育てやすい（強健）","uses":["ドライフラワー・リース","ヤロウティー","ハーブバス","コンパニオンプランツ"],"bloom":"5〜9月","harvest":"5〜9月（花）","feature":"細かく刻んだような葉と、平らな花房に小さな花をびっしり咲かせる多年草。ギリシャ神話の英雄アキレウスが傷薬として使ったという伝説から、止血のハーブとして知られてきました。切り花やドライフラワーにも向き、花壇の縁を彩ります。","tips":"日当たりと水はけのよい場所を好み、やせ地でもよく育ちます。花を長く楽しむには花がらを切り、株が込み合ったら株分けして更新します。","caution":"キク科アレルギーのある方は注意してください。妊娠中は子宮を刺激する可能性があるため、薬用の多量摂取は避けます。","season":{"spring":["新芽が動き出す。植え付け・株分けの適期","日当たりのよい場所に植える","肥料はほとんど不要"],"summer":["5〜9月に開花。花がドライ用の収穫期","乾燥に強く、地植えなら雨で足りる","花がらを切ると次々に咲く"],"autumn":["花後に茎を切り戻して姿を整える","株分けは9〜10月も可能","ドライフラワーは風通しのよい日陰で乾かす"],"winter":["地上部が枯れて休眠する","鉢植えは凍結しない場所へ","水やりは控えめに、乾かしすぎない程度"]},"kw":"ヤロウ 苗","wiki":"https://ja.wikipedia.org/wiki/セイヨウノコギリソウ","photos":[{"file":"assets/photos/yarrow.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Achillea_millefolium_(52354).jpg","credit":"Rhododendrites","license":"CC BY-SA 4.0"}],"varieties":[{"name":"セイヨウノコギリソウ","note":"基本種。白い小花が平らに咲く。","latin":"Achillea millefolium","photo":{"file":"assets/photos/var/yarrow-00.webp","src":"https://commons.wikimedia.org/wiki/File:Achillea_millefolium_(yarrow),_upright_plant_with_finely_divided_leaves_and_flat-topped_clusters_of_small_white_flower_heads_in_a_grassy_meadow_(SaatPilot).jpg","credit":"Steffen Bauer (www.saatpilot.de)","license":"CC BY 4.0"}},{"name":"アカバナノコギリソウ","note":"赤〜ピンクの花で、花壇を彩る。","latin":"Achillea millefolium 'Cerise Queen'","photo":{"file":"assets/photos/var/yarrow-01.webp","src":"https://commons.wikimedia.org/wiki/File:Die_Schafgarbe,_lat._Achillea_millefolium,_%27Cerise_Queen%27_04.jpg","credit":"Plenuska","license":"CC BY-SA 4.0"}},{"name":"ゴールドプレート","note":"黄金色の花房。ドライフラワーに。","latin":"Achillea 'Gold Plate'","photo":{"file":"assets/photos/var/yarrow-02.webp","src":"https://commons.wikimedia.org/wiki/File:%27Achillea_filipendulina%27_fernleaf_yarrow_Gold_Plate_in_Walled_Garden_of_Parham_House_West_Sussex_England.jpg","credit":"Acabashi","license":"CC BY-SA 4.0"}}]},{"id":"rosegeranium","cat":"craft","name":"ローズゼラニウム","kana":"ろーずぜらにうむ","latin":"Pelargonium graveolens","family":"フウロソウ科","cycle":"常緑低木（多年草）","origin":"南アフリカ","parts":"葉・花","aroma":"バラに似た甘く華やかな香り（ゲラニオール・シトロネロール）","difficulty":"育てやすい","uses":["ポプリ・サシェ","アロマオイル・化粧水","ハーブティー","蚊除け・寄せ植え"],"bloom":"4〜6月／10〜11月","harvest":"通年（葉は随時）","feature":"葉を軽くもむとバラのような甘い香りが広がる、南アフリカ原産の多年草。ゼラニウムの仲間のなかでも香りが特に優れ、ローズ油の代替として香水や化粧品の材料にも使われてきました。ピンクの小花も愛らしく、鉢植えの香り植物として人気です。","tips":"日当たりと水はけのよい土を好み、乾かし気味に育てます。蒸れに弱いので、込み合った枝は切り戻して風通しを確保し、冬は室内の明るい場所へ取り込みます。","caution":"精油は皮膚刺激があるため原液を塗らず、必ず希釈してください。妊娠中の高濃度使用は避けます。","season":{"spring":["新芽が伸び、花芽も上がってくる","植え替え・挿し木は4〜6月が適期","伸びた枝を切り戻して形を整える"],"summer":["高温多湿が苦手。風通しのよい半日陰へ","水は朝に、鉢底から流れるくらい与えて乾かす","花がらを切って蒸れを防ぐ"],"autumn":["生育が戻り、香りもよくなる","挿し木で増やすなら9〜10月","霜が降りる前に室内へ取り込む"],"winter":["寒さに弱い。室内の明るい窓辺で越冬","水やりは控えめに、乾かし気味に","暖房の風を直接当てない"]},"kw":"ローズゼラニウム 苗","wiki":"https://ja.wikipedia.org/wiki/ニオイテンジクアオイ","photos":[{"file":"assets/photos/rosegeranium.webp","label":"","src":"https://commons.wikimedia.org/wiki/File:Pelargonium_graveolens-1-yercaud-salem-India.jpg","credit":"Yercaud-elango","license":"CC BY-SA 4.0"}],"varieties":[{"name":"ローズゼラニウム","note":"基本種。バラに似た甘い香りの葉。","latin":"Pelargonium graveolens","photo":{"file":"assets/photos/var/rosegeranium-00.webp","src":"https://commons.wikimedia.org/wiki/File:(MHNT)_Pelargonium_graveolens_flower_and_leaves.jpg","credit":"Didier Descouens","license":"CC BY-SA 4.0"}},{"name":"ペパーミントゼラニウム","note":"ミントのような清涼感のある香り。","latin":"Pelargonium tomentosum","photo":{"file":"assets/photos/var/rosegeranium-01.webp","src":"https://commons.wikimedia.org/wiki/File:Pelargonium_tomentosum_-_Jardin_Exotique_de_Roscoff.jpg","credit":"Wilrooij","license":"CC BY-SA 4.0"}},{"name":"レモンゼラニウム","note":"レモン香で、虫除けにも使われる。","latin":"Pelargonium crispum","photo":{"file":"assets/photos/var/rosegeranium-02.webp","src":"https://commons.wikimedia.org/wiki/File:Pelargonium_graveolens-_Kirstenbosch_botanical_garden_-_3.jpg","credit":"Vassia Atanassova - Spiritia","license":"CC BY-SA 4.0"}}]}];
+window.__HERB_CATS__ = [{"id":"kitchen","name":"キッチンの定番ハーブ","desc":"肉・魚・パスタなど料理を引き立てる名脇役"},{"id":"mint","name":"ミント＆爽快シソ科","desc":"清涼感と豊かな香りのバリエーション"},{"id":"tea","name":"ティー＆リラックスの花ハーブ","desc":"淹れて楽しむ華やかな香りと癒やしの花"},{"id":"ethnic","name":"柑橘香＆エスニックハーブ","desc":"アジア料理や爽やかなレモン系の香り"},{"id":"wakan","name":"日本の伝統薬草・和漢","desc":"古くから民間療法や和漢で親しまれた草木"},{"id":"medical","name":"西洋メディカルハーブ","desc":"欧米の伝統療法で重宝される機能性ハーブ"},{"id":"spice","name":"根・種・樹皮のスパイス系","desc":"地下部や種子に凝縮された濃厚な風味"},{"id":"craft","name":"香りクラフト＆要注意種","desc":"ポプリや防虫、薬草と紙一重の知識"}];
+window.__HERB_CATSHORT__ = {"kitchen":"キッチン","mint":"ミント","tea":"ティー","ethnic":"エスニック","wakan":"和漢","medical":"メディカル","spice":"スパイス","craft":"クラフト"};</script>
+</script></script>
+<script>/* ===========================================================
+   ハーブ・薬草図鑑  app.js
+   =========================================================== */
+(function () {
+  "use strict";
+
+  var BASE = window.__HERB_DATA__ || [];
+  var CATS = window.__HERB_CATS__ || [];
+  var CATNAME = {}; CATS.forEach(function (c) { CATNAME[c.id] = c.name; });
+  var CATSHORT = window.__HERB_CATSHORT__ || {};
+  var GRP_PHOTO = {};
+  var LS_CUSTOM = "herb-zukan-user-v1";
+  var LS_PATCH = "herb-zukan-patch-v1";
+  var LS_POS = "herb-zukan-pos-v1";
+
+  var ROWS = [
+    ["あ", "あいうえお"], ["か", "かきくけこがぎぐげご"], ["さ", "さしすせそざじずぜぞ"],
+    ["た", "たちつてとだぢづでど"], ["な", "なにぬねの"], ["は", "はひふへほばびぶべぼぱぴぷぺぽ"],
+    ["ま", "まみむめも"], ["や", "やゆよ"], ["ら", "らりるれろ"], ["わ", "わをん"], ["他", ""]
+  ];
+
+  var SHOPS = [
+    { id: "amazon", name: "Amazon", sub: "Amazon.co.jp", ico: "🛒",
+      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k); } },
+    { id: "rakuten", name: "楽天市場", sub: "楽天グループ", ico: "🛍️",
+      url: function (k) { return "https://search.rakuten.co.jp/search/mall/" + encodeURIComponent(k) + "/"; } },
+  ];
+
+  var SEASON = [["spring", "春", "🌼"], ["summer", "夏", "☀️"], ["autumn", "秋", "🍂"], ["winter", "冬", "❄️"]];
+
+  /* ---------------- utils ---------------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function kataToHira(s) {
+    return String(s || "").replace(/[\u30a1-\u30f6]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0x60);
+    });
+  }
+  function rowOf(kana, name) {
+    var src = kataToHira(kana || "") || kataToHira(name || "");
+    var c = src.charAt(0);
+    for (var i = 0; i < ROWS.length; i++) {
+      if (ROWS[i][1] && ROWS[i][1].indexOf(c) >= 0) return ROWS[i][0];
+    }
+    return "他";
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function q(sel, root) { return (root || document).querySelector(sel); }
+  function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function pick(o) {
+    for (var i = 1; i < arguments.length; i++) {
+      var k = arguments[i];
+      if (o[k] != null && o[k] !== "") return o[k];
+    }
+    return "";
+  }
+  function toArr(v) {
+    if (v == null) return [];
+    if (Array.isArray(v)) return v.map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean);
+    return String(v).split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function isUrl(s) { return /^(https?:)?\/\//i.test(String(s || "")) || /^data:/i.test(String(s || "")); }
+
+  function svgPh(name) {
+    var t = String(name || "").replace(/[<>&"]/g, "");
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#f2ece0"/><stop offset="1" stop-color="#d9e0c9"/></linearGradient></defs>' +
+      '<rect width="480" height="360" fill="url(#g)"/>' +
+      '<g fill="none" stroke="#8a9d6f" stroke-opacity=".65" stroke-width="2.4" stroke-linecap="round">' +
+      '<path d="M240 322c0-70 1-124 1-186"/>' +
+      '<path d="M241 208c-52-6-80-38-86-84 50 4 78 30 86 84z"/>' +
+      '<path d="M241 246c50-8 78-42 80-88-50 6-76 34-80 88z"/>' +
+      '<path d="M241 268c-34-4-52-24-56-54 32 2 50 20 56 54z"/>' +
+      '</g><text x="240" y="346" text-anchor="middle" font-family="serif" font-size="22" fill="#6b7d55">' + t + "</text></svg>";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  /* ---------------- storage ---------------- */
+  function readJSON(key, def) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; }
+    catch (e) { return def; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { toast("保存できませんでした（容量不足の可能性）", true); return false; }
+  }
+  var custom = readJSON(LS_CUSTOM, []);
+  var patches = readJSON(LS_PATCH, {});
+
+  /* ---------------- normalize ---------------- */
+  var JP_SEASON = { spring: "春", summer: "夏", autumn: "秋", winter: "冬" };
+
+  function normalize(o, forceId) {
+    if (!o || typeof o !== "object") return null;
+    var name = pick(o, "name", "n", "名前", "ハーブの名前", "group");
+    if (!name) return null;
+    var g = {
+      id: forceId || String(o.id || ("u" + Math.random().toString(36).slice(2, 8))),
+      n: String(name),
+      k: o.k ? String(o.k) : kataToHira(String(pick(o, "kana", "よみ", "読み", "ふりがな") || "")),
+      latin: String(pick(o, "latin", "学名") || ""),
+      fam: String(pick(o, "fam", "family", "科名", "科") || ""),
+      cat: String(pick(o, "cat", "category", "カテゴリ") || ""),
+      cycle: String(pick(o, "cycle", "分類", "shade") || ""),
+      origin: String(pick(o, "origin", "原産地", "light") || ""),
+      parts: String(pick(o, "parts", "利用部位", "water") || ""),
+      aroma: String(pick(o, "aroma", "香り", "humidity") || ""),
+      bloom: String(pick(o, "bloom", "花期", "soil") || ""),
+      harvest: String(pick(o, "harvest", "収穫期", "cold") || ""),
+      diff: String(pick(o, "difficulty", "diff", "育てやすさ", "難易度", "level") || ""),
+      uses: toArr(pick(o, "uses", "使い方", "用途")),
+      tips: String(pick(o, "tips", "栽培のポイント", "point") || ""),
+      caution: String(pick(o, "caution", "注意点", "注意", "warning") || ""),
+      f: String(pick(o, "f", "feature", "intro", "特徴", "説明", "summary") || ""),
+      wiki: String(pick(o, "wiki", "imagePage", "出典", "ページ", "url") || ""),
+      care: { spring: [], summer: [], autumn: [], winter: [] },
+      items: [],
+      photos: [],
+      kw: String(pick(o, "kw", "searchKeyword", "検索キーワード", "keyword") || name),
+      custom: !!forceId ? false : true
+    };
+    if (forceId && !o.custom) g.custom = false;
+
+    var care = o.care || {};
+    var season = o.season || o.s || {};
+    SEASON.forEach(function (s) {
+      var v = care[s[0]] || season[s[0]] || season[JP_SEASON[s[0]]] || "";
+      g.care[s[0]] = toArr(v);
+    });
+
+    var items = o.items || o.varieties || o.vars || o["品種"] || [];
+    if (Array.isArray(items)) {
+      items.forEach(function (it) {
+        if (!it) return;
+        if (Array.isArray(it)) {
+          g.items.push({ n: String(it[0] || ""), d: String(it[2] || it[1] || ""), q: String(it[0] || "") });
+          return;
+        }
+        if (typeof it === "string") {
+          g.items.push({ n: it, d: "", q: it });
+          return;
+        }
+        var vn = pick(it, "name", "n", "品種名", "名前");
+        if (!vn) return;
+        var vph = it.photo && typeof it.photo === "object" ? it.photo : null;
+        g.items.push({
+          n: String(vn),
+          d: String(pick(it, "note", "d", "desc", "feature", "特徴", "説明") || ""),
+          q: String(pick(it, "q", "検索語") || vn),
+          latin: String(pick(it, "latin", "学名") || ""),
+          long: String(pick(it, "long", "detail") || ""),
+          photo: vph ? { file: String(vph.file || ""), src: String(vph.src || ""),
+                         credit: String(vph.credit || ""), license: String(vph.license || "") } : null
+        });
+      });
+    }
+    g.items = g.items.filter(function (it) { return it.n; });
+
+    if (Array.isArray(o.photos) && o.photos.length) {
+      o.photos.forEach(function (ph) {
+        if (!ph) return;
+        if (typeof ph === "string") { g.photos.push({ file: ph, label: "", src: "", credit: "", license: "" }); return; }
+        var file = String(ph.file || ph.url || "");
+        if (!file) return;
+        g.photos.push({
+          file: file,
+          label: String(ph.label || ""),
+          src: String(ph.src || ""),
+          credit: String(ph.credit || ""),
+          license: String(ph.license || "")
+        });
+      });
+    } else {
+      var img = String(pick(o, "image", "img", "画像", "画像URL") || "");
+      if (img) g.photos.push({ file: img, label: "", src: g.wiki, credit: "", license: "" });
+    }
+    g.r = rowOf(g.k, g.n);
+    return g;
+  }
+
+  function loadAll() {
+    var base = BASE.map(function (b) {
+      var e = normalize(b, b.id);
+      if (patches[b.id] && patches[b.id].vars) {
+        var known = {};
+        e._added = {};
+        e.items.forEach(function (v) { known[v.n] = 1; });
+        patches[b.id].vars.forEach(function (v) {
+          if (v && v[0] && !known[v[0]]) {
+            e._added[v[0]] = 1;
+            e.items.push({ n: v[0], d: v[1] || "", q: v[0] });
+          }
+        });
+      }
+      return e;
+    });
+    var extra = custom.map(function (c) { var g = normalize(c, c.id); if (g) g.custom = true; return g; }).filter(Boolean);
+    var all = base.concat(extra);
+    all.sort(function (a, b) {
+      var ra = ROWS.findIndex(function (r) { return r[0] === a.r; });
+      var rb = ROWS.findIndex(function (r) { return r[0] === b.r; });
+      if (ra !== rb) return ra - rb;
+      return (a.k || a.n).localeCompare(b.k || b.n, "ja");
+    });
+    all.forEach(function (e, i) { e._i = i; });
+    return all;
+  }
+
+  var ENTRIES = loadAll();
+  var state = { i: -2, filter: "", cat: "" };
+
+  /* ---------------- image fallback ---------------- */
+  window.imgErr = function (img) {
+    if (img.dataset.fb === "2") return;
+    img.dataset.fb = "2";
+    img.src = svgPh(img.getAttribute("data-name") || "");
+  };
+
+  /* ---------------- rendering ---------------- */
+  var stage;
+
+  function counts() {
+    var vc = 0, pc = 0;
+    ENTRIES.forEach(function (e) { vc += (e.items || []).length; pc += (e.photos || []).length;
+      (e.items || []).forEach(function (v) { if (v.photo && v.photo.file && v.photo.file.indexOf('/var/') >= 0) pc += 1; }); });
+    return { v: vc, p: pc };
+  }
+
+  function coverHTML() {
+    var c = counts();
+    return '' +
+      '<div class="cover" id="coverTap">' +
+      '<div class="pb-photo">' +
+      '<img class="pb-img" src="assets/cover.webp" alt="ハーブ・薬草図鑑の表紙写真" onerror="this.style.display=cloneNode?0:0">' +
+      '</div>' +
+      '<div class="pb-sheet"><div class="pb-inner">' +
+      '<p class="pb-kicker"><svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-8 5-14 16-16-1 11-7 16-16 16Z" fill="currentColor" opacity=".85"/><path d="M4 20c3.5-4.5 7-7.5 11.5-9.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></svg>香りのある暮らし</p>' +
+      '<h1 class="pb-title">ハーブ<span class="pb-dot">・</span>薬草図鑑</h1>' +
+      '<p class="pb-meta"><b>' + ENTRIES.length + '</b>グループ<span class="pb-sep">・</span>品種<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
+      '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.00</span><span class="pb-credit">表紙写真：Grafixart-Photo（CC BY-SA 4.0）</span></div>' +
+      '</div></div>' +
+      '</div>';
+  }
+
+  function tocHTML() {
+    var cats = '<button class="cat' + (state.cat ? "" : " on") + '" data-cat="" type="button">すべて</button>' +
+      CATS.map(function (c) {
+        return '<button class="cat' + (state.cat === c.id ? " on" : "") + '" data-cat="' + esc(c.id) + '" type="button">' + esc(c.name) + '</button>';
+      }).join("");
+    var rows = ROWS.map(function (r) {
+      var list = ENTRIES.filter(function (e) { return e.r === r[0]; });
+      if (r[0] === "他" && !list.length) return "";
+      var chips = list.length
+        ? list.map(function (e) {
+            var cl = (e.cat && (CATSHORT[e.cat] || CATNAME[e.cat])) || "";
+            var sub = cl + (e.items && e.items.length ? (cl ? "・" : "") + "品種" + e.items.length : "");
+            return '<button class="chip" data-jump="' + e._i + '" data-cat="' + esc(e.cat || "") + '" title="' + esc(e.n + (e.latin ? "（" + e.latin + "）" : "")) + '" data-s="' +
+              esc((e.n + " " + e.k + " " + (CATNAME[e.cat] || "") + " " + (e.items || []).map(function (v) { return v.n; }).join(" ")).toLowerCase()) + '">' +
+              '<span class="no">' + pad2(e._i + 1) + '</span>' +
+              '<span class="nm">' + esc(e.n) + '</span>' +
+              (sub ? '<span class="kn">' + esc(sub) + '</span>' : "") +
+              (e.custom ? '<span class="new">追加</span>' : "") +
+              '</button>';
+          }).join("")
+        : '<span class="chip empty">—</span>';
+      return '<div class="row-block" data-row="' + r[0] + '">' +
+        '<div class="row-key">' + r[0] + '</div><div class="row-list">' + chips + '</div></div>';
+    }).join("");
+
+    return '<div class="toc">' +
+      '<div class="toc-head">' +
+      '<div class="toc-title"><h1>もくじ</h1><span>五十音順 ・ 全' + ENTRIES.length + 'グループ</span></div>' +
+      '<div class="catbar" id="catBar">' + cats + '</div>' +
+      '<div class="catdesc" id="catDesc">' + esc(state.cat && CATNAME[state.cat] ? (CATS.filter(function (c) { return c.id === state.cat; })[0] || {}).desc || "" : "8つのカテゴリから、香りと用途で選べます。") + '</div>' +
+      '<div class="toc-search"><span class="ic">🔍</span>' +
+      '<input id="tocSearch" type="search" placeholder="ハーブの名前・よみ・品種でしぼりこむ" value="' + esc(state.filter) + '"></div>' +
+      '</div>' +
+      '<div class="toc-body" id="tocBody">' + rows + '</div>' +
+      '<div class="toc-foot">' +
+      '・ハーブの名前をタップすると、その見開きページへ移ります。<br>' +
+      '・画面を左右にスワイプ（PCはドラッグ／←→キー）でページをめくれます。<br>' +
+      '・「＋ ハーブを追加」から、ピクルに自動取得を頼んだり、JSONを取り込んで種類を増やせます。' +
+      '</div></div>';
+  }
+
+  function groupKeyword(e) {
+    return String(e.kw || e.n || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+  }
+  function kindWord(e) { return "ハーブ"; }
+  function groupShopQuery(e, shopId) {
+    var kw = groupKeyword(e) || String(e.n || "");
+    return shopId === "amazon" ? kw + " " + kindWord(e) : kw;
+  }
+  function shopHTML(e) {
+    return SHOPS.map(function (s) {
+      return '<a class="shop" href="' + esc(s.url(groupShopQuery(e, s.id))) + '" target="_blank" rel="noopener">' +
+        '<span class="ico">' + s.ico + '</span><b>' + esc(s.name) + '</b><small>' + esc(s.sub) + '</small></a>';
+    }).join("");
+  }
+
+  /* ---- 品種ごとのお店リンク ---- */
+  function plantNameOf(e) {
+    return String((e && e.n) || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+  }
+  var CUR_KIND = "ハーブ";
+  function varShopQuery(item, shopId) {
+    var vn = String(item.n || "").trim();
+    return shopId === "amazon" ? vn + " " + CUR_KIND : vn;
+  }
+  function varLinks(item) {
+    return SHOPS.map(function (s) {
+      return { shop: s, url: s.url(varShopQuery(item, s.id)) };
+    });
+  }
+
+  function photoHTML(e) {
+    var phs = e.photos || [];
+    var main = phs[0];
+    var file = main ? main.file : svgPh(e.n);
+    var cap = main && main.label ? main.label : "";
+    var src = main && main.src ? main.src : "";
+    var credit = main && main.credit ? main.credit : "";
+    var lic = main && main.license ? main.license : "";
+    var creditLine = "";
+    if (credit || src) {
+      creditLine = '<div class="photo-credit">写真：' +
+        (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(credit || "Wikimedia Commons") + '</a>'
+             : esc(credit)) +
+        (lic ? '（' + esc(lic) + '）' : '') + '</div>';
+    }
+    return '<div class="photo">' +
+      '<img id="mainPhoto" src="' + esc(file) + '" alt="' + esc(e.n + "の写真") + '" ' +
+      'data-name="' + esc(cap || e.n) + '" onerror="imgErr(this)">' +
+      (cap ? '<span class="cap" id="photoCap">' + esc(cap) + "</span>" : '<span class="cap" id="photoCap"></span>') +
+      (src ? '<a class="src" id="photoSrc" href="' + esc(src) + '" target="_blank" rel="noopener">Wikimedia</a>' : '<a class="src" id="photoSrc" style="display:none"></a>') +
+      '</div>' + creditLine;
+  }
+
+  function factsHTML(e) {
+    var rows = [
+      ["分類", e.cycle], ["原産地", e.origin], ["利用部位", e.parts],
+      ["香り", e.aroma], ["花期", e.bloom], ["収穫期", e.harvest], ["育てやすさ", e.diff]
+    ].filter(function (r) { return r[1]; });
+    if (!rows.length) return "";
+    return '<dl class="facts">' + rows.map(function (r) {
+      return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join("") + '</dl>';
+  }
+
+  /* ---- 後から追加した品種の削除 ---- */
+  function delBtn(e, name, vi) {
+    if (!(e.custom || (e._added && e._added[name]))) return "";
+    return '<button type="button" class="vdel" data-del-vi="' + vi +
+      '" aria-label="' + esc(name + " を削除") + '" title="' + esc(name + " を削除") + '">✕</button>';
+  }
+  function stripAddedItem(c, name) {
+    ["items", "varieties", "vars", "品種"].forEach(function (k) {
+      if (!Array.isArray(c[k])) return;
+      c[k] = c[k].filter(function (x) {
+        if (!x) return false;
+        var n = Array.isArray(x) ? x[0] : (x.n || x.name || x["品種名"] || "");
+        return String(n) !== name;
+      });
+    });
+  }
+  function deleteVariety(e, vi) {
+    var v = (e.items || [])[vi];
+    if (!v) return;
+    var name = Array.isArray(v) ? v[0] : v.n;
+    if (!name) return;
+    if (!(e.custom || (e._added && e._added[name]))) return;
+    if (!confirm("「" + name + "」を" + e.n + "から削除しますか？")) return;
+    if (e.custom) {
+      var c = custom.find(function (x) { return x.id === e.id; });
+      if (c) { stripAddedItem(c, name); writeJSON(LS_CUSTOM, custom); }
+    } else if (patches[e.id] && Array.isArray(patches[e.id].vars)) {
+      patches[e.id].vars = patches[e.id].vars.filter(function (x) { return !(x && String(x[0]) === name); });
+      if (!writeJSON(LS_PATCH, patches)) return;
+    }
+    reload(e.id);
+    toast("「" + name + "」を" + e.n + "から削除しました");
+  }
+
+  function spreadHTML(e) {
+    var isC = !!e.custom;
+    var items = e.items || [];
+    var gp = (e.photos && e.photos[0]) || null;
+    var vars = items.length
+      ? items.map(function (v, vi) {
+          var note = v.d || "";
+          var dl = delBtn(e, v.n, vi);
+          var own = v.photo && v.photo.file ? v.photo : null;
+          var tph = own || gp;
+          var thumb = '<span class="vthumb' + (own ? "" : " ph") + '" title="' + esc(own ? v.n : "代表写真") + '">' +
+            (tph ? '<img src="' + esc(tph.file) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : "") +
+            '</span>';
+          return '<li' + (dl ? ' class="has-del"' : '') + '><button type="button" class="vbtn" ' +
+            'data-vi="' + vi + '" aria-label="' + esc(v.n + " の詳細を見る") + '" title="' + esc(v.n + " の詳細") + '">' +
+            thumb + '<span class="vbtext"><b>' + esc(v.n) + '</b><span' + (note ? ' class="hv"' : '') + '>' + esc(note) + '</span>' +
+            (own ? "" : '<em class="vtag">代表写真</em>') + '</span></button>' + dl + '</li>';
+        }).join("")
+      : '<li><b>—</b><span>品種情報はまだありません</span></li>';
+
+    var seasons = SEASON.map(function (r) {
+      var arr = (e.care && e.care[r[0]]) || [];
+      if (!arr.length) return "";
+      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
+        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("");
+
+    var uses = (e.uses || []).length
+      ? '<div class="usewrap">' + e.uses.map(function (u) { return '<span class="use">' + esc(u) + '</span>'; }).join("") + '</div>'
+      : "";
+
+    var meta = [
+      (e.fam ? '<span class="pill fam">' + esc(e.fam) + '</span>' : ""),
+      (e.cycle ? '<span class="pill shade">' + esc(e.cycle) + '</span>' : ""),
+      (e.diff ? '<span class="pill diff">' + esc(e.diff) + '</span>' : ""),
+      (items.length ? '<span class="pill">品種・仲間 ' + items.length + '</span>' : "")
+    ].join("");
+
+    var wiki = e.wiki
+      ? '<a class="wiki-more" id="wikiMore" href="' + esc(e.wiki) + '" target="_blank" rel="noopener">' +
+        '<span class="wico">📖</span>Wikipediaで詳しく見る<span class="arr">↗</span></a>'
+      : "";
+
+    /* ---- 左ページ ---- */
+    var left = '<div class="page left">' +
+      '<div class="pgno">No.' + pad2(e._i + 1) + (e.cat && CATNAME[e.cat] ? '　' + esc(CATNAME[e.cat]) : '') + '</div>' +
+      photoHTML(e) +
+      '<h1 class="vegname">' + esc(e.n) + (e.k ? '<span class="kana">' + esc(e.k) + '</span>' : "") + '</h1>' +
+      (e.latin ? '<div class="subnames">' + esc(e.latin) + '</div>' : "") +
+      '<div class="meta">' + meta + '</div>' +
+      factsHTML(e) +
+      wiki +
+      '<h2 class="sec">特徴 <span class="en">PROFILE</span></h2>' +
+      '<p class="feature">' + (e.f ? esc(e.f) : "—（特徴はまだ登録されていません）") + '</p>' +
+      '</div>';
+
+    /* ---- 右ページ ---- */
+    var right = '<div class="page right">' +
+      '<h2 class="sec">品種・仲間 <span class="en">VARIETIES</span></h2>' +
+      '<ul class="vars">' + vars + '</ul>' +
+      '<div class="note">品種名をタップすると、写真・特徴と、Amazon・楽天市場・園芸ネットの検索結果が見られます。' +
+      (isC ? ' <a href="#" class="wiki-link" id="editEntry">このページを編集</a> ・ <a href="#" class="wiki-link" id="delEntry">削除</a>' : "") +
+      '</div>' +
+      (uses ? '<h2 class="sec">使い方 <span class="en">USES</span></h2>' + uses : "") +
+      (seasons ? '<h2 class="sec">四季の管理 <span class="en">SEASON</span></h2><div class="seasons">' + seasons + '</div>' : "") +
+      (e.tips ? '<h2 class="sec">栽培のポイント <span class="en">TIPS</span></h2><div class="care">' + esc(e.tips) + '</div>' : "") +
+      (e.caution ? '<h2 class="sec">注意点 <span class="en">CAUTION</span></h2><div class="warn"><b>⚠ 使い方に注意</b><br>' + esc(e.caution) + '</div>' : "") +
+      '</div>';
+
+    return '<div class="spread"><div class="book" id="book">' + left + right + '</div></div>';
+  }
+
+  /* ---------------- 品種 → お店へ ---------------- */
+  var popEl = null;
+
+  function within(root, node) {
+    var n = node;
+    while (n) { if (n === root) return true; n = n.parentNode; }
+    return false;
+  }
+
+  function ensurePop() {
+    if (popEl) return popEl;
+    popEl = document.createElement("div");
+    popEl.id = "vpop";
+    popEl.className = "vpop";
+    popEl.innerHTML = '<div class="vpop-bg"></div><div class="vpop-in" role="dialog" aria-modal="true" aria-labelledby="vpopName"></div>';
+    document.body.appendChild(popEl);
+    popEl.addEventListener("click", function (ev) {
+      var inner = q(".vpop-in", popEl);
+      if (!inner || !within(inner, ev.target)) closeVarPop();
+    });
+    return popEl;
+  }
+
+  function docClickVar(ev) {
+    if (!popEl || !popEl.classList.contains("open")) return;
+    if (within(popEl, ev.target)) return;
+    closeVarPop();
+  }
+
+  /* ===== 園芸ネット カテゴリリンク（取り扱いのある植物のみ） ===== */
+var ENGEI_BASE = "https://www.engei.net/products?keyword=";
+function engeiRow(e, vname) {
+  var kw = String(plantNameOf(e) || "").trim();
+  if (!kw) return "";
+  return '<a class="vshop" href="' + ENGEI_BASE + encodeURIComponent(kw) + '" target="_blank" rel="noopener">' +
+    '<span class="ico">🌿</span>' +
+    '<span class="nm">園芸ネット<span class="sub">「' + esc(kw) + '」の検索結果で探す</span></span>' +
+    '<span class="tag search">検索</span></a>';
+}
+
+function openVarPop(e, vi, anchor) {
+    var v = (e.items || [])[vi];
+    if (!v) return;
+    CUR_KIND = kindWord(e);
+    var el = ensurePop();
+    var inner = q(".vpop-in", el);
+    var links = varLinks(v);
+    var rows = links.map(function (L) {
+      return '<a class="vshop" href="' + esc(L.url) + '" target="_blank" rel="noopener">' +
+        '<span class="ico">' + L.shop.ico + '</span>' +
+        '<span class="nm">' + esc(L.shop.name) + '<span class="sub">' + esc(varShopQuery(v, L.shop.id)) + '</span></span>' +
+        '<span class="tag search">検索</span></a>';
+    }).join("");
+    var own = v.photo && v.photo.file ? v.photo : null;
+    var gp = GRP_PHOTO[e.id] || null;
+    var ph = own || gp;
+    var photoBlock = ph
+      ? '<div class="vpop-photo"><img src="' + esc(ph.file) + '" alt="' + esc(v.n + "の写真") + '" onerror="imgErr(this)">' +
+        '<span class="cap">' + esc(own ? ("写真：" + v.n) : ("グループ写真（" + e.n + "）")) + '</span></div>' +
+        ((ph.credit || ph.src)
+          ? '<div class="photo-credit vpop-credit">写真：' +
+            (ph.src ? '<a href="' + esc(ph.src) + '" target="_blank" rel="noopener">' + esc(ph.credit || "Wikimedia Commons") + '</a>' : esc(ph.credit)) +
+            (ph.license ? '（' + esc(ph.license) + '）' : '') + (own ? '' : '・グループの代表写真') + '</div>'
+          : '')
+      : '';
+    var seasons = SEASON.map(function (r) {
+      var arr = (e.care && e.care[r[0]]) || [];
+      if (!arr.length) return "";
+      return '<div class="season"><h3><i>' + r[2] + '</i>' + r[1] + '</h3><ul>' +
+        arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("");
+    inner.innerHTML =
+      '<div class="vpop-head"><b id="vpopName">' + esc(v.n) + '</b><span class="veg">' + esc(plantNameOf(e)) + '</span>' +
+      '<button class="xbtn" id="vpopClose" type="button" aria-label="閉じる">✕</button></div>' +
+      photoBlock +
+      (v.latin ? '<div class="vpop-latin">' + esc(v.latin) + '</div>' : '') +
+      '<h2 class="sec vpop-sec">特徴 <span class="en">PROFILE</span></h2>' +
+      '<p class="vpop-desc">' + esc(v.long || v.d || "—") + '</p>' +
+      (seasons
+        ? '<h2 class="sec vpop-sec">季節ごとの育て方 <span class="en">SEASON</span></h2>' +
+          '<div class="seasons vpop-seasons">' + seasons + '</div>'
+        : '') +
+      '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
+      '<div class="vpop-list">' + rows + engeiRow(e, v.n) + '</div>' +
+      '<div class="vpop-foot">Amazon・楽天市場で「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。園芸ネットはカテゴリ／検索結果を開きます。</div>';
+
+    inner.classList.remove("anchor");
+    inner.style.left = "";
+    inner.style.top = "";
+    inner.style.width = "";
+    inner.scrollTop = 0;
+    el.classList.add("open");
+
+    var cb = q("#vpopClose", el);
+    if (cb) cb.addEventListener("click", closeVarPop);
+    setTimeout(function () { document.addEventListener("click", docClickVar); }, 0);
+  }
+
+  function closeVarPop() {
+    if (!popEl) return;
+    popEl.classList.remove("open");
+    var inner = q(".vpop-in", popEl);
+    if (inner) {
+      inner.classList.remove("anchor");
+      inner.style.left = "";
+      inner.style.top = "";
+      inner.style.width = "";
+    }
+    document.removeEventListener("click", docClickVar);
+  }
+
+  function render(anim) {
+    closeVarPop();
+    var html;
+    if (state.i === -2) html = coverHTML();
+    else if (state.i === -1) html = tocHTML();
+    else html = spreadHTML(ENTRIES[state.i]);
+
+    var mode = state.i === -2 ? "cover" : state.i === -1 ? "toc" : "spread";
+    stage.innerHTML = '<section class="screen ' + mode + '">' + html + '</section>';
+
+    if (anim) {
+      stage.classList.remove("anim-f", "anim-b");
+      void stage.offsetWidth;
+      stage.classList.add(anim > 0 ? "anim-f" : "anim-b");
+    }
+    updateNav();
+
+    if (state.i === -1) {
+      var inp = q("#tocSearch");
+      if (inp) {
+        inp.addEventListener("input", function () {
+          state.filter = inp.value;
+          applyFilter();
+        });
+        applyFilter();
+      }
+      qa(".chip[data-jump]").forEach(function (c) {
+        c.addEventListener("click", function () { go(parseInt(c.getAttribute("data-jump"), 10)); });
+      });
+      qa("#catBar .cat").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.cat = b.getAttribute("data-cat") || "";
+          render(0);
+        });
+      });
+    }
+    if (state.i === -2) {
+      var cv = q("#coverTap");
+      if (cv) cv.addEventListener("click", function () { go(-1); });
+    }
+    if (state.i >= 0) {
+      var e = ENTRIES[state.i];
+      var ed = q("#editEntry"), dl = q("#delEntry");
+      if (ed) ed.addEventListener("click", function (ev) { ev.preventDefault(); openModal("edit", e); });
+      if (dl) dl.addEventListener("click", function (ev) { ev.preventDefault(); deleteEntry(e); });
+      qa(".vbtn[data-vi]").forEach(function (b) {
+        b.addEventListener("click", function (ev) {
+          if (ev.preventDefault) ev.preventDefault();
+          if (ev.stopPropagation) ev.stopPropagation();
+          openVarPop(e, parseInt(b.getAttribute("data-vi"), 10), b);
+        });
+      });
+      qa(".vdel[data-del-vi]").forEach(function (b) {
+        b.addEventListener("click", function (ev) {
+          if (ev.preventDefault) ev.preventDefault();
+          if (ev.stopPropagation) ev.stopPropagation();
+          deleteVariety(e, parseInt(b.getAttribute("data-del-vi"), 10));
+        });
+      });
+      var book = q("#book");
+      if (book) book.scrollTop = 0;
+    }
+    try { localStorage.setItem(LS_POS, String(state.i)); } catch (e2) {}
+  }
+
+  function applyFilter() {
+    var f = kataToHira((state.filter || "").trim().toLowerCase());
+    var cat = state.cat || "";
+    qa(".row-block").forEach(function (blk) {
+      var any = false;
+      qa(".chip[data-jump]", blk).forEach(function (c) {
+        var hitText = !f || kataToHira(c.getAttribute("data-s") || "").indexOf(f) >= 0;
+        var hitCat = !cat || c.getAttribute("data-cat") === cat;
+        var hit = hitText && hitCat;
+        c.style.display = hit ? "" : "none";
+        if (hit) any = true;
+      });
+      blk.style.display = (any || (!f && !cat)) ? "" : "none";
+      if (!any && (f || cat)) blk.style.display = "none";
+    });
+    var body = q("#tocBody");
+    if (body) {
+      var empty = q("#tocEmpty");
+      var visible = qa(".chip[data-jump]").some(function (c) { return c.style.display !== "none"; });
+      if (!visible && (f || cat)) {
+        if (!empty) {
+          empty = document.createElement("div");
+          empty.id = "tocEmpty";
+          empty.className = "toc-empty";
+          body.appendChild(empty);
+        }
+        empty.textContent = "一致するハーブがありません。＋ 追加 から登録できます。";
+      } else if (empty) { empty.remove(); }
+    }
+  }
+
+  function updateNav() {
+    var total = ENTRIES.length;
+    var pos = q("#posText"), bar = q("#posBar"), prev = q("#btnPrev"), next = q("#btnNext");
+    if (state.i === -2) {
+      if (pos) pos.innerHTML = "表紙";
+      if (bar) bar.style.width = "0%";
+    } else if (state.i === -1) {
+      if (pos) pos.innerHTML = "もくじ <b>" + total + "</b> グループ";
+      if (bar) bar.style.width = "0%";
+    } else {
+      if (pos) pos.innerHTML = "<b>" + (state.i + 1) + "</b> / " + total + " ・ " + esc(ENTRIES[state.i].n);
+      if (bar) bar.style.width = ((state.i + 1) / total * 100).toFixed(1) + "%";
+    }
+    if (prev) prev.disabled = state.i === -2;
+    if (next) next.disabled = state.i >= total - 1;
+    if (next && state.i >= total - 1) next.textContent = "完";
+    else if (next) next.textContent = "›";
+  }
+
+  function go(idx, silent) {
+    if (idx < -2) idx = -2;
+    if (idx > ENTRIES.length - 1) idx = ENTRIES.length - 1;
+    if (idx === state.i) return;
+    var dir = idx > state.i ? 1 : -1;
+    state.i = idx;
+    render(dir);
+    if (!silent) setHash();
+  }
+
+  function setHash() {
+    var h = state.i === -2 ? "" : (state.i === -1 ? "mokuji" : ENTRIES[state.i].id);
+    try {
+      if (h) history.replaceState(null, "", "#" + h);
+      else history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {
+      try { location.hash = h ? h : "cover"; } catch (e2) {}
+    }
+  }
+
+  function fromHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (!h) return -2;
+    if (h === "mokuji" || h === "toc") return -1;
+    if (h === "cover") return -2;
+    var i = ENTRIES.findIndex(function (e) { return e.id === h; });
+    if (i >= 0) return i;
+    var d = decodeURIComponent(h);
+    i = ENTRIES.findIndex(function (e) { return e.id === d; });
+    return i >= 0 ? i : -2;
+  }
+  function next() { go(state.i === -2 ? -1 : state.i + 1); }
+  function prev() { go(state.i - 1); }
+
+  /* ---------------- gestures ---------------- */
+  var tx = 0, ty = 0, dx = 0, dy = 0, tracking = false, mouseX = null, mouseY = null;
+
+  function onTouchStart(e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; dx = 0; dy = 0; tracking = true;
+  }
+  function onTouchMove(e) {
+    if (!tracking || e.touches.length !== 1) return;
+    dx = e.touches[0].clientX - tx;
+    dy = e.touches[0].clientY - ty;
+  }
+  function onTouchEnd() {
+    if (!tracking) return;
+    tracking = false;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      if (dx < 0) next(); else prev();
+    }
+    dx = dy = 0;
+  }
+
+  function onMouseDown(e) {
+    if (e.button !== 0) return;
+    if (e.target.closest("a,button,input,textarea,select,summary,label")) { mouseX = null; return; }
+    mouseX = e.clientX; mouseY = e.clientY;
+  }
+  function onMouseUp(e) {
+    if (mouseX === null) return;
+    var d = e.clientX - mouseX, v = e.clientY - mouseY;
+    mouseX = null;
+    if (Math.abs(d) > 64 && Math.abs(d) > Math.abs(v) * 1.2) { if (d < 0) next(); else prev(); }
+  }
+
+  function onKey(e) {
+    if (popEl && popEl.classList.contains("open") && e.key === "Escape") { closeVarPop(); return; }
+    if (q("#modal.open") || q("#verModal.open")) {
+      if (e.key === "Escape") { if (q("#modal.open")) closeModal(); }
+      return;
+    }
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { e.preventDefault(); go(-2); }
+    else if (e.key === "t" || e.key === "T") { e.preventDefault(); go(-1); }
+  }
+
+  /* ---------------- modal ---------------- */
+  var modalMode = "group", editingId = null;
+
+  function fillGroupSelect(sel) {
+    sel.innerHTML = ENTRIES.map(function (e) {
+      return '<option value="' + esc(e.id) + '">' + esc(e.n) + '</option>';
+    }).join("");
+  }
+  function openModal(mode, entry) {
+    var m = q("#modal");
+    m.classList.add("open");
+    document.body.style.overflow = "hidden";
+    editingId = entry && entry.custom ? entry.id : null;
+    setMode(entry && !entry.custom ? "variety" : (mode === "edit" ? "group" : mode));
+    clearMsg();
+    ["fName", "fKana", "fFam", "fLatin", "fShade", "fLight", "fWater", "fCold", "fHumidity", "fSoil", "fDiff", "fUses", "fTips", "fCaution",
+      "fFeature", "fImg", "fWiki", "fKw", "fVars",
+      "fS1", "fS2", "fS3", "fS4", "vName", "vNote", "jsonText"].forEach(function (id) {
+        var el = q("#" + id); if (el) el.value = "";
+      });
+    var gs = q("#vGroup"); fillGroupSelect(gs);
+    if (entry) {
+      gs.value = entry.id;
+      if (mode === "edit" || entry.custom) fillForm(entry);
+    } else if (state.i >= 0) {
+      gs.value = ENTRIES[state.i].id;
+    }
+    q("#modalTitle").textContent = mode === "edit" ? "ページを編集" : "ハーブを追加";
+    setTimeout(function () { var n = q("#fName"); if (n && mode !== "variety") n.focus(); }, 120);
+  }
+  function closeModal() {
+    q("#modal").classList.remove("open");
+    document.body.style.overflow = "";
+    editingId = null;
+  }
+  function setMode(mode) {
+    modalMode = mode;
+    qa("#modal .seg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === mode); });
+    q("#groupFields").style.display = mode === "group" ? "" : "none";
+    q("#varietyFields").style.display = mode === "variety" ? "" : "none";
+  }
+  function fillForm(e) {
+    q("#fName").value = e.n || "";
+    q("#fKana").value = e.k || "";
+    q("#fFam").value = e.fam || "";
+    q("#fLatin").value = e.latin || "";
+    q("#fShade").value = e.shade || "";
+    q("#fLight").value = e.light || "";
+    q("#fWater").value = e.water || "";
+    q("#fCold").value = e.cold || "";
+    q("#fHumidity").value = e.humidity || "";
+    q("#fSoil").value = e.soil || "";
+    q("#fDiff").value = e.diff || "";
+    q("#fFeature").value = e.f || "";
+    q("#fImg").value = (e.photos && e.photos[0] && isUrl(e.photos[0].file)) ? e.photos[0].file : "";
+    q("#fWiki").value = e.wiki || "";
+    q("#fKw").value = e.kw || "";
+    q("#fS1").value = (e.care && e.care.spring || []).join("\n");
+    q("#fS2").value = (e.care && e.care.summer || []).join("\n");
+    q("#fS3").value = (e.care && e.care.autumn || []).join("\n");
+    q("#fS4").value = (e.care && e.care.winter || []).join("\n");
+    q("#fUses").value = (e.uses || []).join(", ");
+    q("#fTips").value = e.tips || "";
+    q("#fCaution").value = e.caution || "";
+    q("#fVars").value = (e.items || []).map(function (v) {
+      return v.n + (v.d ? "：" + v.d : "");
+    }).join("\n");
+  }
+
+  function msg(t, ok) {
+    var m = q("#msg");
+    if (!m) return;
+    m.textContent = t || "";
+    m.className = "msg" + (ok ? " ok" : "");
+  }
+  function clearMsg() { msg(""); }
+  function toast(t, bad) {
+    var el = q("#toast");
+    if (!el) return;
+    el.textContent = t;
+    el.className = "toast show" + (bad ? " bad" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.className = "toast"; }, 2600);
+  }
+
+  function collectForm() {
+    var vars = q("#fVars").value.split(/\n+/).map(function (line) {
+      line = line.trim(); if (!line) return null;
+      var m = line.split(/[:：]/);
+      if (m.length > 2) return [m[0].trim(), "", m.slice(1).join("：").trim()];
+      if (m.length === 2) return [m[0].trim(), "", m[1].trim()];
+      return [line, "", ""];
+    }).filter(Boolean);
+    return normalize({
+      name: q("#fName").value.trim(),
+      kana: q("#fKana").value.trim(),
+      family: q("#fFam").value.trim(),
+      latin: q("#fLatin").value.trim(),
+      shade: q("#fShade").value.trim(),
+      light: q("#fLight").value.trim(),
+      water: q("#fWater").value.trim(),
+      humidity: q("#fHumidity").value.trim(),
+      soil: q("#fSoil").value.trim(),
+      difficulty: q("#fDiff").value.trim(),
+      cold: q("#fCold").value.trim(),
+      feature: q("#fFeature").value.trim(),
+      image: q("#fImg").value.trim(),
+      wiki: q("#fWiki").value.trim(),
+      searchKeyword: q("#fKw").value.trim() || q("#fName").value.trim(),
+      uses: q("#fUses").value.trim(),
+      tips: q("#fTips").value.trim(),
+      caution: q("#fCaution").value.trim(),
+      season: {
+        spring: q("#fS1").value.trim(), summer: q("#fS2").value.trim(),
+        autumn: q("#fS3").value.trim(), winter: q("#fS4").value.trim()
+      },
+      varieties: vars.map(function (v) { return { name: v[0], note: v[2] }; }),
+      custom: true
+    });
+  }
+
+  function saveEntry() {
+    if (modalMode === "variety") {
+      var gid = q("#vGroup").value;
+      var vn = q("#vName").value.trim();
+      if (!vn) { msg("品種・仲間の名前を入力してください"); return; }
+      var target = ENTRIES.find(function (e) { return e.id === gid; });
+      if (!target) { msg("グループが見つかりません"); return; }
+      var note = q("#vNote").value.trim();
+      if (target.custom) {
+        var c = custom.find(function (x) { return x.id === gid; });
+        if (c) {
+          c.items = (c.items || []).concat([{ n: vn, note: note }]);
+          writeJSON(LS_CUSTOM, custom);
+        }
+      } else {
+        patches[gid] = patches[gid] || {};
+        patches[gid].vars = (target.items || []).map(function (v) { return [v.n, v.d || ""]; })
+          .concat([[vn, note]]);
+        if (!writeJSON(LS_PATCH, patches)) return;
+      }
+      reload(gid);
+      closeModal();
+      toast("「" + vn + "」を" + target.n + "に追加しました");
+      return;
+    }
+    var entry = collectForm();
+    if (!entry) { msg("ハーブの名前を入力してください"); return; }
+    if (editingId) {
+      entry.id = editingId;
+      entry.custom = true;
+      var idx = custom.findIndex(function (x) { return x.id === editingId; });
+      if (idx >= 0) custom[idx] = entry; else custom.push(entry);
+    } else {
+      entry.id = "u" + Date.now().toString(36);
+      custom.push(entry);
+    }
+    if (!writeJSON(LS_CUSTOM, custom)) return;
+    reload(entry.id);
+    closeModal();
+    toast("「" + entry.n + "」を図鑑に追加しました");
+  }
+
+  function deleteEntry(e) {
+    if (!e.custom) return;
+    if (!confirm("「" + e.n + "」を図鑑から削除しますか？")) return;
+    custom = custom.filter(function (x) { return x.id !== e.id; });
+    writeJSON(LS_CUSTOM, custom);
+    reload(null, -1);
+    toast("削除しました");
+  }
+
+  function reload(gotoId, goTo) {
+    ENTRIES = loadAll();
+    if (goTo != null) state.i = goTo;
+    else if (gotoId) {
+      var i = ENTRIES.findIndex(function (e) { return e.id === gotoId; });
+      state.i = i >= 0 ? i : state.i;
+    }
+    if (state.i >= ENTRIES.length) state.i = ENTRIES.length - 1;
+    render(0);
+  }
+
+  /* ---------------- wikipedia draft ---------------- */
+  function fetchWiki() {
+    var name = q("#fName").value.trim() || (modalMode === "variety" && q("#vName").value.trim());
+    if (!name) { msg("先にハーブの名前（または品種名）を入力してください"); return; }
+    msg("Wikipediaから取得中…");
+    var api = "https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1" +
+      "&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1" +
+      "&titles=" + encodeURIComponent(name);
+    fetch(api).then(function (r) { return r.json(); }).then(function (j) {
+      var pages = (j.query && j.query.pages) || {};
+      var key = Object.keys(pages)[0];
+      var p = pages[key];
+      if (!p || p.missing != null) { msg("Wikipediaにページが見つかりませんでした。手入力してください。"); return; }
+      if (p.thumbnail && p.thumbnail.source) q("#fImg").value = p.thumbnail.source.split("?")[0];
+      q("#fWiki").value = "https://ja.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_"));
+      var ex = (p.extract || "").replace(/\s+/g, " ").trim();
+      if (ex) q("#fFeature").value = ex.length > 320 ? ex.slice(0, 320) + "…" : ex;
+      if (!q("#fKw").value) q("#fKw").value = name;
+      msg("下書きを入れました。特徴や品種を確認して保存してください。", true);
+    }).catch(function () {
+      msg("取得できませんでした（オフラインか通信エラー）。手入力で続けられます。");
+    });
+  }
+
+  /* ---------------- request text / json ---------------- */
+  var SCHEMA = {
+    name: "ハーブの名前",
+    kana: "よみがな（ひらがな）",
+    family: "科名",
+    latin: "学名",
+    cycle: "分類（一年草／多年草／常緑低木 など）",
+    origin: "原産地",
+    parts: "利用部位（例：葉・花穂・根茎）",
+    aroma: "香り（成分名もあれば）",
+    bloom: "花期（例：7〜9月）",
+    harvest: "収穫期（例：5〜10月）",
+    difficulty: "育てやすさ（育てやすい／ふつう／上級者向け）",
+    feature: "特徴（2〜3文）",
+    tips: "栽培のポイント",
+    caution: "注意点（安全性・禁忌）",
+    uses: ["使い方・用途"],
+    varieties: [{ name: "品種・仲間の名前", note: "ひとこと特徴", latin: "学名" }],
+    season: {
+      spring: ["春の管理・作業"], summer: ["夏の管理・作業"],
+      autumn: ["秋の管理・作業"], winter: ["冬の管理・作業"]
+    },
+    image: "https://upload.wikimedia.org/…（実在する画像URL）",
+    imagePage: "https://ja.wikipedia.org/wiki/…",
+    searchKeyword: "園芸店で検索するキーワード"
+  };
+
+  function requestText() {
+    var name = q("#fName").value.trim() || q("#vName").value.trim() || "〇〇";
+    return "ハーブ・薬草図鑑に「" + name + "」を追加したい。次のJSON形式で、各項目を埋めて返してください。\n" +
+      "・image は Wikimedia Commons（upload.wikimedia.org）の実在する植物の写真URL\n" +
+      "・cycle / origin / parts / aroma / bloom / harvest / difficulty は、そのハーブの基本情報\n" +
+      "・varieties は代表的な品種・近縁種を4〜8個、短い特徴つき\n" +
+      "・season は春・夏・秋・冬の管理（水やり・日照・植え替え・夏越し/冬越し）を各2〜3行\n" +
+      "出力はJSONのみ（説明文やマークダウン記号なし）。アプリの「ハーブを追加 → JSONを取り込む」に貼れば反映されます。\n\n" +
+      JSON.stringify(SCHEMA, null, 2).replace(/"ハーブの名前"/, '"' + name + '"');
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
+    }
+    return Promise.resolve(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function importJSON(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { msg("JSONの形式が正しくありません。"); return; }
+    var list = Array.isArray(data) ? data
+      : (data.items || data.entries || data.herbs || data.plants || data.groups || [data]);
+    var added = 0, updated = 0, firstId = null;
+    list.forEach(function (o) {
+      var e = normalize(o);
+      if (!e) return;
+      var same = custom.find(function (c) { return c.n === e.n; });
+      e.custom = true;
+      if (same) { e.id = same.id; custom[custom.indexOf(same)] = e; updated++; }
+      else { e.id = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); custom.push(e); added++; }
+      if (!firstId) firstId = e.id;
+    });
+    if (!added && !updated) { msg("取り込める植物データが見つかりませんでした。"); return; }
+    if (!writeJSON(LS_CUSTOM, custom)) return;
+    reload(firstId);
+    msg(added + "件を追加、" + updated + "件を更新しました。", true);
+    toast("JSONを取り込みました");
+  }
+
+  function stripInternal(e) {
+    return {
+      id: e.id, name: e.n, kana: e.k, latin: e.latin, family: e.fam, cat: e.cat,
+      cycle: e.cycle, origin: e.origin, parts: e.parts, aroma: e.aroma,
+      bloom: e.bloom, harvest: e.harvest, difficulty: e.diff,
+      uses: e.uses, tips: e.tips, caution: e.caution,
+      feature: e.f, wiki: e.wiki,
+      season: e.care,
+      varieties: (e.items || []).map(function (v) { return { name: v.n, note: v.d, latin: v.latin || "" }; }),
+      photos: e.photos, searchKeyword: e.kw
+    };
+  }
+  function exportJSON(all) {
+    var data = all ? ENTRIES.map(stripInternal) : custom.map(function (c) { return normalize(c, c.id); }).map(stripInternal);
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = all ? "herb-zukan-all.json" : "herb-zukan-added.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    stage = q("#stage");
+    stage.addEventListener("touchstart", onTouchStart, { passive: true });
+    stage.addEventListener("touchmove", onTouchMove, { passive: true });
+    stage.addEventListener("touchend", onTouchEnd, { passive: true });
+    stage.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+    stage.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mouseup", onMouseUp);
+    document.addEventListener("keydown", onKey);
+
+    q("#btnPrev").addEventListener("click", prev);
+    q("#btnNext").addEventListener("click", next);
+    q("#btnToc").addEventListener("click", function () { go(-1); });
+    q("#btnHome").addEventListener("click", function () { go(-2); });
+    q("#btnAdd").addEventListener("click", function () { openModal("group", null); });
+    q("#modalClose").addEventListener("click", closeModal);
+    q("#modal").addEventListener("click", function (e) { if (e.target.id === "modal") closeModal(); });
+    qa("#modal .seg button").forEach(function (b) {
+      b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+    });
+    q("#btnWiki").addEventListener("click", fetchWiki);
+    q("#btnCopyReq").addEventListener("click", function () {
+      var t = requestText();
+      copyText(t).then(function (ok) {
+        msg(ok ? "依頼文をコピーしました。ピクルとのチャットに貼り付けてください。" : "コピーできませんでした。下の依頼文を長押しで選択してください。", ok);
+        var rp = q("#reqPreview");
+        rp.value = t; rp.textContent = t;
+        var rb = q("#reqBox"); if (rb) rb.style.display = "";
+      });
+    });
+    q("#btnSave").addEventListener("click", saveEntry);
+    q("#btnImport").addEventListener("click", function () { q("#fileInput").click(); });
+    q("#fileInput").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () { importJSON(String(fr.result)); };
+      fr.readAsText(f);
+      ev.target.value = "";
+    });
+    q("#btnImportJson").addEventListener("click", function () {
+      var t = q("#jsonText").value.trim();
+      if (!t) { msg("JSONを貼り付けてください。"); return; }
+      importJSON(t);
+    });
+    q("#btnExportCustom").addEventListener("click", function () { exportJSON(false); });
+    q("#btnExportAll").addEventListener("click", function () { exportJSON(true); });
+
+    if (location.hash) state.i = fromHash();
+    else state.i = -2;
+    render(0);
+    window.addEventListener("hashchange", function () {
+      var i = fromHash();
+      if (i !== state.i) { state.i = i; render(0); }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+/* ===========================================================
+   バージョン情報（Ver.1.00）  ─  バッジ押下で更新履歴を開く
+   =========================================================== */
+(function () {
+  "use strict";
+  var modal = document.getElementById("verModal");
+  if (!modal) return;
+  var triggeredBy = null;
+  function open(e) {
+    if (e) { e.preventDefault(); triggeredBy = e.currentTarget; }
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var c = document.getElementById("verOk");
+    if (c) setTimeout(function () { c.focus(); }, 30);
+  }
+  function close() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (triggeredBy && triggeredBy.focus) triggeredBy.focus();
+  }
+  var btns = document.querySelectorAll("[data-ver-open]");
+  Array.prototype.forEach.call(btns, function (b) { b.addEventListener("click", open); });
+  var closeBtn = document.getElementById("verClose");
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  var okBtn = document.getElementById("verOk");
+  if (okBtn) okBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === " " ||
+        e.key === "PageDown" || e.key === "PageUp" || e.key === "Home") {
+      e.stopPropagation();
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

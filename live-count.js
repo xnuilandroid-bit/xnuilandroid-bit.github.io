@@ -109,6 +109,7 @@
     '.lc-pill[hidden]{display:none!important}',
     '.lc-dot{width:6px;height:6px;border-radius:50%;background:#59d16a;box-shadow:0 0 4px #59d16a;flex:0 0 auto}',
     '.lc-inline{margin-left:auto;flex:0 0 auto;transform:translateY(-1px)}',
+    '.lc-off{margin-left:4px;padding-left:5px;border-left:1px solid rgba(255,255,255,.35);font-size:9.5px;font-weight:600;opacity:.8}',
     '.lc-fixed{position:fixed;right:9px;bottom:calc(env(safe-area-inset-bottom,0px) + var(--lc-bottom,12px));z-index:2147483000;pointer-events:auto}',
     '@media print{.lc-fixed,.lc-inline{display:none!important}}'
   ].join('');
@@ -135,7 +136,21 @@
     if (!el) return;
     var b = el.querySelector('b');
     if (b) b.textContent = String(n);
-    el.hidden = !(n > 0);
+    var label = el.querySelector('.lc-label');
+    var off = el.querySelector('.lc-off');
+    if (selfExcluded) {
+      // 自分を除外している端末では、状態がわかるように「自分は除外」を出す
+      el.hidden = false;
+      if (!off && label) {
+        off = document.createElement('span');
+        off.className = 'lc-off';
+        off.textContent = '自分は除外';
+        label.appendChild(off);
+      }
+    } else {
+      if (off && off.parentNode) off.parentNode.removeChild(off);
+      el.hidden = !(n > 0);
+    }
   }
 
   // バッジの置き場所。戻りバーがあればその右端、なければ右下に固定表示。
@@ -202,11 +217,10 @@
       });
     });
     el.addEventListener('click', function (ev) {
-      if (spentPress) {
-        spentPress = false;
-        ev.preventDefault();
-        ev.stopPropagation();
-      }
+      // バッジ自体はリンクではないので、タップで戻りバーが開かないようにする
+      ev.preventDefault();
+      ev.stopPropagation();
+      spentPress = false;
     }, true);
     el.addEventListener('contextmenu', function (ev) {
       // 長押しメニューが出ると切り替えが中断されるため抑止

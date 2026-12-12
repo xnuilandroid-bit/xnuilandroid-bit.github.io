@@ -78,7 +78,11 @@
   /* 同時閲覧人数（live-count.js） */
   .live-total{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:5px 13px;
     background:#e9f3e6;color:#2f5330;border:1px solid #cfe3c8;border-radius:999px;
-    font-size:13px;font-weight:700;letter-spacing:.01em}
+    font-size:13px;font-weight:700;letter-spacing:.01em;
+    cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .live-total .lc-dot{width:7px;height:7px;border-radius:50%;background:#4fae4f;box-shadow:0 0 4px #4fae4f;flex:0 0 auto}
+  .live-total .lc-off{margin-left:6px;padding-left:6px;border-left:1px solid #b9d5ad;
+    font-size:11px;font-weight:700;color:#5c7a4e;opacity:1}
   .live-total b{font-weight:700;font-variant-numeric:tabular-nums}
   .live-total[hidden],.live-card[hidden]{display:none}
   .live-card{display:block;margin-top:7px;color:#4f7a3f;font-size:11.5px;font-weight:700;letter-spacing:.01em}

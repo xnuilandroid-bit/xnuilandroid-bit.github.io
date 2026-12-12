@@ -202,6 +202,13 @@
   var spentPress = false;
 
   function bindToggle(el) {
+    if (!el) return;
+    // 長押しで文字選択・拡大が始まらないようにする（タップ操作は妨げない）
+    el.style.userSelect = 'none';
+    el.style.webkitUserSelect = 'none';
+    el.style.touchAction = 'manipulation';
+    el.style.cursor = 'default';
+    if (!el.title) el.title = '長押しでこの端末をカウントから外す／戻す';
     el.addEventListener('pointerdown', function (ev) {
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;
       if (pressTimer) clearTimeout(pressTimer);
@@ -341,12 +348,10 @@
       }
     }
     if (totalEl) {
-      if (total > 0) {
-        totalEl.innerHTML = '<span class="lc-dot" aria-hidden="true"></span>いま全体で <b>' + total + '</b> 人が閲覧中';
-        totalEl.hidden = false;
-      } else {
-        totalEl.hidden = true;
-      }
+      // 0人のときも隠さず常に表示する（ポータルで「見られていない」と誤解されるため）
+      totalEl.innerHTML = '<span class="lc-dot" aria-hidden="true"></span>いま全体で <b>' + total + '</b> 人が閲覧中' +
+        (selfExcluded ? '<span class="lc-off">自分は除外</span>' : '');
+      totalEl.hidden = false;
     }
     appEls.forEach(function (el) {
       var id = el.getAttribute('data-app') || el.getAttribute('data-lc-app');
@@ -377,6 +382,9 @@
     if (!isPortal) {
       mountPill();
       bindToggle(pill);
+    } else if (totalEl) {
+      // ポータルの全体バッジも長押しで「自分を除外」を切り替えられるようにする
+      bindToggle(totalEl);
     }
 
     Promise.all([import(APP_MOD), import(DB_MOD)]).then(function (mods) {

@@ -75,6 +75,13 @@
   .go{flex:0 0 auto;align-self:center;color:#9aa392;font-size:20px;transition:transform .12s ease}
   footer{margin-top:clamp(28px,6vw,44px);color:#9aa392;font-size:12px;text-align:center}
   footer p{margin:0;font-size:12px}
+  /* 同時閲覧人数（live-count.js） */
+  .live-total{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:5px 13px;
+    background:#e9f3e6;color:#2f5330;border:1px solid #cfe3c8;border-radius:999px;
+    font-size:13px;font-weight:700;letter-spacing:.01em}
+  .live-total b{font-weight:700;font-variant-numeric:tabular-nums}
+  .live-total[hidden],.live-card[hidden]{display:none}
+  .live-card{display:block;margin-top:7px;color:#4f7a3f;font-size:11.5px;font-weight:700;letter-spacing:.01em}
 </style>
 <!-- Google tag (gtag.js) -->
 <!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1 では読み込まない -->
@@ -99,6 +106,7 @@
   <header>
     <h1 class="mark">AIと作った図鑑＆アプリ置き場<span>。</span></h1>
     <p class="lead">AIアシスタントと一緒に作った、植物図鑑とアプリの置き場です。<br>あなたのスマホのホーム画面に追加、またはブックマークでいつでも呼び出してアプリのように使用できます。<br>このサイトや図鑑などのアプリはAIアシスタント『Muse』や『Pickle』と一緒に作りました。<br>Museの紹介コードは「ACDFJF」です。このコードを使用すると1億トークンもらえますので使って下さい。（先着20名様）</p>
+    <p class="live-total" data-lc="total" hidden></p>
   </header>
 
   <ul class="apps">
@@ -109,6 +117,7 @@
           <span class="body">
             <h2>図鑑置き場</h2>
             <p>AIと一緒に作った植物図鑑16冊の本棚。塊根植物・多肉・観葉植物・蘭・バラ・花・野菜・果樹・庭木・山野草・野草・シダ苔・食虫植物・きのこ・水草・ハーブ薬草。</p>
+            <span class="live-card" data-lc="group" data-group="zukan" hidden></span>
           </span>
           <span class="go" aria-hidden="true">›</span>
         </span>
@@ -121,6 +130,7 @@
           <span class="body">
             <h2>100均 買い物リスト<span class="badge ver">Ver.1.12</span></h2>
             <p>ダイソー・セリア・キャンドゥ・ワッツ別に、買うものをチェック。入力した内容はこの端末にだけ保存されます。単体でも使用できますがMacroDroidのジオフェンスと組み合わせるとより便利になります。</p>
+            <span class="live-card" data-lc="app" data-app="100yen-list" hidden></span>
           </span>
           <span class="go" aria-hidden="true">›</span>
         </span>
@@ -133,6 +143,7 @@
           <span class="body">
             <h2>買い忘れ防止リスト<span class="badge ver">Ver.1.00</span></h2>
             <p>店舗別と「いつもの」リストで買い忘れを防ぐ買い物リスト。買い物モードと最終確認つき。入力した内容はこの端末にだけ保存されます。</p>
+            <span class="live-card" data-lc="app" data-app="shopping-list" hidden></span>
           </span>
           <span class="go" aria-hidden="true">›</span>
         </span>
@@ -146,6 +157,7 @@
             <h2>ぽってりプランツ<span class="badge">（テスト中）</span><span class="badge ver">Ver.1.45</span></h2>
             <p>のんびり育てる塊根植物のお世話ゲーム。ショップで種を買って鉢に植え、水やり・肥料・棚の段ごとのライト・サーキュレーター・ヒーターで育てて売ります。ショップの種は代表25品種（レア以上はすべて）。株をタップすると、植物図鑑風の写真で詳しく見られます。時間がたつと水が減り、水切れが3日続くと株は枯れてしまいます（枯れた株は撤去できます）。温室は横にスライドして3棟（最大15段・60鉢）まで広げられます（棚の拡張は一段あたり1,000G、ヒーターは1段500G）。Lv.15以上の株は48時間ごとに花が咲き、同じ品種の花が重なると受粉してタネが2つ採れます。採ったタネからは50%で極上株が育ちます。育て方や設備のコツは「❓ Q&A」にまとめています。セーブデータはバックアップ・復元できます。</p>
             <span class="note">（テスト中の為リセット、その他の障害が出る恐れがあります）<br>このゲームは作者の欲望を満たす為に作られたので永遠にテスト中、無課金無保証です</span>
+            <span class="live-card" data-lc="app" data-app="caudex-game" hidden></span>
           </span>
           <span class="go" aria-hidden="true">›</span>
         </span>
@@ -157,5 +169,6 @@
     <p>図鑑に掲載している植物・きのこの写真：Wikimedia Commons　表紙の写真・イラスト：Wikimedia Commons またはオリジナル</p>
   </footer>
 </div>
+<script src="./live-count.js" defer></script>
 </body>
 </html>

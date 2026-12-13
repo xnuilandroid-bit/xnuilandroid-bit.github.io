@@ -81,6 +81,12 @@
   function isGaExcluded() { return hasParam(/[?&]no_ga=1(&|$)/); }
 
   // 書き込み（カウント登録）してよいか
+  // 閲覧中の表示は管理者（自分を除外した端末）にだけ見せる。他の訪問者には表示しない。
+  function canShow() {
+    if (selfExcluded) return true;
+    try { return /[?&]lc_show=1(&|$)/.test(location.search); } catch (e) { return false; }
+  }
+
   function shouldRegister() {
     if (isGaExcluded()) return false;
     if (isBot()) return false;
@@ -133,6 +139,7 @@
   }
 
   function setPill(el, n) {
+    if (!canShow()) { el.hidden = true; return; }
     if (!el) return;
     var b = el.querySelector('b');
     if (b) b.textContent = String(n);
@@ -351,6 +358,12 @@
   }
 
   function renderPortal(data) {
+    if (!canShow()) {
+      if (totalEl) totalEl.hidden = true;
+      appEls.forEach(function (el) { el.hidden = true; });
+      groupEls.forEach(function (el) { el.hidden = true; });
+      return;
+    }
     var total = 0;
     if (data && typeof data === 'object') {
       for (var k in data) {

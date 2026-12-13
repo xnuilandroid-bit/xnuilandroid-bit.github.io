@@ -253,8 +253,19 @@
     db: null, sdk: null, myRef: null, unsubConn: null, hbTimer: null
   };
 
+  var dailyCounted = false;
+  function countDaily() {
+    if (dailyCounted || !ctx.db || !ctx.sdk || !ctx.sdk.increment) return;
+    dailyCounted = true;
+    try {
+      var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      ctx.sdk.set(ctx.sdk.ref(ctx.db, 'stats/' + day + '/' + ctx.appId), ctx.sdk.increment(1)).catch(function () {});
+    } catch (e) {}
+  }
+
   function startSelf() {
     if (!ctx.db || !ctx.sdk) return;
+    countDaily();
     var s = ctx.sdk, db = ctx.db;
     stopSelfQuiet();
     ctx.myRef = s.ref(db, 'presence/' + ctx.appId + '/' + ctx.sessionId);
@@ -396,7 +407,8 @@
         set: dbMod.set,
         onValue: dbMod.onValue,
         onDisconnect: dbMod.onDisconnect,
-        serverTimestamp: dbMod.serverTimestamp
+        serverTimestamp: dbMod.serverTimestamp,
+        increment: dbMod.increment
       };
       ctx.sdk = s;
       var app = s.initializeApp(CONFIG, 'live-count');

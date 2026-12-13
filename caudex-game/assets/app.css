@@ -56,3 +56,42 @@
   scroll-snap-align:start;
   scroll-snap-stop:always;
 }
+
+/* 詳細画面：選んだ鉢＋株のイラスト（図鑑写真と同じ額縁の見た目） */
+.pk-plant-frame svg{display:block;width:100%;height:auto}
+.pk-plant-frame{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  border-radius:22px;
+  background:linear-gradient(180deg,#fdf8ee 0%,#f7edda 100%);
+  box-shadow:0 10px 24px rgba(96,72,34,.16),0 2px 6px rgba(96,72,34,.10),inset 0 0 0 1px rgba(180,150,110,.22);
+  padding:8px 10px 2px;
+}
+@media (prefers-color-scheme: dark){
+  .pk-plant-frame{background:linear-gradient(180deg,#2a2419 0%,#221d14 100%)}
+}
+/* 鉢増しの案内（無料） */
+.pk-potup-panel{background:#eef7ea;border:1px solid #bcdcbb}
+.pk-potup-ink{color:#2f7a4d}
+.pk-potup-sub{color:#3f6b4f}
+@media (prefers-color-scheme: dark){
+  .pk-potup-panel{background:#1f2a1d;border-color:#4b6b48}
+  .pk-potup-ink{color:#9ed3a6}
+  .pk-potup-sub{color:#c3ddc3}
+}
+
+/* 鉢のバッジ・選択UI（棚の「鉢増しOK」と詳細画面の鉢えらび） */
+.pk-potup-badge{background:#e7f3e4;color:#2f7a4d;box-shadow:inset 0 0 0 1px #bcdcbb}
+.pk-pot-color-dot{width:10px;height:10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);flex:0 0 auto}
+.pk-pot-swatch{width:24px;height:24px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pk-pot-choice{border-radius:12px;box-shadow:inset 0 0 0 1px var(--border)}
+.pk-pot-choice[aria-pressed="true"]{background:var(--gold-soft);box-shadow:inset 0 0 0 2px var(--accent-ink)}
+.pk-pot-size{border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;background:var(--bg);color:var(--dim);box-shadow:inset 0 0 0 1px var(--border)}
+.pk-pot-size[aria-pressed="true"]{background:var(--accent-fill);color:#fff;box-shadow:none}
+.pk-pot-name{font-size:9px;line-height:1.15;min-height:22px;display:flex;align-items:center;justify-content:center;text-align:center}
+.pk-nowrap{white-space:nowrap}
+@media (prefers-color-scheme: dark){
+  .pk-potup-badge{background:#1f2f1e;color:#a3d8ab;box-shadow:inset 0 0 0 1px #4b6b48}
+}

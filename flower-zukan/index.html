@@ -1430,7 +1430,7 @@ function openVarPop(e, vi, anchor) {
   }
 
   function applyFilter() {
-    var f = kataToHira((state.filter || "").trim().toLowerCase());
+    var f = kataToHira((state.filter || "").normalize("NFC").replace(/[\s\u3000]+/g, "").toLowerCase());
     qa(".row-block").forEach(function (blk) {
       var any = false;
       qa(".chip[data-jump]", blk).forEach(function (c) {

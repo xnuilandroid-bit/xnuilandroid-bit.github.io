@@ -337,9 +337,9 @@ window.CATALOG={"groups":[{"id":1,"nameJa":"パキポディウム","nameLatin":"
 
   function tocListHtml(q){
     if (q) {
-      var needle = q.toLowerCase();
+      var needle = q.normalize('NFC').replace(/[\s\u3000]+/g,'').replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).toLowerCase();
       var hits = C.plants.filter(function(p){
-        return (p.varietyJa + ' ' + p.scientificName + ' ' + (p.alias||'') + ' ' + (groupsById[p.groupId]?groupsById[p.groupId].nameJa:'')).toLowerCase().indexOf(needle) >= 0;
+        return (p.varietyJa + ' ' + p.scientificName + ' ' + (p.alias||'') + ' ' + (groupsById[p.groupId]?groupsById[p.groupId].nameJa:'')).normalize('NFC').replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).toLowerCase().indexOf(needle) >= 0;
       });
       if (!hits.length) return '<p class="empty">見つかりませんでした。</p>';
       return hits.map(function(p){

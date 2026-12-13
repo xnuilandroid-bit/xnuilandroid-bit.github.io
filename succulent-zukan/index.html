@@ -1996,7 +1996,7 @@ svg{display:block}
       }
 
       function renderToc() {
-        const q = tocQuery.trim().toLowerCase();
+        const q = tocQuery.normalize("NFC").replace(/[\s\u3000]+/g, "").replace(/[\u30a1-\u30f6]/g, function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).toLowerCase();
         let h = '<h1 class="page-title">' + icon("book") + 'さがす・えらぶ</h1>'
           + '<p class="toc-sub">品種名・読み・学名・グループ名で検索できます。タップで詳しいページへ。</p>'
           + '<div class="search-box"><div class="search-inner">' + icon("search")
@@ -2009,7 +2009,7 @@ svg{display:block}
           let hits = 0;
           GROUPS.forEach(function (g) {
             g.items.forEach(function (it) {
-              const hay = (it.n + " " + it.r + " " + it.s + " " + it.a + " " + g.name + " " + g.latin).toLowerCase();
+              const hay = (it.n + " " + it.r + " " + it.s + " " + it.a + " " + g.name + " " + g.latin).normalize("NFC").replace(/[\u30a1-\u30f6]/g, function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).toLowerCase();
               if (hay.indexOf(q) >= 0) hits++;
             });
           });
@@ -2026,7 +2026,7 @@ svg{display:block}
         GROUPS.forEach(function (g, gi) {
           const matched = g.items.map(function (it, ii) {
             if (!q) return ii;
-            const hay = (it.n + " " + it.r + " " + it.s + " " + it.a + " " + g.name + " " + g.latin).toLowerCase();
+            const hay = (it.n + " " + it.r + " " + it.s + " " + it.a + " " + g.name + " " + g.latin).normalize("NFC").replace(/[\u30a1-\u30f6]/g, function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).toLowerCase();
             return hay.indexOf(q) >= 0 ? ii : -1;
           }).filter(function (x) { return x >= 0; });
           if (q && matched.length === 0) return;
@@ -2198,7 +2198,11 @@ svg{display:block}
         pageEl.classList.add("page-enter");
         const si = document.getElementById("toc-search");
         if (si) {
+          let composing = false;
+          si.addEventListener("compositionstart", function () { composing = true; });
+          si.addEventListener("compositionend", function () { composing = false; si.dispatchEvent(new Event("input")); });
           si.addEventListener("input", function () {
+            if (composing) return;
             tocQuery = si.value;
             const pos = si.selectionStart;
             render(current, true);

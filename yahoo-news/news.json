@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-13T23:43:26+09:00",
- "updated_at_display": "12/13 23:43",
+ "updated_at": "2026-12-14T00:48:54+09:00",
+ "updated_at_display": "12/14 00:48",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,11 +8,11 @@
    "label": "主要",
    "items": [
     {
-     "id": "6606136",
-     "title": "タイ桟橋事故 5邦人含む24人けが",
-     "link": "https://news.yahoo.co.jp/pickup/6606136",
-     "published": "12/13 23:34",
-     "published_iso": "2026-12-13T23:34+09:00"
+     "id": "6606135",
+     "title": "中井亜美の活躍 本田紗来に刺激",
+     "link": "https://news.yahoo.co.jp/pickup/6606135",
+     "published": "12/13 23:46",
+     "published_iso": "2026-12-13T23:46+09:00"
     },
     {
      "id": "6606134",
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606135",
+     "title": "中井亜美の活躍 本田紗来に刺激",
+     "link": "https://news.yahoo.co.jp/pickup/6606135",
+     "published": "12/13 23:46",
+     "published_iso": "2026-12-13T23:46+09:00"
+    },
+    {
      "id": "6606129",
      "title": "宮川大助 花子さん通夜で涙あふれ",
      "link": "https://news.yahoo.co.jp/pickup/6606129",
@@ -268,13 +275,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606119",
      "published": "12/13 21:03",
      "published_iso": "2026-12-13T21:03+09:00"
-    },
-    {
-     "id": "6606103",
-     "title": "豊臣兄弟!が最終回 みんなの反応",
-     "link": "https://news.yahoo.co.jp/pickup/6606103",
-     "published": "12/13 19:07",
-     "published_iso": "2026-12-13T19:07+09:00"
     },
     {
      "id": "6606108",
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6606137",
+     "title": "卓球・戸上隼輔 年間王者に届かず",
+     "link": "https://news.yahoo.co.jp/pickup/6606137",
+     "published": "12/13 23:57",
+     "published_iso": "2026-12-13T23:57+09:00"
+    },
+    {
      "id": "6606128",
      "title": "今永昇太 ChatGPTで英会話勉強",
      "link": "https://news.yahoo.co.jp/pickup/6606128",
@@ -344,13 +351,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606106",
      "published": "12/13 18:32",
      "published_iso": "2026-12-13T18:32+09:00"
-    },
-    {
-     "id": "6606104",
-     "title": "卓球戸上隼輔 初の年間王者に王手",
-     "link": "https://news.yahoo.co.jp/pickup/6606104",
-     "published": "12/13 18:15",
-     "published_iso": "2026-12-13T18:15+09:00"
     },
     {
      "id": "6606096",

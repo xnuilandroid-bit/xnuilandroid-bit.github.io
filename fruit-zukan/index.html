@@ -528,20 +528,32 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 @media (max-width:359px){.nbtn.ver{padding:0 7px;font-size:10px;letter-spacing:0}}
 </style>
 <!-- Google tag (gtag.js) -->
-<!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1 では読み込まない -->
+<!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1・自分端末(zukan_exclude_self＝?exclude_me=1)では読み込まない -->
 <script>
   (function () {
+    /* 自分の端末を GA4 の計測から外す（live-count.js と同じ zukan_exclude_self を共有） */
+    var GA_ID = 'G-W3WQ7QD21B';
+    var EXCL_KEY = 'zukan_exclude_self';
+    var q = location.search || '';
+    var disabled = false;
+    try {
+      if (/[?&]exclude_me=1(&|$)/.test(q)) localStorage.setItem(EXCL_KEY, '1');
+      if (/[?&]exclude_me=0(&|$)/.test(q)) localStorage.removeItem(EXCL_KEY);
+      disabled = localStorage.getItem(EXCL_KEY) === '1';
+    } catch (e) {}
+    if (/[?&]no_ga=1(&|$)/.test(q)) disabled = true;
+    window['ga-disable-' + GA_ID] = disabled;
     if (navigator.webdriver) return;
     if (location.hostname !== 'xnuilandroid-bit.github.io') return;
-    if (/[?&]no_ga=1/.test(location.search)) return;
+    if (disabled) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W3WQ7QD21B';
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     (document.head || document.documentElement).appendChild(s);
     gtag('js', new Date());
-    gtag('config', 'G-W3WQ7QD21B');
+    gtag('config', GA_ID);
   })();
 </script>
 </head>

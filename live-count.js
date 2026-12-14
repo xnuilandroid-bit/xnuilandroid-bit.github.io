@@ -11,6 +11,8 @@
  *   2. 確認用アクセス … URL に ?no_ga=1（Googleアナリティクス除外と同じ合図）
  *   3. 本人の端末 … localStorage の zukan_exclude_self が '1'
  *      URL の ?exclude_me=1 でオン、?exclude_me=0 でオフ。バッジを長押しでも切り替わる。
+ *      この旗は Googleアナリティクス（GA4）の除外とも共通で、各ページのGA4スニペットが
+ *      同じ旗を見て gtag.js の読み込み自体をやめる。
  *   いずれの場合も「ほかの人が何人見ているか」の読み取り表示は行う。
  *
  * 検証用：?lc_test=1 を付けると navigator.webdriver でも数える（動作確認専用）。
@@ -303,16 +305,29 @@
     ctx.myRef = null;
   }
 
+  // GA4（G-W3WQ7QD21B）側にも同じ意思を伝える。
+  // ページを開いた時点の判定は各HTMLのGA4スニペットが行うので、ここでは読み込み済みの
+  // タグからの送信をその場で止める／再開する。
+  var GA_DISABLE_KEY = 'ga-disable-G-W3WQ7QD21B';
+  function gaDisable(on) {
+    try {
+      if (on) window[GA_DISABLE_KEY] = true;
+      else if (window[GA_DISABLE_KEY]) window[GA_DISABLE_KEY] = false;
+    } catch (e) {}
+  }
+
   function toggleSelf() {
     try {
       if (localStorage.getItem(EXCL_KEY) === '1') {
         localStorage.removeItem(EXCL_KEY);
         selfExcluded = false;
+        gaDisable(false);
         if (ctx.db && ctx.sdk) startSelf();
         toast('この端末をカウントに戻しました');
       } else {
         localStorage.setItem(EXCL_KEY, '1');
         selfExcluded = true;
+        gaDisable(true);
         stopSelfQuiet();
         toast('この端末はカウントから外しました（他の人の数は表示します）');
       }

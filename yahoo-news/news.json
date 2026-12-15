@@ -1,12 +1,26 @@
 {
- "updated_at": "2026-12-16T01:18:00+09:00",
- "updated_at_display": "12/16 01:18",
+ "updated_at": "2026-12-16T06:51:16+09:00",
+ "updated_at_display": "12/16 06:51",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606389",
+     "title": "ゴルフや馬術 32年五輪で除外危機",
+     "link": "https://news.yahoo.co.jp/pickup/6606389",
+     "published": "12/16 06:22",
+     "published_iso": "2026-12-16T06:22+09:00"
+    },
+    {
+     "id": "6606388",
+     "title": "織田 松井監督と対面後の胸中語る",
+     "link": "https://news.yahoo.co.jp/pickup/6606388",
+     "published": "12/16 06:09",
+     "published_iso": "2026-12-16T06:09+09:00"
+    },
     {
      "id": "6606387",
      "title": "ローソン アバター接客を大幅増へ",
@@ -15,25 +29,11 @@
      "published_iso": "2026-12-16T00:20+09:00"
     },
     {
-     "id": "6606386",
-     "title": "停止の連結バスにバイク衝突 死亡",
-     "link": "https://news.yahoo.co.jp/pickup/6606386",
-     "published": "12/16 00:11",
-     "published_iso": "2026-12-16T00:11+09:00"
-    },
-    {
      "id": "6606384",
      "title": "就航わずか3年 トキエア経営破綻",
      "link": "https://news.yahoo.co.jp/pickup/6606384",
      "published": "12/15 23:57",
      "published_iso": "2026-12-15T23:57+09:00"
-    },
-    {
-     "id": "6606379",
-     "title": "雪で滑り約300m滑落か 27歳が死亡",
-     "link": "https://news.yahoo.co.jp/pickup/6606379",
-     "published": "12/15 23:07",
-     "published_iso": "2026-12-15T23:07+09:00"
     },
     {
      "id": "6606376",
@@ -132,18 +132,18 @@
    "label": "国際",
    "items": [
     {
+     "id": "6606390",
+     "title": "露とウ捕虜交換 初日各500人解放",
+     "link": "https://news.yahoo.co.jp/pickup/6606390",
+     "published": "12/16 06:39",
+     "published_iso": "2026-12-16T06:39+09:00"
+    },
+    {
      "id": "6606382",
      "title": "G20初日 異例の「フルオープン」",
      "link": "https://news.yahoo.co.jp/pickup/6606382",
      "published": "12/15 23:29",
      "published_iso": "2026-12-15T23:29+09:00"
-    },
-    {
-     "id": "6606381",
-     "title": "露とウ最大規模の捕虜交換へ 報道",
-     "link": "https://news.yahoo.co.jp/pickup/6606381",
-     "published": "12/15 23:18",
-     "published_iso": "2026-12-15T23:18+09:00"
     },
     {
      "id": "6606374",
@@ -318,6 +318,20 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6606389",
+     "title": "ゴルフや馬術 32年五輪で除外危機",
+     "link": "https://news.yahoo.co.jp/pickup/6606389",
+     "published": "12/16 06:22",
+     "published_iso": "2026-12-16T06:22+09:00"
+    },
+    {
+     "id": "6606388",
+     "title": "織田 松井監督と対面後の胸中語る",
+     "link": "https://news.yahoo.co.jp/pickup/6606388",
+     "published": "12/16 06:09",
+     "published_iso": "2026-12-16T06:09+09:00"
+    },
+    {
      "id": "6606369",
      "title": "ニューイヤー駅伝 エントリー発表",
      "link": "https://news.yahoo.co.jp/pickup/6606369",
@@ -346,25 +360,11 @@
      "published_iso": "2026-12-15T16:49+09:00"
     },
     {
-     "id": "6606328",
-     "title": "DeNA加入の宗佑磨 背番号「1」",
-     "link": "https://news.yahoo.co.jp/pickup/6606328",
-     "published": "12/15 15:43",
-     "published_iso": "2026-12-15T15:43+09:00"
-    },
-    {
      "id": "6606320",
      "title": "山本祐大 10億円超契約までの歩み",
      "link": "https://news.yahoo.co.jp/pickup/6606320",
      "published": "12/15 14:19",
      "published_iso": "2026-12-15T14:19+09:00"
-    },
-    {
-     "id": "6606303",
-     "title": "女子ゴルフ界の大変化 改革の背景",
-     "link": "https://news.yahoo.co.jp/pickup/6606303",
-     "published": "12/15 14:16",
-     "published_iso": "2026-12-15T14:16+09:00"
     },
     {
      "id": "6606294",

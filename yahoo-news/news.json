@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-15T16:12:04+09:00",
- "updated_at_display": "12/15 16:12",
+ "updated_at": "2026-12-15T18:18:22+09:00",
+ "updated_at_display": "12/15 18:18",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,60 +8,60 @@
    "label": "主要",
    "items": [
     {
-     "id": "6606329",
-     "title": "日米中首脳が貿易巡り応酬 G20",
-     "link": "https://news.yahoo.co.jp/pickup/6606329",
-     "published": "12/15 15:56",
-     "published_iso": "2026-12-15T15:56+09:00"
+     "id": "6606345",
+     "title": "漫画家・近藤和久さん死去",
+     "link": "https://news.yahoo.co.jp/pickup/6606345",
+     "published": "12/15 17:59",
+     "published_iso": "2026-12-15T17:59+09:00"
     },
     {
-     "id": "6606328",
-     "title": "DeNA加入の宗佑磨 背番号「1」",
-     "link": "https://news.yahoo.co.jp/pickup/6606328",
-     "published": "12/15 15:43",
-     "published_iso": "2026-12-15T15:43+09:00"
+     "id": "6606344",
+     "title": "コーセー 顧客3千人の顔写真流出",
+     "link": "https://news.yahoo.co.jp/pickup/6606344",
+     "published": "12/15 17:48",
+     "published_iso": "2026-12-15T17:48+09:00"
     },
     {
-     "id": "6606327",
-     "title": "トキエア 民事再生法の適用申請",
-     "link": "https://news.yahoo.co.jp/pickup/6606327",
-     "published": "12/15 15:32",
-     "published_iso": "2026-12-15T15:32+09:00"
+     "id": "6606343",
+     "title": "免許画像流出 パーク24社長が辞任",
+     "link": "https://news.yahoo.co.jp/pickup/6606343",
+     "published": "12/15 17:44",
+     "published_iso": "2026-12-15T17:44+09:00"
     },
     {
-     "id": "6606326",
-     "title": "JAL 2歳から座席購入が必要に",
-     "link": "https://news.yahoo.co.jp/pickup/6606326",
-     "published": "12/15 15:19",
-     "published_iso": "2026-12-15T15:19+09:00"
+     "id": "6606337",
+     "title": "夫婦はねられ 車いす押す妻が死亡",
+     "link": "https://news.yahoo.co.jp/pickup/6606337",
+     "published": "12/15 17:17",
+     "published_iso": "2026-12-15T17:17+09:00"
     },
     {
-     "id": "6606325",
-     "title": "人手不足倒産 退職止められぬ中小",
-     "link": "https://news.yahoo.co.jp/pickup/6606325",
-     "published": "12/15 15:14",
-     "published_iso": "2026-12-15T15:14+09:00"
+     "id": "6606336",
+     "title": "逃走オオカミ 昨年脱走した母の子",
+     "link": "https://news.yahoo.co.jp/pickup/6606336",
+     "published": "12/15 17:05",
+     "published_iso": "2026-12-15T17:05+09:00"
     },
     {
-     "id": "6606322",
-     "title": "海外同性婚の有効判断 市即時抗告",
-     "link": "https://news.yahoo.co.jp/pickup/6606322",
-     "published": "12/15 15:10",
-     "published_iso": "2026-12-15T15:10+09:00"
+     "id": "6606334",
+     "title": "円相場が下落 一時1ドル162円台",
+     "link": "https://news.yahoo.co.jp/pickup/6606334",
+     "published": "12/15 16:59",
+     "published_iso": "2026-12-15T16:59+09:00"
     },
     {
-     "id": "6606320",
-     "title": "山本祐大 10億円超契約までの歩み",
-     "link": "https://news.yahoo.co.jp/pickup/6606320",
-     "published": "12/15 14:19",
-     "published_iso": "2026-12-15T14:19+09:00"
+     "id": "6606333",
+     "title": "湘南乃海 佐田の海の妹と結婚へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606333",
+     "published": "12/15 16:49",
+     "published_iso": "2026-12-15T16:49+09:00"
     },
     {
-     "id": "6606318",
-     "title": "中国の地震「建物が一瞬で倒壊」",
-     "link": "https://news.yahoo.co.jp/pickup/6606318",
-     "published": "12/15 13:51",
-     "published_iso": "2026-12-15T13:51+09:00"
+     "id": "6606331",
+     "title": "Bleu Bleuet 会社更生法適用申請",
+     "link": "https://news.yahoo.co.jp/pickup/6606331",
+     "published": "12/15 16:38",
+     "published_iso": "2026-12-15T16:38+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606342",
+     "title": "消費減税 政府の外食支援策の課題",
+     "link": "https://news.yahoo.co.jp/pickup/6606342",
+     "published": "12/15 18:05",
+     "published_iso": "2026-12-15T18:05+09:00"
+    },
     {
      "id": "6606329",
      "title": "日米中首脳が貿易巡り応酬 G20",
@@ -98,13 +105,6 @@
      "published_iso": "2026-12-15T11:55+09:00"
     },
     {
-     "id": "6606301",
-     "title": "大地震時に子どもだけ どう命守る",
-     "link": "https://news.yahoo.co.jp/pickup/6606301",
-     "published": "12/15 11:15",
-     "published_iso": "2026-12-15T11:15+09:00"
-    },
-    {
      "id": "6606297",
      "title": "情報共有 文民統制に課題と防衛相",
      "link": "https://news.yahoo.co.jp/pickup/6606297",
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6606330",
+     "title": "NYの中国人殺害 被告が無罪主張",
+     "link": "https://news.yahoo.co.jp/pickup/6606330",
+     "published": "12/15 16:19",
+     "published_iso": "2026-12-15T16:19+09:00"
+    },
     {
      "id": "6606318",
      "title": "中国の地震「建物が一瞬で倒壊」",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606234",
      "published": "12/14 17:49",
      "published_iso": "2026-12-14T17:49+09:00"
-    },
-    {
-     "id": "6606228",
-     "title": "カナダのマーティン元首相が死去",
-     "link": "https://news.yahoo.co.jp/pickup/6606228",
-     "published": "12/14 17:24",
-     "published_iso": "2026-12-14T17:24+09:00"
     }
    ]
   },
@@ -193,6 +193,34 @@
    "id": "business",
    "label": "経済",
    "items": [
+    {
+     "id": "6606338",
+     "title": "ルネサス SHARP亀山第2工場買収",
+     "link": "https://news.yahoo.co.jp/pickup/6606338",
+     "published": "12/15 17:45",
+     "published_iso": "2026-12-15T17:45+09:00"
+    },
+    {
+     "id": "6606343",
+     "title": "免許画像流出 パーク24社長が辞任",
+     "link": "https://news.yahoo.co.jp/pickup/6606343",
+     "published": "12/15 17:44",
+     "published_iso": "2026-12-15T17:44+09:00"
+    },
+    {
+     "id": "6606334",
+     "title": "円相場が下落 一時1ドル162円台",
+     "link": "https://news.yahoo.co.jp/pickup/6606334",
+     "published": "12/15 16:59",
+     "published_iso": "2026-12-15T16:59+09:00"
+    },
+    {
+     "id": "6606331",
+     "title": "Bleu Bleuet 会社更生法適用申請",
+     "link": "https://news.yahoo.co.jp/pickup/6606331",
+     "published": "12/15 16:38",
+     "published_iso": "2026-12-15T16:38+09:00"
+    },
     {
      "id": "6606327",
      "title": "トキエア 民事再生法の適用申請",
@@ -215,39 +243,11 @@
      "published_iso": "2026-12-15T15:14+09:00"
     },
     {
-     "id": "6606323",
-     "title": "年賀状出さない企業約7割 調査",
-     "link": "https://news.yahoo.co.jp/pickup/6606323",
-     "published": "12/15 15:00",
-     "published_iso": "2026-12-15T15:00+09:00"
-    },
-    {
-     "id": "6606313",
-     "title": "売れる「トイレ個室広告」出稿増",
-     "link": "https://news.yahoo.co.jp/pickup/6606313",
-     "published": "12/15 11:54",
-     "published_iso": "2026-12-15T11:54+09:00"
-    },
-    {
      "id": "6606312",
      "title": "イタリア産生ハム 輸入条件で合意",
      "link": "https://news.yahoo.co.jp/pickup/6606312",
      "published": "12/15 11:49",
      "published_iso": "2026-12-15T11:49+09:00"
-    },
-    {
-     "id": "6606300",
-     "title": "ツクルバ 新卒内定合意解約協議へ",
-     "link": "https://news.yahoo.co.jp/pickup/6606300",
-     "published": "12/15 10:51",
-     "published_iso": "2026-12-15T10:51+09:00"
-    },
-    {
-     "id": "6606231",
-     "title": "日産 新型スカイラインを先行公開",
-     "link": "https://news.yahoo.co.jp/pickup/6606231",
-     "published": "12/14 17:32",
-     "published_iso": "2026-12-14T17:32+09:00"
     }
    ]
   },
@@ -256,18 +256,25 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606345",
+     "title": "漫画家・近藤和久さん死去",
+     "link": "https://news.yahoo.co.jp/pickup/6606345",
+     "published": "12/15 17:59",
+     "published_iso": "2026-12-15T17:59+09:00"
+    },
+    {
+     "id": "6606335",
+     "title": "二階堂ふみ 50年前の祖母の服愛用",
+     "link": "https://news.yahoo.co.jp/pickup/6606335",
+     "published": "12/15 17:02",
+     "published_iso": "2026-12-15T17:02+09:00"
+    },
+    {
      "id": "6606316",
      "title": "宮崎美穂 西武・長谷川信哉と結婚",
      "link": "https://news.yahoo.co.jp/pickup/6606316",
      "published": "12/15 12:55",
      "published_iso": "2026-12-15T12:55+09:00"
-    },
-    {
-     "id": "6606302",
-     "title": "Netflix 60歳以上の恋リア制作へ",
-     "link": "https://news.yahoo.co.jp/pickup/6606302",
-     "published": "12/15 11:23",
-     "published_iso": "2026-12-15T11:23+09:00"
     },
     {
      "id": "6606307",
@@ -282,13 +289,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606296",
      "published": "12/15 10:16",
      "published_iso": "2026-12-15T10:16+09:00"
-    },
-    {
-     "id": "6606283",
-     "title": "映画1リットルの涙 新キャスト5人",
-     "link": "https://news.yahoo.co.jp/pickup/6606283",
-     "published": "12/15 08:23",
-     "published_iso": "2026-12-15T08:23+09:00"
     },
     {
      "id": "6606278",
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6606333",
+     "title": "湘南乃海 佐田の海の妹と結婚へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606333",
+     "published": "12/15 16:49",
+     "published_iso": "2026-12-15T16:49+09:00"
+    },
+    {
      "id": "6606328",
      "title": "DeNA加入の宗佑磨 背番号「1」",
      "link": "https://news.yahoo.co.jp/pickup/6606328",
@@ -346,13 +353,6 @@
      "published_iso": "2026-12-15T09:58+09:00"
     },
     {
-     "id": "6606276",
-     "title": "G自由契約ウィットリー SB獲得へ",
-     "link": "https://news.yahoo.co.jp/pickup/6606276",
-     "published": "12/15 07:13",
-     "published_iso": "2026-12-15T07:13+09:00"
-    },
-    {
      "id": "6606256",
      "title": "G松井監督 織田と面談終え即帰国",
      "link": "https://news.yahoo.co.jp/pickup/6606256",
@@ -379,6 +379,13 @@
    "id": "it",
    "label": "IT",
    "items": [
+    {
+     "id": "6606344",
+     "title": "コーセー 顧客3千人の顔写真流出",
+     "link": "https://news.yahoo.co.jp/pickup/6606344",
+     "published": "12/15 17:48",
+     "published_iso": "2026-12-15T17:48+09:00"
+    },
     {
      "id": "6606281",
      "title": "ハッカー協力者拘束 日本警察貢献",
@@ -427,13 +434,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606158",
      "published": "12/14 09:12",
      "published_iso": "2026-12-14T09:12+09:00"
-    },
-    {
-     "id": "6606105",
-     "title": "Agoda CCOが語る生成AIの戦略",
-     "link": "https://news.yahoo.co.jp/pickup/6606105",
-     "published": "12/13 18:44",
-     "published_iso": "2026-12-13T18:44+09:00"
     }
    ]
   },
@@ -504,6 +504,20 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606337",
+     "title": "夫婦はねられ 車いす押す妻が死亡",
+     "link": "https://news.yahoo.co.jp/pickup/6606337",
+     "published": "12/15 17:17",
+     "published_iso": "2026-12-15T17:17+09:00"
+    },
+    {
+     "id": "6606336",
+     "title": "逃走オオカミ 昨年脱走した母の子",
+     "link": "https://news.yahoo.co.jp/pickup/6606336",
+     "published": "12/15 17:05",
+     "published_iso": "2026-12-15T17:05+09:00"
+    },
+    {
      "id": "6606321",
      "title": "17年前の女性殺害事件 2審も無罪",
      "link": "https://news.yahoo.co.jp/pickup/6606321",
@@ -516,13 +530,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606319",
      "published": "12/15 13:32",
      "published_iso": "2026-12-15T13:32+09:00"
-    },
-    {
-     "id": "6606305",
-     "title": "内閣府の車暴走 運転手を書類送検",
-     "link": "https://news.yahoo.co.jp/pickup/6606305",
-     "published": "12/15 11:22",
-     "published_iso": "2026-12-15T11:22+09:00"
     },
     {
      "id": "6606280",
@@ -551,13 +558,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606224",
      "published": "12/14 17:23",
      "published_iso": "2026-12-14T17:23+09:00"
-    },
-    {
-     "id": "6606216",
-     "title": "死刑判決 渡辺優樹被告身動きせず",
-     "link": "https://news.yahoo.co.jp/pickup/6606216",
-     "published": "12/14 16:38",
-     "published_iso": "2026-12-14T16:38+09:00"
     }
    ]
   }

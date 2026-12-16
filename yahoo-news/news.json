@@ -1,12 +1,40 @@
 {
- "updated_at": "2026-12-16T19:58:50+09:00",
- "updated_at_display": "12/16 19:58",
+ "updated_at": "2026-12-16T20:44:49+09:00",
+ "updated_at_display": "12/16 20:44",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606487",
+     "title": "DHだけじゃない プロ野球大変革",
+     "link": "https://news.yahoo.co.jp/pickup/6606487",
+     "published": "12/16 20:26",
+     "published_iso": "2026-12-16T20:26+09:00"
+    },
+    {
+     "id": "6606475",
+     "title": "消防団員に「日本国籍」は必要か",
+     "link": "https://news.yahoo.co.jp/pickup/6606475",
+     "published": "12/16 20:24",
+     "published_iso": "2026-12-16T20:24+09:00"
+    },
+    {
+     "id": "6606482",
+     "title": "生徒から暴力 教師たちの苦しみ",
+     "link": "https://news.yahoo.co.jp/pickup/6606482",
+     "published": "12/16 19:55",
+     "published_iso": "2026-12-16T19:55+09:00"
+    },
+    {
+     "id": "6606481",
+     "title": "龍真咲「たったの7カ月」の娘死去",
+     "link": "https://news.yahoo.co.jp/pickup/6606481",
+     "published": "12/16 19:52",
+     "published_iso": "2026-12-16T19:52+09:00"
+    },
     {
      "id": "6606480",
      "title": "妻の事故時SP不在は防衛相の判断",
@@ -22,46 +50,18 @@
      "published_iso": "2026-12-16T19:09+09:00"
     },
     {
-     "id": "6606478",
-     "title": "子が夜泣き 眠れぬ母が集うカフェ",
-     "link": "https://news.yahoo.co.jp/pickup/6606478",
-     "published": "12/16 18:14",
-     "published_iso": "2026-12-16T18:14+09:00"
+     "id": "6606471",
+     "title": "クマ対策 狩猟税免除の対象拡大へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606471",
+     "published": "12/16 17:54",
+     "published_iso": "2026-12-16T17:54+09:00"
     },
     {
-     "id": "6606473",
-     "title": "湘南乃海「義兄弟対決」が実現",
-     "link": "https://news.yahoo.co.jp/pickup/6606473",
-     "published": "12/16 18:08",
-     "published_iso": "2026-12-16T18:08+09:00"
-    },
-    {
-     "id": "6606472",
-     "title": "アスベスト労災認定 年千人超続く",
-     "link": "https://news.yahoo.co.jp/pickup/6606472",
-     "published": "12/16 18:07",
-     "published_iso": "2026-12-16T18:07+09:00"
-    },
-    {
-     "id": "6606459",
-     "title": "歩道のアーケード倒壊 3人下敷き",
-     "link": "https://news.yahoo.co.jp/pickup/6606459",
-     "published": "12/16 17:01",
-     "published_iso": "2026-12-16T17:01+09:00"
-    },
-    {
-     "id": "6606461",
-     "title": "アシアナ航空 38年の歴史に幕",
-     "link": "https://news.yahoo.co.jp/pickup/6606461",
-     "published": "12/16 17:01",
-     "published_iso": "2026-12-16T17:01+09:00"
-    },
-    {
-     "id": "6606457",
-     "title": "他局 VIVANT想起させるキャスト",
-     "link": "https://news.yahoo.co.jp/pickup/6606457",
-     "published": "12/16 16:36",
-     "published_iso": "2026-12-16T16:36+09:00"
+     "id": "6606465",
+     "title": "韓国訪日客 初の年間1千万人超え",
+     "link": "https://news.yahoo.co.jp/pickup/6606465",
+     "published": "12/16 17:24",
+     "published_iso": "2026-12-16T17:24+09:00"
     }
    ]
   },
@@ -69,6 +69,20 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606475",
+     "title": "消防団員に「日本国籍」は必要か",
+     "link": "https://news.yahoo.co.jp/pickup/6606475",
+     "published": "12/16 20:24",
+     "published_iso": "2026-12-16T20:24+09:00"
+    },
+    {
+     "id": "6606485",
+     "title": "首相と習氏対話「台湾」発言後初",
+     "link": "https://news.yahoo.co.jp/pickup/6606485",
+     "published": "12/16 20:20",
+     "published_iso": "2026-12-16T20:20+09:00"
+    },
     {
      "id": "6606480",
      "title": "妻の事故時SP不在は防衛相の判断",
@@ -110,20 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606438",
      "published": "12/16 14:07",
      "published_iso": "2026-12-16T14:07+09:00"
-    },
-    {
-     "id": "6606419",
-     "title": "防衛省の報告巡り首相「反省を」",
-     "link": "https://news.yahoo.co.jp/pickup/6606419",
-     "published": "12/16 11:19",
-     "published_iso": "2026-12-16T11:19+09:00"
-    },
-    {
-     "id": "6606414",
-     "title": "東京都心で20日降雪の可能性 注意",
-     "link": "https://news.yahoo.co.jp/pickup/6606414",
-     "published": "12/16 10:29",
-     "published_iso": "2026-12-16T10:29+09:00"
     }
    ]
   },
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6606487",
+     "title": "DHだけじゃない プロ野球大変革",
+     "link": "https://news.yahoo.co.jp/pickup/6606487",
+     "published": "12/16 20:26",
+     "published_iso": "2026-12-16T20:26+09:00"
+    },
+    {
      "id": "6606474",
      "title": "DeNA大貫「頭真っ白」育成打診時",
      "link": "https://news.yahoo.co.jp/pickup/6606474",
@@ -351,13 +358,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606410",
      "published": "12/16 09:53",
      "published_iso": "2026-12-16T09:53+09:00"
-    },
-    {
-     "id": "6606406",
-     "title": "野球の競技人口が減少 募る危機感",
-     "link": "https://news.yahoo.co.jp/pickup/6606406",
-     "published": "12/16 09:08",
-     "published_iso": "2026-12-16T09:08+09:00"
     },
     {
      "id": "6606397",

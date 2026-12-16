@@ -1,12 +1,19 @@
 {
- "updated_at": "2026-12-17T08:02:49+09:00",
- "updated_at_display": "12/17 08:02",
+ "updated_at": "2026-12-17T08:43:56+09:00",
+ "updated_at_display": "12/17 08:43",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606514",
+     "title": "シニアカーの91歳 はねられ死亡",
+     "link": "https://news.yahoo.co.jp/pickup/6606514",
+     "published": "12/17 08:04",
+     "published_iso": "2026-12-17T08:04+09:00"
+    },
     {
      "id": "6606512",
      "title": "放火で兄奪われた妹 5年間の軌跡",
@@ -36,13 +43,6 @@
      "published_iso": "2026-12-17T06:54+09:00"
     },
     {
-     "id": "6606508",
-     "title": "バンクシーが新作公開 ウェールズ",
-     "link": "https://news.yahoo.co.jp/pickup/6606508",
-     "published": "12/17 06:40",
-     "published_iso": "2026-12-17T06:40+09:00"
-    },
-    {
      "id": "6606506",
      "title": "織田翔希の決断 米国でも続々報道",
      "link": "https://news.yahoo.co.jp/pickup/6606506",
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606519",
+     "title": "自衛官ら逮捕 傷害致死容疑も視野",
+     "link": "https://news.yahoo.co.jp/pickup/6606519",
+     "published": "12/17 08:42",
+     "published_iso": "2026-12-17T08:42+09:00"
+    },
     {
      "id": "6606509",
      "title": "私的訓練 陸自隊員ら5人を逮捕",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606456",
      "published": "12/16 16:29",
      "published_iso": "2026-12-16T16:29+09:00"
-    },
-    {
-     "id": "6606438",
-     "title": "3尉死亡 防衛相の責任問題が浮上",
-     "link": "https://news.yahoo.co.jp/pickup/6606438",
-     "published": "12/16 14:07",
-     "published_iso": "2026-12-16T14:07+09:00"
     }
    ]
   },
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6606520",
+     "title": "極端な10年 グテレス氏最後の会見",
+     "link": "https://news.yahoo.co.jp/pickup/6606520",
+     "published": "12/17 08:39",
+     "published_iso": "2026-12-17T08:39+09:00"
+    },
     {
      "id": "6606508",
      "title": "バンクシーが新作公開 ウェールズ",
@@ -165,13 +172,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606439",
      "published": "12/16 14:12",
      "published_iso": "2026-12-16T14:12+09:00"
-    },
-    {
-     "id": "6606435",
-     "title": "G20 米大統領の歓待で日中に差は",
-     "link": "https://news.yahoo.co.jp/pickup/6606435",
-     "published": "12/16 13:47",
-     "published_iso": "2026-12-16T13:47+09:00"
     },
     {
      "id": "6606434",
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606513",
+     "title": "契約解除の河合 出演予定番組多数",
+     "link": "https://news.yahoo.co.jp/pickup/6606513",
+     "published": "12/17 08:08",
+     "published_iso": "2026-12-17T08:08+09:00"
+    },
+    {
      "id": "6606505",
      "title": "河合郁人と専属契約解除 STARTO",
      "link": "https://news.yahoo.co.jp/pickup/6606505",
@@ -296,13 +303,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606443",
      "published": "12/16 15:03",
      "published_iso": "2026-12-16T15:03+09:00"
-    },
-    {
-     "id": "6606429",
-     "title": "平愛梨 夫を好きな気持ち変わらず",
-     "link": "https://news.yahoo.co.jp/pickup/6606429",
-     "published": "12/16 11:59",
-     "published_iso": "2026-12-16T11:59+09:00"
     },
     {
      "id": "6606421",
@@ -504,6 +504,20 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606516",
+     "title": "県議 マッサージの公費負担認める",
+     "link": "https://news.yahoo.co.jp/pickup/6606516",
+     "published": "12/17 08:39",
+     "published_iso": "2026-12-17T08:39+09:00"
+    },
+    {
+     "id": "6606514",
+     "title": "シニアカーの91歳 はねられ死亡",
+     "link": "https://news.yahoo.co.jp/pickup/6606514",
+     "published": "12/17 08:04",
+     "published_iso": "2026-12-17T08:04+09:00"
+    },
+    {
      "id": "6606512",
      "title": "放火で兄奪われた妹 5年間の軌跡",
      "link": "https://news.yahoo.co.jp/pickup/6606512",
@@ -525,25 +539,11 @@
      "published_iso": "2026-12-16T23:57+09:00"
     },
     {
-     "id": "6606495",
-     "title": "最強開運日 宝くじ売り場に人人人",
-     "link": "https://news.yahoo.co.jp/pickup/6606495",
-     "published": "12/16 22:03",
-     "published_iso": "2026-12-16T22:03+09:00"
-    },
-    {
      "id": "6606482",
      "title": "生徒から暴力 教師たちの苦しみ",
      "link": "https://news.yahoo.co.jp/pickup/6606482",
      "published": "12/16 19:55",
      "published_iso": "2026-12-16T19:55+09:00"
-    },
-    {
-     "id": "6606478",
-     "title": "子が夜泣き 眠れぬ母が集うカフェ",
-     "link": "https://news.yahoo.co.jp/pickup/6606478",
-     "published": "12/16 18:14",
-     "published_iso": "2026-12-16T18:14+09:00"
     },
     {
      "id": "6606459",

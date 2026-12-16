@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-16T18:10:04+09:00",
- "updated_at_display": "12/16 18:10",
+ "updated_at": "2026-12-16T19:00:36+09:00",
+ "updated_at_display": "12/16 19:00",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,25 +8,39 @@
    "label": "主要",
    "items": [
     {
-     "id": "6606469",
-     "title": "日本郵政社長 親子合併案に言及",
-     "link": "https://news.yahoo.co.jp/pickup/6606469",
-     "published": "12/16 17:49",
-     "published_iso": "2026-12-16T17:49+09:00"
+     "id": "6606479",
+     "title": "「マキバオー」新作アニメが決定",
+     "link": "https://news.yahoo.co.jp/pickup/6606479",
+     "published": "12/16 18:42",
+     "published_iso": "2026-12-16T18:42+09:00"
     },
     {
-     "id": "6606463",
-     "title": "育児しんどい夜 母親集まるカフェ",
-     "link": "https://news.yahoo.co.jp/pickup/6606463",
-     "published": "12/16 17:44",
-     "published_iso": "2026-12-16T17:44+09:00"
+     "id": "6606474",
+     "title": "DeNA大貫「頭真っ白」育成打診時",
+     "link": "https://news.yahoo.co.jp/pickup/6606474",
+     "published": "12/16 18:23",
+     "published_iso": "2026-12-16T18:23+09:00"
     },
     {
-     "id": "6606462",
-     "title": "塩パン 韓国スタイルで再ブーム",
-     "link": "https://news.yahoo.co.jp/pickup/6606462",
-     "published": "12/16 17:20",
-     "published_iso": "2026-12-16T17:20+09:00"
+     "id": "6606478",
+     "title": "子が夜泣き 眠れぬ母が集うカフェ",
+     "link": "https://news.yahoo.co.jp/pickup/6606478",
+     "published": "12/16 18:14",
+     "published_iso": "2026-12-16T18:14+09:00"
+    },
+    {
+     "id": "6606472",
+     "title": "アスベスト労災認定 年千人超続く",
+     "link": "https://news.yahoo.co.jp/pickup/6606472",
+     "published": "12/16 18:07",
+     "published_iso": "2026-12-16T18:07+09:00"
+    },
+    {
+     "id": "6606468",
+     "title": "無料でPC配布した「電脳村」の今",
+     "link": "https://news.yahoo.co.jp/pickup/6606468",
+     "published": "12/16 17:54",
+     "published_iso": "2026-12-16T17:54+09:00"
     },
     {
      "id": "6606459",
@@ -43,25 +57,11 @@
      "published_iso": "2026-12-16T17:01+09:00"
     },
     {
-     "id": "6606458",
-     "title": "G20宣言「気候変動」に言及なし",
-     "link": "https://news.yahoo.co.jp/pickup/6606458",
-     "published": "12/16 16:57",
-     "published_iso": "2026-12-16T16:57+09:00"
-    },
-    {
      "id": "6606457",
      "title": "他局 VIVANT想起させるキャスト",
      "link": "https://news.yahoo.co.jp/pickup/6606457",
      "published": "12/16 16:36",
      "published_iso": "2026-12-16T16:36+09:00"
-    },
-    {
-     "id": "6606456",
-     "title": "奨学金利率上昇 想定外の返済負担",
-     "link": "https://news.yahoo.co.jp/pickup/6606456",
-     "published": "12/16 16:29",
-     "published_iso": "2026-12-16T16:29+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606479",
+     "title": "「マキバオー」新作アニメが決定",
+     "link": "https://news.yahoo.co.jp/pickup/6606479",
+     "published": "12/16 18:42",
+     "published_iso": "2026-12-16T18:42+09:00"
+    },
+    {
      "id": "6606466",
      "title": "NHK会長「豊臣兄弟!」を高評価",
      "link": "https://news.yahoo.co.jp/pickup/6606466",
@@ -268,13 +275,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606457",
      "published": "12/16 16:36",
      "published_iso": "2026-12-16T16:36+09:00"
-    },
-    {
-     "id": "6606454",
-     "title": "BIGBANGが9年ぶり東京D公演 熱狂",
-     "link": "https://news.yahoo.co.jp/pickup/6606454",
-     "published": "12/16 16:09",
-     "published_iso": "2026-12-16T16:09+09:00"
     },
     {
      "id": "6606443",
@@ -318,6 +318,20 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6606474",
+     "title": "DeNA大貫「頭真っ白」育成打診時",
+     "link": "https://news.yahoo.co.jp/pickup/6606474",
+     "published": "12/16 18:23",
+     "published_iso": "2026-12-16T18:23+09:00"
+    },
+    {
+     "id": "6606473",
+     "title": "湘南乃海「義兄弟対決」が実現",
+     "link": "https://news.yahoo.co.jp/pickup/6606473",
+     "published": "12/16 18:08",
+     "published_iso": "2026-12-16T18:08+09:00"
+    },
+    {
      "id": "6606455",
      "title": "りくりゅう プロポーズは「ない」",
      "link": "https://news.yahoo.co.jp/pickup/6606455",
@@ -339,25 +353,11 @@
      "published_iso": "2026-12-16T09:53+09:00"
     },
     {
-     "id": "6606408",
-     "title": "広島カープ 強打の新外国人獲得へ",
-     "link": "https://news.yahoo.co.jp/pickup/6606408",
-     "published": "12/16 09:30",
-     "published_iso": "2026-12-16T09:30+09:00"
-    },
-    {
      "id": "6606406",
      "title": "野球の競技人口が減少 募る危機感",
      "link": "https://news.yahoo.co.jp/pickup/6606406",
      "published": "12/16 09:08",
      "published_iso": "2026-12-16T09:08+09:00"
-    },
-    {
-     "id": "6606404",
-     "title": "U-18代表監督に中村俊輔氏が浮上",
-     "link": "https://news.yahoo.co.jp/pickup/6606404",
-     "published": "12/16 08:45",
-     "published_iso": "2026-12-16T08:45+09:00"
     },
     {
      "id": "6606397",
@@ -504,11 +504,11 @@
    "label": "地域",
    "items": [
     {
-     "id": "6606463",
-     "title": "育児しんどい夜 母親集まるカフェ",
-     "link": "https://news.yahoo.co.jp/pickup/6606463",
-     "published": "12/16 17:44",
-     "published_iso": "2026-12-16T17:44+09:00"
+     "id": "6606478",
+     "title": "子が夜泣き 眠れぬ母が集うカフェ",
+     "link": "https://news.yahoo.co.jp/pickup/6606478",
+     "published": "12/16 18:14",
+     "published_iso": "2026-12-16T18:14+09:00"
     },
     {
      "id": "6606459",

@@ -1,12 +1,54 @@
 {
- "updated_at": "2026-12-18T08:00:53+09:00",
- "updated_at_display": "12/18 08:00",
+ "updated_at": "2026-12-18T08:41:53+09:00",
+ "updated_at_display": "12/18 08:41",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606642",
+     "title": "好きな男性アナ1位にTBS赤荻アナ",
+     "link": "https://news.yahoo.co.jp/pickup/6606642",
+     "published": "12/18 08:27",
+     "published_iso": "2026-12-18T08:27+09:00"
+    },
+    {
+     "id": "6606641",
+     "title": "陸尉死亡 押収のスマホに暴行動画",
+     "link": "https://news.yahoo.co.jp/pickup/6606641",
+     "published": "12/18 08:22",
+     "published_iso": "2026-12-18T08:22+09:00"
+    },
+    {
+     "id": "6606640",
+     "title": "介護報酬 3%上回るプラス改定へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606640",
+     "published": "12/18 08:07",
+     "published_iso": "2026-12-18T08:07+09:00"
+    },
+    {
+     "id": "6606639",
+     "title": "京本大我 ドラマ版ハリポタで吹替",
+     "link": "https://news.yahoo.co.jp/pickup/6606639",
+     "published": "12/18 08:05",
+     "published_iso": "2026-12-18T08:05+09:00"
+    },
+    {
+     "id": "6606637",
+     "title": "なぜ各地で「120年に1度」の開花",
+     "link": "https://news.yahoo.co.jp/pickup/6606637",
+     "published": "12/18 07:56",
+     "published_iso": "2026-12-18T07:56+09:00"
+    },
+    {
+     "id": "6606636",
+     "title": "米国の人口増加率 過去最低を更新",
+     "link": "https://news.yahoo.co.jp/pickup/6606636",
+     "published": "12/18 07:53",
+     "published_iso": "2026-12-18T07:53+09:00"
+    },
     {
      "id": "6606635",
      "title": "空気中CO2からプラ合成 技術開発",
@@ -20,48 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606633",
      "published": "12/18 07:42",
      "published_iso": "2026-12-18T07:42+09:00"
-    },
-    {
-     "id": "6606634",
-     "title": "関東で寒さ和らぐ 20-21日は雪か",
-     "link": "https://news.yahoo.co.jp/pickup/6606634",
-     "published": "12/18 07:37",
-     "published_iso": "2026-12-18T07:37+09:00"
-    },
-    {
-     "id": "6606631",
-     "title": "2027年度予算案 140兆円超見込み",
-     "link": "https://news.yahoo.co.jp/pickup/6606631",
-     "published": "12/18 07:20",
-     "published_iso": "2026-12-18T07:20+09:00"
-    },
-    {
-     "id": "6606630",
-     "title": "沢尻エリカ 地上波で20年ぶり歌唱",
-     "link": "https://news.yahoo.co.jp/pickup/6606630",
-     "published": "12/18 07:19",
-     "published_iso": "2026-12-18T07:19+09:00"
-    },
-    {
-     "id": "6606629",
-     "title": "米議会 圧倒的多数で拒否権を覆す",
-     "link": "https://news.yahoo.co.jp/pickup/6606629",
-     "published": "12/18 07:05",
-     "published_iso": "2026-12-18T07:05+09:00"
-    },
-    {
-     "id": "6606626",
-     "title": "死亡の3尉「生きて帰る」とメモ",
-     "link": "https://news.yahoo.co.jp/pickup/6606626",
-     "published": "12/18 06:30",
-     "published_iso": "2026-12-18T06:30+09:00"
-    },
-    {
-     "id": "6606625",
-     "title": "フミヤ長男 藤井アナ歌手デビュー",
-     "link": "https://news.yahoo.co.jp/pickup/6606625",
-     "published": "12/18 06:13",
-     "published_iso": "2026-12-18T06:13+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606640",
+     "title": "介護報酬 3%上回るプラス改定へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606640",
+     "published": "12/18 08:07",
+     "published_iso": "2026-12-18T08:07+09:00"
+    },
     {
      "id": "6606634",
      "title": "関東で寒さ和らぐ 20-21日は雪か",
@@ -96,13 +103,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606613",
      "published": "12/17 21:44",
      "published_iso": "2026-12-17T21:44+09:00"
-    },
-    {
-     "id": "6606606",
-     "title": "65～74歳の新名称案 円熟世代など",
-     "link": "https://news.yahoo.co.jp/pickup/6606606",
-     "published": "12/17 20:21",
-     "published_iso": "2026-12-17T20:21+09:00"
     },
     {
      "id": "6606602",
@@ -256,6 +256,20 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606642",
+     "title": "好きな男性アナ1位にTBS赤荻アナ",
+     "link": "https://news.yahoo.co.jp/pickup/6606642",
+     "published": "12/18 08:27",
+     "published_iso": "2026-12-18T08:27+09:00"
+    },
+    {
+     "id": "6606639",
+     "title": "京本大我 ドラマ版ハリポタで吹替",
+     "link": "https://news.yahoo.co.jp/pickup/6606639",
+     "published": "12/18 08:05",
+     "published_iso": "2026-12-18T08:05+09:00"
+    },
+    {
      "id": "6606630",
      "title": "沢尻エリカ 地上波で20年ぶり歌唱",
      "link": "https://news.yahoo.co.jp/pickup/6606630",
@@ -296,20 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606579",
      "published": "12/17 16:37",
      "published_iso": "2026-12-17T16:37+09:00"
-    },
-    {
-     "id": "6606573",
-     "title": "友近 偽膜性声帯炎の診断を報告",
-     "link": "https://news.yahoo.co.jp/pickup/6606573",
-     "published": "12/17 16:06",
-     "published_iso": "2026-12-17T16:06+09:00"
-    },
-    {
-     "id": "6606561",
-     "title": "新海誠監督 5年ぶり新作は「窓」",
-     "link": "https://news.yahoo.co.jp/pickup/6606561",
-     "published": "12/17 14:27",
-     "published_iso": "2026-12-17T14:27+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606641",
+     "title": "陸尉死亡 押収のスマホに暴行動画",
+     "link": "https://news.yahoo.co.jp/pickup/6606641",
+     "published": "12/18 08:22",
+     "published_iso": "2026-12-18T08:22+09:00"
+    },
+    {
      "id": "6606624",
      "title": "車3台絡む事故 20代女性が重体",
      "link": "https://news.yahoo.co.jp/pickup/6606624",
@@ -544,13 +551,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606611",
      "published": "12/17 21:19",
      "published_iso": "2026-12-17T21:19+09:00"
-    },
-    {
-     "id": "6606598",
-     "title": "あなた誰 認知症の夫が尋ね妻は涙",
-     "link": "https://news.yahoo.co.jp/pickup/6606598",
-     "published": "12/17 18:32",
-     "published_iso": "2026-12-17T18:32+09:00"
     },
     {
      "id": "6606583",

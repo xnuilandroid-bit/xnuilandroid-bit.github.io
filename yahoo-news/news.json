@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-17T12:55:49+09:00",
- "updated_at_display": "12/17 12:55",
+ "updated_at": "2026-12-17T13:39:41+09:00",
+ "updated_at_display": "12/17 13:39",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606558",
+     "title": "工事現場でゴンドラ落下 3人死亡",
+     "link": "https://news.yahoo.co.jp/pickup/6606558",
+     "published": "12/17 13:24",
+     "published_iso": "2026-12-17T13:24+09:00"
+    },
+    {
+     "id": "6606557",
+     "title": "地方税収の偏在是正で合意 国と都",
+     "link": "https://news.yahoo.co.jp/pickup/6606557",
+     "published": "12/17 13:04",
+     "published_iso": "2026-12-17T13:04+09:00"
+    },
+    {
+     "id": "6606555",
+     "title": "CANDY TUNE村川緋杏が活動休止",
+     "link": "https://news.yahoo.co.jp/pickup/6606555",
+     "published": "12/17 12:56",
+     "published_iso": "2026-12-17T12:56+09:00"
+    },
     {
      "id": "6606547",
      "title": "ボビー被告に拘禁刑5年を求刑",
@@ -20,20 +41,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606537",
      "published": "12/17 12:27",
      "published_iso": "2026-12-17T12:27+09:00"
-    },
-    {
-     "id": "6606540",
-     "title": "自衛官逮捕 防衛相「極めて深刻」",
-     "link": "https://news.yahoo.co.jp/pickup/6606540",
-     "published": "12/17 12:04",
-     "published_iso": "2026-12-17T12:04+09:00"
-    },
-    {
-     "id": "6606539",
-     "title": "金正恩氏体制15年 独裁固める",
-     "link": "https://news.yahoo.co.jp/pickup/6606539",
-     "published": "12/17 11:46",
-     "published_iso": "2026-12-17T11:46+09:00"
     },
     {
      "id": "6606541",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606533",
      "published": "12/17 11:11",
      "published_iso": "2026-12-17T11:11+09:00"
-    },
-    {
-     "id": "6606530",
-     "title": "愛されるロングセラー菓子の戦略",
-     "link": "https://news.yahoo.co.jp/pickup/6606530",
-     "published": "12/17 10:15",
-     "published_iso": "2026-12-17T10:15+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606557",
+     "title": "地方税収の偏在是正で合意 国と都",
+     "link": "https://news.yahoo.co.jp/pickup/6606557",
+     "published": "12/17 13:04",
+     "published_iso": "2026-12-17T13:04+09:00"
+    },
     {
      "id": "6606544",
      "title": "「真相解明を」3尉の遺族コメント",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606485",
      "published": "12/16 20:20",
      "published_iso": "2026-12-16T20:20+09:00"
-    },
-    {
-     "id": "6606480",
-     "title": "妻の事故時SP不在は防衛相の判断",
-     "link": "https://news.yahoo.co.jp/pickup/6606480",
-     "published": "12/16 19:16",
-     "published_iso": "2026-12-16T19:16+09:00"
     }
    ]
   },
@@ -256,6 +256,20 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606550",
+     "title": "政治ドラマが映した日本社会の今",
+     "link": "https://news.yahoo.co.jp/pickup/6606550",
+     "published": "12/17 13:13",
+     "published_iso": "2026-12-17T13:13+09:00"
+    },
+    {
+     "id": "6606555",
+     "title": "CANDY TUNE村川緋杏が活動休止",
+     "link": "https://news.yahoo.co.jp/pickup/6606555",
+     "published": "12/17 12:56",
+     "published_iso": "2026-12-17T12:56+09:00"
+    },
+    {
      "id": "6606541",
      "title": "河合契約解除 各局対応に追われる",
      "link": "https://news.yahoo.co.jp/pickup/6606541",
@@ -296,20 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606479",
      "published": "12/16 18:42",
      "published_iso": "2026-12-16T18:42+09:00"
-    },
-    {
-     "id": "6606457",
-     "title": "他局 VIVANT想起させるキャスト",
-     "link": "https://news.yahoo.co.jp/pickup/6606457",
-     "published": "12/16 16:36",
-     "published_iso": "2026-12-16T16:36+09:00"
-    },
-    {
-     "id": "6606443",
-     "title": "元WEST.重岡ら3人 個人FCを発足",
-     "link": "https://news.yahoo.co.jp/pickup/6606443",
-     "published": "12/16 15:03",
-     "published_iso": "2026-12-16T15:03+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606558",
+     "title": "工事現場でゴンドラ落下 3人死亡",
+     "link": "https://news.yahoo.co.jp/pickup/6606558",
+     "published": "12/17 13:24",
+     "published_iso": "2026-12-17T13:24+09:00"
+    },
+    {
      "id": "6606547",
      "title": "ボビー被告に拘禁刑5年を求刑",
      "link": "https://news.yahoo.co.jp/pickup/6606547",
@@ -551,13 +558,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606514",
      "published": "12/17 08:04",
      "published_iso": "2026-12-17T08:04+09:00"
-    },
-    {
-     "id": "6606482",
-     "title": "生徒から暴力 教師たちの苦しみ",
-     "link": "https://news.yahoo.co.jp/pickup/6606482",
-     "published": "12/16 19:55",
-     "published_iso": "2026-12-16T19:55+09:00"
     }
    ]
   }

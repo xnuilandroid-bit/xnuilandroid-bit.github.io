@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-19T00:51:56+09:00",
- "updated_at_display": "12/19 00:51",
+ "updated_at": "2026-12-19T01:29:42+09:00",
+ "updated_at_display": "12/19 01:29",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,11 +8,18 @@
    "label": "主要",
    "items": [
     {
-     "id": "6606751",
-     "title": "後発地震注意情報を発表 会見中継",
-     "link": "https://news.yahoo.co.jp/pickup/6606751",
-     "published": "12/19 00:42",
-     "published_iso": "2026-12-19T00:42+09:00"
+     "id": "6606752",
+     "title": "北海道三陸沖 後発巨大地震に注意",
+     "link": "https://news.yahoo.co.jp/pickup/6606752",
+     "published": "12/19 01:21",
+     "published_iso": "2026-12-19T01:21+09:00"
+    },
+    {
+     "id": "6606753",
+     "title": "1週間程度 地震への備え再確認を",
+     "link": "https://news.yahoo.co.jp/pickup/6606753",
+     "published": "12/19 01:01",
+     "published_iso": "2026-12-19T01:01+09:00"
     },
     {
      "id": "6606749",
@@ -20,13 +27,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606749",
      "published": "12/18 23:13",
      "published_iso": "2026-12-18T23:13+09:00"
-    },
-    {
-     "id": "6606748",
-     "title": "DeNA度会 3200万円増で契約更改",
-     "link": "https://news.yahoo.co.jp/pickup/6606748",
-     "published": "12/18 23:10",
-     "published_iso": "2026-12-18T23:10+09:00"
     },
     {
      "id": "6606747",
@@ -70,11 +70,18 @@
    "label": "国内",
    "items": [
     {
-     "id": "6606751",
-     "title": "後発地震注意情報を発表 会見中継",
-     "link": "https://news.yahoo.co.jp/pickup/6606751",
-     "published": "12/19 00:42",
-     "published_iso": "2026-12-19T00:42+09:00"
+     "id": "6606752",
+     "title": "北海道三陸沖 後発巨大地震に注意",
+     "link": "https://news.yahoo.co.jp/pickup/6606752",
+     "published": "12/19 01:21",
+     "published_iso": "2026-12-19T01:21+09:00"
+    },
+    {
+     "id": "6606753",
+     "title": "1週間程度 地震への備え再確認を",
+     "link": "https://news.yahoo.co.jp/pickup/6606753",
+     "published": "12/19 01:01",
+     "published_iso": "2026-12-19T01:01+09:00"
     },
     {
      "id": "6606743",
@@ -89,13 +96,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606737",
      "published": "12/18 21:19",
      "published_iso": "2026-12-18T21:19+09:00"
-    },
-    {
-     "id": "6606733",
-     "title": "新安保3文書 首相「国力を強化」",
-     "link": "https://news.yahoo.co.jp/pickup/6606733",
-     "published": "12/18 20:58",
-     "published_iso": "2026-12-18T20:58+09:00"
     },
     {
      "id": "6606724",

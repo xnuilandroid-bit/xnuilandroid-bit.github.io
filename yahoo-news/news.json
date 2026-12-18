@@ -1,12 +1,19 @@
 {
- "updated_at": "2026-12-19T00:12:48+09:00",
- "updated_at_display": "12/19 00:12",
+ "updated_at": "2026-12-19T00:51:56+09:00",
+ "updated_at_display": "12/19 00:51",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606751",
+     "title": "後発地震注意情報を発表 会見中継",
+     "link": "https://news.yahoo.co.jp/pickup/6606751",
+     "published": "12/19 00:42",
+     "published_iso": "2026-12-19T00:42+09:00"
+    },
     {
      "id": "6606749",
      "title": "カバヤ食品 全商品の出荷停止",
@@ -27,13 +34,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606747",
      "published": "12/18 23:03",
      "published_iso": "2026-12-18T23:03+09:00"
-    },
-    {
-     "id": "6606744",
-     "title": "後発地震情報 発表するか精査開始",
-     "link": "https://news.yahoo.co.jp/pickup/6606744",
-     "published": "12/18 22:34",
-     "published_iso": "2026-12-18T22:34+09:00"
     },
     {
      "id": "6606743",
@@ -70,11 +70,11 @@
    "label": "国内",
    "items": [
     {
-     "id": "6606744",
-     "title": "後発地震情報 発表するか精査開始",
-     "link": "https://news.yahoo.co.jp/pickup/6606744",
-     "published": "12/18 22:34",
-     "published_iso": "2026-12-18T22:34+09:00"
+     "id": "6606751",
+     "title": "後発地震注意情報を発表 会見中継",
+     "link": "https://news.yahoo.co.jp/pickup/6606751",
+     "published": "12/19 00:42",
+     "published_iso": "2026-12-19T00:42+09:00"
     },
     {
      "id": "6606743",

@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-18T18:16:08+09:00",
- "updated_at_display": "12/18 18:16",
+ "updated_at": "2026-12-18T19:14:32+09:00",
+ "updated_at_display": "12/18 19:14",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606725",
+     "title": "俳優・飯野おさみさん死去 80歳",
+     "link": "https://news.yahoo.co.jp/pickup/6606725",
+     "published": "12/18 18:58",
+     "published_iso": "2026-12-18T18:58+09:00"
+    },
+    {
+     "id": "6606724",
+     "title": "原潜導入 総合的に検討と官房長官",
+     "link": "https://news.yahoo.co.jp/pickup/6606724",
+     "published": "12/18 18:49",
+     "published_iso": "2026-12-18T18:49+09:00"
+    },
+    {
+     "id": "6606718",
+     "title": "学生酸欠死 徳島大が助教を停職",
+     "link": "https://news.yahoo.co.jp/pickup/6606718",
+     "published": "12/18 18:27",
+     "published_iso": "2026-12-18T18:27+09:00"
+    },
     {
      "id": "6606720",
      "title": "池から骨 別事件の遺体とDNA一致",
@@ -29,13 +50,6 @@
      "published_iso": "2026-12-18T17:51+09:00"
     },
     {
-     "id": "6606713",
-     "title": "CRAZY KEN BAND公演当日に中止",
-     "link": "https://news.yahoo.co.jp/pickup/6606713",
-     "published": "12/18 17:37",
-     "published_iso": "2026-12-18T17:37+09:00"
-    },
-    {
      "id": "6606712",
      "title": "阪神 オープン戦の3試合は無観客",
      "link": "https://news.yahoo.co.jp/pickup/6606712",
@@ -43,25 +57,11 @@
      "published_iso": "2026-12-18T17:34+09:00"
     },
     {
-     "id": "6606709",
-     "title": "高校生ら20人死傷 バス運転手起訴",
-     "link": "https://news.yahoo.co.jp/pickup/6606709",
-     "published": "12/18 17:20",
-     "published_iso": "2026-12-18T17:20+09:00"
-    },
-    {
      "id": "6606708",
      "title": "関東に雪予報 都心で積雪の可能性",
      "link": "https://news.yahoo.co.jp/pickup/6606708",
      "published": "12/18 17:00",
      "published_iso": "2026-12-18T17:00+09:00"
-    },
-    {
-     "id": "6606707",
-     "title": "新たな安保3文書 政府が閣議決定",
-     "link": "https://news.yahoo.co.jp/pickup/6606707",
-     "published": "12/18 16:52",
-     "published_iso": "2026-12-18T16:52+09:00"
     }
    ]
   },
@@ -70,6 +70,20 @@
    "label": "国内",
    "items": [
     {
+     "id": "6606724",
+     "title": "原潜導入 総合的に検討と官房長官",
+     "link": "https://news.yahoo.co.jp/pickup/6606724",
+     "published": "12/18 18:49",
+     "published_iso": "2026-12-18T18:49+09:00"
+    },
+    {
+     "id": "6606721",
+     "title": "小沢G参院議員 自由党結成を表明",
+     "link": "https://news.yahoo.co.jp/pickup/6606721",
+     "published": "12/18 18:22",
+     "published_iso": "2026-12-18T18:22+09:00"
+    },
+    {
      "id": "6606708",
      "title": "関東に雪予報 都心で積雪の可能性",
      "link": "https://news.yahoo.co.jp/pickup/6606708",
@@ -82,13 +96,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606707",
      "published": "12/18 16:52",
      "published_iso": "2026-12-18T16:52+09:00"
-    },
-    {
-     "id": "6606694",
-     "title": "警視庁 1960年以来の警察署再編へ",
-     "link": "https://news.yahoo.co.jp/pickup/6606694",
-     "published": "12/18 14:43",
-     "published_iso": "2026-12-18T14:43+09:00"
     },
     {
      "id": "6606688",
@@ -110,13 +117,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606663",
      "published": "12/18 11:32",
      "published_iso": "2026-12-18T11:32+09:00"
-    },
-    {
-     "id": "6606660",
-     "title": "電子記録提出巡る起訴 取り消しへ",
-     "link": "https://news.yahoo.co.jp/pickup/6606660",
-     "published": "12/18 11:00",
-     "published_iso": "2026-12-18T11:00+09:00"
     },
     {
      "id": "6606649",
@@ -256,6 +256,20 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606725",
+     "title": "俳優・飯野おさみさん死去 80歳",
+     "link": "https://news.yahoo.co.jp/pickup/6606725",
+     "published": "12/18 18:58",
+     "published_iso": "2026-12-18T18:58+09:00"
+    },
+    {
+     "id": "6606723",
+     "title": "紅白 今年の新曲の歌手わずか3割",
+     "link": "https://news.yahoo.co.jp/pickup/6606723",
+     "published": "12/18 18:48",
+     "published_iso": "2026-12-18T18:48+09:00"
+    },
+    {
      "id": "6606717",
      "title": "紅白の曲目発表 あなたの期待は",
      "link": "https://news.yahoo.co.jp/pickup/6606717",
@@ -284,20 +298,6 @@
      "published_iso": "2026-12-18T16:21+09:00"
     },
     {
-     "id": "6606696",
-     "title": "堀田茜が第1子出産 幸せな気持ち",
-     "link": "https://news.yahoo.co.jp/pickup/6606696",
-     "published": "12/18 15:26",
-     "published_iso": "2026-12-18T15:26+09:00"
-    },
-    {
-     "id": "6606693",
-     "title": "藤井風ライブ映像 無料公開の意義",
-     "link": "https://news.yahoo.co.jp/pickup/6606693",
-     "published": "12/18 14:37",
-     "published_iso": "2026-12-18T14:37+09:00"
-    },
-    {
      "id": "6606684",
      "title": "アベンジャーズ日本語版 海外人気",
      "link": "https://news.yahoo.co.jp/pickup/6606684",
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6606722",
+     "title": "広陵野球部の副部長謹慎 体罰など",
+     "link": "https://news.yahoo.co.jp/pickup/6606722",
+     "published": "12/18 18:41",
+     "published_iso": "2026-12-18T18:41+09:00"
+    },
     {
      "id": "6606712",
      "title": "阪神 オープン戦の3試合は無観客",
@@ -365,13 +372,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606597",
      "published": "12/17 18:15",
      "published_iso": "2026-12-17T18:15+09:00"
-    },
-    {
-     "id": "6606595",
-     "title": "舟山瑠泉騎手が引退 師匠コメント",
-     "link": "https://news.yahoo.co.jp/pickup/6606595",
-     "published": "12/17 17:56",
-     "published_iso": "2026-12-17T17:56+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606718",
+     "title": "学生酸欠死 徳島大が助教を停職",
+     "link": "https://news.yahoo.co.jp/pickup/6606718",
+     "published": "12/18 18:27",
+     "published_iso": "2026-12-18T18:27+09:00"
+    },
+    {
      "id": "6606720",
      "title": "池から骨 別事件の遺体とDNA一致",
      "link": "https://news.yahoo.co.jp/pickup/6606720",
@@ -537,13 +544,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606691",
      "published": "12/18 14:02",
      "published_iso": "2026-12-18T14:02+09:00"
-    },
-    {
-     "id": "6606685",
-     "title": "6.6億円の特殊詐欺被害 70代女性",
-     "link": "https://news.yahoo.co.jp/pickup/6606685",
-     "published": "12/18 13:39",
-     "published_iso": "2026-12-18T13:39+09:00"
     },
     {
      "id": "6606680",

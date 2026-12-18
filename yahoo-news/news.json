@@ -1,12 +1,26 @@
 {
- "updated_at": "2026-12-18T14:16:52+09:00",
- "updated_at_display": "12/18 14:16",
+ "updated_at": "2026-12-18T15:08:04+09:00",
+ "updated_at_display": "12/18 15:08",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606694",
+     "title": "警視庁 1960年以来の警察署再編へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606694",
+     "published": "12/18 14:43",
+     "published_iso": "2026-12-18T14:43+09:00"
+    },
+    {
+     "id": "6606693",
+     "title": "藤井風ライブ映像 無料公開の意義",
+     "link": "https://news.yahoo.co.jp/pickup/6606693",
+     "published": "12/18 14:37",
+     "published_iso": "2026-12-18T14:37+09:00"
+    },
     {
      "id": "6606688",
      "title": "私的訓練参加 当面見合わせを指示",
@@ -22,6 +36,20 @@
      "published_iso": "2026-12-18T14:11+09:00"
     },
     {
+     "id": "6606687",
+     "title": "天皇ご一家の新たな愛犬写真公開",
+     "link": "https://news.yahoo.co.jp/pickup/6606687",
+     "published": "12/18 14:05",
+     "published_iso": "2026-12-18T14:05+09:00"
+    },
+    {
+     "id": "6606689",
+     "title": "住宅ローン 日銀利上げでどうなる",
+     "link": "https://news.yahoo.co.jp/pickup/6606689",
+     "published": "12/18 14:02",
+     "published_iso": "2026-12-18T14:02+09:00"
+    },
+    {
      "id": "6606691",
      "title": "子4人と4カ月以上断水生活 SOS",
      "link": "https://news.yahoo.co.jp/pickup/6606691",
@@ -34,34 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606685",
      "published": "12/18 13:39",
      "published_iso": "2026-12-18T13:39+09:00"
-    },
-    {
-     "id": "6606682",
-     "title": "日銀が1.5%に利上げ あなたの声は",
-     "link": "https://news.yahoo.co.jp/pickup/6606682",
-     "published": "12/18 13:38",
-     "published_iso": "2026-12-18T13:38+09:00"
-    },
-    {
-     "id": "6606684",
-     "title": "アベンジャーズ日本語版 海外人気",
-     "link": "https://news.yahoo.co.jp/pickup/6606684",
-     "published": "12/18 13:32",
-     "published_iso": "2026-12-18T13:32+09:00"
-    },
-    {
-     "id": "6606677",
-     "title": "減税 外食市場は3度目の転換点?",
-     "link": "https://news.yahoo.co.jp/pickup/6606677",
-     "published": "12/18 13:31",
-     "published_iso": "2026-12-18T13:31+09:00"
-    },
-    {
-     "id": "6606673",
-     "title": "堀田茜 第1子の出産を発表",
-     "link": "https://news.yahoo.co.jp/pickup/6606673",
-     "published": "12/18 12:14",
-     "published_iso": "2026-12-18T12:14+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606694",
+     "title": "警視庁 1960年以来の警察署再編へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606694",
+     "published": "12/18 14:43",
+     "published_iso": "2026-12-18T14:43+09:00"
+    },
     {
      "id": "6606688",
      "title": "私的訓練参加 当面見合わせを指示",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606649",
      "published": "12/18 09:27",
      "published_iso": "2026-12-18T09:27+09:00"
-    },
-    {
-     "id": "6606626",
-     "title": "死亡の3尉「生きて帰る」とメモ",
-     "link": "https://news.yahoo.co.jp/pickup/6606626",
-     "published": "12/18 06:30",
-     "published_iso": "2026-12-18T06:30+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606693",
+     "title": "藤井風ライブ映像 無料公開の意義",
+     "link": "https://news.yahoo.co.jp/pickup/6606693",
+     "published": "12/18 14:37",
+     "published_iso": "2026-12-18T14:37+09:00"
+    },
+    {
      "id": "6606684",
      "title": "アベンジャーズ日本語版 海外人気",
      "link": "https://news.yahoo.co.jp/pickup/6606684",
@@ -296,13 +303,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606642",
      "published": "12/18 08:27",
      "published_iso": "2026-12-18T08:27+09:00"
-    },
-    {
-     "id": "6606630",
-     "title": "沢尻エリカ 地上波で20年ぶり歌唱",
-     "link": "https://news.yahoo.co.jp/pickup/6606630",
-     "published": "12/18 07:19",
-     "published_iso": "2026-12-18T07:19+09:00"
     },
     {
      "id": "6606625",

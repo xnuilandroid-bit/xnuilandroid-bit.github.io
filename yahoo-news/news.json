@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-20T00:12:52+09:00",
- "updated_at_display": "12/20 00:12",
+ "updated_at": "2026-12-20T07:45:58+09:00",
+ "updated_at_display": "12/20 07:45",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606884",
+     "title": "生活保護の申請件数 5年で16%増",
+     "link": "https://news.yahoo.co.jp/pickup/6606884",
+     "published": "12/20 07:34",
+     "published_iso": "2026-12-20T07:34+09:00"
+    },
+    {
+     "id": "6606886",
+     "title": "保護猫 市長が「秘書官」任命意向",
+     "link": "https://news.yahoo.co.jp/pickup/6606886",
+     "published": "12/20 07:31",
+     "published_iso": "2026-12-20T07:31+09:00"
+    },
+    {
+     "id": "6606882",
+     "title": "松木玖生 強烈ヘッド弾で勝利貢献",
+     "link": "https://news.yahoo.co.jp/pickup/6606882",
+     "published": "12/20 07:25",
+     "published_iso": "2026-12-20T07:25+09:00"
+    },
     {
      "id": "6606880",
      "title": "織田の巨人入り ドラフト巡る疑問",
@@ -20,20 +41,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606879",
      "published": "12/19 23:33",
      "published_iso": "2026-12-19T23:33+09:00"
-    },
-    {
-     "id": "6606877",
-     "title": "27年度の防衛省予算案 全容が判明",
-     "link": "https://news.yahoo.co.jp/pickup/6606877",
-     "published": "12/19 23:16",
-     "published_iso": "2026-12-19T23:16+09:00"
-    },
-    {
-     "id": "6606878",
-     "title": "モー娘。2年間で7人目の卒業発表",
-     "link": "https://news.yahoo.co.jp/pickup/6606878",
-     "published": "12/19 23:14",
-     "published_iso": "2026-12-19T23:14+09:00"
     },
     {
      "id": "6606874",
@@ -50,13 +57,6 @@
      "published_iso": "2026-12-19T22:53+09:00"
     },
     {
-     "id": "6606868",
-     "title": "私的訓練 陸自で死亡通知出されず",
-     "link": "https://news.yahoo.co.jp/pickup/6606868",
-     "published": "12/19 22:25",
-     "published_iso": "2026-12-19T22:25+09:00"
-    },
-    {
      "id": "6606858",
      "title": "「家族じまい」相談 年末増加の訳",
      "link": "https://news.yahoo.co.jp/pickup/6606858",
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606884",
+     "title": "生活保護の申請件数 5年で16%増",
+     "link": "https://news.yahoo.co.jp/pickup/6606884",
+     "published": "12/20 07:34",
+     "published_iso": "2026-12-20T07:34+09:00"
+    },
     {
      "id": "6606879",
      "title": "20日関東で積雪恐れ 路面凍結注意",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606850",
      "published": "12/19 19:19",
      "published_iso": "2026-12-19T19:19+09:00"
-    },
-    {
-     "id": "6606835",
-     "title": "後発地震情報 対象地域の週間天気",
-     "link": "https://news.yahoo.co.jp/pickup/6606835",
-     "published": "12/19 18:11",
-     "published_iso": "2026-12-19T18:11+09:00"
     }
    ]
   },
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6606882",
+     "title": "松木玖生 強烈ヘッド弾で勝利貢献",
+     "link": "https://news.yahoo.co.jp/pickup/6606882",
+     "published": "12/20 07:25",
+     "published_iso": "2026-12-20T07:25+09:00"
+    },
+    {
      "id": "6606880",
      "title": "織田の巨人入り ドラフト巡る疑問",
      "link": "https://news.yahoo.co.jp/pickup/6606880",
@@ -365,13 +372,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606802",
      "published": "12/19 14:04",
      "published_iso": "2026-12-19T14:04+09:00"
-    },
-    {
-     "id": "6606795",
-     "title": "吉田麻也 V・ファーレン長崎加入",
-     "link": "https://news.yahoo.co.jp/pickup/6606795",
-     "published": "12/19 13:01",
-     "published_iso": "2026-12-19T13:01+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606886",
+     "title": "保護猫 市長が「秘書官」任命意向",
+     "link": "https://news.yahoo.co.jp/pickup/6606886",
+     "published": "12/20 07:31",
+     "published_iso": "2026-12-20T07:31+09:00"
+    },
+    {
      "id": "6606859",
      "title": "姫路市住宅街にイノシシ 3人搬送",
      "link": "https://news.yahoo.co.jp/pickup/6606859",
@@ -551,13 +558,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606761",
      "published": "12/19 07:59",
      "published_iso": "2026-12-19T07:59+09:00"
-    },
-    {
-     "id": "6606759",
-     "title": "北海道で5強 建物の壁崩れる被害",
-     "link": "https://news.yahoo.co.jp/pickup/6606759",
-     "published": "12/19 07:53",
-     "published_iso": "2026-12-19T07:53+09:00"
     }
    ]
   }

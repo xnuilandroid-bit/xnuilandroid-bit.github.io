@@ -1,12 +1,26 @@
 {
- "updated_at": "2026-12-19T10:40:54+09:00",
- "updated_at_display": "12/19 10:40",
+ "updated_at": "2026-12-19T11:23:19+09:00",
+ "updated_at_display": "12/19 11:23",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606786",
+     "title": "後発地震情報 持ち出し品の携帯を",
+     "link": "https://news.yahoo.co.jp/pickup/6606786",
+     "published": "12/19 11:18",
+     "published_iso": "2026-12-19T11:18+09:00"
+    },
+    {
+     "id": "6606783",
+     "title": "来年に米朝首脳会談 米大統領意欲",
+     "link": "https://news.yahoo.co.jp/pickup/6606783",
+     "published": "12/19 10:38",
+     "published_iso": "2026-12-19T10:38+09:00"
+    },
     {
      "id": "6606782",
      "title": "住宅ローン 識者「冷静な判断を」",
@@ -15,18 +29,25 @@
      "published_iso": "2026-12-19T10:15+09:00"
     },
     {
-     "id": "6606770",
-     "title": "オリ 九里亜蓮に異例3年契約準備",
-     "link": "https://news.yahoo.co.jp/pickup/6606770",
-     "published": "12/19 09:22",
-     "published_iso": "2026-12-19T09:22+09:00"
+     "id": "6606776",
+     "title": "政府閣議決定 安保3文書の内容は",
+     "link": "https://news.yahoo.co.jp/pickup/6606776",
+     "published": "12/19 09:59",
+     "published_iso": "2026-12-19T09:59+09:00"
     },
     {
-     "id": "6606768",
-     "title": "税収偏在 都に「見返り」で決着",
-     "link": "https://news.yahoo.co.jp/pickup/6606768",
-     "published": "12/19 08:59",
-     "published_iso": "2026-12-19T08:59+09:00"
+     "id": "6606775",
+     "title": "陸尉死亡 防衛相に首相「検証を」",
+     "link": "https://news.yahoo.co.jp/pickup/6606775",
+     "published": "12/19 09:54",
+     "published_iso": "2026-12-19T09:54+09:00"
+    },
+    {
+     "id": "6606773",
+     "title": "NYで道路大規模陥没 老朽化課題",
+     "link": "https://news.yahoo.co.jp/pickup/6606773",
+     "published": "12/19 09:21",
+     "published_iso": "2026-12-19T09:21+09:00"
     },
     {
      "id": "6606769",
@@ -41,27 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606767",
      "published": "12/19 08:55",
      "published_iso": "2026-12-19T08:55+09:00"
-    },
-    {
-     "id": "6606764",
-     "title": "介護報酬 実質5%台に引き上げへ",
-     "link": "https://news.yahoo.co.jp/pickup/6606764",
-     "published": "12/19 08:11",
-     "published_iso": "2026-12-19T08:11+09:00"
-    },
-    {
-     "id": "6606761",
-     "title": "うめく声 常軌逸した「訓練」動画",
-     "link": "https://news.yahoo.co.jp/pickup/6606761",
-     "published": "12/19 07:59",
-     "published_iso": "2026-12-19T07:59+09:00"
-    },
-    {
-     "id": "6606752",
-     "title": "北海道三陸沖 後発巨大地震に注意",
-     "link": "https://news.yahoo.co.jp/pickup/6606752",
-     "published": "12/19 01:21",
-     "published_iso": "2026-12-19T01:21+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606786",
+     "title": "後発地震情報 持ち出し品の携帯を",
+     "link": "https://news.yahoo.co.jp/pickup/6606786",
+     "published": "12/19 11:18",
+     "published_iso": "2026-12-19T11:18+09:00"
+    },
     {
      "id": "6606776",
      "title": "政府閣議決定 安保3文書の内容は",
@@ -112,13 +119,6 @@
      "published_iso": "2026-12-19T01:21+09:00"
     },
     {
-     "id": "6606753",
-     "title": "1週間程度 地震への備え再確認を",
-     "link": "https://news.yahoo.co.jp/pickup/6606753",
-     "published": "12/19 01:01",
-     "published_iso": "2026-12-19T01:01+09:00"
-    },
-    {
      "id": "6606724",
      "title": "原潜導入 総合的に検討と官房長官",
      "link": "https://news.yahoo.co.jp/pickup/6606724",
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6606783",
+     "title": "来年に米朝首脳会談 米大統領意欲",
+     "link": "https://news.yahoo.co.jp/pickup/6606783",
+     "published": "12/19 10:38",
+     "published_iso": "2026-12-19T10:38+09:00"
+    },
     {
      "id": "6606779",
      "title": "ウ元総司令官 大統領選出馬意欲か",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606650",
      "published": "12/18 09:19",
      "published_iso": "2026-12-18T09:19+09:00"
-    },
-    {
-     "id": "6606629",
-     "title": "米議会 圧倒的多数で拒否権を覆す",
-     "link": "https://news.yahoo.co.jp/pickup/6606629",
-     "published": "12/18 07:05",
-     "published_iso": "2026-12-18T07:05+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606785",
+     "title": "こち亀 新アニメOP主題歌はALI",
+     "link": "https://news.yahoo.co.jp/pickup/6606785",
+     "published": "12/19 10:58",
+     "published_iso": "2026-12-19T10:58+09:00"
+    },
+    {
      "id": "6606769",
      "title": "藤原竜也がネタバレ 周囲が慌てる",
      "link": "https://news.yahoo.co.jp/pickup/6606769",
@@ -289,13 +296,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606728",
      "published": "12/18 19:55",
      "published_iso": "2026-12-18T19:55+09:00"
-    },
-    {
-     "id": "6606713",
-     "title": "CRAZY KEN BAND公演当日に中止",
-     "link": "https://news.yahoo.co.jp/pickup/6606713",
-     "published": "12/18 17:37",
-     "published_iso": "2026-12-18T17:37+09:00"
     },
     {
      "id": "6606704",
@@ -442,6 +442,13 @@
    "label": "科学",
    "items": [
     {
+     "id": "6606780",
+     "title": "大物釣ると特定外来生物 思い複雑",
+     "link": "https://news.yahoo.co.jp/pickup/6606780",
+     "published": "12/19 10:47",
+     "published_iso": "2026-12-19T10:47+09:00"
+    },
+    {
      "id": "6606741",
      "title": "ドブネズミを根絶 小笠原・平島",
      "link": "https://news.yahoo.co.jp/pickup/6606741",
@@ -489,13 +496,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606545",
      "published": "12/17 12:11",
      "published_iso": "2026-12-17T12:11+09:00"
-    },
-    {
-     "id": "6606452",
-     "title": "日本の探査機 試し撮りで火星写す",
-     "link": "https://news.yahoo.co.jp/pickup/6606452",
-     "published": "12/16 16:06",
-     "published_iso": "2026-12-16T16:06+09:00"
     }
    ]
   },

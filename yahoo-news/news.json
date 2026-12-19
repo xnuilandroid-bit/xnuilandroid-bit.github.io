@@ -1,12 +1,26 @@
 {
- "updated_at": "2026-12-19T23:33:19+09:00",
- "updated_at_display": "12/19 23:33",
+ "updated_at": "2026-12-20T00:12:52+09:00",
+ "updated_at_display": "12/20 00:12",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606880",
+     "title": "織田の巨人入り ドラフト巡る疑問",
+     "link": "https://news.yahoo.co.jp/pickup/6606880",
+     "published": "12/19 23:57",
+     "published_iso": "2026-12-19T23:57+09:00"
+    },
+    {
+     "id": "6606879",
+     "title": "20日関東で積雪恐れ 路面凍結注意",
+     "link": "https://news.yahoo.co.jp/pickup/6606879",
+     "published": "12/19 23:33",
+     "published_iso": "2026-12-19T23:33+09:00"
+    },
     {
      "id": "6606877",
      "title": "27年度の防衛省予算案 全容が判明",
@@ -36,13 +50,6 @@
      "published_iso": "2026-12-19T22:53+09:00"
     },
     {
-     "id": "6606867",
-     "title": "「人生100年時代」働く60代の不安",
-     "link": "https://news.yahoo.co.jp/pickup/6606867",
-     "published": "12/19 22:33",
-     "published_iso": "2026-12-19T22:33+09:00"
-    },
-    {
      "id": "6606868",
      "title": "私的訓練 陸自で死亡通知出されず",
      "link": "https://news.yahoo.co.jp/pickup/6606868",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606858",
      "published": "12/19 20:51",
      "published_iso": "2026-12-19T20:51+09:00"
-    },
-    {
-     "id": "6606855",
-     "title": "ウ大統領 一時停戦は「良い機会」",
-     "link": "https://news.yahoo.co.jp/pickup/6606855",
-     "published": "12/19 20:13",
-     "published_iso": "2026-12-19T20:13+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606879",
+     "title": "20日関東で積雪恐れ 路面凍結注意",
+     "link": "https://news.yahoo.co.jp/pickup/6606879",
+     "published": "12/19 23:33",
+     "published_iso": "2026-12-19T23:33+09:00"
+    },
     {
      "id": "6606877",
      "title": "27年度の防衛省予算案 全容が判明",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606835",
      "published": "12/19 18:11",
      "published_iso": "2026-12-19T18:11+09:00"
-    },
-    {
-     "id": "6606776",
-     "title": "政府閣議決定 安保3文書の内容は",
-     "link": "https://news.yahoo.co.jp/pickup/6606776",
-     "published": "12/19 09:59",
-     "published_iso": "2026-12-19T09:59+09:00"
     }
    ]
   },
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6606880",
+     "title": "織田の巨人入り ドラフト巡る疑問",
+     "link": "https://news.yahoo.co.jp/pickup/6606880",
+     "published": "12/19 23:57",
+     "published_iso": "2026-12-19T23:57+09:00"
+    },
+    {
      "id": "6606853",
      "title": "輪島功一氏の孫 全日本新人王に",
      "link": "https://news.yahoo.co.jp/pickup/6606853",
@@ -344,13 +351,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606812",
      "published": "12/19 15:47",
      "published_iso": "2026-12-19T15:47+09:00"
-    },
-    {
-     "id": "6606807",
-     "title": "日大 アメフト部後継が最上位Lに",
-     "link": "https://news.yahoo.co.jp/pickup/6606807",
-     "published": "12/19 15:12",
-     "published_iso": "2026-12-19T15:12+09:00"
     },
     {
      "id": "6606803",

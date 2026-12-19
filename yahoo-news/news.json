@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-19T14:15:24+09:00",
- "updated_at_display": "12/19 14:15",
+ "updated_at": "2026-12-19T15:00:24+09:00",
+ "updated_at_display": "12/19 15:00",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,11 +8,25 @@
    "label": "主要",
    "items": [
     {
-     "id": "6606800",
-     "title": "織田入団会見 カンペなし3分42秒",
-     "link": "https://news.yahoo.co.jp/pickup/6606800",
-     "published": "12/19 13:51",
-     "published_iso": "2026-12-19T13:51+09:00"
+     "id": "6606804",
+     "title": "安保文書 注釈に安倍元首相の名前",
+     "link": "https://news.yahoo.co.jp/pickup/6606804",
+     "published": "12/19 14:24",
+     "published_iso": "2026-12-19T14:24+09:00"
+    },
+    {
+     "id": "6606803",
+     "title": "麻也 長崎がJ2に落ちたら「引退」",
+     "link": "https://news.yahoo.co.jp/pickup/6606803",
+     "published": "12/19 14:04",
+     "published_iso": "2026-12-19T14:04+09:00"
+    },
+    {
+     "id": "6606802",
+     "title": "田口麗斗 レンジャーズと契約へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606802",
+     "published": "12/19 14:04",
+     "published_iso": "2026-12-19T14:04+09:00"
     },
     {
      "id": "6606798",
@@ -20,13 +34,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606798",
      "published": "12/19 13:34",
      "published_iso": "2026-12-19T13:34+09:00"
-    },
-    {
-     "id": "6606795",
-     "title": "吉田麻也 V・ファーレン長崎加入",
-     "link": "https://news.yahoo.co.jp/pickup/6606795",
-     "published": "12/19 13:01",
-     "published_iso": "2026-12-19T13:01+09:00"
     },
     {
      "id": "6606794",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606791",
      "published": "12/19 12:25",
      "published_iso": "2026-12-19T12:25+09:00"
-    },
-    {
-     "id": "6606782",
-     "title": "住宅ローン 識者「冷静な判断を」",
-     "link": "https://news.yahoo.co.jp/pickup/6606782",
-     "published": "12/19 10:15",
-     "published_iso": "2026-12-19T10:15+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606804",
+     "title": "安保文書 注釈に安倍元首相の名前",
+     "link": "https://news.yahoo.co.jp/pickup/6606804",
+     "published": "12/19 14:24",
+     "published_iso": "2026-12-19T14:24+09:00"
+    },
     {
      "id": "6606791",
      "title": "関東20-21日大雪恐れ 交通影響か",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606752",
      "published": "12/19 01:21",
      "published_iso": "2026-12-19T01:21+09:00"
-    },
-    {
-     "id": "6606724",
-     "title": "原潜導入 総合的に検討と官房長官",
-     "link": "https://news.yahoo.co.jp/pickup/6606724",
-     "published": "12/18 18:49",
-     "published_iso": "2026-12-18T18:49+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606806",
+     "title": "市長が猫保護 里親探すも心境変化",
+     "link": "https://news.yahoo.co.jp/pickup/6606806",
+     "published": "12/19 14:51",
+     "published_iso": "2026-12-19T14:51+09:00"
+    },
+    {
      "id": "6606799",
      "title": "王将社長射殺 全容解明願う遺族ら",
      "link": "https://news.yahoo.co.jp/pickup/6606799",
@@ -544,13 +551,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606732",
      "published": "12/18 20:46",
      "published_iso": "2026-12-18T20:46+09:00"
-    },
-    {
-     "id": "6606726",
-     "title": "我が家杉山さん不起訴 万引き疑い",
-     "link": "https://news.yahoo.co.jp/pickup/6606726",
-     "published": "12/18 19:21",
-     "published_iso": "2026-12-18T19:21+09:00"
     },
     {
      "id": "6606718",

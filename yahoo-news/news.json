@@ -1,12 +1,19 @@
 {
- "updated_at": "2026-12-19T16:46:19+09:00",
- "updated_at_display": "12/19 16:46",
+ "updated_at": "2026-12-19T17:31:34+09:00",
+ "updated_at_display": "12/19 17:31",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606829",
+     "title": "渡辺優樹被告 接見で見せた素顔",
+     "link": "https://news.yahoo.co.jp/pickup/6606829",
+     "published": "12/19 16:57",
+     "published_iso": "2026-12-19T16:57+09:00"
+    },
     {
      "id": "6606822",
      "title": "車事故現場 マンホールで女児発見",
@@ -29,11 +36,11 @@
      "published_iso": "2026-12-19T16:16+09:00"
     },
     {
-     "id": "6606814",
-     "title": "排泄物で発電 研究する大学院生",
-     "link": "https://news.yahoo.co.jp/pickup/6606814",
-     "published": "12/19 16:16",
-     "published_iso": "2026-12-19T16:16+09:00"
+     "id": "6606813",
+     "title": "スーパー魚係→オリ育成選手 決意",
+     "link": "https://news.yahoo.co.jp/pickup/6606813",
+     "published": "12/19 15:52",
+     "published_iso": "2026-12-19T15:52+09:00"
     },
     {
      "id": "6606812",
@@ -48,13 +55,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606811",
      "published": "12/19 15:37",
      "published_iso": "2026-12-19T15:37+09:00"
-    },
-    {
-     "id": "6606810",
-     "title": "シュレッダー細断文をAI復元 話題",
-     "link": "https://news.yahoo.co.jp/pickup/6606810",
-     "published": "12/19 15:32",
-     "published_iso": "2026-12-19T15:32+09:00"
     },
     {
      "id": "6606808",
@@ -256,6 +256,20 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606827",
+     "title": "「ヒロアカ」新作映画の制作決定",
+     "link": "https://news.yahoo.co.jp/pickup/6606827",
+     "published": "12/19 17:13",
+     "published_iso": "2026-12-19T17:13+09:00"
+    },
+    {
+     "id": "6606824",
+     "title": "河合郁人 契約解除の余波広がる",
+     "link": "https://news.yahoo.co.jp/pickup/6606824",
+     "published": "12/19 16:49",
+     "published_iso": "2026-12-19T16:49+09:00"
+    },
+    {
      "id": "6606823",
      "title": "「呪術廻戦」第4期 27年10月放送",
      "link": "https://news.yahoo.co.jp/pickup/6606823",
@@ -296,20 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606769",
      "published": "12/19 08:59",
      "published_iso": "2026-12-19T08:59+09:00"
-    },
-    {
-     "id": "6606757",
-     "title": "河合郁人出演のバス旅 放送見送り",
-     "link": "https://news.yahoo.co.jp/pickup/6606757",
-     "published": "12/19 07:36",
-     "published_iso": "2026-12-19T07:36+09:00"
-    },
-    {
-     "id": "6606747",
-     "title": "我が家・杉山契約解除 相方が言及",
-     "link": "https://news.yahoo.co.jp/pickup/6606747",
-     "published": "12/18 23:03",
-     "published_iso": "2026-12-18T23:03+09:00"
     }
    ]
   },
@@ -504,11 +504,18 @@
    "label": "地域",
    "items": [
     {
-     "id": "6606819",
-     "title": "ルフィ事件渡辺被告 接見時の素顔",
-     "link": "https://news.yahoo.co.jp/pickup/6606819",
-     "published": "12/19 16:36",
-     "published_iso": "2026-12-19T16:36+09:00"
+     "id": "6606830",
+     "title": "車「町田」ナンバー 市が導入意向",
+     "link": "https://news.yahoo.co.jp/pickup/6606830",
+     "published": "12/19 17:22",
+     "published_iso": "2026-12-19T17:22+09:00"
+    },
+    {
+     "id": "6606829",
+     "title": "渡辺優樹被告 接見で見せた素顔",
+     "link": "https://news.yahoo.co.jp/pickup/6606829",
+     "published": "12/19 16:57",
+     "published_iso": "2026-12-19T16:57+09:00"
     },
     {
      "id": "6606822",
@@ -523,13 +530,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606817",
      "published": "12/19 16:16",
      "published_iso": "2026-12-19T16:16+09:00"
-    },
-    {
-     "id": "6606806",
-     "title": "市長が猫保護 里親探すも心境変化",
-     "link": "https://news.yahoo.co.jp/pickup/6606806",
-     "published": "12/19 14:51",
-     "published_iso": "2026-12-19T14:51+09:00"
     },
     {
      "id": "6606799",

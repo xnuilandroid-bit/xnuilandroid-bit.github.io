@@ -150,6 +150,7 @@ button{font-family:inherit;color:inherit}
   font-variant-numeric:tabular-nums;flex:none;
 }
 .pb-credit{font-size:8.5px;color:#7c887b;letter-spacing:.01em;text-align:right;line-height:1.4}
+.pb-affil{margin:7px 0 0;font-size:8.5px;color:#7c887b;letter-spacing:.01em;line-height:1.5;text-align:left}
 @media (max-width:359px){
   .pb-foot{flex-direction:column;align-items:flex-start;gap:3px}
   .pb-credit{text-align:left}
@@ -650,7 +651,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.24</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.25</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -807,12 +808,12 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.24</span>
+        <span class="verNum">Ver.1.25</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.24</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.23</span><span class="d">品種の写真57枚・フォトブック風の表紙・画面上部の戻るリンク・同時閲覧人数が表示されない状態になっていたため、これらを復旧（サカタのタネへのリンクは削除のまま）</span></li><li><span class="v">Ver.1.22</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.21</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
+        <li class="now"><span class="v">Ver.1.25</span><span class="d">AmazonのリンクをアソシエイトID付きに変更し、アソシエイトの開示表記を表紙フッター・詳細シート・バージョン情報に追加</span></li><li><span class="v">Ver.1.24</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.23</span><span class="d">品種の写真57枚・フォトブック風の表紙・画面上部の戻るリンク・同時閲覧人数が表示されない状態になっていたため、これらを復旧（サカタのタネへのリンクは削除のまま）</span></li><li><span class="v">Ver.1.22</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.21</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.20</span><span class="d">品種ごとの実在写真を追加（Wikimedia Commonsの写真を図鑑内に収録・出典表記付き）</span></li>
         <li><span class="v">Ver.1.14</span><span class="d">サカタのタネへのリンクを削除（タキイ種苗・国華園・Amazonの3社に）</span></li>
         <li><span class="v">Ver.1.13</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
@@ -821,7 +822,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
         <li><span class="v">Ver.1.10</span><span class="d">44種・331品種・4社リンクへ拡充、目次スクロール修正、GA4・ホーム画面追加対応</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">野菜図鑑 初回公開</span></li>
       </ol>
-      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。<br>Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>
     </div>
     <div class="sheet-foot">
       <button class="abtn" id="verOk" type="button">閉じる</button>
@@ -934,7 +935,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     { id: "kokkaen", name: "国華園", sub: "オンラインショップ", ico: "🍃",
       url: function (k) { return "https://www.kokkaen-ec.jp/products/list?name=" + encodeURIComponent(k); } },
     { id: "amazon", name: "Amazon", sub: "Amazon.co.jp", ico: "🛒", seeds: true,
-      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k); } }
+      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k) + "&tag=ina061-22"; } }
   ];
 
   var EASE_LABEL = { 1: "かんたん", 2: "やさしい", 3: "ふつう", 4: "むずかしめ", 5: "上級" };
@@ -1127,7 +1128,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<p class="pb-desc">タネから、苗から育てる野菜の手帖。</p>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>種<span class="pb-sep">・</span><b>' + vcount + '</b>品種<span class="pb-sep">・</span>品種写真<b>' + pcount + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.24</span><span class="pb-credit">写真：Wikimedia Commons</span></div>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.25</span><span class="pb-credit">写真：Wikimedia Commons</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
       '</div></div>' +
       '</div>';
   }
@@ -1372,7 +1373,7 @@ function openVarPop(e, vi, anchor) {
       '<div class="vpop-list">' + rows + engeiRow(e, v[0]) + '</div>' +
       '<div class="vpop-foot">' + (anyProduct
         ? '「商品ページ」は各店の商品ページ、「検索」はその品種名での検索結果です。'
-        : 'この品種は各店の検索結果を開きます。') + '</div>';
+        : 'この品種は各店の検索結果を開きます。') + '<br>Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</div>';
 
     inner.classList.remove("anchor");
     inner.style.left = "";
@@ -1937,7 +1938,7 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.24）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.25）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

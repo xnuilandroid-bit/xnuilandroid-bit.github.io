@@ -150,6 +150,7 @@ button{font-family:inherit;color:inherit}
   font-variant-numeric:tabular-nums;flex:none;
 }
 .pb-credit{font-size:8.5px;color:#7c887b;letter-spacing:.01em;text-align:right;line-height:1.4}
+.pb-affil{margin:7px 0 0;font-size:8.5px;color:#7c887b;letter-spacing:.01em;line-height:1.5;text-align:left}
 @media (max-width:359px){
   .pb-foot{flex-direction:column;align-items:flex-start;gap:3px}
   .pb-credit{text-align:left}
@@ -766,7 +767,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.14</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.15</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -903,17 +904,17 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.14</span>
+        <span class="verNum">Ver.1.15</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.14</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.13</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.12</span><span class="d">「マツ」「ブナ」の2グループを追加（品種9・マツ＝クロマツ／アカマツ／ゴヨウマツ／ダイオウマツ／モンタナマツ、ブナ＝ブナ／イヌブナ／ヨーロッパブナ／アメリカブナ・それぞれに実在写真）</span></li>
+        <li class="now"><span class="v">Ver.1.15</span><span class="d">AmazonのリンクをアソシエイトID付きに変更し、アソシエイトの開示表記を表紙フッター・詳細シート・奥付・バージョン情報に追加</span></li><li><span class="v">Ver.1.14</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.13</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.12</span><span class="d">「マツ」「ブナ」の2グループを追加（品種9・マツ＝クロマツ／アカマツ／ゴヨウマツ／ダイオウマツ／モンタナマツ、ブナ＝ブナ／イヌブナ／ヨーロッパブナ／アメリカブナ・それぞれに実在写真）</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">品種・仲間ごとの実在写真を追加（68件・Wikimedia Commonsから出典明記）／一覧にサムネイル・詳細に写真を表示</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">庭木・花木・樹木 40グループ・168品種で初回公開</span></li>
       </ol>
-      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。<br>Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>
     </div>
     <div class="sheet-foot">
       <button class="abtn" id="verOk" type="button">閉じる</button>
@@ -944,7 +945,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     { id: "rakuten", name: "楽天市場", sub: "苗木・庭木をさがす", ico: "🛍️",
       url: function (k) { return "https://search.rakuten.co.jp/search/mall/" + encodeURIComponent(k) + "/"; } },
     { id: "amazon", name: "Amazon", sub: "Amazon.co.jp", ico: "🛒",
-      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k); } }
+      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k) + "&tag=ina061-22"; } }
   ];
 
   /* ---------------- utils ---------------- */
@@ -1167,7 +1168,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<h1 class="pb-title long">庭木<span class="pb-dot">・</span>花木<span class="pb-dot">・</span>樹木図鑑</h1>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>グループ<span class="pb-sep">・</span>品種<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.14</span><span class="pb-credit">表紙写真：EgorovaSvetlana / Wikimedia Commons（CC BY-SA 4.0）</span></div>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.15</span><span class="pb-credit">表紙写真：EgorovaSvetlana / Wikimedia Commons（CC BY-SA 4.0）</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
       '</div></div>' +
       '</div>';
   }
@@ -1444,7 +1445,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '</div>' +
       '<h2 class="sec vpop-sec">苗木を探す <span class="en">SHOP</span></h2>' +
       '<div class="vpop-list">' + rows + '</div>' +
-      '<div class="vpop-foot">楽天市場とAmazonで「' + esc(varShopQuery(v, "rakuten")) + '」を検索します。</div>';
+      '<div class="vpop-foot">楽天市場とAmazonで「' + esc(varShopQuery(v, "rakuten")) + '」を検索します。<br>Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</div>';
 
     inner.classList.remove("anchor");
     inner.style.left = "";
@@ -1500,13 +1501,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<dl class="colo-data">' +
       '<div><dt>収録</dt><dd>' + ENTRIES.length + 'グループ ・ 品種' + c.v + ' ・ 写真' + c.p + '枚</dd></div>' +
       '<div><dt>構成</dt><dd>表紙 ・ 五十音目次 ・ 見開きページ ・ 奥付</dd></div>' +
-      '<div><dt>バージョン</dt><dd>Ver.1.14</dd></div>' +
+      '<div><dt>バージョン</dt><dd>Ver.1.15</dd></div>' +
       '<div><dt>写真</dt><dd>Wikimedia Commons（グループ写真42枚＋品種ごとの写真77枚。出典とライセンスを写真の下に表示）</dd></div>' +
       '<div><dt>保存</dt><dd>お気に入り・育て中・追加した品種は、この端末のブラウザ内に保存されます。</dd></div>' +
       '</dl>' +
       '<h2 class="sec">写真出典 <span class="en">PHOTO CREDITS</span></h2>' +
       '<ul class="colo-credits">' + credits + '</ul>' +
-      '<p class="colo-note">分類・最終樹高・日当たり・耐寒性・剪定適期・花期や紅葉の見頃は、関東以西の平地で庭木として育てる場合の一般的な目安です。地域・品種・植え場所により異なります。' +
+      '<p class="colo-note">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p><p class="colo-note">分類・最終樹高・日当たり・耐寒性・剪定適期・花期や紅葉の見頃は、関東以西の平地で庭木として育てる場合の一般的な目安です。地域・品種・植え場所により異なります。' +
       'Wikipediaの各項目へのリンクは、各グループページから開けます。</p>' +
       '<p class="colo-mark">🌳 庭木・花木・樹木図鑑</p>' +
       '</div></div>';
@@ -2081,7 +2082,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.14）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.15）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

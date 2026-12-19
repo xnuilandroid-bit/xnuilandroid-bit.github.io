@@ -150,6 +150,7 @@ button{font-family:inherit;color:inherit}
   font-variant-numeric:tabular-nums;flex:none;
 }
 .pb-credit{font-size:8.5px;color:#7c887b;letter-spacing:.01em;text-align:right;line-height:1.4}
+.pb-affil{margin:7px 0 0;font-size:8.5px;color:#7c887b;letter-spacing:.01em;line-height:1.5;text-align:left}
 @media (max-width:359px){
   .pb-foot{flex-direction:column;align-items:flex-start;gap:3px}
   .pb-credit{text-align:left}
@@ -693,7 +694,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.07</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.08</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -828,19 +829,19 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.07</span>
+        <span class="verNum">Ver.1.08</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.02 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.07</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.06</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.05</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
+        <li class="now"><span class="v">Ver.1.08</span><span class="d">AmazonのリンクをアソシエイトID付きに変更し、アソシエイトの開示表記を表紙フッター・詳細シート・バージョン情報に追加</span></li><li><span class="v">Ver.1.07</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.06</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.05</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.04</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
         <li><span class="v">Ver.1.03</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.02</span><span class="d">品種をタップすると写真・特徴・季節ごとの育て方と商品リンクが見られるように変更（品種写真124枚追加）</span></li>
         <li><span class="v">Ver.1.01</span><span class="d">商品リンクをAmazon・楽天市場の2社に変更</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">蘭12グループ・144品種で初回公開</span></li>
       </ol>
-      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。<br>Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>
     </div>
     <div class="sheet-foot">
       <button class="abtn" id="verOk" type="button">閉じる</button>
@@ -868,7 +869,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 
   var SHOPS = [
     { id: "amazon", name: "Amazon", sub: "Amazon.co.jp", ico: "🛒",
-      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k); } },
+      url: function (k) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(k) + "&tag=ina061-22"; } },
     { id: "rakuten", name: "楽天市場", sub: "楽天グループ", ico: "🛍️",
       url: function (k) { return "https://search.rakuten.co.jp/search/mall/" + encodeURIComponent(k) + "/"; } }
   ];
@@ -1082,7 +1083,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<h1 class="pb-title">蘭図鑑</h1>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>グループ<span class="pb-sep">・</span>品種<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.07</span><span class="pb-credit">表紙写真：Alvesgaspar（CC BY-SA 4.0）</span></div>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.08</span><span class="pb-credit">表紙写真：Alvesgaspar（CC BY-SA 4.0）</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
       '</div></div>' +
       '</div>';
   }
@@ -1352,7 +1353,7 @@ function openVarPop(e, vi, anchor) {
         : '') +
       '<h2 class="sec vpop-sec">苗を探す <span class="en">SHOP</span></h2>' +
       '<div class="vpop-list">' + rows + engeiRow(e, v.n) + '</div>' +
-      '<div class="vpop-foot">2社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。</div>';
+      '<div class="vpop-foot">2社のサイトで「' + esc(String(v.n || "").trim()) + '」（Amazonは「' + esc(varShopQuery(v, "amazon")) + '」）を検索します。<br>Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</div>';
 
     inner.classList.remove("anchor");
     inner.style.left = "";
@@ -1913,7 +1914,7 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.07）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.08）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

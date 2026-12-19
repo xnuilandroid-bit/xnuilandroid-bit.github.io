@@ -150,6 +150,7 @@ button{font-family:inherit;color:inherit}
   font-variant-numeric:tabular-nums;flex:none;
 }
 .pb-credit{font-size:8.5px;color:#7c887b;letter-spacing:.01em;text-align:right;line-height:1.4}
+.pb-affil{margin:7px 0 0;font-size:8.5px;color:#7c887b;letter-spacing:.01em;line-height:1.5;text-align:left}
 @media (max-width:359px){
   .pb-foot{flex-direction:column;align-items:flex-start;gap:3px}
   .pb-credit{text-align:left}
@@ -308,6 +309,7 @@ h2.sec .en{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(
 .wikibtn .nm{flex:0 1 auto;min-width:0;text-align:center}
 .wikibtn small{display:block;font-weight:400;font-size:9px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wikibtn:after{content:"↗";color:var(--gold);font-size:11px}
+.wikibtn + .wikibtn{margin-top:8px}
 .feature{font-size:13px;line-height:1.9;margin:0 0 4px}
 .photo-credit{font-size:9.5px;color:var(--ink-faint);margin:2px 0 6px;line-height:1.5}
 .photo-credit a{color:inherit}
@@ -672,7 +674,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.24</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.25</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -811,19 +813,19 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.24</span>
+        <span class="verNum">Ver.1.25</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.10 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.24</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.23</span><span class="d">フォトブック風の表紙・画面上部の戻るリンク・同時閲覧人数が表示されない状態になっていたため、これらを復旧</span></li><li><span class="v">Ver.1.22</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.21</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
+        <li class="now"><span class="v">Ver.1.25</span><span class="d">苗を探すにAmazon（アソシエイトID付き）を追加し、開示表記を表紙フッター・植物ページ・バージョン情報に追加</span></li><li><span class="v">Ver.1.24</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.23</span><span class="d">フォトブック風の表紙・画面上部の戻るリンク・同時閲覧人数が表示されない状態になっていたため、これらを復旧</span></li><li><span class="v">Ver.1.22</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.21</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.20</span><span class="d">似た野草（品種）ごとに、実在する植物の写真311枚を追加（一覧のサムネイルと写真の詳細表示・Wikimedia Commons）</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">各植物のページに園芸ネット（山野草の苗）へのカテゴリリンクを追加</span></li>
         <li><span class="v">Ver.1.11</span><span class="d">追加した品種を1件ずつ削除できるように変更（各品種の「✕」ボタン・確認ダイアログ付き）</span></li>
         <li><span class="v">Ver.1.10</span><span class="d">収録野草を36種から120種へ拡充・写真をWebPで軽量化</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">道ばたの野草36種・似た野草108・写真36枚で初回公開</span></li>
       </ol>
-      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。</p>
+      <p class="verfoot">以降の更新も、内容が変わったときにこの一覧へ追記していきます。<br>Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>
     </div>
     <div class="sheet-foot">
       <button class="abtn" id="verOk" type="button">閉じる</button>
@@ -1086,7 +1088,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<h1 class="pb-title">野草図鑑</h1>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>種<span class="pb-sep">・</span>似た野草<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.24</span><span class="pb-credit">表紙絵：オリジナル</span></div>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.25</span><span class="pb-credit">表紙絵：オリジナル</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
       '</div></div>' +
       '</div>';
   }
@@ -1222,10 +1224,16 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
 var ENGEI_GROUP = {"tanpopo":["https://www.engei.net/categories?category=019","山野草の苗"],"yomogi":["https://www.engei.net/categories?category=019","山野草の苗"],"sugina":["https://www.engei.net/categories?category=019","山野草の苗"],"nazuna":["https://www.engei.net/categories?category=019","山野草の苗"],"hakobe":["https://www.engei.net/categories?category=019","山野草の苗"],"hotokeza":["https://www.engei.net/categories?category=019","山野草の苗"],"ooinunofuguri":["https://www.engei.net/categories?category=019","山野草の苗"],"shirotsumekusa":["https://www.engei.net/categories?category=019","山野草の苗"],"akatsumekusa":["https://www.engei.net/categories?category=019","山野草の苗"],"katabami":["https://www.engei.net/categories?category=019","山野草の苗"],"oobako":["https://www.engei.net/categories?category=019","山野草の苗"],"dokudami":["https://www.engei.net/categories?category=019","山野草の苗"],"karasunoendou":["https://www.engei.net/categories?category=019","山野草の苗"],"sumire":["https://www.engei.net/products?category=019042","スミレ（山野草）"],"himejoon":["https://www.engei.net/categories?category=019","山野草の苗"],"harujion":["https://www.engei.net/categories?category=019","山野草の苗"],"tsuyukusa":["https://www.engei.net/categories?category=019","山野草の苗"],"enokorogusa":["https://www.engei.net/categories?category=019","山野草の苗"],"yabugarashi":["https://www.engei.net/categories?category=019","山野草の苗"],"hekisokazura":["https://www.engei.net/categories?category=019","山野草の苗"],"suberihiyu":["https://www.engei.net/categories?category=019","山野草の苗"],"nobiru":["https://www.engei.net/categories?category=019","山野草の苗"],"fuki":["https://www.engei.net/categories?category=019","山野草の苗"],"seri":["https://www.engei.net/categories?category=019","山野草の苗"],"mitsuba":["https://www.engei.net/categories?category=019","山野草の苗"],"kuzu":["https://www.engei.net/categories?category=019","山野草の苗"],"yaemugura":["https://www.engei.net/categories?category=019","山野草の苗"],"nejibana":["https://www.engei.net/categories?category=019","山野草の苗"],"gennoshouko":["https://www.engei.net/categories?category=019","山野草の苗"],"kosendangusa":["https://www.engei.net/categories?category=019","山野草の苗"],"seitakaawadachisou":["https://www.engei.net/categories?category=019","山野草の苗"],"mehishiba":["https://www.engei.net/categories?category=019","山野草の苗"],"higambana":["https://www.engei.net/categories?category=019","山野草の苗"],"suisen":["https://www.engei.net/products?category=015127","スイセン"],"youshuyamagobou":["https://www.engei.net/categories?category=019","山野草の苗"],"inuhouzuki":["https://www.engei.net/categories?category=019","山野草の苗"],"azami":["https://www.engei.net/categories?category=019","山野草の苗"],"akebi":["https://www.engei.net/categories?category=019","山野草の苗"],"akaza":["https://www.engei.net/categories?category=019","山野草の苗"],"akane":["https://www.engei.net/categories?category=019","山野草の苗"],"itadori":["https://www.engei.net/categories?category=019","山野草の苗"],"inutade":["https://www.engei.net/categories?category=019","山野草の苗"],"inokozuchi":["https://www.engei.net/categories?category=019","山野草の苗"],"ikarisou":["https://www.engei.net/categories?category=019","山野草の苗"],"udo":["https://www.engei.net/products?category=029200","山菜・宿根野菜"],"utsubogusa":["https://www.engei.net/categories?category=019","山野草の苗"],"umanoshigata":["https://www.engei.net/categories?category=019","山野草の苗"],"onitabirako":["https://www.engei.net/categories?category=019","山野草の苗"],"orandamimina":["https://www.engei.net/categories?category=019","山野草の苗"],"otogirisou":["https://www.engei.net/categories?category=019","山野草の苗"],"kakidooshi":["https://www.engei.net/categories?category=019","山野草の苗"],"katakuri":["https://www.engei.net/categories?category=019","山野草の苗"],"kitsunenobotan":["https://www.engei.net/categories?category=019","山野草の苗"],"kitsunenomago":["https://www.engei.net/categories?category=019","山野草の苗"],"kiransou":["https://www.engei.net/categories?category=019","山野草の苗"],"kikyou":["https://www.engei.net/products?category=021088","キキョウ（桔梗）"],"kusanoou":["https://www.engei.net/categories?category=019","山野草の苗"],"koonitabirako":["https://www.engei.net/categories?category=019","山野草の苗"],"kohirugao":["https://www.engei.net/categories?category=019","山野草の苗"],"kayatsurigusa":["https://www.engei.net/categories?category=019","山野草の苗"],"karasubishaku":["https://www.engei.net/categories?category=019","山野草の苗"],"kikarasuuri":["https://www.engei.net/categories?category=019","山野草の苗"],"kawaranadeshiko":["https://www.engei.net/categories?category=019","山野草の苗"],"sarutoriiibara":["https://www.engei.net/categories?category=019","山野草の苗"],"jishibari":["https://www.engei.net/categories?category=019","山野草の苗"],"shaga":["https://www.engei.net/categories?category=019","山野草の苗"],"zeniaoi":["https://www.engei.net/categories?category=019","山野草の苗"],"senninsou":["https://www.engei.net/categories?category=019","山野草の苗"],"sokuzu":["https://www.engei.net/categories?category=019","山野草の苗"],"suzumenotekippou":["https://www.engei.net/categories?category=019","山野草の苗"],"suiba":["https://www.engei.net/categories?category=019","山野草の苗"],"zenmai":["https://www.engei.net/categories?category=019","山野草の苗"],"senburi":["https://www.engei.net/categories?category=019","山野草の苗"],"tanetsukebana":["https://www.engei.net/categories?category=019","山野草の苗"],"chigaya":["https://www.engei.net/categories?category=019","山野草の苗"],"chidomegusa":["https://www.engei.net/categories?category=019","山野草の苗"],"dokuzeri":["https://www.engei.net/categories?category=019","山野草の苗"],"tokiwaaze":["https://www.engei.net/categories?category=019","山野草の苗"],"tsurunichinichisou":["https://www.engei.net/categories?category=019","山野草の苗"],"tsuriganeninjin":["https://www.engei.net/categories?category=019","山野草の苗"],"toudaigusa":["https://www.engei.net/categories?category=019","山野草の苗"],"chousenhasagao":["https://www.engei.net/categories?category=019","山野草の苗"],"torikabuto":["https://www.engei.net/categories?category=019","山野草の苗"],"nagamihinageshi":["https://www.engei.net/categories?category=019","山野草の苗"],"nawashiroichigo":["https://www.engei.net/categories?category=019","山野草の苗"],"niwazekishou":["https://www.engei.net/categories?category=019","山野草の苗"],"nira":["https://www.engei.net/categories?category=019","山野草の苗"],"nogeshi":["https://www.engei.net/categories?category=019","山野草の苗"],"nokanzou":["https://www.engei.net/categories?category=019","山野草の苗"],"nigana":["https://www.engei.net/categories?category=019","山野草の苗"],"natsuzuisen":["https://www.engei.net/categories?category=019","山野草の苗"],"noibara":["https://www.engei.net/categories?category=019","山野草の苗"],"hahakogusa":["https://www.engei.net/categories?category=019","山野草の苗"],"himeodorikosou":["https://www.engei.net/categories?category=019","山野草の苗"],"hirugao":["https://www.engei.net/categories?category=019","山野草の苗"],"hebiichigo":["https://www.engei.net/categories?category=019","山野草の苗"],"hotarubukuro":["https://www.engei.net/categories?category=019","山野草の苗"],"fuji":["https://www.engei.net/products?category=022038","フジ（藤）"],"himetsurusoba":["https://www.engei.net/categories?category=019","山野草の苗"],"hangeshou":["https://www.engei.net/categories?category=019","山野草の苗"],"fujibakama":["https://www.engei.net/categories?category=019","山野草の苗"],"matsuyoigusa":["https://www.engei.net/categories?category=019","山野草の苗"],"mizosoba":["https://www.engei.net/categories?category=019","山野草の苗"],"murasakisagigoke":["https://www.engei.net/categories?category=019","山野草の苗"],"mamushigusa":["https://www.engei.net/categories?category=019","山野草の苗"],"matsubauran":["https://www.engei.net/categories?category=019","山野草の苗"],"miyakogusa":["https://www.engei.net/categories?category=019","山野草の苗"],"yuugeshou":["https://www.engei.net/categories?category=019","山野草の苗"],"yomena":["https://www.engei.net/categories?category=019","山野草の苗"],"yamanoimo":["https://www.engei.net/categories?category=019","山野草の苗"],"yabumyouga":["https://www.engei.net/categories?category=019","山野草の苗"],"yukinoshita":["https://www.engei.net/categories?category=019","山野草の苗"],"yabukanzou":["https://www.engei.net/categories?category=019","山野草の苗"],"rashoumonkazura":["https://www.engei.net/categories?category=019","山野草の苗"],"rindou":["https://www.engei.net/categories?category=019","山野草の苗"],"rukousou":["https://www.engei.net/categories?category=019","山野草の苗"],"rengesou":["https://www.engei.net/categories?category=019","山野草の苗"],"warunasu":["https://www.engei.net/categories?category=019","山野草の苗"],"wasabi":["https://www.engei.net/categories?category=019","山野草の苗"],"waremokou":["https://www.engei.net/categories?category=019","山野草の苗"]};
 function engeiSecHTML(e) {
   var hit = ENGEI_GROUP[e.id];
-  if (!hit) return "";
-  return '<h2 class="sec">苗を探す <span class="en">SHOP</span></h2>' +
-    '<a class="wikibtn" href="' + hit[0] + '" target="_blank" rel="noopener">' +
-    '<span class="ico">🌿</span><span class="nm">園芸ネット<small>' + hit[1] + 'のカテゴリで探す</small></span></a>';
+  var kw = e.n + " 苗";
+  var out = '<h2 class="sec">苗を探す <span class="en">SHOP</span></h2>' +
+    '<a class="wikibtn" href="https://www.amazon.co.jp/s?k=' + encodeURIComponent(kw) + '&tag=ina061-22" target="_blank" rel="noopener">' +
+    '<span class="ico">🛒</span><span class="nm">Amazon<small>' + esc(kw) + ' で探す</small></span></a>';
+  if (hit) {
+    out += '<a class="wikibtn" href="' + hit[0] + '" target="_blank" rel="noopener">' +
+      '<span class="ico">🌿</span><span class="nm">園芸ネット<small>' + hit[1] + 'のカテゴリで探す</small></span></a>';
+  }
+  out += '<div class="note">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</div>';
+  return out;
 }
 
   function spreadHTML(e) {
@@ -1887,7 +1895,7 @@ function engeiSecHTML(e) {
   else init();
 })();
 /* ===========================================================
-   バージョン情報（Ver.1.24）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.25）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

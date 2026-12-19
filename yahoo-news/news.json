@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-19T12:51:42+09:00",
- "updated_at_display": "12/19 12:51",
+ "updated_at": "2026-12-19T13:31:27+09:00",
+ "updated_at_display": "12/19 13:31",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,18 +8,32 @@
    "label": "主要",
    "items": [
     {
+     "id": "6606795",
+     "title": "吉田麻也 V・ファーレン長崎加入",
+     "link": "https://news.yahoo.co.jp/pickup/6606795",
+     "published": "12/19 13:01",
+     "published_iso": "2026-12-19T13:01+09:00"
+    },
+    {
+     "id": "6606794",
+     "title": "河合郁人 岩手の生放送MCを降板",
+     "link": "https://news.yahoo.co.jp/pickup/6606794",
+     "published": "12/19 13:01",
+     "published_iso": "2026-12-19T13:01+09:00"
+    },
+    {
+     "id": "6606796",
+     "title": "松竹鍵の盗難相次ぐ 代えなく悲鳴",
+     "link": "https://news.yahoo.co.jp/pickup/6606796",
+     "published": "12/19 12:56",
+     "published_iso": "2026-12-19T12:56+09:00"
+    },
+    {
      "id": "6606791",
      "title": "関東20-21日大雪恐れ 交通影響か",
      "link": "https://news.yahoo.co.jp/pickup/6606791",
      "published": "12/19 12:25",
      "published_iso": "2026-12-19T12:25+09:00"
-    },
-    {
-     "id": "6606790",
-     "title": "「松竹鍵」盗難相次ぐ 銭湯が悲鳴",
-     "link": "https://news.yahoo.co.jp/pickup/6606790",
-     "published": "12/19 12:23",
-     "published_iso": "2026-12-19T12:23+09:00"
     },
     {
      "id": "6606789",
@@ -36,13 +50,6 @@
      "published_iso": "2026-12-19T11:42+09:00"
     },
     {
-     "id": "6606787",
-     "title": "墜落の小型機を引き揚げ 3人死亡",
-     "link": "https://news.yahoo.co.jp/pickup/6606787",
-     "published": "12/19 11:34",
-     "published_iso": "2026-12-19T11:34+09:00"
-    },
-    {
      "id": "6606786",
      "title": "後発地震情報 持ち出し品の携帯を",
      "link": "https://news.yahoo.co.jp/pickup/6606786",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606782",
      "published": "12/19 10:15",
      "published_iso": "2026-12-19T10:15+09:00"
-    },
-    {
-     "id": "6606773",
-     "title": "NYで道路大規模陥没 老朽化課題",
-     "link": "https://news.yahoo.co.jp/pickup/6606773",
-     "published": "12/19 09:21",
-     "published_iso": "2026-12-19T09:21+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606794",
+     "title": "河合郁人 岩手の生放送MCを降板",
+     "link": "https://news.yahoo.co.jp/pickup/6606794",
+     "published": "12/19 13:01",
+     "published_iso": "2026-12-19T13:01+09:00"
+    },
+    {
      "id": "6606789",
      "title": "フット岩尾 独身貴族リアルな日常",
      "link": "https://news.yahoo.co.jp/pickup/6606789",
@@ -303,13 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606704",
      "published": "12/18 16:21",
      "published_iso": "2026-12-18T16:21+09:00"
-    },
-    {
-     "id": "6606644",
-     "title": "河合郁人 事務所が詳細言えぬ背景",
-     "link": "https://news.yahoo.co.jp/pickup/6606644",
-     "published": "12/18 08:55",
-     "published_iso": "2026-12-18T08:55+09:00"
     }
    ]
   },
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6606795",
+     "title": "吉田麻也 V・ファーレン長崎加入",
+     "link": "https://news.yahoo.co.jp/pickup/6606795",
+     "published": "12/19 13:01",
+     "published_iso": "2026-12-19T13:01+09:00"
+    },
     {
      "id": "6606770",
      "title": "オリ 九里亜蓮に異例3年契約準備",
@@ -365,13 +372,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606690",
      "published": "12/18 14:11",
      "published_iso": "2026-12-18T14:11+09:00"
-    },
-    {
-     "id": "6606672",
-     "title": "織田翔希 会見で背番号55に初言及",
-     "link": "https://news.yahoo.co.jp/pickup/6606672",
-     "published": "12/18 12:22",
-     "published_iso": "2026-12-18T12:22+09:00"
     }
    ]
   },
@@ -504,11 +504,11 @@
    "label": "地域",
    "items": [
     {
-     "id": "6606790",
-     "title": "「松竹鍵」盗難相次ぐ 銭湯が悲鳴",
-     "link": "https://news.yahoo.co.jp/pickup/6606790",
-     "published": "12/19 12:23",
-     "published_iso": "2026-12-19T12:23+09:00"
+     "id": "6606796",
+     "title": "松竹鍵の盗難相次ぐ 代えなく悲鳴",
+     "link": "https://news.yahoo.co.jp/pickup/6606796",
+     "published": "12/19 12:56",
+     "published_iso": "2026-12-19T12:56+09:00"
     },
     {
      "id": "6606787",

@@ -1,12 +1,40 @@
 {
- "updated_at": "2026-12-20T22:59:59+09:00",
- "updated_at_display": "12/20 22:59",
+ "updated_at": "2026-12-20T23:47:54+09:00",
+ "updated_at_display": "12/20 23:47",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606999",
+     "title": "市営住宅火災で9人負傷か 大阪市",
+     "link": "https://news.yahoo.co.jp/pickup/6606999",
+     "published": "12/20 23:08",
+     "published_iso": "2026-12-20T23:08+09:00"
+    },
+    {
+     "id": "6607000",
+     "title": "関東甲信 朝にかけて積雪に注意",
+     "link": "https://news.yahoo.co.jp/pickup/6607000",
+     "published": "12/20 23:04",
+     "published_iso": "2026-12-20T23:04+09:00"
+    },
+    {
+     "id": "6606997",
+     "title": "真空ジェシカ またもM-1優勝逃す",
+     "link": "https://news.yahoo.co.jp/pickup/6606997",
+     "published": "12/20 22:48",
+     "published_iso": "2026-12-20T22:48+09:00"
+    },
+    {
+     "id": "6606996",
+     "title": "M-1優勝 豪快キャプテンとは",
+     "link": "https://news.yahoo.co.jp/pickup/6606996",
+     "published": "12/20 22:42",
+     "published_iso": "2026-12-20T22:42+09:00"
+    },
     {
      "id": "6606994",
      "title": "佐賀知事選 現職の山口氏4選確実",
@@ -15,25 +43,11 @@
      "published_iso": "2026-12-20T22:38+09:00"
     },
     {
-     "id": "6606993",
-     "title": "M-1 豪快キャプテンが優勝",
-     "link": "https://news.yahoo.co.jp/pickup/6606993",
-     "published": "12/20 22:10",
-     "published_iso": "2026-12-20T22:10+09:00"
-    },
-    {
      "id": "6606990",
      "title": "死亡陸尉 主催OBに違約金支払う",
      "link": "https://news.yahoo.co.jp/pickup/6606990",
      "published": "12/20 21:53",
      "published_iso": "2026-12-20T21:53+09:00"
-    },
-    {
-     "id": "6606988",
-     "title": "働きすぎる首長 若手町長語る重圧",
-     "link": "https://news.yahoo.co.jp/pickup/6606988",
-     "published": "12/20 21:49",
-     "published_iso": "2026-12-20T21:49+09:00"
     },
     {
      "id": "6606984",
@@ -48,20 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606983",
      "published": "12/20 20:17",
      "published_iso": "2026-12-20T20:17+09:00"
-    },
-    {
-     "id": "6606979",
-     "title": "関東は平地でも大雪の恐れ 注意",
-     "link": "https://news.yahoo.co.jp/pickup/6606979",
-     "published": "12/20 19:55",
-     "published_iso": "2026-12-20T19:55+09:00"
-    },
-    {
-     "id": "6606976",
-     "title": "M-1グランプリ決勝 みんなの反応",
-     "link": "https://news.yahoo.co.jp/pickup/6606976",
-     "published": "12/20 19:18",
-     "published_iso": "2026-12-20T19:18+09:00"
     }
    ]
   },
@@ -69,6 +69,20 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606995",
+     "title": "消費税減税「評価せず」50% 読売",
+     "link": "https://news.yahoo.co.jp/pickup/6606995",
+     "published": "12/20 23:07",
+     "published_iso": "2026-12-20T23:07+09:00"
+    },
+    {
+     "id": "6607000",
+     "title": "関東甲信 朝にかけて積雪に注意",
+     "link": "https://news.yahoo.co.jp/pickup/6607000",
+     "published": "12/20 23:04",
+     "published_iso": "2026-12-20T23:04+09:00"
+    },
     {
      "id": "6606989",
      "title": "雪予想の関東 現地からのSNS投稿",
@@ -91,13 +105,6 @@
      "published_iso": "2026-12-20T20:17+09:00"
     },
     {
-     "id": "6606979",
-     "title": "関東は平地でも大雪の恐れ 注意",
-     "link": "https://news.yahoo.co.jp/pickup/6606979",
-     "published": "12/20 19:55",
-     "published_iso": "2026-12-20T19:55+09:00"
-    },
-    {
      "id": "6606974",
      "title": "文民統制揺らぐ66.4% 共同調査",
      "link": "https://news.yahoo.co.jp/pickup/6606974",
@@ -110,13 +117,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606965",
      "published": "12/20 18:40",
      "published_iso": "2026-12-20T18:40+09:00"
-    },
-    {
-     "id": "6606950",
-     "title": "23日に国会会期末 再延長論も",
-     "link": "https://news.yahoo.co.jp/pickup/6606950",
-     "published": "12/20 16:31",
-     "published_iso": "2026-12-20T16:31+09:00"
     },
     {
      "id": "6606887",
@@ -256,6 +256,20 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607003",
+     "title": "BMSG 新育成プロジェクトを発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607003",
+     "published": "12/20 23:46",
+     "published_iso": "2026-12-20T23:46+09:00"
+    },
+    {
+     "id": "6607001",
+     "title": "豪快キャプテン優勝 みんなの反応",
+     "link": "https://news.yahoo.co.jp/pickup/6607001",
+     "published": "12/20 23:02",
+     "published_iso": "2026-12-20T23:02+09:00"
+    },
+    {
      "id": "6606997",
      "title": "真空ジェシカ またもM-1優勝逃す",
      "link": "https://news.yahoo.co.jp/pickup/6606997",
@@ -277,25 +291,11 @@
      "published_iso": "2026-12-20T22:10+09:00"
     },
     {
-     "id": "6606976",
-     "title": "M-1グランプリ決勝 みんなの反応",
-     "link": "https://news.yahoo.co.jp/pickup/6606976",
-     "published": "12/20 19:18",
-     "published_iso": "2026-12-20T19:18+09:00"
-    },
-    {
      "id": "6606968",
      "title": "ONE PIECE新作映画は8月6日公開",
      "link": "https://news.yahoo.co.jp/pickup/6606968",
      "published": "12/20 18:32",
      "published_iso": "2026-12-20T18:32+09:00"
-    },
-    {
-     "id": "6606955",
-     "title": "完結の「その後」描く作品 蛇足?",
-     "link": "https://news.yahoo.co.jp/pickup/6606955",
-     "published": "12/20 16:56",
-     "published_iso": "2026-12-20T16:56+09:00"
     },
     {
      "id": "6606953",
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606999",
+     "title": "市営住宅火災で9人負傷か 大阪市",
+     "link": "https://news.yahoo.co.jp/pickup/6606999",
+     "published": "12/20 23:08",
+     "published_iso": "2026-12-20T23:08+09:00"
+    },
+    {
      "id": "6606994",
      "title": "佐賀知事選 現職の山口氏4選確実",
      "link": "https://news.yahoo.co.jp/pickup/6606994",
@@ -544,13 +551,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606959",
      "published": "12/20 17:22",
      "published_iso": "2026-12-20T17:22+09:00"
-    },
-    {
-     "id": "6606946",
-     "title": "死亡陸尉に暴行集中 口外に制裁か",
-     "link": "https://news.yahoo.co.jp/pickup/6606946",
-     "published": "12/20 16:12",
-     "published_iso": "2026-12-20T16:12+09:00"
     },
     {
      "id": "6606903",

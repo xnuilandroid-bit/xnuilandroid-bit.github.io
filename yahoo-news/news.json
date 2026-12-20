@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-20T15:50:28+09:00",
- "updated_at_display": "12/20 15:50",
+ "updated_at": "2026-12-20T16:44:36+09:00",
+ "updated_at_display": "12/20 16:44",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,18 +8,46 @@
    "label": "主要",
    "items": [
     {
+     "id": "6606950",
+     "title": "23日に国会会期末 再延長論も",
+     "link": "https://news.yahoo.co.jp/pickup/6606950",
+     "published": "12/20 16:31",
+     "published_iso": "2026-12-20T16:31+09:00"
+    },
+    {
+     "id": "6606949",
+     "title": "ナゲッツ八村 初戦スタメン9得点",
+     "link": "https://news.yahoo.co.jp/pickup/6606949",
+     "published": "12/20 16:21",
+     "published_iso": "2026-12-20T16:21+09:00"
+    },
+    {
+     "id": "6606946",
+     "title": "死亡陸尉に暴行集中 口外に制裁か",
+     "link": "https://news.yahoo.co.jp/pickup/6606946",
+     "published": "12/20 16:12",
+     "published_iso": "2026-12-20T16:12+09:00"
+    },
+    {
+     "id": "6606945",
+     "title": "安倍元首相の銅像建立 台湾・台南",
+     "link": "https://news.yahoo.co.jp/pickup/6606945",
+     "published": "12/20 15:58",
+     "published_iso": "2026-12-20T15:58+09:00"
+    },
+    {
+     "id": "6606944",
+     "title": "高校駅伝ラスト100mで逆転 ぼう然",
+     "link": "https://news.yahoo.co.jp/pickup/6606944",
+     "published": "12/20 15:57",
+     "published_iso": "2026-12-20T15:57+09:00"
+    },
+    {
      "id": "6606942",
      "title": "固定電話やめた 役場で試行錯誤",
      "link": "https://news.yahoo.co.jp/pickup/6606942",
      "published": "12/20 15:38",
      "published_iso": "2026-12-20T15:38+09:00"
-    },
-    {
-     "id": "6606940",
-     "title": "アニメ「ダンダダン」映画化決定",
-     "link": "https://news.yahoo.co.jp/pickup/6606940",
-     "published": "12/20 15:36",
-     "published_iso": "2026-12-20T15:36+09:00"
     },
     {
      "id": "6606939",
@@ -29,39 +57,11 @@
      "published_iso": "2026-12-20T15:34+09:00"
     },
     {
-     "id": "6606936",
-     "title": "高校駅伝男子 埼玉栄が39年ぶりV",
-     "link": "https://news.yahoo.co.jp/pickup/6606936",
-     "published": "12/20 15:01",
-     "published_iso": "2026-12-20T15:01+09:00"
-    },
-    {
-     "id": "6606934",
-     "title": "年賀状受け付け 従来より5日遅く",
-     "link": "https://news.yahoo.co.jp/pickup/6606934",
-     "published": "12/20 14:35",
-     "published_iso": "2026-12-20T14:35+09:00"
-    },
-    {
-     "id": "6606932",
-     "title": "物価高で限界 閉店決めた洋菓子店",
-     "link": "https://news.yahoo.co.jp/pickup/6606932",
-     "published": "12/20 14:23",
-     "published_iso": "2026-12-20T14:23+09:00"
-    },
-    {
-     "id": "6606930",
-     "title": "自転車の中学生 車にはねられ重体",
-     "link": "https://news.yahoo.co.jp/pickup/6606930",
-     "published": "12/20 13:52",
-     "published_iso": "2026-12-20T13:52+09:00"
-    },
-    {
-     "id": "6606929",
-     "title": "「REBORN!」新作アニメ制作決定",
-     "link": "https://news.yahoo.co.jp/pickup/6606929",
-     "published": "12/20 13:42",
-     "published_iso": "2026-12-20T13:42+09:00"
+     "id": "6606927",
+     "title": "関東甲信は平地も次第に雪 注意を",
+     "link": "https://news.yahoo.co.jp/pickup/6606927",
+     "published": "12/20 13:19",
+     "published_iso": "2026-12-20T13:19+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606950",
+     "title": "23日に国会会期末 再延長論も",
+     "link": "https://news.yahoo.co.jp/pickup/6606950",
+     "published": "12/20 16:31",
+     "published_iso": "2026-12-20T16:31+09:00"
+    },
     {
      "id": "6606939",
      "title": "関東の雪はどうなる 識者の見解",
@@ -112,13 +119,6 @@
      "published_iso": "2026-12-20T07:34+09:00"
     },
     {
-     "id": "6606873",
-     "title": "地震続発の恐れ 調査委「注意を」",
-     "link": "https://news.yahoo.co.jp/pickup/6606873",
-     "published": "12/19 22:53",
-     "published_iso": "2026-12-19T22:53+09:00"
-    },
-    {
      "id": "6606858",
      "title": "「家族じまい」相談 年末増加の訳",
      "link": "https://news.yahoo.co.jp/pickup/6606858",
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6606945",
+     "title": "安倍元首相の銅像建立 台湾・台南",
+     "link": "https://news.yahoo.co.jp/pickup/6606945",
+     "published": "12/20 15:58",
+     "published_iso": "2026-12-20T15:58+09:00"
+    },
     {
      "id": "6606918",
      "title": "イスラエル反政府デモ 警察と衝突",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606783",
      "published": "12/19 10:38",
      "published_iso": "2026-12-19T10:38+09:00"
-    },
-    {
-     "id": "6606779",
-     "title": "ウ元総司令官 大統領選出馬意欲か",
-     "link": "https://news.yahoo.co.jp/pickup/6606779",
-     "published": "12/19 10:35",
-     "published_iso": "2026-12-19T10:35+09:00"
     }
    ]
   },
@@ -318,6 +318,27 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6606949",
+     "title": "ナゲッツ八村 初戦スタメン9得点",
+     "link": "https://news.yahoo.co.jp/pickup/6606949",
+     "published": "12/20 16:21",
+     "published_iso": "2026-12-20T16:21+09:00"
+    },
+    {
+     "id": "6606948",
+     "title": "今永寄付施設 大リーガーに開放へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606948",
+     "published": "12/20 16:08",
+     "published_iso": "2026-12-20T16:08+09:00"
+    },
+    {
+     "id": "6606944",
+     "title": "高校駅伝ラスト100mで逆転 ぼう然",
+     "link": "https://news.yahoo.co.jp/pickup/6606944",
+     "published": "12/20 15:57",
+     "published_iso": "2026-12-20T15:57+09:00"
+    },
+    {
      "id": "6606936",
      "title": "高校駅伝男子 埼玉栄が39年ぶりV",
      "link": "https://news.yahoo.co.jp/pickup/6606936",
@@ -332,32 +353,11 @@
      "published_iso": "2026-12-20T15:01+09:00"
     },
     {
-     "id": "6606925",
-     "title": "五輪除外か 世界のゴルフ界で波紋",
-     "link": "https://news.yahoo.co.jp/pickup/6606925",
-     "published": "12/20 12:55",
-     "published_iso": "2026-12-20T12:55+09:00"
-    },
-    {
      "id": "6606924",
      "title": "伊藤大海 移籍会見で感極まる場面",
      "link": "https://news.yahoo.co.jp/pickup/6606924",
      "published": "12/20 12:48",
      "published_iso": "2026-12-20T12:48+09:00"
-    },
-    {
-     "id": "6606923",
-     "title": "元日本代表 MF今野泰幸が引退へ",
-     "link": "https://news.yahoo.co.jp/pickup/6606923",
-     "published": "12/20 12:26",
-     "published_iso": "2026-12-20T12:26+09:00"
-    },
-    {
-     "id": "6606914",
-     "title": "八村電撃トレード 初戦レイカーズ",
-     "link": "https://news.yahoo.co.jp/pickup/6606914",
-     "published": "12/20 11:21",
-     "published_iso": "2026-12-20T11:21+09:00"
     },
     {
      "id": "6606906",
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6606946",
+     "title": "死亡陸尉に暴行集中 口外に制裁か",
+     "link": "https://news.yahoo.co.jp/pickup/6606946",
+     "published": "12/20 16:12",
+     "published_iso": "2026-12-20T16:12+09:00"
+    },
+    {
      "id": "6606933",
      "title": "歩道に車乗り上げ3人けが 越谷市",
      "link": "https://news.yahoo.co.jp/pickup/6606933",
@@ -537,13 +544,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606892",
      "published": "12/20 08:27",
      "published_iso": "2026-12-20T08:27+09:00"
-    },
-    {
-     "id": "6606891",
-     "title": "復興団地6割災害リスク 能登地震",
-     "link": "https://news.yahoo.co.jp/pickup/6606891",
-     "published": "12/20 08:23",
-     "published_iso": "2026-12-20T08:23+09:00"
     },
     {
      "id": "6606889",

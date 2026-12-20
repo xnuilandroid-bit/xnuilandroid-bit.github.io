@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-20T08:52:15+09:00",
- "updated_at_display": "12/20 08:52",
+ "updated_at": "2026-12-20T09:35:05+09:00",
+ "updated_at_display": "12/20 09:35",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6606895",
+     "title": "ヤクルト戦力外 茂木栄五郎引退へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606895",
+     "published": "12/20 09:07",
+     "published_iso": "2026-12-20T09:07+09:00"
+    },
+    {
+     "id": "6606893",
+     "title": "突然破産で「寺じまい」墓の行方",
+     "link": "https://news.yahoo.co.jp/pickup/6606893",
+     "published": "12/20 08:59",
+     "published_iso": "2026-12-20T08:59+09:00"
+    },
+    {
+     "id": "6606894",
+     "title": "「アナログナース」なぜ高視聴率",
+     "link": "https://news.yahoo.co.jp/pickup/6606894",
+     "published": "12/20 08:54",
+     "published_iso": "2026-12-20T08:54+09:00"
+    },
     {
      "id": "6606888",
      "title": "関東 21日朝にかけて積雪の可能性",
@@ -41,27 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606884",
      "published": "12/20 07:34",
      "published_iso": "2026-12-20T07:34+09:00"
-    },
-    {
-     "id": "6606886",
-     "title": "保護猫 市長が「秘書官」任命意向",
-     "link": "https://news.yahoo.co.jp/pickup/6606886",
-     "published": "12/20 07:31",
-     "published_iso": "2026-12-20T07:31+09:00"
-    },
-    {
-     "id": "6606882",
-     "title": "松木玖生 強烈ヘッド弾で勝利貢献",
-     "link": "https://news.yahoo.co.jp/pickup/6606882",
-     "published": "12/20 07:25",
-     "published_iso": "2026-12-20T07:25+09:00"
-    },
-    {
-     "id": "6606874",
-     "title": "湯婆婆役の安達祐実 台湾の客称賛",
-     "link": "https://news.yahoo.co.jp/pickup/6606874",
-     "published": "12/19 22:58",
-     "published_iso": "2026-12-19T22:58+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6606893",
+     "title": "突然破産で「寺じまい」墓の行方",
+     "link": "https://news.yahoo.co.jp/pickup/6606893",
+     "published": "12/20 08:59",
+     "published_iso": "2026-12-20T08:59+09:00"
+    },
     {
      "id": "6606888",
      "title": "関東 21日朝にかけて積雪の可能性",
@@ -112,13 +119,6 @@
      "published_iso": "2026-12-19T22:25+09:00"
     },
     {
-     "id": "6606866",
-     "title": "後発地震情報 冬場避難の注意点",
-     "link": "https://news.yahoo.co.jp/pickup/6606866",
-     "published": "12/19 22:08",
-     "published_iso": "2026-12-19T22:08+09:00"
-    },
-    {
      "id": "6606858",
      "title": "「家族じまい」相談 年末増加の訳",
      "link": "https://news.yahoo.co.jp/pickup/6606858",
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6606898",
+     "title": "米 セルビア爆発に露関与と分析か",
+     "link": "https://news.yahoo.co.jp/pickup/6606898",
+     "published": "12/20 09:26",
+     "published_iso": "2026-12-20T09:26+09:00"
+    },
     {
      "id": "6606855",
      "title": "ウ大統領 一時停戦は「良い機会」",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606773",
      "published": "12/19 09:21",
      "published_iso": "2026-12-19T09:21+09:00"
-    },
-    {
-     "id": "6606755",
-     "title": "国連次期事務総長の年内選出断念",
-     "link": "https://news.yahoo.co.jp/pickup/6606755",
-     "published": "12/19 07:13",
-     "published_iso": "2026-12-19T07:13+09:00"
     }
    ]
   },
@@ -256,6 +256,20 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6606897",
+     "title": "趣里&杉野 救命病棟にカメオ出演",
+     "link": "https://news.yahoo.co.jp/pickup/6606897",
+     "published": "12/20 09:24",
+     "published_iso": "2026-12-20T09:24+09:00"
+    },
+    {
+     "id": "6606894",
+     "title": "「アナログナース」なぜ高視聴率",
+     "link": "https://news.yahoo.co.jp/pickup/6606894",
+     "published": "12/20 08:54",
+     "published_iso": "2026-12-20T08:54+09:00"
+    },
+    {
      "id": "6606878",
      "title": "モー娘。2年間で7人目の卒業発表",
      "link": "https://news.yahoo.co.jp/pickup/6606878",
@@ -268,13 +282,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606874",
      "published": "12/19 22:58",
      "published_iso": "2026-12-19T22:58+09:00"
-    },
-    {
-     "id": "6606870",
-     "title": "ももクロ佐々木 声帯炎の症状改善",
-     "link": "https://news.yahoo.co.jp/pickup/6606870",
-     "published": "12/19 22:40",
-     "published_iso": "2026-12-19T22:40+09:00"
     },
     {
      "id": "6606854",
@@ -303,13 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606820",
      "published": "12/19 16:27",
      "published_iso": "2026-12-19T16:27+09:00"
-    },
-    {
-     "id": "6606789",
-     "title": "フット岩尾 独身貴族リアルな日常",
-     "link": "https://news.yahoo.co.jp/pickup/6606789",
-     "published": "12/19 11:55",
-     "published_iso": "2026-12-19T11:55+09:00"
     }
    ]
   },
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6606895",
+     "title": "ヤクルト戦力外 茂木栄五郎引退へ",
+     "link": "https://news.yahoo.co.jp/pickup/6606895",
+     "published": "12/20 09:07",
+     "published_iso": "2026-12-20T09:07+09:00"
+    },
     {
      "id": "6606890",
      "title": "ナゲッツ加入の八村「楽しみ」",
@@ -353,13 +360,6 @@
      "published_iso": "2026-12-19T18:35+09:00"
     },
     {
-     "id": "6606826",
-     "title": "関原翔さんお別れ会に朝倉未来ら",
-     "link": "https://news.yahoo.co.jp/pickup/6606826",
-     "published": "12/19 17:43",
-     "published_iso": "2026-12-19T17:43+09:00"
-    },
-    {
      "id": "6606812",
      "title": "織田翔希の巨人入り 筒香嘉智持論",
      "link": "https://news.yahoo.co.jp/pickup/6606812",
@@ -379,6 +379,13 @@
    "id": "it",
    "label": "IT",
    "items": [
+    {
+     "id": "6606900",
+     "title": "MIXI復調 mixi・モンストの次の柱",
+     "link": "https://news.yahoo.co.jp/pickup/6606900",
+     "published": "12/20 09:32",
+     "published_iso": "2026-12-20T09:32+09:00"
+    },
     {
      "id": "6606856",
      "title": "AI利用料が増大 企業の悩みの種に",
@@ -427,13 +434,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6606575",
      "published": "12/17 17:01",
      "published_iso": "2026-12-17T17:01+09:00"
-    },
-    {
-     "id": "6606581",
-     "title": "Google制裁金1600億円支払い合意",
-     "link": "https://news.yahoo.co.jp/pickup/6606581",
-     "published": "12/17 16:56",
-     "published_iso": "2026-12-17T16:56+09:00"
     }
    ]
   },

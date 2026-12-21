@@ -1,12 +1,26 @@
 {
- "updated_at": "2026-12-22T08:05:27+09:00",
- "updated_at_display": "12/22 08:05",
+ "updated_at": "2026-12-22T08:45:30+09:00",
+ "updated_at_display": "12/22 08:45",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607131",
+     "title": "引退のFW小林悠 川崎のコーチへ",
+     "link": "https://news.yahoo.co.jp/pickup/6607131",
+     "published": "12/22 08:06",
+     "published_iso": "2026-12-22T08:06+09:00"
+    },
+    {
+     "id": "6607129",
+     "title": "ゼレンスキー大統領に政治的脅威",
+     "link": "https://news.yahoo.co.jp/pickup/6607129",
+     "published": "12/22 08:02",
+     "published_iso": "2026-12-22T08:02+09:00"
+    },
     {
      "id": "6607126",
      "title": "陸尉 松本駐屯地で既に意識なし",
@@ -15,11 +29,11 @@
      "published_iso": "2026-12-22T07:43+09:00"
     },
     {
-     "id": "6607128",
-     "title": "G井上温大 背番号「26」思い継承",
-     "link": "https://news.yahoo.co.jp/pickup/6607128",
-     "published": "12/22 07:40",
-     "published_iso": "2026-12-22T07:40+09:00"
+     "id": "6607127",
+     "title": "有吉の壁発ドラマに伊藤健太郎ら",
+     "link": "https://news.yahoo.co.jp/pickup/6607127",
+     "published": "12/22 07:38",
+     "published_iso": "2026-12-22T07:38+09:00"
     },
     {
      "id": "6607125",
@@ -27,13 +41,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607125",
      "published": "12/22 07:34",
      "published_iso": "2026-12-22T07:34+09:00"
-    },
-    {
-     "id": "6607124",
-     "title": "山寺宏一 サザエさん初出演へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607124",
-     "published": "12/22 07:24",
-     "published_iso": "2026-12-22T07:24+09:00"
     },
     {
      "id": "6607123",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607119",
      "published": "12/22 06:13",
      "published_iso": "2026-12-22T06:13+09:00"
-    },
-    {
-     "id": "6607109",
-     "title": "トンネル火災で39人搬送 叫び声も",
-     "link": "https://news.yahoo.co.jp/pickup/6607109",
-     "published": "12/21 22:04",
-     "published_iso": "2026-12-21T22:04+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607133",
+     "title": "陸尉死亡で実施 特別防衛監察とは",
+     "link": "https://news.yahoo.co.jp/pickup/6607133",
+     "published": "12/22 08:12",
+     "published_iso": "2026-12-22T08:12+09:00"
+    },
     {
      "id": "6607125",
      "title": "朝冷え込み強まる 路面状況確認を",
@@ -112,13 +119,6 @@
      "published_iso": "2026-12-21T20:41+09:00"
     },
     {
-     "id": "6607093",
-     "title": "内閣支持率初めて6割下回る FNN",
-     "link": "https://news.yahoo.co.jp/pickup/6607093",
-     "published": "12/21 19:28",
-     "published_iso": "2026-12-21T19:28+09:00"
-    },
-    {
      "id": "6607070",
      "title": "駐屯地の衛生隊員「訓練」を目撃",
      "link": "https://news.yahoo.co.jp/pickup/6607070",
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6607132",
+     "title": "安保理 暫定総長に事務次長推薦",
+     "link": "https://news.yahoo.co.jp/pickup/6607132",
+     "published": "12/22 08:10",
+     "published_iso": "2026-12-22T08:10+09:00"
+    },
     {
      "id": "6607129",
      "title": "ゼレンスキー大統領に政治的脅威",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607016",
      "published": "12/21 07:57",
      "published_iso": "2026-12-21T07:57+09:00"
-    },
-    {
-     "id": "6606992",
-     "title": "バンス氏にやじ 保守層支持揺らぎ",
-     "link": "https://news.yahoo.co.jp/pickup/6606992",
-     "published": "12/20 22:21",
-     "published_iso": "2026-12-20T22:21+09:00"
     }
    ]
   },
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6607131",
+     "title": "引退のFW小林悠 川崎のコーチへ",
+     "link": "https://news.yahoo.co.jp/pickup/6607131",
+     "published": "12/22 08:06",
+     "published_iso": "2026-12-22T08:06+09:00"
+    },
+    {
      "id": "6607128",
      "title": "G井上温大 背番号「26」思い継承",
      "link": "https://news.yahoo.co.jp/pickup/6607128",
@@ -365,13 +372,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607063",
      "published": "12/21 15:50",
      "published_iso": "2026-12-21T15:50+09:00"
-    },
-    {
-     "id": "6607041",
-     "title": "井上尚弥 フェザー級王者と対戦へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607041",
-     "published": "12/21 11:26",
-     "published_iso": "2026-12-21T11:26+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6607134",
+     "title": "足利ナンバー誕生へ 29年交付予定",
+     "link": "https://news.yahoo.co.jp/pickup/6607134",
+     "published": "12/22 08:17",
+     "published_iso": "2026-12-22T08:17+09:00"
+    },
+    {
      "id": "6607126",
      "title": "陸尉 松本駐屯地で既に意識なし",
      "link": "https://news.yahoo.co.jp/pickup/6607126",
@@ -551,13 +558,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607059",
      "published": "12/21 14:05",
      "published_iso": "2026-12-21T14:05+09:00"
-    },
-    {
-     "id": "6607051",
-     "title": "福岡県議2人の辞職勧告案を提出",
-     "link": "https://news.yahoo.co.jp/pickup/6607051",
-     "published": "12/21 12:50",
-     "published_iso": "2026-12-21T12:50+09:00"
     }
    ]
   }

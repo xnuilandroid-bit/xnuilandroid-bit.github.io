@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-22T00:21:52+09:00",
- "updated_at_display": "12/22 00:21",
+ "updated_at": "2026-12-22T06:32:56+09:00",
+ "updated_at_display": "12/22 06:32",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,18 +8,18 @@
    "label": "主要",
    "items": [
     {
+     "id": "6607119",
+     "title": "カズレーザー Qさま出演休止発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607119",
+     "published": "12/22 06:13",
+     "published_iso": "2026-12-22T06:13+09:00"
+    },
+    {
      "id": "6607118",
      "title": "27年度予算案 150兆円超で調整",
      "link": "https://news.yahoo.co.jp/pickup/6607118",
      "published": "12/21 23:17",
      "published_iso": "2026-12-21T23:17+09:00"
-    },
-    {
-     "id": "6607114",
-     "title": "内廷費と皇族費 30年ぶり増額へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607114",
-     "published": "12/21 23:06",
-     "published_iso": "2026-12-21T23:06+09:00"
     },
     {
      "id": "6607115",
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607119",
+     "title": "カズレーザー Qさま出演休止発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607119",
+     "published": "12/22 06:13",
+     "published_iso": "2026-12-22T06:13+09:00"
+    },
+    {
      "id": "6607115",
      "title": "ちゃんみなが訴え 夫が娘連れ去り",
      "link": "https://news.yahoo.co.jp/pickup/6607115",
@@ -303,13 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607067",
      "published": "12/21 16:22",
      "published_iso": "2026-12-21T16:22+09:00"
-    },
-    {
-     "id": "6607053",
-     "title": "声優・野田圭一さん死去 83歳",
-     "link": "https://news.yahoo.co.jp/pickup/6607053",
-     "published": "12/21 13:39",
-     "published_iso": "2026-12-21T13:39+09:00"
     }
    ]
   },

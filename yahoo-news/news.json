@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-22T22:10:14+09:00",
- "updated_at_display": "12/22 22:10",
+ "updated_at": "2026-12-22T23:12:57+09:00",
+ "updated_at_display": "12/22 23:12",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607246",
+     "title": "福岡県 JTBから他社名義の見積書",
+     "link": "https://news.yahoo.co.jp/pickup/6607246",
+     "published": "12/22 23:01",
+     "published_iso": "2026-12-22T23:01+09:00"
+    },
+    {
+     "id": "6607247",
+     "title": "市議ポンコツ発言問題 問責案可決",
+     "link": "https://news.yahoo.co.jp/pickup/6607247",
+     "published": "12/22 22:59",
+     "published_iso": "2026-12-22T22:59+09:00"
+    },
+    {
+     "id": "6607251",
+     "title": "岩手の日テレ系フジ系 経営統合へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607251",
+     "published": "12/22 22:57",
+     "published_iso": "2026-12-22T22:57+09:00"
+    },
     {
      "id": "6607241",
      "title": "G織田契約 高卒ドラ1の最高条件",
@@ -36,32 +57,11 @@
      "published_iso": "2026-12-22T20:59+09:00"
     },
     {
-     "id": "6607220",
-     "title": "隊員死亡 なぜ大臣に重大性届かず",
-     "link": "https://news.yahoo.co.jp/pickup/6607220",
-     "published": "12/22 20:42",
-     "published_iso": "2026-12-22T20:42+09:00"
-    },
-    {
      "id": "6607233",
      "title": "過剰に薬を服用させ患者死亡 謝罪",
      "link": "https://news.yahoo.co.jp/pickup/6607233",
      "published": "12/22 20:28",
      "published_iso": "2026-12-22T20:28+09:00"
-    },
-    {
-     "id": "6607230",
-     "title": "「ポンコツ」発言の宝塚市議反論",
-     "link": "https://news.yahoo.co.jp/pickup/6607230",
-     "published": "12/22 19:47",
-     "published_iso": "2026-12-22T19:47+09:00"
-    },
-    {
-     "id": "6607229",
-     "title": "ソニーグループの本社ビル 売却へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607229",
-     "published": "12/22 19:46",
-     "published_iso": "2026-12-22T19:46+09:00"
     }
    ]
   },
@@ -194,6 +194,13 @@
    "label": "経済",
    "items": [
     {
+     "id": "6607251",
+     "title": "岩手の日テレ系フジ系 経営統合へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607251",
+     "published": "12/22 22:57",
+     "published_iso": "2026-12-22T22:57+09:00"
+    },
+    {
      "id": "6607231",
      "title": "置き配指針巡り波紋 国交省が説明",
      "link": "https://news.yahoo.co.jp/pickup/6607231",
@@ -227,13 +234,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607180",
      "published": "12/22 13:32",
      "published_iso": "2026-12-22T13:32+09:00"
-    },
-    {
-     "id": "6607173",
-     "title": "タムロン ソニーが買収撤回と発表",
-     "link": "https://news.yahoo.co.jp/pickup/6607173",
-     "published": "12/22 12:51",
-     "published_iso": "2026-12-22T12:51+09:00"
     },
     {
      "id": "6607153",
@@ -442,6 +442,13 @@
    "label": "科学",
    "items": [
     {
+     "id": "6607243",
+     "title": "スーパームーン 24日に今年最大",
+     "link": "https://news.yahoo.co.jp/pickup/6607243",
+     "published": "12/22 23:10",
+     "published_iso": "2026-12-22T23:10+09:00"
+    },
+    {
      "id": "6607219",
      "title": "特許夢見た発明家 没後17日の吉報",
      "link": "https://news.yahoo.co.jp/pickup/6607219",
@@ -461,13 +468,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607182",
      "published": "12/22 14:15",
      "published_iso": "2026-12-22T14:15+09:00"
-    },
-    {
-     "id": "6607177",
-     "title": "23日 こぐま座流星群の活動極大",
-     "link": "https://news.yahoo.co.jp/pickup/6607177",
-     "published": "12/22 13:27",
-     "published_iso": "2026-12-22T13:27+09:00"
     },
     {
      "id": "6607167",
@@ -504,6 +504,20 @@
    "label": "地域",
    "items": [
     {
+     "id": "6607246",
+     "title": "福岡県 JTBから他社名義の見積書",
+     "link": "https://news.yahoo.co.jp/pickup/6607246",
+     "published": "12/22 23:01",
+     "published_iso": "2026-12-22T23:01+09:00"
+    },
+    {
+     "id": "6607247",
+     "title": "市議ポンコツ発言問題 問責案可決",
+     "link": "https://news.yahoo.co.jp/pickup/6607247",
+     "published": "12/22 22:59",
+     "published_iso": "2026-12-22T22:59+09:00"
+    },
+    {
      "id": "6607239",
      "title": "匿流と暴力団の騒動か 計14人検挙",
      "link": "https://news.yahoo.co.jp/pickup/6607239",
@@ -516,20 +530,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607233",
      "published": "12/22 20:28",
      "published_iso": "2026-12-22T20:28+09:00"
-    },
-    {
-     "id": "6607230",
-     "title": "「ポンコツ」発言の宝塚市議反論",
-     "link": "https://news.yahoo.co.jp/pickup/6607230",
-     "published": "12/22 19:47",
-     "published_iso": "2026-12-22T19:47+09:00"
-    },
-    {
-     "id": "6607227",
-     "title": "鳥人間の作業員死亡 業者書類送検",
-     "link": "https://news.yahoo.co.jp/pickup/6607227",
-     "published": "12/22 19:21",
-     "published_iso": "2026-12-22T19:21+09:00"
     },
     {
      "id": "6607226",

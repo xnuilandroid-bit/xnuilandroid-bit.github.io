@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-22T19:31:27+09:00",
- "updated_at_display": "12/22 19:31",
+ "updated_at": "2026-12-22T20:23:54+09:00",
+ "updated_at_display": "12/22 20:23",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,11 +8,32 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607218",
-     "title": "薬屋のひとりごと 劇場版なぜ好調",
-     "link": "https://news.yahoo.co.jp/pickup/6607218",
-     "published": "12/22 19:10",
-     "published_iso": "2026-12-22T19:10+09:00"
+     "id": "6607230",
+     "title": "「ポンコツ」発言の宝塚市議反論",
+     "link": "https://news.yahoo.co.jp/pickup/6607230",
+     "published": "12/22 19:47",
+     "published_iso": "2026-12-22T19:47+09:00"
+    },
+    {
+     "id": "6607229",
+     "title": "ソニーグループの本社ビル 売却へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607229",
+     "published": "12/22 19:46",
+     "published_iso": "2026-12-22T19:46+09:00"
+    },
+    {
+     "id": "6607228",
+     "title": "ホームドア整備加速 国交相が表明",
+     "link": "https://news.yahoo.co.jp/pickup/6607228",
+     "published": "12/22 19:34",
+     "published_iso": "2026-12-22T19:34+09:00"
+    },
+    {
+     "id": "6607227",
+     "title": "鳥人間の作業員死亡 業者書類送検",
+     "link": "https://news.yahoo.co.jp/pickup/6607227",
+     "published": "12/22 19:21",
+     "published_iso": "2026-12-22T19:21+09:00"
     },
     {
      "id": "6607226",
@@ -36,32 +57,11 @@
      "published_iso": "2026-12-22T18:01+09:00"
     },
     {
-     "id": "6607213",
-     "title": "阪神 MLB通算55発の外野手を獲得",
-     "link": "https://news.yahoo.co.jp/pickup/6607213",
-     "published": "12/22 17:52",
-     "published_iso": "2026-12-22T17:52+09:00"
-    },
-    {
      "id": "6607211",
      "title": "Nature論文撤回 研究で6歳死亡か",
      "link": "https://news.yahoo.co.jp/pickup/6607211",
      "published": "12/22 17:50",
      "published_iso": "2026-12-22T17:50+09:00"
-    },
-    {
-     "id": "6607205",
-     "title": "ダイハツ 軽初の本格HVを投入へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607205",
-     "published": "12/22 17:13",
-     "published_iso": "2026-12-22T17:13+09:00"
-    },
-    {
-     "id": "6607199",
-     "title": "イスラエル首相 米大統領と会談へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607199",
-     "published": "12/22 16:52",
-     "published_iso": "2026-12-22T16:52+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607228",
+     "title": "ホームドア整備加速 国交相が表明",
+     "link": "https://news.yahoo.co.jp/pickup/6607228",
+     "published": "12/22 19:34",
+     "published_iso": "2026-12-22T19:34+09:00"
+    },
     {
      "id": "6607215",
      "title": "渡辺明九段が藤井棋王に挑戦へ 涙",
@@ -110,13 +117,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607154",
      "published": "12/22 11:04",
      "published_iso": "2026-12-22T11:04+09:00"
-    },
-    {
-     "id": "6607133",
-     "title": "陸尉死亡で実施 特別防衛監察とは",
-     "link": "https://news.yahoo.co.jp/pickup/6607133",
-     "published": "12/22 08:12",
-     "published_iso": "2026-12-22T08:12+09:00"
     },
     {
      "id": "6607122",
@@ -194,6 +194,13 @@
    "label": "経済",
    "items": [
     {
+     "id": "6607229",
+     "title": "ソニーグループの本社ビル 売却へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607229",
+     "published": "12/22 19:46",
+     "published_iso": "2026-12-22T19:46+09:00"
+    },
+    {
      "id": "6607205",
      "title": "ダイハツ 軽初の本格HVを投入へ",
      "link": "https://news.yahoo.co.jp/pickup/6607205",
@@ -206,13 +213,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607191",
      "published": "12/22 15:56",
      "published_iso": "2026-12-22T15:56+09:00"
-    },
-    {
-     "id": "6607185",
-     "title": "お年玉予算平均2.6万円に増 調査",
-     "link": "https://news.yahoo.co.jp/pickup/6607185",
-     "published": "12/22 15:06",
-     "published_iso": "2026-12-22T15:06+09:00"
     },
     {
      "id": "6607179",
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6607232",
+     "title": "織田翔希 松坂大輔氏の助言に感謝",
+     "link": "https://news.yahoo.co.jp/pickup/6607232",
+     "published": "12/22 20:19",
+     "published_iso": "2026-12-22T20:19+09:00"
+    },
+    {
      "id": "6607213",
      "title": "阪神 MLB通算55発の外野手を獲得",
      "link": "https://news.yahoo.co.jp/pickup/6607213",
@@ -351,13 +358,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607196",
      "published": "12/22 16:20",
      "published_iso": "2026-12-22T16:20+09:00"
-    },
-    {
-     "id": "6607194",
-     "title": "織田翔希 初の巨人ユニホーム姿",
-     "link": "https://news.yahoo.co.jp/pickup/6607194",
-     "published": "12/22 16:03",
-     "published_iso": "2026-12-22T16:03+09:00"
     },
     {
      "id": "6607136",
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6607230",
+     "title": "「ポンコツ」発言の宝塚市議反論",
+     "link": "https://news.yahoo.co.jp/pickup/6607230",
+     "published": "12/22 19:47",
+     "published_iso": "2026-12-22T19:47+09:00"
+    },
+    {
      "id": "6607227",
      "title": "鳥人間の作業員死亡 業者書類送検",
      "link": "https://news.yahoo.co.jp/pickup/6607227",
@@ -537,13 +544,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607188",
      "published": "12/22 15:35",
      "published_iso": "2026-12-22T15:35+09:00"
-    },
-    {
-     "id": "6607187",
-     "title": "凍結で車スリップか 男性1人死亡",
-     "link": "https://news.yahoo.co.jp/pickup/6607187",
-     "published": "12/22 15:13",
-     "published_iso": "2026-12-22T15:13+09:00"
     },
     {
      "id": "6607172",

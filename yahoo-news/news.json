@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-23T22:11:45+09:00",
- "updated_at_display": "12/23 22:11",
+ "updated_at": "2026-12-23T23:14:23+09:00",
+ "updated_at_display": "12/23 23:14",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,32 +8,25 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607371",
-     "title": "月岡温泉で住宅4棟全焼 1人死亡",
-     "link": "https://news.yahoo.co.jp/pickup/6607371",
-     "published": "12/23 21:53",
-     "published_iso": "2026-12-23T21:53+09:00"
+     "id": "6607376",
+     "title": "KFC 最大1745万人分の情報流出か",
+     "link": "https://news.yahoo.co.jp/pickup/6607376",
+     "published": "12/23 23:00",
+     "published_iso": "2026-12-23T23:00+09:00"
     },
     {
-     "id": "6607372",
-     "title": "イーストウッドさん死去 喪失感",
-     "link": "https://news.yahoo.co.jp/pickup/6607372",
-     "published": "12/23 21:45",
-     "published_iso": "2026-12-23T21:45+09:00"
+     "id": "6607374",
+     "title": "JR西 全エリアで運賃を値上げへ",
+     "link": "https://news.yahoo.co.jp/pickup/6607374",
+     "published": "12/23 22:27",
+     "published_iso": "2026-12-23T22:27+09:00"
     },
     {
-     "id": "6607354",
-     "title": "実写版「ゼルダ」任天堂の勝算は",
-     "link": "https://news.yahoo.co.jp/pickup/6607354",
-     "published": "12/23 21:40",
-     "published_iso": "2026-12-23T21:40+09:00"
-    },
-    {
-     "id": "6607366",
-     "title": "3尉の「死亡通知」遅れて発出か",
-     "link": "https://news.yahoo.co.jp/pickup/6607366",
-     "published": "12/23 21:25",
-     "published_iso": "2026-12-23T21:25+09:00"
+     "id": "6607373",
+     "title": "フィギュア・ザギトワが競技引退",
+     "link": "https://news.yahoo.co.jp/pickup/6607373",
+     "published": "12/23 22:15",
+     "published_iso": "2026-12-23T22:15+09:00"
     },
     {
      "id": "6607368",
@@ -62,6 +55,13 @@
      "link": "https://news.yahoo.co.jp/pickup/6607362",
      "published": "12/23 20:02",
      "published_iso": "2026-12-23T20:02+09:00"
+    },
+    {
+     "id": "6607335",
+     "title": "ジープ約2万台リコール 発火恐れ",
+     "link": "https://news.yahoo.co.jp/pickup/6607335",
+     "published": "12/23 17:22",
+     "published_iso": "2026-12-23T17:22+09:00"
     }
    ]
   },
@@ -194,6 +194,13 @@
    "label": "経済",
    "items": [
     {
+     "id": "6607374",
+     "title": "JR西 全エリアで運賃を値上げへ",
+     "link": "https://news.yahoo.co.jp/pickup/6607374",
+     "published": "12/23 22:27",
+     "published_iso": "2026-12-23T22:27+09:00"
+    },
+    {
      "id": "6607362",
      "title": "トヨタと日産 提携交渉を開始へ",
      "link": "https://news.yahoo.co.jp/pickup/6607362",
@@ -220,13 +227,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607345",
      "published": "12/23 17:46",
      "published_iso": "2026-12-23T17:46+09:00"
-    },
-    {
-     "id": "6607340",
-     "title": "岩手のテレビ2局 経営統合を発表",
-     "link": "https://news.yahoo.co.jp/pickup/6607340",
-     "published": "12/23 17:29",
-     "published_iso": "2026-12-23T17:29+09:00"
     },
     {
      "id": "6607335",
@@ -318,6 +318,20 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6607375",
+     "title": "天皇杯 横浜FCが横浜FM破り初4強",
+     "link": "https://news.yahoo.co.jp/pickup/6607375",
+     "published": "12/23 22:34",
+     "published_iso": "2026-12-23T22:34+09:00"
+    },
+    {
+     "id": "6607373",
+     "title": "フィギュア・ザギトワが競技引退",
+     "link": "https://news.yahoo.co.jp/pickup/6607373",
+     "published": "12/23 22:15",
+     "published_iso": "2026-12-23T22:15+09:00"
+    },
+    {
      "id": "6607349",
      "title": "元関脇・琴ヶ梅さん死去 63歳",
      "link": "https://news.yahoo.co.jp/pickup/6607349",
@@ -339,13 +353,6 @@
      "published_iso": "2026-12-23T11:57+09:00"
     },
     {
-     "id": "6607285",
-     "title": "ロッテ小園海斗 背番号「3」に",
-     "link": "https://news.yahoo.co.jp/pickup/6607285",
-     "published": "12/23 10:49",
-     "published_iso": "2026-12-23T10:49+09:00"
-    },
-    {
      "id": "6607280",
      "title": "NBA ラスベガスに新球団を設立へ",
      "link": "https://news.yahoo.co.jp/pickup/6607280",
@@ -360,13 +367,6 @@
      "published_iso": "2026-12-22T22:03+09:00"
     },
     {
-     "id": "6607236",
-     "title": "「北の富士」への改名に反響 心境",
-     "link": "https://news.yahoo.co.jp/pickup/6607236",
-     "published": "12/22 21:11",
-     "published_iso": "2026-12-22T21:11+09:00"
-    },
-    {
      "id": "6607232",
      "title": "織田翔希 松坂大輔氏の助言に感謝",
      "link": "https://news.yahoo.co.jp/pickup/6607232",
@@ -379,6 +379,13 @@
    "id": "it",
    "label": "IT",
    "items": [
+    {
+     "id": "6607376",
+     "title": "KFC 最大1745万人分の情報流出か",
+     "link": "https://news.yahoo.co.jp/pickup/6607376",
+     "published": "12/23 23:00",
+     "published_iso": "2026-12-23T23:00+09:00"
+    },
     {
      "id": "6607348",
      "title": "半年で10kg減に成功 AI活用のコツ",
@@ -427,13 +434,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607141",
      "published": "12/22 09:26",
      "published_iso": "2026-12-22T09:26+09:00"
-    },
-    {
-     "id": "6607091",
-     "title": "三井住友銀 古いiOSのアプリ停止",
-     "link": "https://news.yahoo.co.jp/pickup/6607091",
-     "published": "12/21 19:15",
-     "published_iso": "2026-12-21T19:15+09:00"
     }
    ]
   },

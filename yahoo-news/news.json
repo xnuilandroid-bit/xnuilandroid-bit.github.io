@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-24T00:08:06+09:00",
- "updated_at_display": "12/24 00:08",
+ "updated_at": "2026-12-24T06:29:59+09:00",
+ "updated_at_display": "12/24 06:29",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,11 +8,18 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607381",
-     "title": "「訓練」目撃隊員 いじめと思った",
-     "link": "https://news.yahoo.co.jp/pickup/6607381",
-     "published": "12/23 23:50",
-     "published_iso": "2026-12-23T23:50+09:00"
+     "id": "6607383",
+     "title": "King Gnu 4年ぶり紅白出場へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607383",
+     "published": "12/24 06:25",
+     "published_iso": "2026-12-24T06:25+09:00"
+    },
+    {
+     "id": "6607382",
+     "title": "G阿部前監督 編成部門で復帰へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607382",
+     "published": "12/24 06:10",
+     "published_iso": "2026-12-24T06:10+09:00"
     },
     {
      "id": "6607380",
@@ -48,13 +55,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607373",
      "published": "12/23 22:15",
      "published_iso": "2026-12-23T22:15+09:00"
-    },
-    {
-     "id": "6607353",
-     "title": "福島廃炉 カギはAIロボットの開発",
-     "link": "https://news.yahoo.co.jp/pickup/6607353",
-     "published": "12/23 22:09",
-     "published_iso": "2026-12-23T22:09+09:00"
     },
     {
      "id": "6607335",
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607383",
+     "title": "King Gnu 4年ぶり紅白出場へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607383",
+     "published": "12/24 06:25",
+     "published_iso": "2026-12-24T06:25+09:00"
+    },
+    {
      "id": "6607372",
      "title": "イーストウッドさん死去 喪失感",
      "link": "https://news.yahoo.co.jp/pickup/6607372",
@@ -284,13 +291,6 @@
      "published_iso": "2026-12-23T16:44+09:00"
     },
     {
-     "id": "6607305",
-     "title": "定番なぞる日テレドラマ TBSと差",
-     "link": "https://news.yahoo.co.jp/pickup/6607305",
-     "published": "12/23 14:43",
-     "published_iso": "2026-12-23T14:43+09:00"
-    },
-    {
      "id": "6607287",
      "title": "クリント・イーストウッド氏死去",
      "link": "https://news.yahoo.co.jp/pickup/6607287",
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6607382",
+     "title": "G阿部前監督 編成部門で復帰へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607382",
+     "published": "12/24 06:10",
+     "published_iso": "2026-12-24T06:10+09:00"
+    },
     {
      "id": "6607375",
      "title": "天皇杯 横浜FCが横浜FM破り初4強",
@@ -358,13 +365,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607280",
      "published": "12/23 10:14",
      "published_iso": "2026-12-23T10:14+09:00"
-    },
-    {
-     "id": "6607241",
-     "title": "G織田契約 高卒ドラ1の最高条件",
-     "link": "https://news.yahoo.co.jp/pickup/6607241",
-     "published": "12/22 22:03",
-     "published_iso": "2026-12-22T22:03+09:00"
     },
     {
      "id": "6607232",

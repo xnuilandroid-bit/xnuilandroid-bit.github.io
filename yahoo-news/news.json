@@ -1,12 +1,26 @@
 {
- "updated_at": "2026-12-23T10:58:23+09:00",
- "updated_at_display": "12/23 10:58",
+ "updated_at": "2026-12-23T11:48:22+09:00",
+ "updated_at_display": "12/23 11:48",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607287",
+     "title": "クリント・イーストウッド氏死去",
+     "link": "https://news.yahoo.co.jp/pickup/6607287",
+     "published": "12/23 11:27",
+     "published_iso": "2026-12-23T11:27+09:00"
+    },
+    {
+     "id": "6607284",
+     "title": "紅白OP芦田愛菜や二宮和也ら歌唱",
+     "link": "https://news.yahoo.co.jp/pickup/6607284",
+     "published": "12/23 10:41",
+     "published_iso": "2026-12-23T10:41+09:00"
+    },
     {
      "id": "6607281",
      "title": "720kg鋼板落下 測量中の男性死亡",
@@ -20,6 +34,13 @@
      "link": "https://news.yahoo.co.jp/pickup/6607283",
      "published": "12/23 10:26",
      "published_iso": "2026-12-23T10:26+09:00"
+    },
+    {
+     "id": "6607282",
+     "title": "帝拳ジム新会長に村田諒太氏 発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607282",
+     "published": "12/23 10:19",
+     "published_iso": "2026-12-23T10:19+09:00"
     },
     {
      "id": "6607280",
@@ -36,32 +57,11 @@
      "published_iso": "2026-12-23T10:00+09:00"
     },
     {
-     "id": "6607273",
-     "title": "米大統領 イスラエル新首相と会談",
-     "link": "https://news.yahoo.co.jp/pickup/6607273",
+     "id": "6607272",
+     "title": "訪問看護で心のケア受ける子急増",
+     "link": "https://news.yahoo.co.jp/pickup/6607272",
      "published": "12/23 08:53",
      "published_iso": "2026-12-23T08:53+09:00"
-    },
-    {
-     "id": "6607270",
-     "title": "塩野義製薬「定年」実質廃止 なぜ",
-     "link": "https://news.yahoo.co.jp/pickup/6607270",
-     "published": "12/23 08:51",
-     "published_iso": "2026-12-23T08:51+09:00"
-    },
-    {
-     "id": "6607271",
-     "title": "今年のM-1グランプリ 酷評の背景",
-     "link": "https://news.yahoo.co.jp/pickup/6607271",
-     "published": "12/23 08:41",
-     "published_iso": "2026-12-23T08:41+09:00"
-    },
-    {
-     "id": "6607266",
-     "title": "衆院の定数削減法案 熟議に乏しく",
-     "link": "https://news.yahoo.co.jp/pickup/6607266",
-     "published": "12/23 07:59",
-     "published_iso": "2026-12-23T07:59+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607287",
+     "title": "クリント・イーストウッド氏死去",
+     "link": "https://news.yahoo.co.jp/pickup/6607287",
+     "published": "12/23 11:27",
+     "published_iso": "2026-12-23T11:27+09:00"
+    },
+    {
      "id": "6607284",
      "title": "紅白OP芦田愛菜や二宮和也ら歌唱",
      "link": "https://news.yahoo.co.jp/pickup/6607284",
@@ -296,13 +303,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607218",
      "published": "12/22 19:10",
      "published_iso": "2026-12-22T19:10+09:00"
-    },
-    {
-     "id": "6607214",
-     "title": "映画ちいかわの特典発表 3万種超",
-     "link": "https://news.yahoo.co.jp/pickup/6607214",
-     "published": "12/22 18:01",
-     "published_iso": "2026-12-22T18:01+09:00"
     },
     {
      "id": "6607175",

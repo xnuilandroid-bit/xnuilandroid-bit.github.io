@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-24T20:28:39+09:00",
- "updated_at_display": "12/24 20:28",
+ "updated_at": "2026-12-24T21:14:27+09:00",
+ "updated_at_display": "12/24 21:14",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607475",
+     "title": "「冬ねぶた祭り」巡り疑義 青森県",
+     "link": "https://news.yahoo.co.jp/pickup/6607475",
+     "published": "12/24 20:43",
+     "published_iso": "2026-12-24T20:43+09:00"
+    },
+    {
+     "id": "6607472",
+     "title": "米IT2社 無許可天気予報を是正",
+     "link": "https://news.yahoo.co.jp/pickup/6607472",
+     "published": "12/24 20:35",
+     "published_iso": "2026-12-24T20:35+09:00"
+    },
+    {
+     "id": "6607469",
+     "title": "名古屋で強盗被害 類似手口に注意",
+     "link": "https://news.yahoo.co.jp/pickup/6607469",
+     "published": "12/24 20:05",
+     "published_iso": "2026-12-24T20:05+09:00"
+    },
     {
      "id": "6607470",
      "title": "ラジオ局に公取勧告 会長は堀江氏",
@@ -36,32 +57,11 @@
      "published_iso": "2026-12-24T19:05+09:00"
     },
     {
-     "id": "6607453",
-     "title": "普天間返還 期日明確化へ協議開始",
-     "link": "https://news.yahoo.co.jp/pickup/6607453",
-     "published": "12/24 18:29",
-     "published_iso": "2026-12-24T18:29+09:00"
-    },
-    {
-     "id": "6607460",
-     "title": "元WEST. 藤井&小瀧が新ユニット",
-     "link": "https://news.yahoo.co.jp/pickup/6607460",
-     "published": "12/24 18:27",
-     "published_iso": "2026-12-24T18:27+09:00"
-    },
-    {
-     "id": "6607459",
-     "title": "NTTドコモ障害 総務省が厳重注意",
-     "link": "https://news.yahoo.co.jp/pickup/6607459",
-     "published": "12/24 18:20",
-     "published_iso": "2026-12-24T18:20+09:00"
-    },
-    {
-     "id": "6607437",
-     "title": "MSも無許可で天気予報業務 是正",
-     "link": "https://news.yahoo.co.jp/pickup/6607437",
-     "published": "12/24 15:47",
-     "published_iso": "2026-12-24T15:47+09:00"
+     "id": "6607461",
+     "title": "高齢者の医療費負担 どう考える",
+     "link": "https://news.yahoo.co.jp/pickup/6607461",
+     "published": "12/24 18:23",
+     "published_iso": "2026-12-24T18:23+09:00"
     }
    ]
   },
@@ -194,6 +194,13 @@
    "label": "経済",
    "items": [
     {
+     "id": "6607478",
+     "title": "京成押上線 25日か26日再開目指す",
+     "link": "https://news.yahoo.co.jp/pickup/6607478",
+     "published": "12/24 21:04",
+     "published_iso": "2026-12-24T21:04+09:00"
+    },
+    {
      "id": "6607470",
      "title": "ラジオ局に公取勧告 会長は堀江氏",
      "link": "https://news.yahoo.co.jp/pickup/6607470",
@@ -220,13 +227,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607442",
      "published": "12/24 16:35",
      "published_iso": "2026-12-24T16:35+09:00"
-    },
-    {
-     "id": "6607430",
-     "title": "京成押上線 運行再開のめど立たず",
-     "link": "https://news.yahoo.co.jp/pickup/6607430",
-     "published": "12/24 14:41",
-     "published_iso": "2026-12-24T14:41+09:00"
     },
     {
      "id": "6607414",
@@ -380,6 +380,20 @@
    "label": "IT",
    "items": [
     {
+     "id": "6607477",
+     "title": "GMO 停止のFX関連サービス終了",
+     "link": "https://news.yahoo.co.jp/pickup/6607477",
+     "published": "12/24 21:02",
+     "published_iso": "2026-12-24T21:02+09:00"
+    },
+    {
+     "id": "6607472",
+     "title": "米IT2社 無許可天気予報を是正",
+     "link": "https://news.yahoo.co.jp/pickup/6607472",
+     "published": "12/24 20:35",
+     "published_iso": "2026-12-24T20:35+09:00"
+    },
+    {
      "id": "6607459",
      "title": "NTTドコモ障害 総務省が厳重注意",
      "link": "https://news.yahoo.co.jp/pickup/6607459",
@@ -401,25 +415,11 @@
      "published_iso": "2026-12-24T16:42+09:00"
     },
     {
-     "id": "6607437",
-     "title": "MSも無許可で天気予報業務 是正",
-     "link": "https://news.yahoo.co.jp/pickup/6607437",
-     "published": "12/24 15:47",
-     "published_iso": "2026-12-24T15:47+09:00"
-    },
-    {
      "id": "6607415",
      "title": "DAZN 事業‌売却や合併など模索",
      "link": "https://news.yahoo.co.jp/pickup/6607415",
      "published": "12/24 11:54",
      "published_iso": "2026-12-24T11:54+09:00"
-    },
-    {
-     "id": "6607379",
-     "title": "Apple天気予報は無許可か 気象庁",
-     "link": "https://news.yahoo.co.jp/pickup/6607379",
-     "published": "12/23 23:17",
-     "published_iso": "2026-12-23T23:17+09:00"
     },
     {
      "id": "6607376",
@@ -504,6 +504,20 @@
    "label": "地域",
    "items": [
     {
+     "id": "6607475",
+     "title": "「冬ねぶた祭り」巡り疑義 青森県",
+     "link": "https://news.yahoo.co.jp/pickup/6607475",
+     "published": "12/24 20:43",
+     "published_iso": "2026-12-24T20:43+09:00"
+    },
+    {
+     "id": "6607474",
+     "title": "人口水増し問題 市職員ら書類送検",
+     "link": "https://news.yahoo.co.jp/pickup/6607474",
+     "published": "12/24 20:37",
+     "published_iso": "2026-12-24T20:37+09:00"
+    },
+    {
      "id": "6607469",
      "title": "名古屋で強盗被害 類似手口に注意",
      "link": "https://news.yahoo.co.jp/pickup/6607469",
@@ -525,13 +539,6 @@
      "published_iso": "2026-12-24T18:01+09:00"
     },
     {
-     "id": "6607447",
-     "title": "市職員21人書類送検 国勢調査巡り",
-     "link": "https://news.yahoo.co.jp/pickup/6607447",
-     "published": "12/24 17:15",
-     "published_iso": "2026-12-24T17:15+09:00"
-    },
-    {
      "id": "6607443",
      "title": "死刑判決不服 渡辺優樹被告が控訴",
      "link": "https://news.yahoo.co.jp/pickup/6607443",
@@ -544,13 +551,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607431",
      "published": "12/24 14:21",
      "published_iso": "2026-12-24T14:21+09:00"
-    },
-    {
-     "id": "6607407",
-     "title": "義理の息子を殺害疑い 90歳逮捕",
-     "link": "https://news.yahoo.co.jp/pickup/6607407",
-     "published": "12/24 10:11",
-     "published_iso": "2026-12-24T10:11+09:00"
     },
     {
      "id": "6607384",

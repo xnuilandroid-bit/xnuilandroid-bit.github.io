@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-24T10:16:32+09:00",
- "updated_at_display": "12/24 10:16",
+ "updated_at": "2026-12-24T11:21:08+09:00",
+ "updated_at_display": "12/24 11:21",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607412",
+     "title": "菅野智之が巨人に復帰 球団発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607412",
+     "published": "12/24 11:06",
+     "published_iso": "2026-12-24T11:06+09:00"
+    },
+    {
+     "id": "6607410",
+     "title": "失効免許の流用 33道府県警で確認",
+     "link": "https://news.yahoo.co.jp/pickup/6607410",
+     "published": "12/24 10:36",
+     "published_iso": "2026-12-24T10:36+09:00"
+    },
+    {
+     "id": "6607408",
+     "title": "競輪24日の開催中止 不正アクセス",
+     "link": "https://news.yahoo.co.jp/pickup/6607408",
+     "published": "12/24 10:15",
+     "published_iso": "2026-12-24T10:15+09:00"
+    },
     {
      "id": "6607407",
      "title": "義理の息子を殺害疑い 90歳逮捕",
@@ -22,18 +43,11 @@
      "published_iso": "2026-12-24T09:53+09:00"
     },
     {
-     "id": "6607406",
-     "title": "菅野智之が巨人に電撃復帰へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607406",
-     "published": "12/24 09:48",
-     "published_iso": "2026-12-24T09:48+09:00"
-    },
-    {
-     "id": "6607400",
-     "title": "ミセス若井「ハットリくん」主演",
-     "link": "https://news.yahoo.co.jp/pickup/6607400",
-     "published": "12/24 09:04",
-     "published_iso": "2026-12-24T09:04+09:00"
+     "id": "6607399",
+     "title": "岩手の民放2社が経営統合 狙いは",
+     "link": "https://news.yahoo.co.jp/pickup/6607399",
+     "published": "12/24 08:58",
+     "published_iso": "2026-12-24T08:58+09:00"
     },
     {
      "id": "6607397",
@@ -41,20 +55,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607397",
      "published": "12/24 08:43",
      "published_iso": "2026-12-24T08:43+09:00"
-    },
-    {
-     "id": "6607396",
-     "title": "ミヤマクワガタ352日生存 日本新",
-     "link": "https://news.yahoo.co.jp/pickup/6607396",
-     "published": "12/24 08:35",
-     "published_iso": "2026-12-24T08:35+09:00"
-    },
-    {
-     "id": "6607395",
-     "title": "上地&板尾「相棒」SPゲスト出演",
-     "link": "https://news.yahoo.co.jp/pickup/6607395",
-     "published": "12/24 08:30",
-     "published_iso": "2026-12-24T08:30+09:00"
     },
     {
      "id": "6607391",
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607410",
+     "title": "失効免許の流用 33道府県警で確認",
+     "link": "https://news.yahoo.co.jp/pickup/6607410",
+     "published": "12/24 10:36",
+     "published_iso": "2026-12-24T10:36+09:00"
+    },
     {
      "id": "6607403",
      "title": "衆院定数削減 野党の懸念置き去り",
@@ -110,13 +117,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607363",
      "published": "12/23 19:56",
      "published_iso": "2026-12-23T19:56+09:00"
-    },
-    {
-     "id": "6607343",
-     "title": "立憲 羽田氏ら5議員を除籍処分",
-     "link": "https://news.yahoo.co.jp/pickup/6607343",
-     "published": "12/23 17:44",
-     "published_iso": "2026-12-23T17:44+09:00"
     },
     {
      "id": "6607314",
@@ -318,11 +318,25 @@
    "label": "スポーツ",
    "items": [
     {
-     "id": "6607406",
-     "title": "菅野智之が巨人に電撃復帰へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607406",
-     "published": "12/24 09:48",
-     "published_iso": "2026-12-24T09:48+09:00"
+     "id": "6607409",
+     "title": "山本由伸 PS敗戦は心にダメージ",
+     "link": "https://news.yahoo.co.jp/pickup/6607409",
+     "published": "12/24 11:13",
+     "published_iso": "2026-12-24T11:13+09:00"
+    },
+    {
+     "id": "6607412",
+     "title": "菅野智之が巨人に復帰 球団発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607412",
+     "published": "12/24 11:06",
+     "published_iso": "2026-12-24T11:06+09:00"
+    },
+    {
+     "id": "6607408",
+     "title": "競輪24日の開催中止 不正アクセス",
+     "link": "https://news.yahoo.co.jp/pickup/6607408",
+     "published": "12/24 10:15",
+     "published_iso": "2026-12-24T10:15+09:00"
     },
     {
      "id": "6607393",
@@ -358,20 +372,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607349",
      "published": "12/23 18:34",
      "published_iso": "2026-12-23T18:34+09:00"
-    },
-    {
-     "id": "6607338",
-     "title": "SB栗原 破格の3.1億円増で更改",
-     "link": "https://news.yahoo.co.jp/pickup/6607338",
-     "published": "12/23 17:29",
-     "published_iso": "2026-12-23T17:29+09:00"
-    },
-    {
-     "id": "6607290",
-     "title": "錦織圭氏 現役時代は子ども抱けず",
-     "link": "https://news.yahoo.co.jp/pickup/6607290",
-     "published": "12/23 11:57",
-     "published_iso": "2026-12-23T11:57+09:00"
     }
    ]
   },

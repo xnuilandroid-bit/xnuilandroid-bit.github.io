@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-25T06:28:53+09:00",
- "updated_at_display": "12/25 06:28",
+ "updated_at": "2026-12-25T07:10:09+09:00",
+ "updated_at_display": "12/25 07:10",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607498",
+     "title": "紹興酒 本場の中国で復権の兆し",
+     "link": "https://news.yahoo.co.jp/pickup/6607498",
+     "published": "12/25 06:56",
+     "published_iso": "2026-12-25T06:56+09:00"
+    },
+    {
+     "id": "6607497",
+     "title": "きょうから日本版DBS 当面書類で",
+     "link": "https://news.yahoo.co.jp/pickup/6607497",
+     "published": "12/25 06:47",
+     "published_iso": "2026-12-25T06:47+09:00"
+    },
+    {
+     "id": "6607496",
+     "title": "特別防衛監察 犯罪性の矮小化指摘",
+     "link": "https://news.yahoo.co.jp/pickup/6607496",
+     "published": "12/25 06:34",
+     "published_iso": "2026-12-25T06:34+09:00"
+    },
     {
      "id": "6607494",
      "title": "電通過労自殺11年 問題の風化懸念",
@@ -29,32 +50,11 @@
      "published_iso": "2026-12-24T23:43+09:00"
     },
     {
-     "id": "6607490",
-     "title": "民主改革の会解党へ 離党者相次ぎ",
-     "link": "https://news.yahoo.co.jp/pickup/6607490",
-     "published": "12/24 23:37",
-     "published_iso": "2026-12-24T23:37+09:00"
-    },
-    {
      "id": "6607484",
      "title": "陸上 丸山優真と高橋渚が結婚発表",
      "link": "https://news.yahoo.co.jp/pickup/6607484",
      "published": "12/24 23:36",
      "published_iso": "2026-12-24T23:36+09:00"
-    },
-    {
-     "id": "6607489",
-     "title": "特別防衛監察の初期報告 概要判明",
-     "link": "https://news.yahoo.co.jp/pickup/6607489",
-     "published": "12/24 23:19",
-     "published_iso": "2026-12-24T23:19+09:00"
-    },
-    {
-     "id": "6607485",
-     "title": "「Qilin」ハッカー逮捕の舞台裏",
-     "link": "https://news.yahoo.co.jp/pickup/6607485",
-     "published": "12/24 23:04",
-     "published_iso": "2026-12-24T23:04+09:00"
     },
     {
      "id": "6607487",
@@ -69,6 +69,20 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607497",
+     "title": "きょうから日本版DBS 当面書類で",
+     "link": "https://news.yahoo.co.jp/pickup/6607497",
+     "published": "12/25 06:47",
+     "published_iso": "2026-12-25T06:47+09:00"
+    },
+    {
+     "id": "6607496",
+     "title": "特別防衛監察 犯罪性の矮小化指摘",
+     "link": "https://news.yahoo.co.jp/pickup/6607496",
+     "published": "12/25 06:34",
+     "published_iso": "2026-12-25T06:34+09:00"
+    },
     {
      "id": "6607490",
      "title": "民主改革の会解党へ 離党者相次ぎ",
@@ -91,13 +105,6 @@
      "published_iso": "2026-12-24T21:41+09:00"
     },
     {
-     "id": "6607463",
-     "title": "クリスマスイブ みんなの過ごし方",
-     "link": "https://news.yahoo.co.jp/pickup/6607463",
-     "published": "12/24 18:37",
-     "published_iso": "2026-12-24T18:37+09:00"
-    },
-    {
      "id": "6607462",
      "title": "海保 不正受給疑いで152人告発",
      "link": "https://news.yahoo.co.jp/pickup/6607462",
@@ -112,13 +119,6 @@
      "published_iso": "2026-12-24T18:23+09:00"
     },
     {
-     "id": "6607434",
-     "title": "Xマスは雨予想 その後は最強寒波",
-     "link": "https://news.yahoo.co.jp/pickup/6607434",
-     "published": "12/24 15:21",
-     "published_iso": "2026-12-24T15:21+09:00"
-    },
-    {
      "id": "6607420",
      "title": "高齢者医療3割負担 結論先送り",
      "link": "https://news.yahoo.co.jp/pickup/6607420",
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6607498",
+     "title": "紹興酒 本場の中国で復権の兆し",
+     "link": "https://news.yahoo.co.jp/pickup/6607498",
+     "published": "12/25 06:56",
+     "published_iso": "2026-12-25T06:56+09:00"
+    },
     {
      "id": "6607422",
      "title": "拘束記者と日本大使館3回目の面会",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607385",
      "published": "12/24 07:19",
      "published_iso": "2026-12-24T07:19+09:00"
-    },
-    {
-     "id": "6607346",
-     "title": "中国の日本人学校 一部で存続危機",
-     "link": "https://news.yahoo.co.jp/pickup/6607346",
-     "published": "12/23 18:13",
-     "published_iso": "2026-12-23T18:13+09:00"
     }
    ]
   },

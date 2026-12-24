@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-24T21:14:27+09:00",
- "updated_at_display": "12/24 21:14",
+ "updated_at": "2026-12-24T22:21:59+09:00",
+ "updated_at_display": "12/24 22:21",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,32 +8,53 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607475",
-     "title": "「冬ねぶた祭り」巡り疑義 青森県",
-     "link": "https://news.yahoo.co.jp/pickup/6607475",
-     "published": "12/24 20:43",
-     "published_iso": "2026-12-24T20:43+09:00"
+     "id": "6607483",
+     "title": "特別防衛監察 25日に初期報告",
+     "link": "https://news.yahoo.co.jp/pickup/6607483",
+     "published": "12/24 22:06",
+     "published_iso": "2026-12-24T22:06+09:00"
     },
     {
-     "id": "6607472",
-     "title": "米IT2社 無許可天気予報を是正",
-     "link": "https://news.yahoo.co.jp/pickup/6607472",
-     "published": "12/24 20:35",
-     "published_iso": "2026-12-24T20:35+09:00"
+     "id": "6607482",
+     "title": "「コナン」放送前に一時配信 謝罪",
+     "link": "https://news.yahoo.co.jp/pickup/6607482",
+     "published": "12/24 22:02",
+     "published_iso": "2026-12-24T22:02+09:00"
     },
     {
-     "id": "6607469",
-     "title": "名古屋で強盗被害 類似手口に注意",
-     "link": "https://news.yahoo.co.jp/pickup/6607469",
-     "published": "12/24 20:05",
-     "published_iso": "2026-12-24T20:05+09:00"
+     "id": "6607480",
+     "title": "高校で車横転し生徒死亡 刑事告訴",
+     "link": "https://news.yahoo.co.jp/pickup/6607480",
+     "published": "12/24 21:42",
+     "published_iso": "2026-12-24T21:42+09:00"
     },
     {
-     "id": "6607470",
-     "title": "ラジオ局に公取勧告 会長は堀江氏",
-     "link": "https://news.yahoo.co.jp/pickup/6607470",
-     "published": "12/24 19:58",
-     "published_iso": "2026-12-24T19:58+09:00"
+     "id": "6607481",
+     "title": "簗前農相の陣営スタッフを捜査へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607481",
+     "published": "12/24 21:41",
+     "published_iso": "2026-12-24T21:41+09:00"
+    },
+    {
+     "id": "6607479",
+     "title": "もやもや病 解明の手がかり発見",
+     "link": "https://news.yahoo.co.jp/pickup/6607479",
+     "published": "12/24 21:21",
+     "published_iso": "2026-12-24T21:21+09:00"
+    },
+    {
+     "id": "6607478",
+     "title": "京成押上線 25日か26日再開目指す",
+     "link": "https://news.yahoo.co.jp/pickup/6607478",
+     "published": "12/24 21:04",
+     "published_iso": "2026-12-24T21:04+09:00"
+    },
+    {
+     "id": "6607477",
+     "title": "GMO 停止のFX関連サービス終了",
+     "link": "https://news.yahoo.co.jp/pickup/6607477",
+     "published": "12/24 21:02",
+     "published_iso": "2026-12-24T21:02+09:00"
     },
     {
      "id": "6607468",
@@ -41,27 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607468",
      "published": "12/24 19:52",
      "published_iso": "2026-12-24T19:52+09:00"
-    },
-    {
-     "id": "6607467",
-     "title": "入管収容死巡る訴訟 国が控訴",
-     "link": "https://news.yahoo.co.jp/pickup/6607467",
-     "published": "12/24 19:39",
-     "published_iso": "2026-12-24T19:39+09:00"
-    },
-    {
-     "id": "6607464",
-     "title": "巨人復帰の菅野 推定年俸は8億円",
-     "link": "https://news.yahoo.co.jp/pickup/6607464",
-     "published": "12/24 19:05",
-     "published_iso": "2026-12-24T19:05+09:00"
-    },
-    {
-     "id": "6607461",
-     "title": "高齢者の医療費負担 どう考える",
-     "link": "https://news.yahoo.co.jp/pickup/6607461",
-     "published": "12/24 18:23",
-     "published_iso": "2026-12-24T18:23+09:00"
     }
    ]
   },
@@ -69,6 +69,20 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607483",
+     "title": "特別防衛監察 25日に初期報告",
+     "link": "https://news.yahoo.co.jp/pickup/6607483",
+     "published": "12/24 22:06",
+     "published_iso": "2026-12-24T22:06+09:00"
+    },
+    {
+     "id": "6607481",
+     "title": "簗前農相の陣営スタッフを捜査へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607481",
+     "published": "12/24 21:41",
+     "published_iso": "2026-12-24T21:41+09:00"
+    },
     {
      "id": "6607463",
      "title": "クリスマスイブ みんなの過ごし方",
@@ -82,13 +96,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607462",
      "published": "12/24 18:35",
      "published_iso": "2026-12-24T18:35+09:00"
-    },
-    {
-     "id": "6607453",
-     "title": "普天間返還 期日明確化へ協議開始",
-     "link": "https://news.yahoo.co.jp/pickup/6607453",
-     "published": "12/24 18:29",
-     "published_iso": "2026-12-24T18:29+09:00"
     },
     {
      "id": "6607461",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607420",
      "published": "12/24 11:57",
      "published_iso": "2026-12-24T11:57+09:00"
-    },
-    {
-     "id": "6607410",
-     "title": "失効免許の流用 33道府県警で確認",
-     "link": "https://news.yahoo.co.jp/pickup/6607410",
-     "published": "12/24 10:36",
-     "published_iso": "2026-12-24T10:36+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607482",
+     "title": "「コナン」放送前に一時配信 謝罪",
+     "link": "https://news.yahoo.co.jp/pickup/6607482",
+     "published": "12/24 22:02",
+     "published_iso": "2026-12-24T22:02+09:00"
+    },
+    {
      "id": "6607460",
      "title": "元WEST. 藤井&小瀧が新ユニット",
      "link": "https://news.yahoo.co.jp/pickup/6607460",
@@ -303,13 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607383",
      "published": "12/24 06:25",
      "published_iso": "2026-12-24T06:25+09:00"
-    },
-    {
-     "id": "6607354",
-     "title": "実写版「ゼルダ」任天堂の勝算は",
-     "link": "https://news.yahoo.co.jp/pickup/6607354",
-     "published": "12/23 21:40",
-     "published_iso": "2026-12-23T21:40+09:00"
     }
    ]
   },
@@ -442,6 +442,13 @@
    "label": "科学",
    "items": [
     {
+     "id": "6607479",
+     "title": "もやもや病 解明の手がかり発見",
+     "link": "https://news.yahoo.co.jp/pickup/6607479",
+     "published": "12/24 21:21",
+     "published_iso": "2026-12-24T21:21+09:00"
+    },
+    {
      "id": "6607468",
      "title": "イブにスーパームーン SNS投稿",
      "link": "https://news.yahoo.co.jp/pickup/6607468",
@@ -489,13 +496,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607261",
      "published": "12/23 07:27",
      "published_iso": "2026-12-23T07:27+09:00"
-    },
-    {
-     "id": "6607211",
-     "title": "Nature論文撤回 研究で6歳死亡か",
-     "link": "https://news.yahoo.co.jp/pickup/6607211",
-     "published": "12/22 17:50",
-     "published_iso": "2026-12-22T17:50+09:00"
     }
    ]
   },
@@ -503,6 +503,13 @@
    "id": "local",
    "label": "地域",
    "items": [
+    {
+     "id": "6607480",
+     "title": "高校で車横転し生徒死亡 刑事告訴",
+     "link": "https://news.yahoo.co.jp/pickup/6607480",
+     "published": "12/24 21:42",
+     "published_iso": "2026-12-24T21:42+09:00"
+    },
     {
      "id": "6607475",
      "title": "「冬ねぶた祭り」巡り疑義 青森県",
@@ -516,13 +523,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607474",
      "published": "12/24 20:37",
      "published_iso": "2026-12-24T20:37+09:00"
-    },
-    {
-     "id": "6607469",
-     "title": "名古屋で強盗被害 類似手口に注意",
-     "link": "https://news.yahoo.co.jp/pickup/6607469",
-     "published": "12/24 20:05",
-     "published_iso": "2026-12-24T20:05+09:00"
     },
     {
      "id": "6607467",

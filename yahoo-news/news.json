@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-24T12:18:32+09:00",
- "updated_at_display": "12/24 12:18",
+ "updated_at": "2026-12-24T13:22:32+09:00",
+ "updated_at_display": "12/24 13:22",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,11 +8,11 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607421",
-     "title": "菅野智之が巨人復帰 みんなの反応",
-     "link": "https://news.yahoo.co.jp/pickup/6607421",
-     "published": "12/24 11:58",
-     "published_iso": "2026-12-24T11:58+09:00"
+     "id": "6607423",
+     "title": "ドラマ版ハリポタ 主役声優に12歳",
+     "link": "https://news.yahoo.co.jp/pickup/6607423",
+     "published": "12/24 13:10",
+     "published_iso": "2026-12-24T13:10+09:00"
     },
     {
      "id": "6607420",
@@ -20,6 +20,13 @@
      "link": "https://news.yahoo.co.jp/pickup/6607420",
      "published": "12/24 11:57",
      "published_iso": "2026-12-24T11:57+09:00"
+    },
+    {
+     "id": "6607415",
+     "title": "DAZN 事業‌売却や合併など模索",
+     "link": "https://news.yahoo.co.jp/pickup/6607415",
+     "published": "12/24 11:54",
+     "published_iso": "2026-12-24T11:54+09:00"
     },
     {
      "id": "6607414",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607410",
      "published": "12/24 10:36",
      "published_iso": "2026-12-24T10:36+09:00"
-    },
-    {
-     "id": "6607403",
-     "title": "衆院定数削減 野党の懸念置き去り",
-     "link": "https://news.yahoo.co.jp/pickup/6607403",
-     "published": "12/24 09:53",
-     "published_iso": "2026-12-24T09:53+09:00"
     }
    ]
   },
@@ -132,6 +132,13 @@
    "label": "国際",
    "items": [
     {
+     "id": "6607422",
+     "title": "拘束記者と日本大使館3回目の面会",
+     "link": "https://news.yahoo.co.jp/pickup/6607422",
+     "published": "12/24 13:17",
+     "published_iso": "2026-12-24T13:17+09:00"
+    },
+    {
      "id": "6607402",
      "title": "トランプ氏 イーストウッド氏追悼",
      "link": "https://news.yahoo.co.jp/pickup/6607402",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607346",
      "published": "12/23 18:13",
      "published_iso": "2026-12-23T18:13+09:00"
-    },
-    {
-     "id": "6607326",
-     "title": "印 満員電車に客押し込む係採用へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607326",
-     "published": "12/23 16:22",
-     "published_iso": "2026-12-23T16:22+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607423",
+     "title": "ドラマ版ハリポタ 主役声優に12歳",
+     "link": "https://news.yahoo.co.jp/pickup/6607423",
+     "published": "12/24 13:10",
+     "published_iso": "2026-12-24T13:10+09:00"
+    },
+    {
      "id": "6607400",
      "title": "ミセス若井「ハットリくん」主演",
      "link": "https://news.yahoo.co.jp/pickup/6607400",
@@ -303,13 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607332",
      "published": "12/23 16:44",
      "published_iso": "2026-12-23T16:44+09:00"
-    },
-    {
-     "id": "6607287",
-     "title": "クリント・イーストウッド氏死去",
-     "link": "https://news.yahoo.co.jp/pickup/6607287",
-     "published": "12/23 11:27",
-     "published_iso": "2026-12-23T11:27+09:00"
     }
    ]
   },
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6607424",
+     "title": "巨人 阿部前監督の球団復帰を発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607424",
+     "published": "12/24 13:19",
+     "published_iso": "2026-12-24T13:19+09:00"
+    },
     {
      "id": "6607421",
      "title": "菅野智之が巨人復帰 みんなの反応",
@@ -351,13 +358,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607393",
      "published": "12/24 08:10",
      "published_iso": "2026-12-24T08:10+09:00"
-    },
-    {
-     "id": "6607382",
-     "title": "G阿部前監督 編成部門で復帰へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607382",
-     "published": "12/24 06:10",
-     "published_iso": "2026-12-24T06:10+09:00"
     },
     {
      "id": "6607373",

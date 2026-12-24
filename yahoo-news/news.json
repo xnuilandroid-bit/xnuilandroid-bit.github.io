@@ -1,12 +1,19 @@
 {
- "updated_at": "2026-12-25T07:54:15+09:00",
- "updated_at_display": "12/25 07:54",
+ "updated_at": "2026-12-25T08:32:00+09:00",
+ "updated_at_display": "12/25 08:32",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607506",
+     "title": "ちいかわ 新規勢は推し疲れ?背景",
+     "link": "https://news.yahoo.co.jp/pickup/6607506",
+     "published": "12/25 08:20",
+     "published_iso": "2026-12-25T08:20+09:00"
+    },
     {
      "id": "6607502",
      "title": "逆走車が正面衝突 1人死亡3人けが",
@@ -34,13 +41,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607499",
      "published": "12/25 07:11",
      "published_iso": "2026-12-25T07:11+09:00"
-    },
-    {
-     "id": "6607497",
-     "title": "きょうから日本版DBS 当面書類で",
-     "link": "https://news.yahoo.co.jp/pickup/6607497",
-     "published": "12/25 06:47",
-     "published_iso": "2026-12-25T06:47+09:00"
     },
     {
      "id": "6607496",
@@ -132,6 +132,13 @@
    "label": "国際",
    "items": [
     {
+     "id": "6607507",
+     "title": "半導体輸出規制 トランプ氏署名へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607507",
+     "published": "12/25 08:28",
+     "published_iso": "2026-12-25T08:28+09:00"
+    },
+    {
      "id": "6607498",
      "title": "紹興酒 本場の中国で復権の兆し",
      "link": "https://news.yahoo.co.jp/pickup/6607498",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607389",
      "published": "12/24 07:35",
      "published_iso": "2026-12-24T07:35+09:00"
-    },
-    {
-     "id": "6607385",
-     "title": "米中 貿易休戦6カ月延長で合意",
-     "link": "https://news.yahoo.co.jp/pickup/6607385",
-     "published": "12/24 07:19",
-     "published_iso": "2026-12-24T07:19+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607506",
+     "title": "ちいかわ 新規勢は推し疲れ?背景",
+     "link": "https://news.yahoo.co.jp/pickup/6607506",
+     "published": "12/25 08:20",
+     "published_iso": "2026-12-25T08:20+09:00"
+    },
+    {
      "id": "6607499",
      "title": "サスケくん 完全制覇→引退宣言",
      "link": "https://news.yahoo.co.jp/pickup/6607499",
@@ -298,13 +305,6 @@
      "published_iso": "2026-12-24T17:21+09:00"
     },
     {
-     "id": "6607416",
-     "title": "イーストウッド氏 漫画文化に足跡",
-     "link": "https://news.yahoo.co.jp/pickup/6607416",
-     "published": "12/24 13:42",
-     "published_iso": "2026-12-24T13:42+09:00"
-    },
-    {
      "id": "6607400",
      "title": "ミセス若井「ハットリくん」主演",
      "link": "https://news.yahoo.co.jp/pickup/6607400",
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6607508",
+     "title": "菅野智之が復帰 巨人の狙いと背景",
+     "link": "https://news.yahoo.co.jp/pickup/6607508",
+     "published": "12/25 08:13",
+     "published_iso": "2026-12-25T08:13+09:00"
+    },
     {
      "id": "6607492",
      "title": "人気低迷のゴルフ男子 改革の背景",
@@ -346,13 +353,6 @@
      "published_iso": "2026-12-24T15:23+09:00"
     },
     {
-     "id": "6607428",
-     "title": "菅野智之 巨人に電撃復帰した背景",
-     "link": "https://news.yahoo.co.jp/pickup/6607428",
-     "published": "12/24 14:02",
-     "published_iso": "2026-12-24T14:02+09:00"
-    },
-    {
      "id": "6607418",
      "title": "帝拳ジム会長に村田諒太氏 素顔は",
      "link": "https://news.yahoo.co.jp/pickup/6607418",
@@ -379,6 +379,13 @@
    "id": "it",
    "label": "IT",
    "items": [
+    {
+     "id": "6607504",
+     "title": "メタのAI眼鏡 オランダで販売禁止",
+     "link": "https://news.yahoo.co.jp/pickup/6607504",
+     "published": "12/25 08:11",
+     "published_iso": "2026-12-25T08:11+09:00"
+    },
     {
      "id": "6607485",
      "title": "「Qilin」ハッカー逮捕の舞台裏",
@@ -427,13 +434,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607415",
      "published": "12/24 11:54",
      "published_iso": "2026-12-24T11:54+09:00"
-    },
-    {
-     "id": "6607376",
-     "title": "KFC 最大1745万人分の情報流出か",
-     "link": "https://news.yahoo.co.jp/pickup/6607376",
-     "published": "12/23 23:00",
-     "published_iso": "2026-12-23T23:00+09:00"
     }
    ]
   },

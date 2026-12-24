@@ -1,12 +1,26 @@
 {
- "updated_at": "2026-12-25T00:17:16+09:00",
- "updated_at_display": "12/25 00:17",
+ "updated_at": "2026-12-25T06:28:53+09:00",
+ "updated_at_display": "12/25 06:28",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607494",
+     "title": "電通過労自殺11年 問題の風化懸念",
+     "link": "https://news.yahoo.co.jp/pickup/6607494",
+     "published": "12/25 06:16",
+     "published_iso": "2026-12-25T06:16+09:00"
+    },
+    {
+     "id": "6607493",
+     "title": "MISIA 8年連続で紅組のトリ内定",
+     "link": "https://news.yahoo.co.jp/pickup/6607493",
+     "published": "12/25 06:06",
+     "published_iso": "2026-12-25T06:06+09:00"
+    },
     {
      "id": "6607491",
      "title": "トナカイかと 聖夜にシカが店侵入",
@@ -43,25 +57,11 @@
      "published_iso": "2026-12-24T23:04+09:00"
     },
     {
-     "id": "6607488",
-     "title": "ゴチ クビは増田貴久&倉科カナ",
-     "link": "https://news.yahoo.co.jp/pickup/6607488",
-     "published": "12/24 22:58",
-     "published_iso": "2026-12-24T22:58+09:00"
-    },
-    {
      "id": "6607487",
      "title": "SASUKEで前人未到3度目完全制覇",
      "link": "https://news.yahoo.co.jp/pickup/6607487",
      "published": "12/24 22:45",
      "published_iso": "2026-12-24T22:45+09:00"
-    },
-    {
-     "id": "6607480",
-     "title": "高校で車横転し生徒死亡 刑事告訴",
-     "link": "https://news.yahoo.co.jp/pickup/6607480",
-     "published": "12/24 21:42",
-     "published_iso": "2026-12-24T21:42+09:00"
     }
    ]
   },
@@ -194,6 +194,13 @@
    "label": "経済",
    "items": [
     {
+     "id": "6607494",
+     "title": "電通過労自殺11年 問題の風化懸念",
+     "link": "https://news.yahoo.co.jp/pickup/6607494",
+     "published": "12/25 06:16",
+     "published_iso": "2026-12-25T06:16+09:00"
+    },
+    {
      "id": "6607478",
      "title": "京成押上線 25日か26日再開目指す",
      "link": "https://news.yahoo.co.jp/pickup/6607478",
@@ -241,13 +248,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607419",
      "published": "12/24 11:41",
      "published_iso": "2026-12-24T11:41+09:00"
-    },
-    {
-     "id": "6607399",
-     "title": "岩手の民放2社が経営統合 狙いは",
-     "link": "https://news.yahoo.co.jp/pickup/6607399",
-     "published": "12/24 08:58",
-     "published_iso": "2026-12-24T08:58+09:00"
     }
    ]
   },
@@ -255,6 +255,13 @@
    "id": "entertainment",
    "label": "エンタメ",
    "items": [
+    {
+     "id": "6607493",
+     "title": "MISIA 8年連続で紅組のトリ内定",
+     "link": "https://news.yahoo.co.jp/pickup/6607493",
+     "published": "12/25 06:06",
+     "published_iso": "2026-12-25T06:06+09:00"
+    },
     {
      "id": "6607488",
      "title": "ゴチ クビは増田貴久&倉科カナ",
@@ -296,13 +303,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607416",
      "published": "12/24 13:42",
      "published_iso": "2026-12-24T13:42+09:00"
-    },
-    {
-     "id": "6607423",
-     "title": "ドラマ版ハリポタ 主役声優に12歳",
-     "link": "https://news.yahoo.co.jp/pickup/6607423",
-     "published": "12/24 13:10",
-     "published_iso": "2026-12-24T13:10+09:00"
     },
     {
      "id": "6607400",

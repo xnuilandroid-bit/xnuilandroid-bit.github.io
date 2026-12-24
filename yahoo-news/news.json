@@ -1,12 +1,54 @@
 {
- "updated_at": "2026-12-24T18:31:14+09:00",
- "updated_at_display": "12/24 18:31",
+ "updated_at": "2026-12-24T19:35:48+09:00",
+ "updated_at_display": "12/24 19:35",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607464",
+     "title": "巨人復帰の菅野 推定年俸は8億円",
+     "link": "https://news.yahoo.co.jp/pickup/6607464",
+     "published": "12/24 19:05",
+     "published_iso": "2026-12-24T19:05+09:00"
+    },
+    {
+     "id": "6607463",
+     "title": "クリスマスイブ みんなの過ごし方",
+     "link": "https://news.yahoo.co.jp/pickup/6607463",
+     "published": "12/24 18:37",
+     "published_iso": "2026-12-24T18:37+09:00"
+    },
+    {
+     "id": "6607462",
+     "title": "海保 不正受給疑いで152人告発",
+     "link": "https://news.yahoo.co.jp/pickup/6607462",
+     "published": "12/24 18:35",
+     "published_iso": "2026-12-24T18:35+09:00"
+    },
+    {
+     "id": "6607460",
+     "title": "元WEST. 藤井&小瀧が新ユニット",
+     "link": "https://news.yahoo.co.jp/pickup/6607460",
+     "published": "12/24 18:27",
+     "published_iso": "2026-12-24T18:27+09:00"
+    },
+    {
+     "id": "6607459",
+     "title": "NTTドコモ障害 総務省が厳重注意",
+     "link": "https://news.yahoo.co.jp/pickup/6607459",
+     "published": "12/24 18:20",
+     "published_iso": "2026-12-24T18:20+09:00"
+    },
+    {
+     "id": "6607450",
+     "title": "強盗関与か 偽造ナンバー疑い逮捕",
+     "link": "https://news.yahoo.co.jp/pickup/6607450",
+     "published": "12/24 18:01",
+     "published_iso": "2026-12-24T18:01+09:00"
+    },
     {
      "id": "6607454",
      "title": "民主改革の会 事実上解党へ",
@@ -15,53 +57,11 @@
      "published_iso": "2026-12-24T17:47+09:00"
     },
     {
-     "id": "6607455",
-     "title": "ホンダ 日産に資本提携含め打診",
-     "link": "https://news.yahoo.co.jp/pickup/6607455",
-     "published": "12/24 17:44",
-     "published_iso": "2026-12-24T17:44+09:00"
-    },
-    {
-     "id": "6607449",
-     "title": "原沙知絵 事務所を退所&独立発表",
-     "link": "https://news.yahoo.co.jp/pickup/6607449",
-     "published": "12/24 17:21",
-     "published_iso": "2026-12-24T17:21+09:00"
-    },
-    {
-     "id": "6607444",
-     "title": "メルカリモバイル終了へ 格安SIM",
-     "link": "https://news.yahoo.co.jp/pickup/6607444",
-     "published": "12/24 16:42",
-     "published_iso": "2026-12-24T16:42+09:00"
-    },
-    {
-     "id": "6607443",
-     "title": "死刑判決不服 渡辺優樹被告が控訴",
-     "link": "https://news.yahoo.co.jp/pickup/6607443",
-     "published": "12/24 16:41",
-     "published_iso": "2026-12-24T16:41+09:00"
-    },
-    {
-     "id": "6607442",
-     "title": "ジブリパーク新施設 イメージ公開",
-     "link": "https://news.yahoo.co.jp/pickup/6607442",
-     "published": "12/24 16:35",
-     "published_iso": "2026-12-24T16:35+09:00"
-    },
-    {
-     "id": "6607441",
-     "title": "372年ぶり イブにスーパームーン",
-     "link": "https://news.yahoo.co.jp/pickup/6607441",
-     "published": "12/24 16:29",
-     "published_iso": "2026-12-24T16:29+09:00"
-    },
-    {
-     "id": "6607434",
-     "title": "Xマスは雨予想 その後は最強寒波",
-     "link": "https://news.yahoo.co.jp/pickup/6607434",
-     "published": "12/24 15:21",
-     "published_iso": "2026-12-24T15:21+09:00"
+     "id": "6607445",
+     "title": "テスラ 個人にサイバーキャブ納車",
+     "link": "https://news.yahoo.co.jp/pickup/6607445",
+     "published": "12/24 16:56",
+     "published_iso": "2026-12-24T16:56+09:00"
     }
    ]
   },
@@ -69,6 +69,27 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607463",
+     "title": "クリスマスイブ みんなの過ごし方",
+     "link": "https://news.yahoo.co.jp/pickup/6607463",
+     "published": "12/24 18:37",
+     "published_iso": "2026-12-24T18:37+09:00"
+    },
+    {
+     "id": "6607462",
+     "title": "海保 不正受給疑いで152人告発",
+     "link": "https://news.yahoo.co.jp/pickup/6607462",
+     "published": "12/24 18:35",
+     "published_iso": "2026-12-24T18:35+09:00"
+    },
+    {
+     "id": "6607453",
+     "title": "普天間返還 期日明確化へ協議開始",
+     "link": "https://news.yahoo.co.jp/pickup/6607453",
+     "published": "12/24 18:29",
+     "published_iso": "2026-12-24T18:29+09:00"
+    },
     {
      "id": "6607461",
      "title": "高齢者の医療費負担 どう考える",
@@ -89,27 +110,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607434",
      "published": "12/24 15:21",
      "published_iso": "2026-12-24T15:21+09:00"
-    },
-    {
-     "id": "6607433",
-     "title": "校外活動は必ず下見 ガイド改定案",
-     "link": "https://news.yahoo.co.jp/pickup/6607433",
-     "published": "12/24 15:11",
-     "published_iso": "2026-12-24T15:11+09:00"
-    },
-    {
-     "id": "6607432",
-     "title": "サンタ追跡作戦 今年は空自不参加",
-     "link": "https://news.yahoo.co.jp/pickup/6607432",
-     "published": "12/24 14:49",
-     "published_iso": "2026-12-24T14:49+09:00"
-    },
-    {
-     "id": "6607429",
-     "title": "築40年超の病院建て替え10%補助へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607429",
-     "published": "12/24 14:45",
-     "published_iso": "2026-12-24T14:45+09:00"
     },
     {
      "id": "6607420",
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6607464",
+     "title": "巨人復帰の菅野 推定年俸は8億円",
+     "link": "https://news.yahoo.co.jp/pickup/6607464",
+     "published": "12/24 19:05",
+     "published_iso": "2026-12-24T19:05+09:00"
+    },
+    {
      "id": "6607435",
      "title": "阪神・中野 5年総額20億円の契約",
      "link": "https://news.yahoo.co.jp/pickup/6607435",
@@ -344,13 +351,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607424",
      "published": "12/24 13:19",
      "published_iso": "2026-12-24T13:19+09:00"
-    },
-    {
-     "id": "6607421",
-     "title": "菅野智之が巨人復帰 みんなの反応",
-     "link": "https://news.yahoo.co.jp/pickup/6607421",
-     "published": "12/24 11:58",
-     "published_iso": "2026-12-24T11:58+09:00"
     },
     {
      "id": "6607409",
@@ -442,6 +442,13 @@
    "label": "科学",
    "items": [
     {
+     "id": "6607456",
+     "title": "天気予報巡る制度 米と日本で違い",
+     "link": "https://news.yahoo.co.jp/pickup/6607456",
+     "published": "12/24 19:19",
+     "published_iso": "2026-12-24T19:19+09:00"
+    },
+    {
      "id": "6607441",
      "title": "372年ぶり イブにスーパームーン",
      "link": "https://news.yahoo.co.jp/pickup/6607441",
@@ -482,13 +489,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607261",
      "published": "12/23 07:27",
      "published_iso": "2026-12-23T07:27+09:00"
-    },
-    {
-     "id": "6607219",
-     "title": "特許夢見た発明家 没後17日の吉報",
-     "link": "https://news.yahoo.co.jp/pickup/6607219",
-     "published": "12/22 17:56",
-     "published_iso": "2026-12-22T17:56+09:00"
     },
     {
      "id": "6607211",

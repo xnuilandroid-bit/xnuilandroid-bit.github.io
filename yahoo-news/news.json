@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-25T19:19:01+09:00",
- "updated_at_display": "12/25 19:19",
+ "updated_at": "2026-12-25T20:09:25+09:00",
+ "updated_at_display": "12/25 20:09",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,11 +8,18 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607593",
-     "title": "死球など用語置き換え 宮城高野連",
-     "link": "https://news.yahoo.co.jp/pickup/6607593",
-     "published": "12/25 18:48",
-     "published_iso": "2026-12-25T18:48+09:00"
+     "id": "6607598",
+     "title": "タモリ「Mステ」司会卒業を発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607598",
+     "published": "12/25 19:39",
+     "published_iso": "2026-12-25T19:39+09:00"
+    },
+    {
+     "id": "6607595",
+     "title": "主役級にU24俳優目立つ 冬ドラマ",
+     "link": "https://news.yahoo.co.jp/pickup/6607595",
+     "published": "12/25 19:28",
+     "published_iso": "2026-12-25T19:28+09:00"
     },
     {
      "id": "6607592",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607579",
      "published": "12/25 17:28",
      "published_iso": "2026-12-25T17:28+09:00"
-    },
-    {
-     "id": "6607581",
-     "title": "島田麻央 涙の全日本SP4位発進",
-     "link": "https://news.yahoo.co.jp/pickup/6607581",
-     "published": "12/25 17:21",
-     "published_iso": "2026-12-25T17:21+09:00"
     }
    ]
   },
@@ -256,6 +256,20 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607598",
+     "title": "タモリ「Mステ」司会卒業を発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607598",
+     "published": "12/25 19:39",
+     "published_iso": "2026-12-25T19:39+09:00"
+    },
+    {
+     "id": "6607595",
+     "title": "主役級にU24俳優目立つ 冬ドラマ",
+     "link": "https://news.yahoo.co.jp/pickup/6607595",
+     "published": "12/25 19:28",
+     "published_iso": "2026-12-25T19:28+09:00"
+    },
+    {
      "id": "6607566",
      "title": "中谷美紀 夫婦揃って初の雑誌表紙",
      "link": "https://news.yahoo.co.jp/pickup/6607566",
@@ -284,13 +298,6 @@
      "published_iso": "2026-12-25T11:13+09:00"
     },
     {
-     "id": "6607530",
-     "title": "堺雅人 紅白でまさかのダンス挑戦",
-     "link": "https://news.yahoo.co.jp/pickup/6607530",
-     "published": "12/25 10:38",
-     "published_iso": "2026-12-25T10:38+09:00"
-    },
-    {
      "id": "6607528",
      "title": "紅白曲順発表 大トリはミセス",
      "link": "https://news.yahoo.co.jp/pickup/6607528",
@@ -303,13 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607523",
      "published": "12/25 09:46",
      "published_iso": "2026-12-25T09:46+09:00"
-    },
-    {
-     "id": "6607499",
-     "title": "サスケくん 完全制覇→引退宣言",
-     "link": "https://news.yahoo.co.jp/pickup/6607499",
-     "published": "12/25 07:11",
-     "published_iso": "2026-12-25T07:11+09:00"
     }
    ]
   },

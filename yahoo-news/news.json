@@ -1,12 +1,26 @@
 {
- "updated_at": "2026-12-25T10:37:56+09:00",
- "updated_at_display": "12/25 10:37",
+ "updated_at": "2026-12-25T11:30:19+09:00",
+ "updated_at_display": "12/25 11:30",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607532",
+     "title": "南キャン「THE SECOND」初参戦",
+     "link": "https://news.yahoo.co.jp/pickup/6607532",
+     "published": "12/25 11:13",
+     "published_iso": "2026-12-25T11:13+09:00"
+    },
+    {
+     "id": "6607531",
+     "title": "防衛費急増 過去最大13兆円超",
+     "link": "https://news.yahoo.co.jp/pickup/6607531",
+     "published": "12/25 10:56",
+     "published_iso": "2026-12-25T10:56+09:00"
+    },
     {
      "id": "6607529",
      "title": "一般会計歳出151.6兆円 閣議決定",
@@ -36,18 +50,11 @@
      "published_iso": "2026-12-25T09:32+09:00"
     },
     {
-     "id": "6607509",
-     "title": "歌会始の儀 入選者に13歳中学生",
-     "link": "https://news.yahoo.co.jp/pickup/6607509",
-     "published": "12/25 08:43",
-     "published_iso": "2026-12-25T08:43+09:00"
-    },
-    {
-     "id": "6607507",
-     "title": "半導体輸出規制 トランプ氏署名へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607507",
-     "published": "12/25 08:28",
-     "published_iso": "2026-12-25T08:28+09:00"
+     "id": "6607516",
+     "title": "コンゴ首都で洪水 100人超が死亡",
+     "link": "https://news.yahoo.co.jp/pickup/6607516",
+     "published": "12/25 09:04",
+     "published_iso": "2026-12-25T09:04+09:00"
     },
     {
      "id": "6607504",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607504",
      "published": "12/25 08:11",
      "published_iso": "2026-12-25T08:11+09:00"
-    },
-    {
-     "id": "6607499",
-     "title": "サスケくん 完全制覇→引退宣言",
-     "link": "https://news.yahoo.co.jp/pickup/6607499",
-     "published": "12/25 07:11",
-     "published_iso": "2026-12-25T07:11+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607531",
+     "title": "防衛費急増 過去最大13兆円超",
+     "link": "https://news.yahoo.co.jp/pickup/6607531",
+     "published": "12/25 10:56",
+     "published_iso": "2026-12-25T10:56+09:00"
+    },
     {
      "id": "6607529",
      "title": "一般会計歳出151.6兆円 閣議決定",
@@ -82,13 +89,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607526",
      "published": "12/25 10:02",
      "published_iso": "2026-12-25T10:02+09:00"
-    },
-    {
-     "id": "6607518",
-     "title": "学校裁量で教育課程編成へ 答申",
-     "link": "https://news.yahoo.co.jp/pickup/6607518",
-     "published": "12/25 09:11",
-     "published_iso": "2026-12-25T09:11+09:00"
     },
     {
      "id": "6607509",
@@ -256,6 +256,27 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607534",
+     "title": "三山 テレ東歌番組でけん玉挑戦へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607534",
+     "published": "12/25 11:25",
+     "published_iso": "2026-12-25T11:25+09:00"
+    },
+    {
+     "id": "6607532",
+     "title": "南キャン「THE SECOND」初参戦",
+     "link": "https://news.yahoo.co.jp/pickup/6607532",
+     "published": "12/25 11:13",
+     "published_iso": "2026-12-25T11:13+09:00"
+    },
+    {
+     "id": "6607530",
+     "title": "堺雅人 紅白でまさかのダンス挑戦",
+     "link": "https://news.yahoo.co.jp/pickup/6607530",
+     "published": "12/25 10:38",
+     "published_iso": "2026-12-25T10:38+09:00"
+    },
+    {
      "id": "6607528",
      "title": "紅白曲順発表 大トリはミセス",
      "link": "https://news.yahoo.co.jp/pickup/6607528",
@@ -268,13 +289,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607523",
      "published": "12/25 09:46",
      "published_iso": "2026-12-25T09:46+09:00"
-    },
-    {
-     "id": "6607517",
-     "title": "ちいかわ新作アニメ 1月放送再開",
-     "link": "https://news.yahoo.co.jp/pickup/6607517",
-     "published": "12/25 09:08",
-     "published_iso": "2026-12-25T09:08+09:00"
     },
     {
      "id": "6607506",
@@ -291,25 +305,11 @@
      "published_iso": "2026-12-25T07:11+09:00"
     },
     {
-     "id": "6607493",
-     "title": "MISIA 8年連続で紅組のトリ内定",
-     "link": "https://news.yahoo.co.jp/pickup/6607493",
-     "published": "12/25 06:06",
-     "published_iso": "2026-12-25T06:06+09:00"
-    },
-    {
      "id": "6607488",
      "title": "ゴチ クビは増田貴久&倉科カナ",
      "link": "https://news.yahoo.co.jp/pickup/6607488",
      "published": "12/24 22:58",
      "published_iso": "2026-12-24T22:58+09:00"
-    },
-    {
-     "id": "6607482",
-     "title": "「コナン」放送前に一時配信 謝罪",
-     "link": "https://news.yahoo.co.jp/pickup/6607482",
-     "published": "12/24 22:02",
-     "published_iso": "2026-12-24T22:02+09:00"
     }
    ]
   },

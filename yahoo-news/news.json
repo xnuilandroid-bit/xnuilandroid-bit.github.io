@@ -1,12 +1,33 @@
 {
- "updated_at": "2026-12-25T13:25:00+09:00",
- "updated_at_display": "12/25 13:25",
+ "updated_at": "2026-12-25T14:24:26+09:00",
+ "updated_at_display": "12/25 14:24",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607560",
+     "title": "マイナポータル 30万人分漏えいか",
+     "link": "https://news.yahoo.co.jp/pickup/6607560",
+     "published": "12/25 14:00",
+     "published_iso": "2026-12-25T14:00+09:00"
+    },
+    {
+     "id": "6607552",
+     "title": "首相 小泉防衛相を続投させる考え",
+     "link": "https://news.yahoo.co.jp/pickup/6607552",
+     "published": "12/25 13:42",
+     "published_iso": "2026-12-25T13:42+09:00"
+    },
+    {
+     "id": "6607556",
+     "title": "週末ピークに冬の嵐 警戒を",
+     "link": "https://news.yahoo.co.jp/pickup/6607556",
+     "published": "12/25 13:40",
+     "published_iso": "2026-12-25T13:40+09:00"
+    },
     {
      "id": "6607553",
      "title": "セカスト カード番号などが漏えい",
@@ -22,18 +43,11 @@
      "published_iso": "2026-12-25T12:55+09:00"
     },
     {
-     "id": "6607548",
-     "title": "マックCM 堺雅人が「猪突猛進」",
-     "link": "https://news.yahoo.co.jp/pickup/6607548",
-     "published": "12/25 12:37",
-     "published_iso": "2026-12-25T12:37+09:00"
-    },
-    {
-     "id": "6607547",
-     "title": "利上げ 若者の住宅ローン事情変化",
-     "link": "https://news.yahoo.co.jp/pickup/6607547",
-     "published": "12/25 12:23",
-     "published_iso": "2026-12-25T12:23+09:00"
+     "id": "6607550",
+     "title": "大人用ランドセル なぜ注目集まる",
+     "link": "https://news.yahoo.co.jp/pickup/6607550",
+     "published": "12/25 12:49",
+     "published_iso": "2026-12-25T12:49+09:00"
     },
     {
      "id": "6607546",
@@ -41,20 +55,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607546",
      "published": "12/25 12:21",
      "published_iso": "2026-12-25T12:21+09:00"
-    },
-    {
-     "id": "6607544",
-     "title": "思いやり予算 負担額大幅増で合意",
-     "link": "https://news.yahoo.co.jp/pickup/6607544",
-     "published": "12/25 12:09",
-     "published_iso": "2026-12-25T12:09+09:00"
-    },
-    {
-     "id": "6607533",
-     "title": "欧州27年は選挙イヤー 焦点は",
-     "link": "https://news.yahoo.co.jp/pickup/6607533",
-     "published": "12/25 11:33",
-     "published_iso": "2026-12-25T11:33+09:00"
     },
     {
      "id": "6607535",
@@ -69,6 +69,20 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607552",
+     "title": "首相 小泉防衛相を続投させる考え",
+     "link": "https://news.yahoo.co.jp/pickup/6607552",
+     "published": "12/25 13:42",
+     "published_iso": "2026-12-25T13:42+09:00"
+    },
+    {
+     "id": "6607556",
+     "title": "週末ピークに冬の嵐 警戒を",
+     "link": "https://news.yahoo.co.jp/pickup/6607556",
+     "published": "12/25 13:40",
+     "published_iso": "2026-12-25T13:40+09:00"
+    },
     {
      "id": "6607544",
      "title": "思いやり予算 負担額大幅増で合意",
@@ -98,25 +112,11 @@
      "published_iso": "2026-12-25T10:02+09:00"
     },
     {
-     "id": "6607509",
-     "title": "歌会始の儀 入選者に13歳中学生",
-     "link": "https://news.yahoo.co.jp/pickup/6607509",
-     "published": "12/25 08:43",
-     "published_iso": "2026-12-25T08:43+09:00"
-    },
-    {
      "id": "6607503",
      "title": "米軍司令部 厚木基地に移転で調整",
      "link": "https://news.yahoo.co.jp/pickup/6607503",
      "published": "12/25 07:38",
      "published_iso": "2026-12-25T07:38+09:00"
-    },
-    {
-     "id": "6607501",
-     "title": "広く雨や雪 寒いクリスマスに",
-     "link": "https://news.yahoo.co.jp/pickup/6607501",
-     "published": "12/25 07:29",
-     "published_iso": "2026-12-25T07:29+09:00"
     },
     {
      "id": "6607496",
@@ -380,6 +380,20 @@
    "label": "IT",
    "items": [
     {
+     "id": "6607560",
+     "title": "マイナポータル 30万人分漏えいか",
+     "link": "https://news.yahoo.co.jp/pickup/6607560",
+     "published": "12/25 14:00",
+     "published_iso": "2026-12-25T14:00+09:00"
+    },
+    {
+     "id": "6607557",
+     "title": "経産省がサカナAIに最大220億円",
+     "link": "https://news.yahoo.co.jp/pickup/6607557",
+     "published": "12/25 13:42",
+     "published_iso": "2026-12-25T13:42+09:00"
+    },
+    {
      "id": "6607504",
      "title": "メタのAI眼鏡 オランダで販売禁止",
      "link": "https://news.yahoo.co.jp/pickup/6607504",
@@ -420,20 +434,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607445",
      "published": "12/24 16:56",
      "published_iso": "2026-12-24T16:56+09:00"
-    },
-    {
-     "id": "6607444",
-     "title": "メルカリモバイル終了へ 格安SIM",
-     "link": "https://news.yahoo.co.jp/pickup/6607444",
-     "published": "12/24 16:42",
-     "published_iso": "2026-12-24T16:42+09:00"
-    },
-    {
-     "id": "6607415",
-     "title": "DAZN 事業‌売却や合併など模索",
-     "link": "https://news.yahoo.co.jp/pickup/6607415",
-     "published": "12/24 11:54",
-     "published_iso": "2026-12-24T11:54+09:00"
     }
    ]
   },
@@ -441,6 +441,13 @@
    "id": "science",
    "label": "科学",
    "items": [
+    {
+     "id": "6607558",
+     "title": "中国が小惑星試料採取 日米を追う",
+     "link": "https://news.yahoo.co.jp/pickup/6607558",
+     "published": "12/25 14:09",
+     "published_iso": "2026-12-25T14:09+09:00"
+    },
     {
      "id": "6607539",
      "title": "最新ゲーム字小さい? 中高年に壁",
@@ -489,13 +496,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607328",
      "published": "12/23 16:52",
      "published_iso": "2026-12-23T16:52+09:00"
-    },
-    {
-     "id": "6607291",
-     "title": "ISS冷却設備故障 修復で船外へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607291",
-     "published": "12/23 11:59",
-     "published_iso": "2026-12-23T11:59+09:00"
     }
    ]
   },

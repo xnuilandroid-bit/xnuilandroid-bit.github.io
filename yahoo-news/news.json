@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-27T00:16:50+09:00",
- "updated_at_display": "12/27 00:16",
+ "updated_at": "2026-12-27T07:26:40+09:00",
+ "updated_at_display": "12/27 07:26",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607738",
+     "title": "指骨折の渡辺翔太 鎮痛剤飲み公演",
+     "link": "https://news.yahoo.co.jp/pickup/6607738",
+     "published": "12/27 07:23",
+     "published_iso": "2026-12-27T07:23+09:00"
+    },
+    {
      "id": "6607726",
      "title": "M!LK佐野涙 5大ドームツアー決定",
      "link": "https://news.yahoo.co.jp/pickup/6607726",
@@ -303,13 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607653",
      "published": "12/26 11:40",
      "published_iso": "2026-12-26T11:40+09:00"
-    },
-    {
-     "id": "6607644",
-     "title": "タモリ卒業挨拶「言わない」美学",
-     "link": "https://news.yahoo.co.jp/pickup/6607644",
-     "published": "12/26 10:28",
-     "published_iso": "2026-12-26T10:28+09:00"
     }
    ]
   },
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6607739",
+     "title": "中井亜美が初V 全日本フィギュア",
+     "link": "https://news.yahoo.co.jp/pickup/6607739",
+     "published": "12/27 07:24",
+     "published_iso": "2026-12-27T07:24+09:00"
+    },
     {
      "id": "6607725",
      "title": "上福ゆき プロレス引退試合で搬送",
@@ -358,13 +365,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607657",
      "published": "12/26 12:25",
      "published_iso": "2026-12-26T12:25+09:00"
-    },
-    {
-     "id": "6607629",
-     "title": "中井亜美SP首位 練習不調も一変",
-     "link": "https://news.yahoo.co.jp/pickup/6607629",
-     "published": "12/26 07:48",
-     "published_iso": "2026-12-26T07:48+09:00"
     },
     {
      "id": "6607623",

@@ -1,12 +1,19 @@
 {
- "updated_at": "2026-12-28T06:50:45+09:00",
- "updated_at_display": "12/28 06:50",
+ "updated_at": "2026-12-28T07:28:19+09:00",
+ "updated_at_display": "12/28 07:28",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607858",
+     "title": "積雪や凍結 30日にかけ道路影響大",
+     "link": "https://news.yahoo.co.jp/pickup/6607858",
+     "published": "12/28 07:07",
+     "published_iso": "2026-12-28T07:07+09:00"
+    },
     {
      "id": "6607857",
      "title": "ため池で小1男子死亡 溺れたか",
@@ -55,13 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607844",
      "published": "12/27 22:41",
      "published_iso": "2026-12-27T22:41+09:00"
-    },
-    {
-     "id": "6607831",
-     "title": "北海道6棟火災 住民「ショック」",
-     "link": "https://news.yahoo.co.jp/pickup/6607831",
-     "published": "12/27 20:55",
-     "published_iso": "2026-12-27T20:55+09:00"
     }
    ]
   },
@@ -70,18 +70,18 @@
    "label": "国内",
    "items": [
     {
+     "id": "6607858",
+     "title": "積雪や凍結 30日にかけ道路影響大",
+     "link": "https://news.yahoo.co.jp/pickup/6607858",
+     "published": "12/28 07:07",
+     "published_iso": "2026-12-28T07:07+09:00"
+    },
+    {
      "id": "6607819",
      "title": "今年の漢字「旺」呼びかけた思い",
      "link": "https://news.yahoo.co.jp/pickup/6607819",
      "published": "12/27 19:19",
      "published_iso": "2026-12-27T19:19+09:00"
-    },
-    {
-     "id": "6607817",
-     "title": "年越しは荒天恐れ 正月は寒波予想",
-     "link": "https://news.yahoo.co.jp/pickup/6607817",
-     "published": "12/27 18:52",
-     "published_iso": "2026-12-27T18:52+09:00"
     },
     {
      "id": "6607801",

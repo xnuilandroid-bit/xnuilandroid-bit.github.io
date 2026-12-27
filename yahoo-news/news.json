@@ -1,12 +1,19 @@
 {
- "updated_at": "2026-12-28T00:27:15+09:00",
- "updated_at_display": "12/28 00:27",
+ "updated_at": "2026-12-28T06:14:33+09:00",
+ "updated_at_display": "12/28 06:14",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607854",
+     "title": "村上宗隆の弟慶太 社会人チームへ",
+     "link": "https://news.yahoo.co.jp/pickup/6607854",
+     "published": "12/28 06:08",
+     "published_iso": "2026-12-28T06:08+09:00"
+    },
     {
      "id": "6607852",
      "title": "てつや 妻・峯岸みなみの妊娠報告",
@@ -48,13 +55,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607842",
      "published": "12/27 22:20",
      "published_iso": "2026-12-27T22:20+09:00"
-    },
-    {
-     "id": "6607839",
-     "title": "大法院長弾劾で中高生らデモ 韓国",
-     "link": "https://news.yahoo.co.jp/pickup/6607839",
-     "published": "12/27 21:49",
-     "published_iso": "2026-12-27T21:49+09:00"
     },
     {
      "id": "6607831",
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6607854",
+     "title": "村上宗隆の弟慶太 社会人チームへ",
+     "link": "https://news.yahoo.co.jp/pickup/6607854",
+     "published": "12/28 06:08",
+     "published_iso": "2026-12-28T06:08+09:00"
+    },
+    {
      "id": "6607853",
      "title": "富永啓生3P10本成功 リーグ最多",
      "link": "https://news.yahoo.co.jp/pickup/6607853",
@@ -365,13 +372,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607796",
      "published": "12/27 16:29",
      "published_iso": "2026-12-27T16:29+09:00"
-    },
-    {
-     "id": "6607795",
-     "title": "有馬記念 クロワデュノール復活V",
-     "link": "https://news.yahoo.co.jp/pickup/6607795",
-     "published": "12/27 15:52",
-     "published_iso": "2026-12-27T15:52+09:00"
     }
    ]
   },

@@ -1,12 +1,19 @@
 {
- "updated_at": "2026-12-27T08:59:40+09:00",
- "updated_at_display": "12/27 08:59",
+ "updated_at": "2026-12-27T09:56:14+09:00",
+ "updated_at_display": "12/27 09:56",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607752",
+     "title": "紅白 なぜ新曲より過去曲を重視",
+     "link": "https://news.yahoo.co.jp/pickup/6607752",
+     "published": "12/27 08:56",
+     "published_iso": "2026-12-27T08:56+09:00"
+    },
     {
      "id": "6607751",
      "title": "元オリ阿部翔太が台湾球団へ 妻涙",
@@ -22,16 +29,23 @@
      "published_iso": "2026-12-27T08:36+09:00"
     },
     {
+     "id": "6607749",
+     "title": "視察の宿泊先など 蔵内氏が選定か",
+     "link": "https://news.yahoo.co.jp/pickup/6607749",
+     "published": "12/27 08:28",
+     "published_iso": "2026-12-27T08:28+09:00"
+    },
+    {
+     "id": "6607748",
+     "title": "総裁選で高市氏支持 維新代表明言",
+     "link": "https://news.yahoo.co.jp/pickup/6607748",
+     "published": "12/27 08:17",
+     "published_iso": "2026-12-27T08:17+09:00"
+    },
+    {
      "id": "6607746",
      "title": "日本海側中心に雪 車立ち往生警戒",
      "link": "https://news.yahoo.co.jp/pickup/6607746",
-     "published": "12/27 08:00",
-     "published_iso": "2026-12-27T08:00+09:00"
-    },
-    {
-     "id": "6607745",
-     "title": "急拡大するコメ兵 売上高5年で4倍",
-     "link": "https://news.yahoo.co.jp/pickup/6607745",
      "published": "12/27 08:00",
      "published_iso": "2026-12-27T08:00+09:00"
     },
@@ -48,20 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607743",
      "published": "12/27 07:46",
      "published_iso": "2026-12-27T07:46+09:00"
-    },
-    {
-     "id": "6607741",
-     "title": "出生率の目標値 13県が取り下げ",
-     "link": "https://news.yahoo.co.jp/pickup/6607741",
-     "published": "12/27 07:37",
-     "published_iso": "2026-12-27T07:37+09:00"
-    },
-    {
-     "id": "6607742",
-     "title": "久保田と井口 M-1酷評の声に持論",
-     "link": "https://news.yahoo.co.jp/pickup/6607742",
-     "published": "12/27 07:33",
-     "published_iso": "2026-12-27T07:33+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607754",
+     "title": "特別防衛監察 協力ためらう自衛官",
+     "link": "https://news.yahoo.co.jp/pickup/6607754",
+     "published": "12/27 09:20",
+     "published_iso": "2026-12-27T09:20+09:00"
+    },
     {
      "id": "6607748",
      "title": "総裁選で高市氏支持 維新代表明言",
@@ -105,13 +112,6 @@
      "published_iso": "2026-12-26T21:08+09:00"
     },
     {
-     "id": "6607712",
-     "title": "「私的訓練」巡るアンケ 内容判明",
-     "link": "https://news.yahoo.co.jp/pickup/6607712",
-     "published": "12/26 20:59",
-     "published_iso": "2026-12-26T20:59+09:00"
-    },
-    {
      "id": "6607672",
      "title": "防衛相会見 フリー記者同士が応酬",
      "link": "https://news.yahoo.co.jp/pickup/6607672",
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6607753",
+     "title": "露が大規模攻撃準備か ウ側が警告",
+     "link": "https://news.yahoo.co.jp/pickup/6607753",
+     "published": "12/27 09:05",
+     "published_iso": "2026-12-27T09:05+09:00"
+    },
     {
      "id": "6607708",
      "title": "米5割「中国国力は対等以上」調査",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607631",
      "published": "12/26 08:05",
      "published_iso": "2026-12-26T08:05+09:00"
-    },
-    {
-     "id": "6607614",
-     "title": "Xマス停戦 露とウ互いに違反主張",
-     "link": "https://news.yahoo.co.jp/pickup/6607614",
-     "published": "12/25 22:35",
-     "published_iso": "2026-12-25T22:35+09:00"
     }
    ]
   },
@@ -193,6 +193,13 @@
    "id": "business",
    "label": "経済",
    "items": [
+    {
+     "id": "6607756",
+     "title": "地方競馬 外国人厩務員が急増",
+     "link": "https://news.yahoo.co.jp/pickup/6607756",
+     "published": "12/27 09:37",
+     "published_iso": "2026-12-27T09:37+09:00"
+    },
     {
      "id": "6607745",
      "title": "急拡大するコメ兵 売上高5年で4倍",
@@ -227,13 +234,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607675",
      "published": "12/26 15:44",
      "published_iso": "2026-12-26T15:44+09:00"
-    },
-    {
-     "id": "6607665",
-     "title": "おばあちゃん風ニットが人気 背景",
-     "link": "https://news.yahoo.co.jp/pickup/6607665",
-     "published": "12/26 14:12",
-     "published_iso": "2026-12-26T14:12+09:00"
     },
     {
      "id": "6607664",
@@ -318,6 +318,13 @@
    "label": "スポーツ",
    "items": [
     {
+     "id": "6607757",
+     "title": "島田麻央の連勝止まる 一番悔しい",
+     "link": "https://news.yahoo.co.jp/pickup/6607757",
+     "published": "12/27 09:50",
+     "published_iso": "2026-12-27T09:50+09:00"
+    },
+    {
      "id": "6607751",
      "title": "元オリ阿部翔太が台湾球団へ 妻涙",
      "link": "https://news.yahoo.co.jp/pickup/6607751",
@@ -358,13 +365,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607702",
      "published": "12/26 19:23",
      "published_iso": "2026-12-26T19:23+09:00"
-    },
-    {
-     "id": "6607697",
-     "title": "しょまりん4位発進 観客は大歓声",
-     "link": "https://news.yahoo.co.jp/pickup/6607697",
-     "published": "12/26 18:42",
-     "published_iso": "2026-12-26T18:42+09:00"
     },
     {
      "id": "6607688",
@@ -442,6 +442,13 @@
    "label": "科学",
    "items": [
     {
+     "id": "6607755",
+     "title": "研修医に密着 理想と現実に葛藤",
+     "link": "https://news.yahoo.co.jp/pickup/6607755",
+     "published": "12/27 09:33",
+     "published_iso": "2026-12-27T09:33+09:00"
+    },
+    {
      "id": "6607706",
      "title": "冬の寒さ3種類 年越しは湿気寒か",
      "link": "https://news.yahoo.co.jp/pickup/6607706",
@@ -489,13 +496,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607558",
      "published": "12/25 14:09",
      "published_iso": "2026-12-25T14:09+09:00"
-    },
-    {
-     "id": "6607539",
-     "title": "最新ゲーム字小さい? 中高年に壁",
-     "link": "https://news.yahoo.co.jp/pickup/6607539",
-     "published": "12/25 11:55",
-     "published_iso": "2026-12-25T11:55+09:00"
     }
    ]
   },

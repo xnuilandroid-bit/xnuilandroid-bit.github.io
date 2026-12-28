@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-28T10:45:04+09:00",
- "updated_at_display": "12/28 10:45",
+ "updated_at": "2026-12-28T11:34:56+09:00",
+ "updated_at_display": "12/28 11:34",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,18 +8,39 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607885",
-     "title": "植松聖死刑囚含む2人の死刑執行",
-     "link": "https://news.yahoo.co.jp/pickup/6607885",
-     "published": "12/28 09:50",
-     "published_iso": "2026-12-28T09:50+09:00"
+     "id": "6607888",
+     "title": "植松死刑囚 11月に3度目再審請求",
+     "link": "https://news.yahoo.co.jp/pickup/6607888",
+     "published": "12/28 10:58",
+     "published_iso": "2026-12-28T10:58+09:00"
     },
     {
-     "id": "6607884",
-     "title": "関文科相 首相に辞表を提出",
-     "link": "https://news.yahoo.co.jp/pickup/6607884",
-     "published": "12/28 09:39",
-     "published_iso": "2026-12-28T09:39+09:00"
+     "id": "6607889",
+     "title": "関文科相が辞任 事実上の更迭",
+     "link": "https://news.yahoo.co.jp/pickup/6607889",
+     "published": "12/28 10:55",
+     "published_iso": "2026-12-28T10:55+09:00"
+    },
+    {
+     "id": "6607886",
+     "title": "文科相の後任 高階恵美子氏で調整",
+     "link": "https://news.yahoo.co.jp/pickup/6607886",
+     "published": "12/28 10:24",
+     "published_iso": "2026-12-28T10:24+09:00"
+    },
+    {
+     "id": "6607881",
+     "title": "子10人産んだ40歳母の暮らしぶり",
+     "link": "https://news.yahoo.co.jp/pickup/6607881",
+     "published": "12/28 10:23",
+     "published_iso": "2026-12-28T10:23+09:00"
+    },
+    {
+     "id": "6607879",
+     "title": "漏えい 問われるデータ「持ち方」",
+     "link": "https://news.yahoo.co.jp/pickup/6607879",
+     "published": "12/28 09:28",
+     "published_iso": "2026-12-28T09:28+09:00"
     },
     {
      "id": "6607880",
@@ -36,32 +57,11 @@
      "published_iso": "2026-12-28T09:17+09:00"
     },
     {
-     "id": "6607876",
-     "title": "半導体輸出規制 米大統領が容認へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607876",
-     "published": "12/28 09:08",
-     "published_iso": "2026-12-28T09:08+09:00"
-    },
-    {
      "id": "6607871",
      "title": "日ハム 臨時コーチにM-1王者検討",
      "link": "https://news.yahoo.co.jp/pickup/6607871",
      "published": "12/28 08:29",
      "published_iso": "2026-12-28T08:29+09:00"
-    },
-    {
-     "id": "6607872",
-     "title": "35歳で体に異変 2児の母難病に",
-     "link": "https://news.yahoo.co.jp/pickup/6607872",
-     "published": "12/28 08:16",
-     "published_iso": "2026-12-28T08:16+09:00"
-    },
-    {
-     "id": "6607868",
-     "title": "私的訓練 逮捕前OBが「陳述書」",
-     "link": "https://news.yahoo.co.jp/pickup/6607868",
-     "published": "12/28 08:15",
-     "published_iso": "2026-12-28T08:15+09:00"
     }
    ]
   },
@@ -69,6 +69,27 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607891",
+     "title": "海外赴任の妻に同行 30歳で主夫に",
+     "link": "https://news.yahoo.co.jp/pickup/6607891",
+     "published": "12/28 11:19",
+     "published_iso": "2026-12-28T11:19+09:00"
+    },
+    {
+     "id": "6607888",
+     "title": "植松死刑囚 11月に3度目再審請求",
+     "link": "https://news.yahoo.co.jp/pickup/6607888",
+     "published": "12/28 10:58",
+     "published_iso": "2026-12-28T10:58+09:00"
+    },
+    {
+     "id": "6607889",
+     "title": "関文科相が辞任 事実上の更迭",
+     "link": "https://news.yahoo.co.jp/pickup/6607889",
+     "published": "12/28 10:55",
+     "published_iso": "2026-12-28T10:55+09:00"
+    },
     {
      "id": "6607886",
      "title": "文科相の後任 高階恵美子氏で調整",
@@ -91,20 +112,6 @@
      "published_iso": "2026-12-28T09:50+09:00"
     },
     {
-     "id": "6607884",
-     "title": "関文科相 首相に辞表を提出",
-     "link": "https://news.yahoo.co.jp/pickup/6607884",
-     "published": "12/28 09:39",
-     "published_iso": "2026-12-28T09:39+09:00"
-    },
-    {
-     "id": "6607869",
-     "title": "施設外分娩 24年に全国で651件",
-     "link": "https://news.yahoo.co.jp/pickup/6607869",
-     "published": "12/28 08:22",
-     "published_iso": "2026-12-28T08:22+09:00"
-    },
-    {
      "id": "6607858",
      "title": "積雪や凍結 30日にかけ道路影響大",
      "link": "https://news.yahoo.co.jp/pickup/6607858",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607819",
      "published": "12/27 19:19",
      "published_iso": "2026-12-27T19:19+09:00"
-    },
-    {
-     "id": "6607801",
-     "title": "維新 不同意性交罪の見直しに着手",
-     "link": "https://news.yahoo.co.jp/pickup/6607801",
-     "published": "12/27 17:04",
-     "published_iso": "2026-12-27T17:04+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6607890",
+     "title": "変わり種も 地域色濃い「雑煮」",
+     "link": "https://news.yahoo.co.jp/pickup/6607890",
+     "published": "12/28 11:02",
+     "published_iso": "2026-12-28T11:02+09:00"
+    },
+    {
      "id": "6607887",
      "title": "死刑執行 相模原殺傷事件をたどる",
      "link": "https://news.yahoo.co.jp/pickup/6607887",
@@ -551,13 +558,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607850",
      "published": "12/27 23:22",
      "published_iso": "2026-12-27T23:22+09:00"
-    },
-    {
-     "id": "6607828",
-     "title": "新聞販売店火事 4人目の遺体発見",
-     "link": "https://news.yahoo.co.jp/pickup/6607828",
-     "published": "12/27 20:32",
-     "published_iso": "2026-12-27T20:32+09:00"
     }
    ]
   }

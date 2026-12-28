@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-28T18:41:14+09:00",
- "updated_at_display": "12/28 18:41",
+ "updated_at": "2026-12-28T19:34:39+09:00",
+ "updated_at_display": "12/28 19:34",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,18 +8,39 @@
    "label": "主要",
    "items": [
     {
+     "id": "6607955",
+     "title": "乃木坂驚き 堺雅人とダンス共演へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607955",
+     "published": "12/28 19:13",
+     "published_iso": "2026-12-28T19:13+09:00"
+    },
+    {
+     "id": "6607951",
+     "title": "東海大福岡が涙の初V バスケ女子",
+     "link": "https://news.yahoo.co.jp/pickup/6607951",
+     "published": "12/28 18:47",
+     "published_iso": "2026-12-28T18:47+09:00"
+    },
+    {
+     "id": "6607952",
+     "title": "熊本地震「母子避難所」が支えに",
+     "link": "https://news.yahoo.co.jp/pickup/6607952",
+     "published": "12/28 18:45",
+     "published_iso": "2026-12-28T18:45+09:00"
+    },
+    {
+     "id": "6607948",
+     "title": "キューバ指導者に亡命圧力 米報道",
+     "link": "https://news.yahoo.co.jp/pickup/6607948",
+     "published": "12/28 18:31",
+     "published_iso": "2026-12-28T18:31+09:00"
+    },
+    {
      "id": "6607949",
      "title": "信長巡る伝説の巨石 40m下に転落",
      "link": "https://news.yahoo.co.jp/pickup/6607949",
      "published": "12/28 18:25",
      "published_iso": "2026-12-28T18:25+09:00"
-    },
-    {
-     "id": "6607946",
-     "title": "熊本地震 親子を支えた母子避難所",
-     "link": "https://news.yahoo.co.jp/pickup/6607946",
-     "published": "12/28 18:12",
-     "published_iso": "2026-12-28T18:12+09:00"
     },
     {
      "id": "6607945",
@@ -36,27 +57,6 @@
      "published_iso": "2026-12-28T17:34+09:00"
     },
     {
-     "id": "6607935",
-     "title": "ハワイで住民流出 住宅価格が高騰",
-     "link": "https://news.yahoo.co.jp/pickup/6607935",
-     "published": "12/28 17:18",
-     "published_iso": "2026-12-28T17:18+09:00"
-    },
-    {
-     "id": "6607936",
-     "title": "ハウステンボス 2年ぶり値上げへ",
-     "link": "https://news.yahoo.co.jp/pickup/6607936",
-     "published": "12/28 17:03",
-     "published_iso": "2026-12-28T17:03+09:00"
-    },
-    {
-     "id": "6607939",
-     "title": "米軍がキューバに精密攻撃を実施",
-     "link": "https://news.yahoo.co.jp/pickup/6607939",
-     "published": "12/28 16:46",
-     "published_iso": "2026-12-28T16:46+09:00"
-    },
-    {
      "id": "6607921",
      "title": "植松死刑囚執行巡り 代理人が批判",
      "link": "https://news.yahoo.co.jp/pickup/6607921",
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607954",
+     "title": "高市首相 邦人の安全確保を最優先",
+     "link": "https://news.yahoo.co.jp/pickup/6607954",
+     "published": "12/28 19:11",
+     "published_iso": "2026-12-28T19:11+09:00"
+    },
     {
      "id": "6607927",
      "title": "常陸宮さまが退院 脳梗塞と診断",
@@ -96,13 +103,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607912",
      "published": "12/28 14:13",
      "published_iso": "2026-12-28T14:13+09:00"
-    },
-    {
-     "id": "6607908",
-     "title": "死刑執行 山下法相「慎重な検討」",
-     "link": "https://news.yahoo.co.jp/pickup/6607908",
-     "published": "12/28 14:02",
-     "published_iso": "2026-12-28T14:02+09:00"
     },
     {
      "id": "6607897",
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607955",
+     "title": "乃木坂驚き 堺雅人とダンス共演へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607955",
+     "published": "12/28 19:13",
+     "published_iso": "2026-12-28T19:13+09:00"
+    },
+    {
      "id": "6607945",
      "title": "辺見えみり 1歳年上の男性と結婚",
      "link": "https://news.yahoo.co.jp/pickup/6607945",
@@ -275,13 +282,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607922",
      "published": "12/28 15:22",
      "published_iso": "2026-12-28T15:22+09:00"
-    },
-    {
-     "id": "6607910",
-     "title": "高橋文哉 南田南支えられ良かった",
-     "link": "https://news.yahoo.co.jp/pickup/6607910",
-     "published": "12/28 14:03",
-     "published_iso": "2026-12-28T14:03+09:00"
     },
     {
      "id": "6607906",
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6607951",
+     "title": "東海大福岡が涙の初V バスケ女子",
+     "link": "https://news.yahoo.co.jp/pickup/6607951",
+     "published": "12/28 18:47",
+     "published_iso": "2026-12-28T18:47+09:00"
+    },
     {
      "id": "6607904",
      "title": "泉谷と亀田 25歳の騎手2人引退へ",
@@ -365,13 +372,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607809",
      "published": "12/27 18:09",
      "published_iso": "2026-12-27T18:09+09:00"
-    },
-    {
-     "id": "6607810",
-     "title": "「信じられない」紀平Vに大喜び",
-     "link": "https://news.yahoo.co.jp/pickup/6607810",
-     "published": "12/27 17:59",
-     "published_iso": "2026-12-27T17:59+09:00"
     }
    ]
   },
@@ -379,6 +379,13 @@
    "id": "it",
    "label": "IT",
    "items": [
+    {
+     "id": "6607953",
+     "title": "AI性暴力 18歳未満時に3.7%被害",
+     "link": "https://news.yahoo.co.jp/pickup/6607953",
+     "published": "12/28 19:20",
+     "published_iso": "2026-12-28T19:20+09:00"
+    },
     {
      "id": "6607934",
      "title": "SNSやAI追い風 一人旅じわり人気",
@@ -427,13 +434,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607788",
      "published": "12/27 15:08",
      "published_iso": "2026-12-27T15:08+09:00"
-    },
-    {
-     "id": "6607707",
-     "title": "Anthropic広報が明かす AI実践術",
-     "link": "https://news.yahoo.co.jp/pickup/6607707",
-     "published": "12/26 20:00",
-     "published_iso": "2026-12-26T20:00+09:00"
     }
    ]
   },
@@ -504,18 +504,18 @@
    "label": "地域",
    "items": [
     {
+     "id": "6607952",
+     "title": "熊本地震「母子避難所」が支えに",
+     "link": "https://news.yahoo.co.jp/pickup/6607952",
+     "published": "12/28 18:45",
+     "published_iso": "2026-12-28T18:45+09:00"
+    },
+    {
      "id": "6607949",
      "title": "信長巡る伝説の巨石 40m下に転落",
      "link": "https://news.yahoo.co.jp/pickup/6607949",
      "published": "12/28 18:25",
      "published_iso": "2026-12-28T18:25+09:00"
-    },
-    {
-     "id": "6607946",
-     "title": "熊本地震 親子を支えた母子避難所",
-     "link": "https://news.yahoo.co.jp/pickup/6607946",
-     "published": "12/28 18:12",
-     "published_iso": "2026-12-28T18:12+09:00"
     },
     {
      "id": "6607933",

@@ -1,12 +1,47 @@
 {
- "updated_at": "2026-12-28T11:34:56+09:00",
- "updated_at_display": "12/28 11:34",
+ "updated_at": "2026-12-28T12:35:51+09:00",
+ "updated_at_display": "12/28 12:35",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
    "id": "top-picks",
    "label": "主要",
    "items": [
+    {
+     "id": "6607896",
+     "title": "沢尻主演「1リットルの涙」再放送",
+     "link": "https://news.yahoo.co.jp/pickup/6607896",
+     "published": "12/28 12:21",
+     "published_iso": "2026-12-28T12:21+09:00"
+    },
+    {
+     "id": "6607893",
+     "title": "玉置浩二が紅白に 亡き友思い歌唱",
+     "link": "https://news.yahoo.co.jp/pickup/6607893",
+     "published": "12/28 12:17",
+     "published_iso": "2026-12-28T12:17+09:00"
+    },
+    {
+     "id": "6607897",
+     "title": "関文科相 辞任の決意は「昨日」",
+     "link": "https://news.yahoo.co.jp/pickup/6607897",
+     "published": "12/28 12:16",
+     "published_iso": "2026-12-28T12:16+09:00"
+    },
+    {
+     "id": "6607895",
+     "title": "30歳 会社辞め妻の海外赴任に同行",
+     "link": "https://news.yahoo.co.jp/pickup/6607895",
+     "published": "12/28 11:59",
+     "published_iso": "2026-12-28T11:59+09:00"
+    },
+    {
+     "id": "6607894",
+     "title": "関文科相辞任 後任に高階恵美子氏",
+     "link": "https://news.yahoo.co.jp/pickup/6607894",
+     "published": "12/28 11:54",
+     "published_iso": "2026-12-28T11:54+09:00"
+    },
     {
      "id": "6607888",
      "title": "植松死刑囚 11月に3度目再審請求",
@@ -15,18 +50,11 @@
      "published_iso": "2026-12-28T10:58+09:00"
     },
     {
-     "id": "6607889",
-     "title": "関文科相が辞任 事実上の更迭",
-     "link": "https://news.yahoo.co.jp/pickup/6607889",
-     "published": "12/28 10:55",
-     "published_iso": "2026-12-28T10:55+09:00"
-    },
-    {
-     "id": "6607886",
-     "title": "文科相の後任 高階恵美子氏で調整",
-     "link": "https://news.yahoo.co.jp/pickup/6607886",
-     "published": "12/28 10:24",
-     "published_iso": "2026-12-28T10:24+09:00"
+     "id": "6607887",
+     "title": "死刑執行 相模原殺傷事件をたどる",
+     "link": "https://news.yahoo.co.jp/pickup/6607887",
+     "published": "12/28 10:43",
+     "published_iso": "2026-12-28T10:43+09:00"
     },
     {
      "id": "6607881",
@@ -34,34 +62,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607881",
      "published": "12/28 10:23",
      "published_iso": "2026-12-28T10:23+09:00"
-    },
-    {
-     "id": "6607879",
-     "title": "漏えい 問われるデータ「持ち方」",
-     "link": "https://news.yahoo.co.jp/pickup/6607879",
-     "published": "12/28 09:28",
-     "published_iso": "2026-12-28T09:28+09:00"
-    },
-    {
-     "id": "6607880",
-     "title": "河野氏評価の半数 東国原氏に投票",
-     "link": "https://news.yahoo.co.jp/pickup/6607880",
-     "published": "12/28 09:20",
-     "published_iso": "2026-12-28T09:20+09:00"
-    },
-    {
-     "id": "6607878",
-     "title": "剛力 ドラマで油1本かけられる",
-     "link": "https://news.yahoo.co.jp/pickup/6607878",
-     "published": "12/28 09:17",
-     "published_iso": "2026-12-28T09:17+09:00"
-    },
-    {
-     "id": "6607871",
-     "title": "日ハム 臨時コーチにM-1王者検討",
-     "link": "https://news.yahoo.co.jp/pickup/6607871",
-     "published": "12/28 08:29",
-     "published_iso": "2026-12-28T08:29+09:00"
     }
    ]
   },
@@ -70,11 +70,25 @@
    "label": "国内",
    "items": [
     {
-     "id": "6607891",
-     "title": "海外赴任の妻に同行 30歳で主夫に",
-     "link": "https://news.yahoo.co.jp/pickup/6607891",
-     "published": "12/28 11:19",
-     "published_iso": "2026-12-28T11:19+09:00"
+     "id": "6607897",
+     "title": "関文科相 辞任の決意は「昨日」",
+     "link": "https://news.yahoo.co.jp/pickup/6607897",
+     "published": "12/28 12:16",
+     "published_iso": "2026-12-28T12:16+09:00"
+    },
+    {
+     "id": "6607895",
+     "title": "30歳 会社辞め妻の海外赴任に同行",
+     "link": "https://news.yahoo.co.jp/pickup/6607895",
+     "published": "12/28 11:59",
+     "published_iso": "2026-12-28T11:59+09:00"
+    },
+    {
+     "id": "6607894",
+     "title": "関文科相辞任 後任に高階恵美子氏",
+     "link": "https://news.yahoo.co.jp/pickup/6607894",
+     "published": "12/28 11:54",
+     "published_iso": "2026-12-28T11:54+09:00"
     },
     {
      "id": "6607888",
@@ -89,13 +103,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607889",
      "published": "12/28 10:55",
      "published_iso": "2026-12-28T10:55+09:00"
-    },
-    {
-     "id": "6607886",
-     "title": "文科相の後任 高階恵美子氏で調整",
-     "link": "https://news.yahoo.co.jp/pickup/6607886",
-     "published": "12/28 10:24",
-     "published_iso": "2026-12-28T10:24+09:00"
     },
     {
      "id": "6607881",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607858",
      "published": "12/28 07:07",
      "published_iso": "2026-12-28T07:07+09:00"
-    },
-    {
-     "id": "6607819",
-     "title": "今年の漢字「旺」呼びかけた思い",
-     "link": "https://news.yahoo.co.jp/pickup/6607819",
-     "published": "12/27 19:19",
-     "published_iso": "2026-12-27T19:19+09:00"
     }
    ]
   },
@@ -256,6 +256,20 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607896",
+     "title": "沢尻主演「1リットルの涙」再放送",
+     "link": "https://news.yahoo.co.jp/pickup/6607896",
+     "published": "12/28 12:21",
+     "published_iso": "2026-12-28T12:21+09:00"
+    },
+    {
+     "id": "6607893",
+     "title": "玉置浩二が紅白に 亡き友思い歌唱",
+     "link": "https://news.yahoo.co.jp/pickup/6607893",
+     "published": "12/28 12:17",
+     "published_iso": "2026-12-28T12:17+09:00"
+    },
+    {
      "id": "6607878",
      "title": "剛力 ドラマで油1本かけられる",
      "link": "https://news.yahoo.co.jp/pickup/6607878",
@@ -291,25 +305,11 @@
      "published_iso": "2026-12-27T20:16+09:00"
     },
     {
-     "id": "6607822",
-     "title": "バービー 子宮摘出覚悟したことも",
-     "link": "https://news.yahoo.co.jp/pickup/6607822",
-     "published": "12/27 20:01",
-     "published_iso": "2026-12-27T20:01+09:00"
-    },
-    {
      "id": "6607815",
      "title": "VIVANTチンギス日本の事務所所属",
      "link": "https://news.yahoo.co.jp/pickup/6607815",
      "published": "12/27 18:42",
      "published_iso": "2026-12-27T18:42+09:00"
-    },
-    {
-     "id": "6607812",
-     "title": "RIZE所属事務所 マネジメント廃業",
-     "link": "https://news.yahoo.co.jp/pickup/6607812",
-     "published": "12/27 18:26",
-     "published_iso": "2026-12-27T18:26+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6607892",
+     "title": "やまゆり園長 遺族へ謝罪なく残念",
+     "link": "https://news.yahoo.co.jp/pickup/6607892",
+     "published": "12/28 12:04",
+     "published_iso": "2026-12-28T12:04+09:00"
+    },
+    {
      "id": "6607890",
      "title": "変わり種も 地域色濃い「雑煮」",
      "link": "https://news.yahoo.co.jp/pickup/6607890",
@@ -537,13 +544,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607863",
      "published": "12/28 07:52",
      "published_iso": "2026-12-28T07:52+09:00"
-    },
-    {
-     "id": "6607866",
-     "title": "神奈川から越境? 熱海でサル被害",
-     "link": "https://news.yahoo.co.jp/pickup/6607866",
-     "published": "12/28 07:51",
-     "published_iso": "2026-12-28T07:51+09:00"
     },
     {
      "id": "6607855",

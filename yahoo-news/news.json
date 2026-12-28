@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-28T12:35:51+09:00",
- "updated_at_display": "12/28 12:35",
+ "updated_at": "2026-12-28T13:49:37+09:00",
+ "updated_at_display": "12/28 13:49",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,18 +8,25 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607896",
-     "title": "沢尻主演「1リットルの涙」再放送",
-     "link": "https://news.yahoo.co.jp/pickup/6607896",
-     "published": "12/28 12:21",
-     "published_iso": "2026-12-28T12:21+09:00"
+     "id": "6607906",
+     "title": "フジ生田竜聖アナ 3月末退社発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607906",
+     "published": "12/28 13:24",
+     "published_iso": "2026-12-28T13:24+09:00"
     },
     {
-     "id": "6607893",
-     "title": "玉置浩二が紅白に 亡き友思い歌唱",
-     "link": "https://news.yahoo.co.jp/pickup/6607893",
-     "published": "12/28 12:17",
-     "published_iso": "2026-12-28T12:17+09:00"
+     "id": "6607899",
+     "title": "千葉百音 世界選手権代表なぜ落選",
+     "link": "https://news.yahoo.co.jp/pickup/6607899",
+     "published": "12/28 12:47",
+     "published_iso": "2026-12-28T12:47+09:00"
+    },
+    {
+     "id": "6607902",
+     "title": "「1リットルの涙」12年ぶり再放送",
+     "link": "https://news.yahoo.co.jp/pickup/6607902",
+     "published": "12/28 12:40",
+     "published_iso": "2026-12-28T12:40+09:00"
     },
     {
      "id": "6607897",
@@ -29,11 +36,11 @@
      "published_iso": "2026-12-28T12:16+09:00"
     },
     {
-     "id": "6607895",
-     "title": "30歳 会社辞め妻の海外赴任に同行",
-     "link": "https://news.yahoo.co.jp/pickup/6607895",
-     "published": "12/28 11:59",
-     "published_iso": "2026-12-28T11:59+09:00"
+     "id": "6607892",
+     "title": "やまゆり園長 遺族へ謝罪なく残念",
+     "link": "https://news.yahoo.co.jp/pickup/6607892",
+     "published": "12/28 12:04",
+     "published_iso": "2026-12-28T12:04+09:00"
     },
     {
      "id": "6607894",
@@ -43,25 +50,18 @@
      "published_iso": "2026-12-28T11:54+09:00"
     },
     {
+     "id": "6607890",
+     "title": "変わり種も 地域色濃い「雑煮」",
+     "link": "https://news.yahoo.co.jp/pickup/6607890",
+     "published": "12/28 11:02",
+     "published_iso": "2026-12-28T11:02+09:00"
+    },
+    {
      "id": "6607888",
      "title": "植松死刑囚 11月に3度目再審請求",
      "link": "https://news.yahoo.co.jp/pickup/6607888",
      "published": "12/28 10:58",
      "published_iso": "2026-12-28T10:58+09:00"
-    },
-    {
-     "id": "6607887",
-     "title": "死刑執行 相模原殺傷事件をたどる",
-     "link": "https://news.yahoo.co.jp/pickup/6607887",
-     "published": "12/28 10:43",
-     "published_iso": "2026-12-28T10:43+09:00"
-    },
-    {
-     "id": "6607881",
-     "title": "子10人産んだ40歳母の暮らしぶり",
-     "link": "https://news.yahoo.co.jp/pickup/6607881",
-     "published": "12/28 10:23",
-     "published_iso": "2026-12-28T10:23+09:00"
     }
    ]
   },
@@ -69,6 +69,13 @@
    "id": "domestic",
    "label": "国内",
    "items": [
+    {
+     "id": "6607898",
+     "title": "ながら運転 遺族語る「0.8秒」",
+     "link": "https://news.yahoo.co.jp/pickup/6607898",
+     "published": "12/28 12:48",
+     "published_iso": "2026-12-28T12:48+09:00"
+    },
     {
      "id": "6607897",
      "title": "関文科相 辞任の決意は「昨日」",
@@ -117,13 +124,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607885",
      "published": "12/28 09:50",
      "published_iso": "2026-12-28T09:50+09:00"
-    },
-    {
-     "id": "6607858",
-     "title": "積雪や凍結 30日にかけ道路影響大",
-     "link": "https://news.yahoo.co.jp/pickup/6607858",
-     "published": "12/28 07:07",
-     "published_iso": "2026-12-28T07:07+09:00"
     }
    ]
   },
@@ -131,6 +131,13 @@
    "id": "world",
    "label": "国際",
    "items": [
+    {
+     "id": "6607905",
+     "title": "米大統領 キューバ解放の機会ある",
+     "link": "https://news.yahoo.co.jp/pickup/6607905",
+     "published": "12/28 13:05",
+     "published_iso": "2026-12-28T13:05+09:00"
+    },
     {
      "id": "6607876",
      "title": "半導体輸出規制 米大統領が容認へ",
@@ -179,13 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607764",
      "published": "12/27 10:43",
      "published_iso": "2026-12-27T10:43+09:00"
-    },
-    {
-     "id": "6607762",
-     "title": "中国で焼却場乱立 ごみ奪い合いも",
-     "link": "https://news.yahoo.co.jp/pickup/6607762",
-     "published": "12/27 10:27",
-     "published_iso": "2026-12-27T10:27+09:00"
     }
    ]
   },
@@ -256,11 +256,32 @@
    "label": "エンタメ",
    "items": [
     {
-     "id": "6607896",
-     "title": "沢尻主演「1リットルの涙」再放送",
-     "link": "https://news.yahoo.co.jp/pickup/6607896",
-     "published": "12/28 12:21",
-     "published_iso": "2026-12-28T12:21+09:00"
+     "id": "6607906",
+     "title": "フジ生田竜聖アナ 3月末退社発表",
+     "link": "https://news.yahoo.co.jp/pickup/6607906",
+     "published": "12/28 13:24",
+     "published_iso": "2026-12-28T13:24+09:00"
+    },
+    {
+     "id": "6607903",
+     "title": "アイマス声優 青木瑠璃子が結婚",
+     "link": "https://news.yahoo.co.jp/pickup/6607903",
+     "published": "12/28 13:04",
+     "published_iso": "2026-12-28T13:04+09:00"
+    },
+    {
+     "id": "6607900",
+     "title": "CUTIE STREET 紅白の大役に緊張",
+     "link": "https://news.yahoo.co.jp/pickup/6607900",
+     "published": "12/28 12:42",
+     "published_iso": "2026-12-28T12:42+09:00"
+    },
+    {
+     "id": "6607902",
+     "title": "「1リットルの涙」12年ぶり再放送",
+     "link": "https://news.yahoo.co.jp/pickup/6607902",
+     "published": "12/28 12:40",
+     "published_iso": "2026-12-28T12:40+09:00"
     },
     {
      "id": "6607893",
@@ -289,27 +310,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607852",
      "published": "12/27 23:33",
      "published_iso": "2026-12-27T23:33+09:00"
-    },
-    {
-     "id": "6607830",
-     "title": "峯岸みなみ 第2子妊娠を発表",
-     "link": "https://news.yahoo.co.jp/pickup/6607830",
-     "published": "12/27 20:39",
-     "published_iso": "2026-12-27T20:39+09:00"
-    },
-    {
-     "id": "6607826",
-     "title": "M-1王者に花束を投げて渡す 物議",
-     "link": "https://news.yahoo.co.jp/pickup/6607826",
-     "published": "12/27 20:16",
-     "published_iso": "2026-12-27T20:16+09:00"
-    },
-    {
-     "id": "6607815",
-     "title": "VIVANTチンギス日本の事務所所属",
-     "link": "https://news.yahoo.co.jp/pickup/6607815",
-     "published": "12/27 18:42",
-     "published_iso": "2026-12-27T18:42+09:00"
     }
    ]
   },
@@ -317,6 +317,20 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6607904",
+     "title": "泉谷と亀田 25歳の騎手2人引退へ",
+     "link": "https://news.yahoo.co.jp/pickup/6607904",
+     "published": "12/28 13:07",
+     "published_iso": "2026-12-28T13:07+09:00"
+    },
+    {
+     "id": "6607899",
+     "title": "千葉百音 世界選手権代表なぜ落選",
+     "link": "https://news.yahoo.co.jp/pickup/6607899",
+     "published": "12/28 12:47",
+     "published_iso": "2026-12-28T12:47+09:00"
+    },
     {
      "id": "6607871",
      "title": "日ハム 臨時コーチにM-1王者検討",
@@ -337,20 +351,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607856",
      "published": "12/28 06:32",
      "published_iso": "2026-12-28T06:32+09:00"
-    },
-    {
-     "id": "6607854",
-     "title": "村上宗隆の弟慶太 社会人チームへ",
-     "link": "https://news.yahoo.co.jp/pickup/6607854",
-     "published": "12/28 06:08",
-     "published_iso": "2026-12-28T06:08+09:00"
-    },
-    {
-     "id": "6607853",
-     "title": "富永啓生3P10本成功 リーグ最多",
-     "link": "https://news.yahoo.co.jp/pickup/6607853",
-     "published": "12/27 23:43",
-     "published_iso": "2026-12-27T23:43+09:00"
     },
     {
      "id": "6607842",

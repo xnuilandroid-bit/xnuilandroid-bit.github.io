@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-28T19:34:39+09:00",
- "updated_at_display": "12/28 19:34",
+ "updated_at": "2026-12-28T20:29:30+09:00",
+ "updated_at_display": "12/28 20:29",
  "source": "Yahoo!ニュース トピックス RSS",
  "categories": [
   {
@@ -8,18 +8,32 @@
    "label": "主要",
    "items": [
     {
-     "id": "6607955",
-     "title": "乃木坂驚き 堺雅人とダンス共演へ",
-     "link": "https://news.yahoo.co.jp/pickup/6607955",
-     "published": "12/28 19:13",
-     "published_iso": "2026-12-28T19:13+09:00"
+     "id": "6607962",
+     "title": "キューバ政府 米国の攻撃を非難",
+     "link": "https://news.yahoo.co.jp/pickup/6607962",
+     "published": "12/28 20:25",
+     "published_iso": "2026-12-28T20:25+09:00"
     },
     {
-     "id": "6607951",
-     "title": "東海大福岡が涙の初V バスケ女子",
-     "link": "https://news.yahoo.co.jp/pickup/6607951",
-     "published": "12/28 18:47",
-     "published_iso": "2026-12-28T18:47+09:00"
+     "id": "6607958",
+     "title": "JR貨物元社員 収賄罪で有罪判決",
+     "link": "https://news.yahoo.co.jp/pickup/6607958",
+     "published": "12/28 19:47",
+     "published_iso": "2026-12-28T19:47+09:00"
+    },
+    {
+     "id": "6607953",
+     "title": "AI性暴力 18歳未満時に3.7%被害",
+     "link": "https://news.yahoo.co.jp/pickup/6607953",
+     "published": "12/28 19:20",
+     "published_iso": "2026-12-28T19:20+09:00"
+    },
+    {
+     "id": "6607954",
+     "title": "高市首相 邦人の安全確保を最優先",
+     "link": "https://news.yahoo.co.jp/pickup/6607954",
+     "published": "12/28 19:11",
+     "published_iso": "2026-12-28T19:11+09:00"
     },
     {
      "id": "6607952",
@@ -36,25 +50,11 @@
      "published_iso": "2026-12-28T18:31+09:00"
     },
     {
-     "id": "6607949",
-     "title": "信長巡る伝説の巨石 40m下に転落",
-     "link": "https://news.yahoo.co.jp/pickup/6607949",
-     "published": "12/28 18:25",
-     "published_iso": "2026-12-28T18:25+09:00"
-    },
-    {
      "id": "6607945",
      "title": "辺見えみり 1歳年上の男性と結婚",
      "link": "https://news.yahoo.co.jp/pickup/6607945",
      "published": "12/28 18:06",
      "published_iso": "2026-12-28T18:06+09:00"
-    },
-    {
-     "id": "6607942",
-     "title": "反撃ならキューバに更なる攻撃 米",
-     "link": "https://news.yahoo.co.jp/pickup/6607942",
-     "published": "12/28 17:34",
-     "published_iso": "2026-12-28T17:34+09:00"
     },
     {
      "id": "6607921",
@@ -132,6 +132,20 @@
    "label": "国際",
    "items": [
     {
+     "id": "6607962",
+     "title": "キューバ政府 米国の攻撃を非難",
+     "link": "https://news.yahoo.co.jp/pickup/6607962",
+     "published": "12/28 20:25",
+     "published_iso": "2026-12-28T20:25+09:00"
+    },
+    {
+     "id": "6607956",
+     "title": "ハバナ住民「6回ほど爆発」米報道",
+     "link": "https://news.yahoo.co.jp/pickup/6607956",
+     "published": "12/28 19:37",
+     "published_iso": "2026-12-28T19:37+09:00"
+    },
+    {
      "id": "6607948",
      "title": "キューバ指導者に亡命圧力 米報道",
      "link": "https://news.yahoo.co.jp/pickup/6607948",
@@ -172,20 +186,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607870",
      "published": "12/28 08:25",
      "published_iso": "2026-12-28T08:25+09:00"
-    },
-    {
-     "id": "6607839",
-     "title": "大法院長弾劾で中高生らデモ 韓国",
-     "link": "https://news.yahoo.co.jp/pickup/6607839",
-     "published": "12/27 21:49",
-     "published_iso": "2026-12-27T21:49+09:00"
-    },
-    {
-     "id": "6607829",
-     "title": "イスラエルでデモ 暴徒100人逮捕",
-     "link": "https://news.yahoo.co.jp/pickup/6607829",
-     "published": "12/27 20:37",
-     "published_iso": "2026-12-27T20:37+09:00"
     }
    ]
   },
@@ -256,6 +256,13 @@
    "label": "エンタメ",
    "items": [
     {
+     "id": "6607964",
+     "title": "CDジャーナル休刊へ 3月発売号で",
+     "link": "https://news.yahoo.co.jp/pickup/6607964",
+     "published": "12/28 20:14",
+     "published_iso": "2026-12-28T20:14+09:00"
+    },
+    {
      "id": "6607955",
      "title": "乃木坂驚き 堺雅人とダンス共演へ",
      "link": "https://news.yahoo.co.jp/pickup/6607955",
@@ -284,13 +291,6 @@
      "published_iso": "2026-12-28T15:22+09:00"
     },
     {
-     "id": "6607906",
-     "title": "フジ生田竜聖アナ 3月末退社発表",
-     "link": "https://news.yahoo.co.jp/pickup/6607906",
-     "published": "12/28 13:24",
-     "published_iso": "2026-12-28T13:24+09:00"
-    },
-    {
      "id": "6607902",
      "title": "「1リットルの涙」12年ぶり再放送",
      "link": "https://news.yahoo.co.jp/pickup/6607902",
@@ -317,6 +317,13 @@
    "id": "sports",
    "label": "スポーツ",
    "items": [
+    {
+     "id": "6607965",
+     "title": "浅田真央さん タラソワさんを追悼",
+     "link": "https://news.yahoo.co.jp/pickup/6607965",
+     "published": "12/28 20:26",
+     "published_iso": "2026-12-28T20:26+09:00"
+    },
     {
      "id": "6607951",
      "title": "東海大福岡が涙の初V バスケ女子",
@@ -365,13 +372,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607842",
      "published": "12/27 22:20",
      "published_iso": "2026-12-27T22:20+09:00"
-    },
-    {
-     "id": "6607809",
-     "title": "紀平梨花 シングル再挑戦へ思い",
-     "link": "https://news.yahoo.co.jp/pickup/6607809",
-     "published": "12/27 18:09",
-     "published_iso": "2026-12-27T18:09+09:00"
     }
    ]
   },
@@ -379,6 +379,13 @@
    "id": "it",
    "label": "IT",
    "items": [
+    {
+     "id": "6607959",
+     "title": "政府 資料や個人情報6万件流出か",
+     "link": "https://news.yahoo.co.jp/pickup/6607959",
+     "published": "12/28 19:56",
+     "published_iso": "2026-12-28T19:56+09:00"
+    },
     {
      "id": "6607953",
      "title": "AI性暴力 18歳未満時に3.7%被害",
@@ -427,13 +434,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607787",
      "published": "12/27 15:11",
      "published_iso": "2026-12-27T15:11+09:00"
-    },
-    {
-     "id": "6607788",
-     "title": "AIエージェント 想定しない行動も",
-     "link": "https://news.yahoo.co.jp/pickup/6607788",
-     "published": "12/27 15:08",
-     "published_iso": "2026-12-27T15:08+09:00"
     }
    ]
   },
@@ -504,6 +504,13 @@
    "label": "地域",
    "items": [
     {
+     "id": "6607958",
+     "title": "JR貨物元社員 収賄罪で有罪判決",
+     "link": "https://news.yahoo.co.jp/pickup/6607958",
+     "published": "12/28 19:47",
+     "published_iso": "2026-12-28T19:47+09:00"
+    },
+    {
      "id": "6607952",
      "title": "熊本地震「母子避難所」が支えに",
      "link": "https://news.yahoo.co.jp/pickup/6607952",
@@ -530,13 +537,6 @@
      "link": "https://news.yahoo.co.jp/pickup/6607924",
      "published": "12/28 15:34",
      "published_iso": "2026-12-28T15:34+09:00"
-    },
-    {
-     "id": "6607887",
-     "title": "死刑執行 相模原殺傷事件をたどる",
-     "link": "https://news.yahoo.co.jp/pickup/6607887",
-     "published": "12/28 10:43",
-     "published_iso": "2026-12-28T10:43+09:00"
     },
     {
      "id": "6607880",

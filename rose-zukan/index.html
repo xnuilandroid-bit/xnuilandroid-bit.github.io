@@ -694,7 +694,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.08</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.09</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -829,12 +829,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.08</span>
+        <span class="verNum">Ver.1.09</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.08</span><span class="d">グループ代表写真のラベル修正（4件）、写真クレジットのライセンス重複表示を修正、新規写真82枚をWebP品質85で軽量化</span></li>
+        <li class="now"><span class="v">Ver.1.09</span><span class="d">表紙写真のクレジット表記を修正（阿橋 HQ / CC BY-SA 2.0）</span></li>
+        <li><span class="v">Ver.1.08</span><span class="d">グループ代表写真のラベル修正（4件）、写真クレジットのライセンス重複表示を修正、新規写真82枚をWebP品質85で軽量化</span></li>
         <li><span class="v">Ver.1.07</span><span class="d">写真のなかった品種のうち22品種に写真を追加し、人気の60品種（各グループ5品種ずつ）と写真60枚を追加。12グループ・204品種・写真201枚に拡充</span></li>
         <li><span class="v">Ver.1.05</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.04</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.03</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.02</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
@@ -1083,7 +1084,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<h1 class="pb-title">バラ図鑑</h1>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>グループ<span class="pb-sep">・</span>品種<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.08</span><span class="pb-credit">表紙写真：Alvesgaspar（CC BY-SA 4.0）</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.09</span><span class="pb-credit">表紙写真：阿橋 HQ（CC BY-SA 2.0）</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
       '</div></div>' +
       '</div>';
   }
@@ -1914,7 +1915,7 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.08）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.09）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

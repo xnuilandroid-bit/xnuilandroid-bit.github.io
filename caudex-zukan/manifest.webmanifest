@@ -2,40 +2,20 @@
   "id": "/caudex-zukan/",
   "name": "塊根植物図鑑",
   "short_name": "塊根図鑑",
-  "description": "塊根植物（コーデックス）71種の産地・特徴・季節ごとの育て方。",
+  "description": "塊根植物（コーデックス）25グループ・128品種を、品種ごとの写真116枚とともに見開きで楽しむ図鑑。原産地・生育型・日照・水やり・耐寒温度と四季の育て方つき。",
   "lang": "ja",
   "dir": "ltr",
   "start_url": "/caudex-zukan/?utm_source=homescreen&utm_medium=pwa",
   "scope": "/caudex-zukan/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f7f2e7",
-  "theme_color": "#22331f",
+  "background_color": "#fcf8ee",
+  "theme_color": "#6b3a22",
   "prefer_related_applications": false,
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-192-maskable.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

@@ -694,7 +694,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.19</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.20</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -829,12 +829,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.19</span>
+        <span class="verNum">Ver.1.20</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.10 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.19</span><span class="d">パンジー・ビオラ・スミレ・シクラメンの4グループ（48品種）を写真つきで追加（16グループ・192品種・写真207枚に）</span></li>
+        <li class="now"><span class="v">Ver.1.20</span><span class="d">表紙写真をチューリップからマリーゴールドに変更</span></li>
+        <li><span class="v">Ver.1.19</span><span class="d">パンジー・ビオラ・スミレ・シクラメンの4グループ（48品種）を写真つきで追加（16グループ・192品種・写真207枚に）</span></li>
         <li><span class="v">Ver.1.17</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.16</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.15</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.14</span><span class="d">サカタのタネへのリンクを削除（Amazon・楽天市場・タキイ種苗の3社に）</span></li>
         <li><span class="v">Ver.1.13</span><span class="d">品種の詳細シートに園芸ネットへのカテゴリリンクを追加（取り扱いのある植物のみ）</span></li>
@@ -1080,14 +1081,14 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     return '' +
       '<div class="cover" id="coverTap">' +
       '<div class="pb-photo">' +
-      '<img class="pb-img" src="assets/cover.webp" alt="花図鑑の表紙写真" onerror="this.style.display=\'none\'">' +
+      '<img class="pb-img" src="assets/cover.webp" alt="花図鑑の表紙写真（マリーゴールド）" onerror="this.style.display=\'none\'">' +
       '</div>' +
       '<div class="pb-sheet"><div class="pb-inner">' +
       '<p class="pb-kicker"><svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-8 5-14 16-16-1 11-7 16-16 16Z" fill="currentColor" opacity=".85"/><path d="M4 20c3.5-4.5 7-7.5 11.5-9.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></svg>四季の花々</p>' +
       '<h1 class="pb-title">花図鑑</h1>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>グループ<span class="pb-sep">・</span>品種<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.19</span><span class="pb-credit">表紙写真：Alvesgaspar（CC BY-SA 4.0）</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.20</span><span class="pb-credit">表紙写真：Jim Evans（CC BY-SA 4.0）</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
       '</div></div>' +
       '</div>';
   }
@@ -1918,7 +1919,7 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.19）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.20）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

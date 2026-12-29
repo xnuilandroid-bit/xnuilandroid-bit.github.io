@@ -718,7 +718,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.13</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.14</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -858,11 +858,12 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.13</span>
+        <span class="verNum">Ver.1.14</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
+        <li class="now"><span class="v">Ver.1.14</span><span class="d">戻るスワイプで目次に戻るよう改善（ポップアップ表示中は先に閉じる）</span></li>
         <li><span class="v">Ver.1.12</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li><li><span class="v">Ver.1.11</span><span class="d">画面上部に「AIと作った図鑑＆アプリ置き場。」へ戻るリンクを追加</span></li><li><span class="v">Ver.1.10</span><span class="d">表紙を明るいフォトブック風デザインに刷新（写真を画面いっぱいに、角丸の白カードにタイトル・収録数・「目次をひらく」・Ver表記）</span></li>
         <li><span class="v">Ver.1.00</span><span class="d">シダ・苔36グループ・120品種・写真138枚で初回公開（品種ごとの写真・出典表記つき）</span></li>
       </ol>
@@ -1114,7 +1115,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<h1 class="pb-title">シダ<span class="pb-dot">・</span>苔図鑑</h1>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>グループ<span class="pb-sep">・</span>品種<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.13</span><span class="pb-credit">表紙写真：Tom Ackroyd（CC BY-SA 4.0）</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.14</span><span class="pb-credit">表紙写真：Tom Ackroyd（CC BY-SA 4.0）</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
       '</div></div>' +
       '</div>';
   }
@@ -1408,13 +1409,14 @@ function openVarPop(e, vi, anchor) {
     inner.style.width = "";
     inner.scrollTop = 0;
     el.classList.add("open");
+    pushModalHistory("vpop");
 
     var cb = q("#vpopClose", el);
     if (cb) cb.addEventListener("click", closeVarPop);
     setTimeout(function () { document.addEventListener("click", docClickVar); }, 0);
   }
 
-  function closeVarPop() {
+  function closeVarPopUI() {
     if (!popEl) return;
     popEl.classList.remove("open");
     var inner = q(".vpop-in", popEl);
@@ -1426,9 +1428,14 @@ function openVarPop(e, vi, anchor) {
     }
     document.removeEventListener("click", docClickVar);
   }
+  function closeVarPop() {
+    if (!popEl || !popEl.classList.contains("open")) return;
+    closeVarPopUI();
+    dropModalHistory("vpop");
+  }
 
   function render(anim) {
-    closeVarPop();
+    closeVarPopUI();
     var html;
     if (state.i === -2) html = coverHTML();
     else if (state.i === -1) html = tocHTML();
@@ -1532,18 +1539,125 @@ function openVarPop(e, vi, anchor) {
     else if (next) next.textContent = "›";
   }
 
+  /* ---------------- history stack（戻るスワイプ改善） ---------------- */
+  var histOK = (function () { try { return !!(window.history && history.pushState && history.replaceState); } catch (e) { return false; } })();
+  var histGuard = false;       // popstate 由来の処理中（履歴操作しない）
+  var modalCloseGuard = false; // モーダル用の履歴を戻すだけの popstate を無視
+  function depthOf(i) { return i === -2 ? 0 : (i === -1 ? 1 : 2); }
+  function hashForIdx(i) {
+    if (i === -2) return location.pathname + location.search;
+    if (i === -1) return "#mokuji";
+    if (i === ENTRIES.length) return "#okuzuke";
+    return "#" + ENTRIES[i].id;
+  }
+  function curHist() {
+    var st = null;
+    try { st = history.state; } catch (e) {}
+    return (st && st.zk) ? st : null;
+  }
+  function pageState(i, modal) {
+    var o = { zk: 1, i: i, d: depthOf(i) };
+    if (modal) o.modal = modal;
+    return o;
+  }
+  function writeEntry(method, i, modal) {
+    if (!histOK) return;
+    try {
+      history[method](pageState(i, modal), "", modal ? location.href : hashForIdx(i));
+    } catch (e) {}
+  }
+  function pushModalHistory(type) {
+    if (!histOK || histGuard) return;
+    var st = curHist();
+    if (st && st.modal) return;
+    try { history.pushState(pageState(state.i, type), "", location.href); } catch (e) {}
+  }
+  function dropModalHistory(type) {
+    var st = curHist();
+    if (!histOK || histGuard || !st || !st.modal) return;
+    if (type && st.modal !== type) return;
+    modalCloseGuard = true;
+    try { history.back(); } catch (e) { modalCloseGuard = false; }
+  }
+  function setupHistory() {
+    if (!histOK) return;
+    try {
+      var i = state.i;
+      history.replaceState(pageState(-2), "", hashForIdx(-2));
+      if (i >= -1) history.pushState(pageState(-1), "", hashForIdx(-1));
+      if (i >= 0) history.pushState(pageState(i), "", hashForIdx(i));
+    } catch (e) {}
+  }
+  function onPopState() {
+    if (modalCloseGuard) { modalCloseGuard = false; return; }
+    histGuard = true;
+    try {
+      closeVarPopUI();
+      var mo = q("#modal");
+      if (mo && mo.classList.contains("open")) closeModalUI();
+      var st = curHist();
+      if (st && st.modal) {
+        // 「進む」でモーダル用の履歴に戻った場合は、通常のページ状態に直す
+        try { history.replaceState(pageState(state.i), "", location.href); } catch (e) {}
+      }
+      var i = fromHash();
+      if (i !== state.i) {
+        var dir = i > state.i ? 1 : -1;
+        state.i = i;
+        render(dir);
+      }
+    } finally { histGuard = false; }
+  }
+  function syncHashChange() {
+    // アドレスバーの # を手で変えた場合など。履歴は増やさない
+    if (histGuard) return;
+    var i = fromHash();
+    if (i === state.i) return;
+    state.i = i;
+    render(0);
+    if (histOK) { try { history.replaceState(pageState(i), "", hashForIdx(i)); } catch (e) {} }
+  }
+
   function go(idx, silent) {
     if (idx < -2) idx = -2;
     if (idx > ENTRIES.length - 1) idx = ENTRIES.length - 1;
     if (idx === state.i) return;
     var dir = idx > state.i ? 1 : -1;
-    state.i = idx;
-    render(dir);
-    if (!silent) setHash();
+    if (histGuard || !histOK) {
+      state.i = idx;
+      render(dir);
+      if (!silent) setHash();
+      return;
+    }
+    closeVarPopUI();
+    if (silent) { state.i = idx; render(dir); return; }
+    var st = curHist();
+    var hasModal = !!(st && st.modal);
+    var curD = depthOf(state.i), newD = depthOf(idx);
+    if (newD > curD) {
+      state.i = idx;
+      render(dir);
+      writeEntry("pushState", idx);
+    } else if (newD === curD) {
+      state.i = idx;
+      render(dir);
+      writeEntry("replaceState", idx);
+    } else {
+      var steps = (curD - newD) + (hasModal ? 1 : 0);
+      if (steps > 0) {
+        try { history.go(0 - steps); return; } catch (e) {}
+      }
+      state.i = idx;
+      render(dir);
+      writeEntry("replaceState", idx);
+    }
   }
 
   function setHash() {
-    var h = state.i === -2 ? "" : (state.i === -1 ? "mokuji" : ENTRIES[state.i].id);
+    if (histOK) {
+      try { history.replaceState(pageState(state.i), "", hashForIdx(state.i)); return; } catch (e) {}
+    }
+    var h = state.i === -2 ? "" : (state.i === -1 ? "mokuji" : (state.i === ENTRIES.length ? "okuzuke" : ENTRIES[state.i].id));
     try {
       if (h) history.replaceState(null, "", "#" + h);
       else history.replaceState(null, "", location.pathname + location.search);
@@ -1600,7 +1714,10 @@ function openVarPop(e, vi, anchor) {
   }
 
   function onKey(e) {
-    if (popEl && popEl.classList.contains("open") && e.key === "Escape") { closeVarPop(); return; }
+    if (popEl && popEl.classList.contains("open")) {
+      if (e.key === "Escape") closeVarPop();
+      return;
+    }
     if (q("#modal.open") || q("#verModal.open")) {
       if (e.key === "Escape") { if (q("#modal.open")) closeModal(); }
       return;
@@ -1624,6 +1741,7 @@ function openVarPop(e, vi, anchor) {
   function openModal(mode, entry) {
     var m = q("#modal");
     m.classList.add("open");
+    pushModalHistory("add");
     document.body.style.overflow = "hidden";
     editingId = entry && entry.custom ? entry.id : null;
     setMode(entry && !entry.custom ? "variety" : (mode === "edit" ? "group" : mode));
@@ -1643,10 +1761,24 @@ function openVarPop(e, vi, anchor) {
     q("#modalTitle").textContent = mode === "edit" ? "ページを編集" : "シダ・苔を追加";
     setTimeout(function () { var n = q("#fName"); if (n && mode !== "variety") n.focus(); }, 120);
   }
-  function closeModal() {
+  function closeModalUI() {
     q("#modal").classList.remove("open");
     document.body.style.overflow = "";
     editingId = null;
+  }
+  function closeModal() {
+    var wasOpen = !!q("#modal.open");
+    closeModalUI();
+    if (!wasOpen) return;
+    var st = curHist();
+    if (!histOK || !st || !st.modal) return;
+    if (state.i !== st.i) {
+      // 保存などでページ位置が変わった：モーダル用の履歴を新しいページ状態に置き換える
+      writeEntry("replaceState", state.i);
+      return;
+    }
+    modalCloseGuard = true;
+    try { history.back(); } catch (e) { modalCloseGuard = false; }
   }
   function setMode(mode) {
     modalMode = mode;
@@ -1959,11 +2091,10 @@ function openVarPop(e, vi, anchor) {
 
     if (location.hash) state.i = fromHash();
     else state.i = -2;
+    setupHistory();
     render(0);
-    window.addEventListener("hashchange", function () {
-      var i = fromHash();
-      if (i !== state.i) { state.i = i; render(0); }
-    });
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("hashchange", syncHashChange);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
@@ -1971,32 +2102,54 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.13）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.14）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";
   var modal = document.getElementById("verModal");
   if (!modal) return;
   var triggeredBy = null;
+  var verPopGuard = false;
+  function pushVerHistory() {
+    try {
+      var vst = history.state;
+      if (vst && vst.zk && !vst.modal) history.pushState({ zk: 1, i: vst.i, d: vst.d, modal: "ver" }, "", location.href);
+    } catch (e3) {}
+  }
   function open(e) {
     if (e) { e.preventDefault(); triggeredBy = e.currentTarget; }
+    if (!modal.classList.contains("open")) pushVerHistory();
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
     var c = document.getElementById("verOk");
     if (c) setTimeout(function () { c.focus(); }, 30);
   }
-  function close() {
+  function close(fromPop) {
     if (!modal.classList.contains("open")) return;
     modal.classList.remove("open");
     document.body.style.overflow = "";
     if (triggeredBy && triggeredBy.focus) triggeredBy.focus();
+    if (!fromPop) {
+      try {
+        var vst2 = history.state;
+        if (vst2 && vst2.zk && vst2.modal === "ver") { verPopGuard = true; history.back(); }
+      } catch (e4) {}
+    }
   }
+  window.addEventListener("popstate", function () {
+    if (verPopGuard) { verPopGuard = false; return; }
+    if (!modal.classList.contains("open")) return;
+    var vst3 = null;
+    try { vst3 = history.state; } catch (e5) {}
+    if (vst3 && vst3.zk && vst3.modal === "ver") return;
+    close(true);
+  });
   var btns = document.querySelectorAll("[data-ver-open]");
   Array.prototype.forEach.call(btns, function (b) { b.addEventListener("click", open); });
   var closeBtn = document.getElementById("verClose");
-  if (closeBtn) closeBtn.addEventListener("click", close);
+  if (closeBtn) closeBtn.addEventListener("click", function () { close(); });
   var okBtn = document.getElementById("verOk");
-  if (okBtn) okBtn.addEventListener("click", close);
+  if (okBtn) okBtn.addEventListener("click", function () { close(); });
   modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
   document.addEventListener("keydown", function (e) {
     if (!modal.classList.contains("open")) return;

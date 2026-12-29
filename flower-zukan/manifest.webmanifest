@@ -2,7 +2,7 @@
   "id": "/flower-zukan/",
   "name": "花図鑑",
   "short_name": "花図鑑",
-  "description": "花12グループ・144品種・写真148枚。品種ごとの写真・特徴・季節ごとの育て方を紹介。",
+  "description": "花16グループ・192品種・写真207枚。品種ごとの写真・特徴・季節ごとの育て方を紹介。",
   "lang": "ja",
   "dir": "ltr",
   "start_url": "/flower-zukan/?utm_source=homescreen&utm_medium=pwa",

@@ -15,6 +15,8 @@
 - **食虫植物図鑑** — https://xnuilandroid-bit.github.io/carnivorous-zukan/
 - **庭木・花木・樹木図鑑** — https://xnuilandroid-bit.github.io/tree-zukan/
 - **水草図鑑** — https://xnuilandroid-bit.github.io/aquatic-zukan/
+- **球根植物図鑑** — https://xnuilandroid-bit.github.io/bulb-zukan/
+- **鉢・プランター図鑑** — https://xnuilandroid-bit.github.io/pot-zukan/
 - **園芸用土・肥料図鑑** — https://xnuilandroid-bit.github.io/soil-fertilizer-zukan/
 - **きのこ図鑑** — https://xnuilandroid-bit.github.io/mushroom-zukan/
 - **100均 買い物リスト** — https://xnuilandroid-bit.github.io/100yen-list/
@@ -37,6 +39,8 @@
 | 多肉・サボテン図鑑 | `succulent-zukan/index.html` + `succulent-zukan/assets/` |
 | バラ図鑑 | `rose-zukan/index.html` + `rose-zukan/assets/` |
 | 園芸用土・肥料図鑑 | `soil-fertilizer-zukan/index.html` + `soil-fertilizer-zukan/assets/` |
+| 球根植物図鑑 | `bulb-zukan/index.html` + `bulb-zukan/assets/` |
+| 鉢・プランター図鑑 | `pot-zukan/index.html` + `pot-zukan/assets/` |
 | 花図鑑 | `flower-zukan/index.html` + `flower-zukan/assets/` |
 | 100均リスト | `100yen-list/index.html` |
 | ぽってりプランツ（テスト中） | `caudex-game/index.html` + `caudex-game/assets/` |

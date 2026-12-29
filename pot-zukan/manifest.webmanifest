@@ -1,23 +1,29 @@
 {
+  "id": "/pot-zukan/",
   "name": "鉢・プランター図鑑",
   "short_name": "鉢・プランター図鑑",
-  "description": "園芸の鉢・プランター53項目を素材・排水・用途から引ける図鑑。",
+  "description": "園芸の鉢・プランター53項目を素材・排水・用途から引ける図鑑。8グループ・53項目・写真4枚。",
   "lang": "ja",
-  "start_url": "./",
-  "scope": "./",
+  "dir": "ltr",
+  "start_url": "/pot-zukan/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/pot-zukan/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f7f2e7",
   "theme_color": "#334b38",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./icon-192-maskable.png",

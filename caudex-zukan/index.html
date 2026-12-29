@@ -334,6 +334,7 @@ h2.sec .en{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(
 .vpop-photo{margin:10px 14px 0;border-radius:10px;overflow:hidden}
 .vpop-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .vpop-photo .cap{display:block;padding:4px 8px;font-size:10px;color:var(--ink-faint)}
+.vpop-credit{margin:4px 14px 0}
 .vpop-sec{margin:14px 14px 0}
 .vpop-seasons{margin:6px 14px 0}
 .vpop-list{display:grid;gap:7px;padding:10px 14px 2px}
@@ -759,7 +760,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       <div id="posText">表紙</div>
       <div class="bar"><i id="posBar" style="width:0%"></i></div>
     </div>
-    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.20</button>
+    <button class="nbtn ver" id="btnVer" type="button" data-ver-open aria-label="バージョン情報と更新履歴を開く">Ver.1.21</button>
     <button class="nbtn" id="btnNext" type="button" aria-label="次のページ">›</button>
   </footer>
 </div>
@@ -896,12 +897,13 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
     </div>
     <div class="sheet-body">
       <div class="vernow">
-        <span class="verNum">Ver.1.20</span>
+        <span class="verNum">Ver.1.21</span>
         <span class="verLabel">いま公開しているバージョン</span>
       </div>
       <p class="verabout">これまでの改変内容です。新しいものを上に、Ver.1.00 から並べています。</p>
       <ol class="verhist">
-        <li class="now"><span class="v">Ver.1.20</span><span class="d">他の18冊と同じ共通見開きテンプレートに全面統一（写真59枚＋表紙をWebP化・軽量化）。人気の塊根植物を中心に5グループ・57品種（ドルステニア、オトンナ、チレコドン、イポメア、フォークイエリアなど）を追加し、25グループ・128品種・写真116枚に</span></li>
+        <li class="now"><span class="v">Ver.1.21</span><span class="d">ポップアップの写真クレジット表示を1行に整理</span></li>
+        <li><span class="v">Ver.1.20</span><span class="d">他の18冊と同じ共通見開きテンプレートに全面統一（写真59枚＋表紙をWebP化・軽量化）。人気の塊根植物を中心に5グループ・57品種（ドルステニア、オトンナ、チレコドン、イポメア、フォークイエリアなど）を追加し、25グループ・128品種・写真116枚に</span></li>
         <li><span class="v">Ver.1.19</span><span class="d">戻るスワイプで目次に戻るよう改善（ポップアップ表示中は先に閉じる）</span></li>
         <li><span class="v">Ver.1.17</span><span class="d">上部の戻りリンクを「図鑑置き場へ戻る」に変更し、文字サイズと配色を見やすく調整</span></li>
         <li><span class="v">Ver.1.16</span><span class="d">フォトブック風の表紙・画面上部の戻るリンク・同時閲覧人数が表示されない状態になっていたため、これらを復旧</span></li>
@@ -1220,7 +1222,7 @@ textarea.json{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px
       '<h1 class="pb-title">塊根植物図鑑</h1>' +
       '<p class="pb-meta"><b>' + ENTRIES.length + '</b>グループ<span class="pb-sep">・</span>品種<b>' + c.v + '</b><span class="pb-sep">・</span>写真<b>' + c.p + '</b>枚</p>' +
       '<button class="pb-cta" id="coverOpen" type="button">目次をひらく<span class="pb-arw"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '<div class="pb-foot"><span class="pb-ver">Ver.1.20</span><span class="pb-credit">表紙イラスト：温室で育つ塊根植物</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
+      '<div class="pb-foot"><span class="pb-ver">Ver.1.21</span><span class="pb-credit">表紙イラスト：温室で育つ塊根植物</span></div><p class="pb-affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>' +
       '</div></div>' +
       '</div>';
   }
@@ -1486,14 +1488,14 @@ function engeiRow(e, vname) {
     '<span class="tag search">カテゴリ</span></a>';
 }
 
-function varCreditLine(v) {
-    var credit = v.photoCredit || "";
-    var lic = v.photoLicense || "";
-    var src = v.photoSrc || "";
+function creditLineHTML(credit, lic, src) {
     if (!credit && !src) return "";
     return '<div class="photo-credit vpop-credit">写真：' +
       (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(credit || "Wikimedia Commons") + '</a>' : esc(credit)) +
       (lic ? '（' + esc(lic) + '）' : '') + '</div>';
+  }
+function varCreditLine(v) {
+    return creditLineHTML(v.photoCredit || "", v.photoLicense || "", v.photoSrc || "");
   }
   function varSeasonHTML(v, e) {
     var vc = v.care || {};
@@ -1551,10 +1553,10 @@ function openVarPop(e, vi, anchor) {
       '<button class="xbtn" id="vpopClose" type="button" aria-label="閉じる">✕</button></div>' +
       (meta ? '<div class="vpop-meta">' + meta + '</div>' : "") +
       (vphoto ? '<div class="vpop-photo"><img src="' + esc(vphoto.file) + '" alt="' + esc(v.n + "の写真") + '" onerror="this.style.display=\'none\'">' +
-        '<span class="cap">' + (isGroupPhoto ? "グループの代表写真" : "") +
-        (vphoto.src ? (isGroupPhoto ? "／" : "") + '<a href="' + esc(vphoto.src) + '" target="_blank" rel="noopener">写真出典：Wikimedia Commons</a>' : "") + '</span></div>' +
-        (v.photo ? varCreditLine(v) : (isGroupPhoto && (e.photos || [])[0] && (e.photos || [])[0].credit
-          ? '<div class="photo-credit vpop-credit">写真：' + esc((e.photos || [])[0].credit) + (((e.photos || [])[0].license) ? '（' + esc((e.photos || [])[0].license) + '）' : '') + '</div>' : ""))
+        (isGroupPhoto ? '<span class="cap">グループの代表写真</span>' : "") + '</div>' +
+        (v.photo ? varCreditLine(v) : (isGroupPhoto && (e.photos || [])[0]
+          ? creditLineHTML((e.photos || [])[0].credit || "", (e.photos || [])[0].license || "", (e.photos || [])[0].src || "")
+          : ""))
         : "") +
       (v.d ? '<p class="vpop-note">' + esc(v.d) + '</p>' : "") +
       facts +
@@ -2343,7 +2345,7 @@ function openVarPop(e, vi, anchor) {
 })();
 
 /* ===========================================================
-   バージョン情報（Ver.1.20）  ─  バッジ押下で更新履歴を開く
+   バージョン情報（Ver.1.21）  ─  バッジ押下で更新履歴を開く
    =========================================================== */
 (function () {
   "use strict";

@@ -15,7 +15,7 @@
   table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden}
   th,td{padding:10px 14px;text-align:left;font-size:15px}
   th{background:rgba(255,255,255,.08);font-size:13px;color:#cfe3c8}
-  td.n,th.n{text-align:right;width:110px}
+  td.n,th.n{text-align:right;width:64px;white-space:nowrap}
   tr+tr td{border-top:1px solid rgba(255,255,255,.07)}
   tr.on td{font-weight:700}
   tr.on td.n{color:#7fe08c}
@@ -29,10 +29,10 @@
 <body>
 <main>
   <h1>いま見ている人 一覧</h1>
-  <p class="sub">各ページのリアルタイム閲覧者数と本日の累計（30秒ごとに自動更新・累計は毎日0時にリセット）</p>
-  <p class="total">全体で <b id="total">-</b> 人が見ています（本日の累計 <b id="totalToday">-</b>）</p>
+  <p class="sub">各ページのリアルタイム閲覧者数と今日・昨日の累計（30秒ごとに自動更新）</p>
+  <p class="total">全体で <b id="total">-</b> 人が見ています（今日の累計 <b id="totalToday">-</b>／昨日の累計 <b id="totalYesterday">-</b>）</p>
   <table>
-    <thead><tr><th>ページ</th><th class="n">閲覧中</th><th class="n">本日の累計</th></tr></thead>
+    <thead><tr><th>ページ</th><th class="n">閲覧中</th><th class="n">今日</th><th class="n">昨日</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <p class="foot" id="updated"></p>
@@ -80,38 +80,42 @@
     });
     return n;
   }
-  function render(data, stats) {
+  function render(data, stats, statsYesterday) {
     var total = 0, html = '';
     var rows = PAGES.map(function (p) {
       var n = count(data, p[0]);
       total += n;
-      return { name: p[1], href: p[2], n: n, today: (stats && typeof stats[p[0]] === 'number') ? stats[p[0]] : 0 };
+      return { name: p[1], href: p[2], n: n, today: (stats && typeof stats[p[0]] === 'number') ? stats[p[0]] : 0, yesterday: (statsYesterday && typeof statsYesterday[p[0]] === 'number') ? statsYesterday[p[0]] : 0 };
     });
     // 一覧にないページで閲覧者がいる場合も表示する
     if (data) Object.keys(data).forEach(function (id) {
       if (!PAGES.some(function (p) { return p[0] === id; })) {
         var n = count(data, id);
-        if (n > 0) { total += n; rows.push({ name: id, href: '../' + id + '/', n: n, today: (stats && typeof stats[id] === 'number') ? stats[id] : 0 }); }
+        if (n > 0) { total += n; rows.push({ name: id, href: '../' + id + '/', n: n, today: (stats && typeof stats[id] === 'number') ? stats[id] : 0, yesterday: (statsYesterday && typeof statsYesterday[id] === 'number') ? statsYesterday[id] : 0 }); }
       }
     });
     rows.sort(function (a, b) { return b.n - a.n; });
     rows.forEach(function (r) {
-      html += '<tr class="' + (r.n > 0 ? 'on' : 'off') + '"><td><span class="dot' + (r.n > 0 ? '' : ' off') + '"></span><a href="' + r.href + '">' + r.name + '</a></td><td class="n">' + r.n + '人</td><td class="n">' + (r.today || 0) + '</td></tr>';
+      html += '<tr class="' + (r.n > 0 ? 'on' : 'off') + '"><td><span class="dot' + (r.n > 0 ? '' : ' off') + '"></span><a href="' + r.href + '">' + r.name + '</a></td><td class="n">' + r.n + '人</td><td class="n">' + (r.today || 0) + '</td><td class="n">' + (r.yesterday || 0) + '</td></tr>';
     });
     document.getElementById('rows').innerHTML = html;
     document.getElementById('total').textContent = total;
-    var totalToday = 0;
-    rows.forEach(function (r) { totalToday += r.today || 0; });
+    var totalToday = 0, totalYesterday = 0;
+    rows.forEach(function (r) { totalToday += r.today || 0; totalYesterday += r.yesterday || 0; });
     document.getElementById('totalToday').textContent = totalToday;
+    document.getElementById('totalYesterday').textContent = totalYesterday;
     var d = new Date();
     document.getElementById('updated').textContent = '最終更新 ' + d.toLocaleTimeString('ja-JP') + '（このページ自体は人数に数えていません）';
   }
   function load() {
-    var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
+    var day = fmt.format(new Date());
+    var yesterday = fmt.format(new Date(Date.now() - 24 * 60 * 60 * 1000));
     Promise.all([
       fetch(DB + '?t=' + Date.now()).then(function (r) { return r.json(); }),
-      fetch(STATS + day + '.json?t=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return null; })
-    ]).then(function (res) { render(res[0], res[1]); }).catch(function () {
+      fetch(STATS + day + '.json?t=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return null; }),
+      fetch(STATS + yesterday + '.json?t=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]).then(function (res) { render(res[0], res[1], res[2]); }).catch(function () {
       document.getElementById('updated').textContent = '取得に失敗しました。次の更新で再試行します。';
     });
   }

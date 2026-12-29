@@ -1,0 +1,41 @@
+{
+  "id": "/soil-fertilizer-zukan/",
+  "name": "園芸用土・肥料図鑑",
+  "short_name": "土・肥料図鑑",
+  "description": "園芸用土・肥料8グループ・85項目・写真54枚。基本用土・改良材・培養土・化成肥料・有機肥料・液肥・pH調整材を紹介。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/soil-fertilizer-zukan/?utm_source=homescreen&utm_medium=pwa",
+  "scope": "/soil-fertilizer-zukan/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4ecd9",
+  "theme_color": "#2b4a2c",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

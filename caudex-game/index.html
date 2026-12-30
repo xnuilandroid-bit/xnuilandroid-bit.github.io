@@ -12,7 +12,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/app.css?v=1.60">
+<link rel="stylesheet" href="./assets/app.css?v=1.61">
 <!-- Google tag (gtag.js) -->
 <!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1・自分端末(zukan_exclude_self＝?exclude_me=1)では読み込まない -->
 <script>
@@ -46,7 +46,181 @@
 <body>
 <div id="root"></div>
 <noscript>このゲームをあそぶには JavaScript を有効にしてください。</noscript>
-<script type="module" src="./assets/app.js?v=1.60"></script>
+<!-- 戻るスワイプ改善(v1.61): 詳細・モーダル・タブ・表紙を1段ずつ閉じて、アプリを閉じずに温室へ戻す -->
+<script>
+  (function () {
+    if (!window.history || !history.pushState || !history.replaceState) return;
+    var KEY = '__potteriHist';
+    var lastTab = '温室';
+    var entered = false;      // 温室などアプリ画面を一度でも表示したか
+    var ignoreUntil = 0;      // 自分で history.go した直後の popstate を1回無視
+    var reconciling = false;  // popstate から画面を閉じている最中
+    var tickTimer = 0;
+
+    function layersOf(st) {
+      if (st && st[KEY] && Array.isArray(st.layers)) return st.layers.slice();
+      return [];
+    }
+    function stateFor(layers) {
+      var o = {};
+      o[KEY] = 1;
+      o.layers = layers;
+      return o;
+    }
+    function curLayers() { return layersOf(history.state); }
+    function writeState(layers) {
+      try { history.replaceState(stateFor(layers), ''); } catch (e) {}
+    }
+    function navButtons() { return document.querySelectorAll('nav button'); }
+    function activeTab() {
+      var el = document.querySelector('nav button[aria-current="page"]');
+      if (!el) return null;
+      return (el.textContent || '').replace(/\s+/g, '');
+    }
+    function isCover() {
+      var bs = document.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) {
+        if ((bs[i].textContent || '').indexOf('温室へ入る') >= 0) return true;
+      }
+      return false;
+    }
+    function dialogs() {
+      return document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+    }
+    function hasButtonText(el, t) {
+      var bs = el.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) {
+        if ((bs[i].textContent || '').replace(/\s+/g, '') === t) return true;
+      }
+      return false;
+    }
+    function computeLayers() {
+      var L = [];
+      var tab = activeTab();
+      if (tab) { lastTab = tab; entered = true; } else { tab = lastTab; }
+      var cover = isCover();
+      if (tab && tab !== '温室') L.push('tab:' + tab);
+      if (cover && entered) L.push('cover');
+      var ds = dialogs();
+      for (var i = 0; i < ds.length; i++) L.push('dlg:' + i);
+      if (ds.length) {
+        var top = ds[ds.length - 1];
+        if (top.querySelector('[data-pot-editor]')) L.push('sub:pot');
+        else if (hasButtonText(top, '本当に売る') || hasButtonText(top, '本当に撤去する')) L.push('sub:confirm');
+      }
+      return L;
+    }
+    function closeTopLayer(key) {
+      var i, bs, t;
+      if (key === 'sub:pot') {
+        var pb = document.querySelector('[role="dialog"] button[aria-label="鉢の選択を閉じる"]');
+        if (pb) { pb.click(); return true; }
+      }
+      if (key === 'sub:confirm') {
+        var ds = dialogs();
+        var top = ds.length ? ds[ds.length - 1] : null;
+        if (top) {
+          bs = top.querySelectorAll('button');
+          for (i = 0; i < bs.length; i++) {
+            if ((bs[i].textContent || '').replace(/\s+/g, '') === 'やめる') { bs[i].click(); return true; }
+          }
+        }
+      }
+      if (key.indexOf('dlg:') === 0) {
+        var ds2 = dialogs();
+        if (ds2.length) {
+          var top2 = ds2[ds2.length - 1];
+          var cb = top2.querySelector('button[aria-label="閉じる"]');
+          if (cb) { cb.click(); return true; }
+          try { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); } catch (e) {}
+          return true;
+        }
+      }
+      if (key === 'cover') {
+        bs = document.querySelectorAll('button');
+        for (i = 0; i < bs.length; i++) {
+          if ((bs[i].textContent || '').indexOf('温室へ入る') >= 0) { bs[i].click(); return true; }
+        }
+      }
+      if (key.indexOf('tab:') === 0) {
+        bs = navButtons();
+        for (i = 0; i < bs.length; i++) {
+          t = (bs[i].textContent || '').replace(/\s+/g, '');
+          if (t === '温室') { bs[i].click(); return true; }
+        }
+      }
+      return false;
+    }
+    function prefixLen(a, b) {
+      var n = Math.min(a.length, b.length), i = 0;
+      while (i < n && a[i] === b[i]) i++;
+      return i;
+    }
+    function same(a, b) {
+      return a.length === b.length && prefixLen(a, b) === a.length;
+    }
+    function tick() {
+      if (reconciling) return;
+      var h = curLayers(), a = computeLayers();
+      if (same(h, a)) return;
+      var n = prefixLen(h, a);
+      if (n === a.length) {
+        // 画面が浅くなった（×ボタン・Escなどで閉じた）→ こちらの履歴も戻して整合を取る
+        ignoreUntil = Date.now() + 1200;
+        try { history.go(-(h.length - n)); } catch (e) {}
+        return;
+      }
+      if (n === h.length) {
+        // 画面が深くなった（詳細・モーダル・タブ・表紙を開いた）→ 履歴に積む
+        for (var i = n; i < a.length; i++) {
+          try { history.pushState(stateFor(a.slice(0, i + 1)), ''); } catch (e) { return; }
+        }
+        return;
+      }
+      // 同じ深さで別画面に切り替わった（タブ切替など）→ 置き換え
+      writeState(a);
+    }
+    function scheduleTick(delay) {
+      if (reconciling || tickTimer) return;
+      tickTimer = setTimeout(function () { tickTimer = 0; tick(); }, delay || 20);
+    }
+    function onPop() {
+      if (Date.now() < ignoreUntil) { ignoreUntil = 0; return; }
+      if (reconciling) return;
+      reconciling = true;
+      var tries = 0, prevSig = '';
+      (function step() {
+        var h = curLayers(), a = computeLayers();
+        if (same(h, a)) { reconciling = false; scheduleTick(0); return; }
+        var n = prefixLen(h, a);
+        if (a.length > h.length && n === h.length && tries < 10) {
+          var sig = a.join('|');
+          if (sig === prevSig) { tries += 1; } else { prevSig = sig; tries = 0; }
+          if (tries > 2) { writeState(a); reconciling = false; return; }
+          closeTopLayer(a[a.length - 1]);
+          setTimeout(step, 80);
+          return;
+        }
+        // 「進む」操作や想定外のずれ → いまの画面に履歴を合わせる
+        writeState(a);
+        reconciling = false;
+        scheduleTick(0);
+      })();
+    }
+
+    try { history.replaceState(stateFor([]), ''); } catch (e) { return; }
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('pageshow', function () { scheduleTick(60); });
+    if (window.MutationObserver) {
+      new MutationObserver(function () { scheduleTick(20); }).observe(document.documentElement, {
+        childList: true, subtree: true, attributes: true,
+        attributeFilter: ['aria-current', 'aria-modal']
+      });
+    }
+    scheduleTick(0);
+  })();
+</script>
+<script type="module" src="./assets/app.js?v=1.61"></script>
 <!-- 同時閲覧人数（live-count.js）: 下部タブバーの上に表示 -->
 <style>.lc-fixed{--lc-bottom:92px}</style>
 <script src="../live-count.js" defer></script>

@@ -101,6 +101,10 @@
     var seg = location.pathname.split('/').filter(function (s) { return s.length; });
     if (!seg.length) return 'portal';
     if (/^index\.html?$/i.test(seg[0])) return 'portal';
+    // 2階層のページ（例：/guide/monstera/）は「親-子」のIDに分ける（guide に混ざらないように）
+    if (seg.length > 1 && !/^index\.html?$/i.test(seg[1])) {
+      return seg.filter(function (s) { return !/^index\.html?$/i.test(s); }).join('-');
+    }
     return seg[0];
   }
   var APP_ID = appIdFromPath();

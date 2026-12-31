@@ -5,7 +5,7 @@
 <meta name="description" content="AIと一緒に作った植物図鑑の本棚。塊根植物・多肉・観葉植物・蘭・バラ・花・球根植物・野菜・果樹・庭木・山野草・野草・シダ苔・食虫植物・きのこ・水草・ハーブ薬草・鉢・プランター・園芸用土・肥料の図鑑が並んでいます。">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:linear-gradient(180deg,#f3e9d7,#e8d9bf);padding:20px 10px 12px;min-height:100dvh;display:flex;flex-direction:column;color:#4a3826}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:linear-gradient(180deg,#f3e9d7,#e8d9bf);padding:20px 10px 84px;min-height:100dvh;display:flex;flex-direction:column;color:#4a3826}
 h1{text-align:center;font-size:30px;letter-spacing:.12em}
 .sub{text-align:center;font-size:13px;color:#8a7358;margin:6px 0 14px}
 .wrap{max-width:760px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
@@ -17,10 +17,10 @@ h1{text-align:center;font-size:30px;letter-spacing:.12em}
 .count{text-align:center;font-size:clamp(9px,2.6vw,10px);color:#977c5c;white-space:nowrap;overflow:hidden;height:1.4em}
 .note{text-align:center;font-size:12px;color:#8a7358}
 .back{display:block;text-align:center;margin-top:14px;font-size:13px;color:#8a7358}
-.guide-link{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-width:460px;margin:14px auto 0;padding:10px 16px;background:linear-gradient(135deg,#eaf5e8,#fffaf0);border:1.5px solid #9cc4a3;border-radius:16px;text-decoration:none;color:#2f5d46;box-shadow:0 3px 8px rgba(90,60,30,.12)}
-.guide-link .gl-main{font-size:14.5px;font-weight:700;letter-spacing:.03em}
-.guide-link .gl-sub{font-size:11.5px;color:#6b7f63;font-weight:700}
-.guide-link .gl-go{margin-left:auto;font-size:18px;color:#3e7d5b;line-height:1}
+.guide-link{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;max-width:460px;margin:0 auto 8px;padding:5px 13px;background:linear-gradient(135deg,#eaf5e8,#fffaf0);border:1.5px solid #9cc4a3;border-radius:999px;text-decoration:none;color:#2f5d46;box-shadow:0 2px 5px rgba(90,60,30,.10);white-space:nowrap;min-height:32px}
+.guide-link .gl-main{font-size:13px;font-weight:700;letter-spacing:.02em;flex:0 0 auto}
+.guide-link .gl-sub{font-size:11px;color:#6b7f63;font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.guide-link .gl-go{margin-left:auto;font-size:16px;color:#3e7d5b;line-height:1;flex:0 0 auto}
 .affil{text-align:center;font-size:11px;line-height:1.6;color:#8a7358;margin:12px auto 0;max-width:640px;padding:0 8px}
 /* ===== ヘッダー（左：タイトル／右：横断検索窓） ===== */
 .head{max-width:760px;margin:0 auto 12px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -51,7 +51,7 @@ h1{text-align:center;font-size:30px;letter-spacing:.12em}
 .zres-empty .ze-t{font-weight:700;font-size:14px}
 .zres-empty .ze-s{font-size:12px;margin-top:4px;line-height:1.5;color:#8a7358}
 @media (max-width:480px){
-  body{padding:16px 10px 12px}
+  body{padding:16px 10px 84px}
   .head{gap:8px;margin-bottom:10px}
   .head h1{font-size:22px;letter-spacing:.05em}
   .head .sub{font-size:11px;margin-top:3px}
@@ -107,13 +107,13 @@ h1{text-align:center;font-size:30px;letter-spacing:.12em}
     <button id="zclear" class="clr" type="button" aria-label="検索語を消す" hidden>×</button>
   </div>
 </header>
+<a class="guide-link" href="../guide/"><span class="gl-main">🌿 育て方ガイド</span><span class="gl-sub">モンステラの育て方をやさしく解説</span><span class="gl-go" aria-hidden="true">›</span></a>
 <section id="zres" class="zres" hidden>
   <div id="zresCount" class="zres-top" role="status" aria-live="polite"></div>
   <div id="zresList" class="zres-list"></div>
 </section>
 <div class="wrap"><div class="shelf"><a class="book" href="../caudex-zukan/"><div class="spine" style="background:linear-gradient(90deg,#7a5c3e 0%,#7a5c3e 78%,rgba(0,0,0,.18) 100%)">塊根植物</div><div class="name">塊根植物</div><div class="count">128品種</div></a><a class="book" href="../succulent-zukan/"><div class="spine" style="background:linear-gradient(90deg,#5f8f6a 0%,#5f8f6a 78%,rgba(0,0,0,.18) 100%)">多肉・サボテン</div><div class="name">多肉・<br>サボテン</div><div class="count">322種</div></a><a class="book" href="../houseplant-zukan/"><div class="spine" style="background:linear-gradient(90deg,#3e7d5b 0%,#3e7d5b 78%,rgba(0,0,0,.18) 100%)">観葉植物</div><div class="name">観葉植物</div><div class="count">527品種</div></a><a class="book" href="../orchid-zukan/"><div class="spine" style="background:linear-gradient(90deg,#9a6bb5 0%,#9a6bb5 78%,rgba(0,0,0,.18) 100%)">蘭</div><div class="name">蘭</div><div class="count">144品種</div></a><a class="book" href="../rose-zukan/"><div class="spine" style="background:linear-gradient(90deg,#c25e7a 0%,#c25e7a 78%,rgba(0,0,0,.18) 100%)">バラ</div><div class="name">バラ</div><div class="count">204品種</div></a><a class="book" href="../flower-zukan/"><div class="spine" style="background:linear-gradient(90deg,#d98a4b 0%,#d98a4b 78%,rgba(0,0,0,.18) 100%)">花</div><div class="name">花</div><div class="count">192品種</div></a><a class="book" href="../bulb-zukan/"><div class="spine" style="background:linear-gradient(90deg,#d4a017 0%,#d4a017 78%,rgba(0,0,0,.18) 100%)">球根植物</div><div class="name">球根植物</div><div class="count">144品種</div></a></div><div class="board"></div><div class="shelf"><a class="book" href="../vegetable-zukan/"><div class="spine" style="background:linear-gradient(90deg,#6aa84f 0%,#6aa84f 78%,rgba(0,0,0,.18) 100%)">野菜</div><div class="name">野菜</div><div class="count">331品種</div></a><a class="book" href="../fruit-zukan/"><div class="spine" style="background:linear-gradient(90deg,#c96f3b 0%,#c96f3b 78%,rgba(0,0,0,.18) 100%)">果樹</div><div class="name">果樹</div><div class="count">290品種</div></a><a class="book" href="../tree-zukan/"><div class="spine" style="background:linear-gradient(90deg,#56714a 0%,#56714a 78%,rgba(0,0,0,.18) 100%)">庭木・花木</div><div class="name">庭木・<br>花木</div><div class="count">177品種</div></a><a class="book" href="../wildflower-zukan/"><div class="spine" style="background:linear-gradient(90deg,#7d9b57 0%,#7d9b57 78%,rgba(0,0,0,.18) 100%)">山野草</div><div class="name">山野草</div><div class="count">36種</div></a><a class="book" href="../yasou-zukan/"><div class="spine" style="background:linear-gradient(90deg,#93a94e 0%,#93a94e 78%,rgba(0,0,0,.18) 100%)">野草</div><div class="name">野草</div><div class="count">120種</div></a><a class="book" href="../fern-moss-zukan/"><div class="spine" style="background:linear-gradient(90deg,#4a7d6b 0%,#4a7d6b 78%,rgba(0,0,0,.18) 100%)">シダ・苔</div><div class="name">シダ・<br>苔</div><div class="count">120品種</div></a></div><div class="board"></div><div class="shelf"><a class="book" href="../carnivorous-zukan/"><div class="spine" style="background:linear-gradient(90deg,#8a4b6b 0%,#8a4b6b 78%,rgba(0,0,0,.18) 100%)">食虫植物</div><div class="name">食虫植物</div><div class="count">144品種</div></a><a class="book" href="../mushroom-zukan/"><div class="spine" style="background:linear-gradient(90deg,#a05c3f 0%,#a05c3f 78%,rgba(0,0,0,.18) 100%)">きのこ</div><div class="name">きのこ</div><div class="count">144品種</div></a><a class="book" href="../aquatic-zukan/"><div class="spine" style="background:linear-gradient(90deg,#3f7d9b 0%,#3f7d9b 78%,rgba(0,0,0,.18) 100%)">水草</div><div class="name">水草</div><div class="count">263品種</div></a><a class="book" href="../herb-zukan/"><div class="spine" style="background:linear-gradient(90deg,#6e8f4a 0%,#6e8f4a 78%,rgba(0,0,0,.18) 100%)">ハーブ・薬草</div><div class="name">ハーブ・<br>薬草</div><div class="count">98品種</div></a><a class="book" href="../pot-zukan/"><div class="spine" style="background:linear-gradient(90deg,#9a7650 0%,#9a7650 78%,rgba(0,0,0,.18) 100%)">鉢・プランター</div><div class="name">鉢・<br>プランター</div><div class="count">56項目</div></a><a class="book" href="../soil-fertilizer-zukan/"><div class="spine" style="background:linear-gradient(90deg,#6f7d3a 0%,#6f7d3a 78%,rgba(0,0,0,.18) 100%)">園芸用土・肥料</div><div class="name" style="font-size:clamp(9px,2.3vw,12px)!important">園芸用土・<br>肥料</div><div class="count">85項目</div></a></div><div class="board"></div></div>
 <p class="note">本をタップすると図鑑が開きます</p>
-<a class="guide-link" href="../guide/"><span class="gl-main">🌿 育て方ガイド</span><span class="gl-sub">モンステラの育て方をやさしく解説</span><span class="gl-go" aria-hidden="true">›</span></a>
 <a class="back" href="../">← アプリ置き場へ戻る</a>
 <p class="affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>
 <script>

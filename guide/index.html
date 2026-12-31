@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>育て方ガイド一覧｜AIと作った図鑑＆アプリ置き場。</title>
+<meta name="description" content="植物図鑑の相棒として、育て方をやさしく解説する「育て方ガイド」の一覧ページ。園芸ガイド役のハナさんと一緒に、モンステラをはじめとする植物の水やり・置き場所・冬越し・植え替えを図解つきでまとめています。">
+<meta name="theme-color" content="#f3e9d7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIと作った図鑑＆アプリ置き場。">
+<meta property="og:title" content="育て方ガイド一覧｜AIと作った図鑑＆アプリ置き場。">
+<meta property="og:description" content="モンステラをはじめ、図鑑の植物の育て方をハナさんとやさしく解説。">
+<meta property="og:url" content="https://xnuilandroid-bit.github.io/guide/">
+<meta property="og:image" content="https://xnuilandroid-bit.github.io/guide/assets/hana-guide-real.webp">
+<link rel="canonical" href="https://xnuilandroid-bit.github.io/guide/">
+<style>
+:root{
+  --card:#fffaf0;--ink:#4a3826;--muted:#7b6448;--green-dark:#2f5d46;--green:#3e7d5b;
+  --leaf:#e7f2e3;--leaf-line:#c8dfc7;--line:#e2cfa9;--shadow:0 3px 10px rgba(120,90,50,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#f3e9d7 0%,#ecdfc8 45%,#e8d9bf 100%);color:var(--ink);line-height:1.8;font-size:16px;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto}
+a{color:#2f6b4a}
+.topbar{background:rgba(255,250,240,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(6px)}
+.topbar-in{max-width:860px;margin:0 auto;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{font-size:12px;text-decoration:none;color:var(--ink);background:#fbf3e3;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:700;white-space:nowrap}
+.topnav a:hover{background:#f3e6cd}
+.crumbs{max-width:860px;margin:10px auto 0;padding:0 16px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #b39a78}
+.crumbs .sep{opacity:.6}
+.page{max-width:820px;margin:0 auto;padding:0 14px 48px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 18px 18px;margin-top:12px;box-shadow:var(--shadow);text-align:center}
+.hero-badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--green);padding:4px 14px;border-radius:999px;letter-spacing:.06em}
+h1{font-size:clamp(26px,6.8vw,38px);color:var(--green-dark);letter-spacing:.08em;line-height:1.35;margin:10px 0 4px}
+.hero-lead{font-size:14px;color:#5d4a33;margin:0 auto;max-width:600px;line-height:1.85}
+.hana-intro{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;text-align:left;background:#eef6ec;border:1px solid var(--leaf-line);border-radius:18px;padding:12px;margin:16px 0 0}
+.hana-intro img{display:block;width:150px;height:auto;border-radius:14px;border:1px solid #c8dfc7}
+.hana-name{display:block;font-size:12px;font-weight:700;color:var(--green-dark);letter-spacing:.04em;margin:0 0 3px}
+.hana-intro p{margin:0;font-size:13.5px;line-height:1.8}
+.section-title{display:flex;align-items:center;gap:10px;margin:22px 4px 10px}
+.section-title .sn{font-size:12px;font-weight:700;color:#fff;background:var(--green);border-radius:10px;padding:2px 9px;letter-spacing:.05em}
+.section-title h2{font-size:clamp(18px,4.4vw,22px);color:var(--green-dark);margin:0;line-height:1.45;letter-spacing:.03em}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-width:0}
+.gcard .thumb{display:block;background:#fff}
+.gcard .thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gcard .thumb.emoji{aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;font-size:40px;line-height:1;background:linear-gradient(135deg,#eef6ec,#fbf3e3)}
+.gcard .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1 1 auto}
+.gcard .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gcard b{font-size:16.5px;color:var(--green-dark);line-height:1.5}
+.gcard small{font-size:12px;color:var(--muted);line-height:1.6}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 9px;border-radius:999px;line-height:1.8;white-space:nowrap}
+.badge.now{background:var(--green);color:#fff}
+.badge.soon{background:#f1e2c6;color:#8a6a3f}
+.badge.pv{background:#e7f2e3;color:#2f6b4a;border:1px solid var(--leaf-line)}
+.gcard.feature{border-color:#9cc4a3}
+.gcard.feature .body{background:linear-gradient(180deg,#fffdf6,#f4faf1)}
+.gcard.feature .go{margin-top:6px;font-size:13px;font-weight:700;color:#2f6b4a}
+.gcard.soon{background:#fbf6ea;border-style:dashed;box-shadow:none}
+.gcard.soon b{color:#5f6e57}
+.gcard .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.gcard .tags span{font-size:10.5px;color:#4d6b55;background:#eef6ec;border:1px solid var(--leaf-line);border-radius:999px;padding:0 8px;line-height:1.8}
+.note-box{background:#eef6ec;border:1px solid var(--leaf-line);border-left:5px solid var(--green);border-radius:12px;padding:10px 13px;margin:16px 0 0;font-size:13px;line-height:1.75;color:var(--ink)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:10px;margin-top:18px}
+.links a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;font-size:13.5px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+.links a:hover{background:#fbf3e3}
+.foot{margin-top:26px;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+.foot-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.foot-nav a{font-size:12.5px;text-decoration:none;color:var(--ink);background:#fffaf0;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:700}
+.affil{font-size:11px;color:#8a7358;max-width:620px;margin:8px auto 0;line-height:1.7}
+@media (max-width:560px){
+  .b-long{display:none}
+  .brand{font-size:13px}
+  .topnav a{font-size:11px;padding:2px 9px}
+  .topbar-in{padding:6px 12px;flex-wrap:nowrap}
+}
+@media (max-width:520px){
+  .hero{padding:16px 13px 14px}
+  .hana-intro{grid-template-columns:104px 1fr;gap:10px;padding:10px}
+  .hana-intro img{width:104px}
+  .links{grid-template-columns:1fr}
+  .glist{grid-template-columns:1fr}
+}
+</style>
+<!-- 自動確認(navigator.webdriver)・GitHub Pages以外・?no_ga=1・自分端末(zukan_exclude_self＝?exclude_me=1)では読み込まない -->
+<script>
+  (function () {
+    /* 自分の端末を GA4 の計測から外す（live-count.js と同じ zukan_exclude_self を共有） */
+    var GA_ID = 'G-W3WQ7QD21B';
+    var EXCL_KEY = 'zukan_exclude_self';
+    var q = location.search || '';
+    var disabled = false;
+    try {
+      if (/[?&]exclude_me=1(&|$)/.test(q)) localStorage.setItem(EXCL_KEY, '1');
+      if (/[?&]exclude_me=0(&|$)/.test(q)) localStorage.removeItem(EXCL_KEY);
+      disabled = localStorage.getItem(EXCL_KEY) === '1';
+    } catch (e) {}
+    if (/[?&]no_ga=1(&|$)/.test(q)) disabled = true;
+    window['ga-disable-' + GA_ID] = disabled;
+    if (navigator.webdriver) return;
+    if (location.hostname !== 'xnuilandroid-bit.github.io') return;
+    if (disabled) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    (document.head || document.documentElement).appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../">🌱 <span class="b-long">AIと作った</span>図鑑＆アプリ置き場。</a>
+    <nav class="topnav" aria-label="サイト内リンク">
+      <a href="../zukan/">📚 図鑑置き場</a>
+      <a href="./">🌿 育て方ガイド</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="crumbs" aria-label="パンくずリスト">
+  <a href="../">トップ</a><span class="sep">›</span>
+  <a href="../zukan/">図鑑置き場</a><span class="sep">›</span>
+  <span aria-current="page">育て方ガイド</span>
+</nav>
+
+<main class="page">
+
+<header class="hero">
+  <span class="hero-badge">🌿 育て方ガイド</span>
+  <h1>育て方ガイド一覧</h1>
+  <p class="hero-lead">図鑑の植物を、もっと長く・元気に育てるための読み物シリーズ。<br>水やり・置き場所・冬越し・植え替えを、図解つきでやさしくまとめています。</p>
+
+  <div class="hana-intro">
+    <img src="assets/hana-guide-real.webp" width="864" height="1152" alt="温室で植物を手入れするハナさん（リアル風イメージ）">
+    <div>
+      <span class="hana-name">園芸ガイド役・ハナさん</span>
+      <p>はじめまして、ハナです。「図鑑で見つけたけれど、どう育てるの？」にこたえるガイドを、一冊ずつ書いていきますね。まずは第1号のモンステラから、いっしょに育ててみましょう。</p>
+    </div>
+  </div>
+</header>
+
+<div class="section-title"><span class="sn">ガイド</span><h2>公開中のガイド</h2></div>
+<div class="glist">
+  <a class="gcard feature" href="monstera/">
+    <span class="thumb"><img src="monstera/assets/hero-monstera.webp" width="960" height="720" alt="モンステラ・デリシオーサの切れ込みの入った大きな葉" loading="lazy"></span>
+    <span class="body">
+      <span class="row"><b>🌿 モンステラの育て方</b></span>
+      <span class="row"><span class="badge now">第1号</span><span class="badge pv">公開中</span></span>
+      <small>光・水・温度・気根・注意の5ポイントから、季節別の水やりカレンダー、モスポール、植え替え、挿し木、症状別診断、ペット・子どもへの注意まで。ハナさんとミカさんのワンポイントメモつき。</small>
+      <span class="tags"><span>水やりカレンダー</span><span>気根・支柱</span><span>症状別診断</span><span>ハナさん＆ミカさん</span></span>
+      <span class="go">ガイドを読む ›</span>
+    </span>
+  </a>
+  <div class="gcard soon">
+    <span class="thumb emoji">🏜️</span>
+    <span class="body">
+      <span class="row"><b>アガベの育て方</b><span class="badge soon">準備中</span></span>
+      <small>日光と水やりのメリハリ、冬越しのコツをまとめる予定です。</small>
+    </span>
+  </div>
+  <div class="gcard soon">
+    <span class="thumb emoji">🪴</span>
+    <span class="body">
+      <span class="row"><b>塊根植物（パキポディウム等）</b><span class="badge soon">準備中</span></span>
+      <small>断水と休眠、根の太らせ方のポイントをまとめる予定です。</small>
+    </span>
+  </div>
+  <div class="gcard soon">
+    <span class="thumb emoji">🌼</span>
+    <span class="body">
+      <span class="row"><b>ドロサンテマムの育て方</b><span class="badge soon">準備中</span></span>
+      <small>日光をたっぷり、水は乾いたら。夏越しのコツも。</small>
+    </span>
+  </div>
+  <div class="gcard soon">
+    <span class="thumb emoji">🌱</span>
+    <span class="body">
+      <span class="row"><b>エケベリアの育て方</b><span class="badge soon">準備中</span></span>
+      <small>紅葉の色出しと夏越し、植え替えのポイントをまとめる予定です。</small>
+    </span>
+  </div>
+  <div class="gcard soon">
+    <span class="thumb emoji">🪟</span>
+    <span class="body">
+      <span class="row"><b>観葉植物全般の育て方</b><span class="badge soon">準備中</span></span>
+      <small>置き場所・水やり・植え替えの基本をやさしくまとめる予定です。</small>
+    </span>
+  </div>
+</div>
+
+<div class="note-box">
+  🌿 「この植物のガイドが読みたい」というリクエストは、図鑑を見ていて「これが知りたい」と思ったときに、ぜひ教えてくださいね。ガイドは図鑑（<a href="../zukan/">図鑑置き場</a>）と行き来できるようにして、少しずつ増やしていきます。
+</div>
+
+<div class="links">
+  <a href="../zukan/" data-ga-event="zukan_link_click" data-ga-label="zukan_index_from_guide">📚 図鑑置き場へ戻る</a>
+  <a href="../houseplant-zukan/" data-ga-event="zukan_link_click" data-ga-label="houseplant_zukan_from_guide">🪴 観葉植物図鑑を見る</a>
+  <a href="../">🏠 トップへ戻る</a>
+</div>
+
+</main>
+
+<footer class="foot">
+  <nav class="foot-nav" aria-label="フッターナビ">
+    <a href="../">🏠 トップ</a>
+    <a href="../zukan/">📚 図鑑置き場</a>
+    <a href="../houseplant-zukan/" data-ga-event="zukan_link_click" data-ga-label="houseplant_zukan_footer_from_guide">🪴 観葉植物図鑑</a>
+    <a href="./">🌿 育て方ガイド</a>
+  </nav>
+  <p class="affil">Amazonのアソシエイトとして、AIと作った図鑑＆アプリ置き場。は適格販売により収入を得ています。</p>
+  <p>© AIと作った図鑑＆アプリ置き場。</p>
+</footer>
+
+
+<script>
+/* 簡易クリック計測：GA4が有効なとき（本番・ボットでない・自分除外でない＝window.gtagが定義済み）だけ送る */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-ga-event]') : null;
+    if (!a) return;
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', a.getAttribute('data-ga-event'), {
+      link_label: a.getAttribute('data-ga-label') || '',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+</body>
+</html>
